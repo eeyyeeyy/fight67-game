@@ -987,9 +987,13 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 }
 .rec-panel h3 small{font-family:var(--font-ui);font-size:11px;color:var(--paper-dim);letter-spacing:.04em}
 .rec-bar-list{display:flex;flex-direction:column;gap:7px}
-.rec-bar-row{display:grid;grid-template-columns:72px 1fr 78px;gap:8px;align-items:center;font-size:12px}
-.rec-bar-track{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
-.rec-bar-track i{display:block;height:100%;border-radius:4px}
+.rec-bar-row{display:grid;grid-template-columns:72px 1fr 90px;gap:8px;align-items:center;font-size:12px}
+.rec-bar-track{display:flex;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.rec-bar-track i{display:block;height:100%;border-radius:0}
+.rec-bar-track i:first-child{border-radius:4px 0 0 4px}
+.rec-bar-track i:last-child{border-radius:0 4px 4px 0}
+.rec-bar-track i:only-child{border-radius:4px}
+.rec-bar-track i.loss-seg{background:rgba(205,62,56,.62)}
 .rec-bar-val{text-align:right;font-weight:700;color:var(--gold-hi);font-variant-numeric:tabular-nums}
 
 .ach-grid{
@@ -1334,8 +1338,346 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 #over-modal{background:rgba(8,5,10,.36)}
 #over-modal .modal-card{min-width:290px}
 
-/* Responsive tweaks for short phone landscape (e.g. 20:9) */
-@media (max-height:520px){
+/* ===== NET ROOM: Classic Flash Fighting Game Waiting Room ===== */
+#net-room{
+  gap:clamp(6px,1.4vh,11px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.nr-topbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;
+  flex:none;border-bottom:1px solid rgba(216,168,74,.34);
+  padding-bottom:clamp(5px,1vh,8px);padding-right:34px;
+}
+.nr-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.nr-top-left h2{
+  margin:0;font-family:var(--font-serif);font-weight:700;
+  font-size:clamp(17px,2.8vh,23px);letter-spacing:.14em;color:var(--gold-hi);
+}
+.nr-code-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 10px;border-radius:4px;
+  background:rgba(16,10,16,.88);border:1.5px solid var(--gold);
+  font-size:13px;font-weight:800;color:#fff4d2;letter-spacing:.12em;
+}
+.nr-code-pill button{
+  padding:2px 7px;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:.04em;
+  background:rgba(207,163,86,.24);border:1px solid rgba(242,210,136,.55);color:var(--gold-hi);
+}
+.nr-code-pill button:hover{background:var(--gold);color:#1a100c}
+.nr-conn-pill{
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:rgba(200,46,36,.24);border:1px solid rgba(232,72,54,.55);color:#ffd2ca;
+}
+.nr-conn-pill.connected{
+  background:rgba(35,156,142,.24);border-color:rgba(90,217,202,.65);color:#b0fff5;
+}
+.nr-settings-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;flex:none;
+  padding:6px 10px;border-radius:5px;
+  background:linear-gradient(90deg,rgba(26,16,23,.92),rgba(18,12,18,.88));
+  border:1px solid rgba(207,163,86,.38);
+}
+.nr-set-item{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--gold-hi);
+}
+.nr-set-item select{
+  background:#140c13;color:#fff4d8;border:1px solid rgba(216,168,74,.65);border-radius:4px;
+  padding:3px 7px;font:inherit;font-size:12px;font-weight:700;min-height:28px;cursor:pointer;
+}
+.nr-set-item select:disabled{opacity:.78;cursor:default;border-color:rgba(216,168,74,.32)}
+.nr-role-note{
+  margin-left:auto;font-size:11px;color:var(--paper-dim);letter-spacing:.04em;
+}
+.nr-arena{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:1fr minmax(236px,31%) 1fr;
+  gap:clamp(8px,1.5vw,14px);align-items:stretch;
+}
+.nr-side{
+  position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;
+  padding:clamp(7px,1.2vh,11px);border-radius:6px;
+  background:linear-gradient(180deg,rgba(32,19,26,.94),rgba(15,10,16,.96));
+  border:2px solid rgba(216,168,74,.46);
+  box-shadow:0 8px 24px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,236,190,.12);
+  overflow:hidden;
+}
+.nr-side.is-host{border-color:rgba(242,188,88,.68)}
+.nr-side.is-guest{border-color:rgba(90,217,202,.56)}
+.nr-side.is-me{box-shadow:0 0 0 1px var(--gold-hi),0 8px 26px rgba(207,163,86,.24)}
+.nr-side.is-ready{border-color:#ff784c;box-shadow:0 0 0 1px #ffe28a,0 0 24px rgba(232,72,54,.36)}
+.nr-side-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;
+}
+.nr-slot-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:.06em;
+  background:rgba(185,40,32,.36);border:1px solid rgba(242,210,136,.6);color:#ffe9be;
+}
+.nr-side.is-guest .nr-slot-tag{
+  background:rgba(26,128,122,.36);border-color:rgba(120,242,228,.6);color:#cafff8;
+}
+.nr-player-meta{
+  display:flex;flex-direction:column;align-items:flex-end;min-width:0;line-height:1.2;
+}
+.nr-player-meta strong{
+  font-family:var(--font-serif);font-size:clamp(13px,2vh,16px);color:#fff6e2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;
+}
+.nr-player-meta span{
+  font-size:10.5px;color:var(--gold-hi);opacity:.9;white-space:nowrap;
+}
+.nr-stage-box{
+  position:relative;flex:1;min-height:112px;border-radius:5px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,rgba(255,180,100,.14),rgba(10,6,12,.94));
+  border:1px solid rgba(216,168,74,.32);
+}
+.nr-stage-box canvas{width:100%;height:100%;display:block}
+.nr-ready-stamp{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg) scale(1.25);
+  padding:6px 18px;border-radius:4px;pointer-events:none;opacity:0;
+  background:linear-gradient(145deg,rgba(196,34,26,.94),rgba(116,16,14,.96));
+  border:2px solid #ffe69b;color:#fff9e6;
+  font-family:var(--font-serif);font-size:clamp(18px,3.2vh,26px);font-weight:900;letter-spacing:.18em;
+  text-shadow:0 2px 8px rgba(0,0,0,.85);
+  box-shadow:0 6px 22px rgba(0,0,0,.78),0 0 18px rgba(255,112,68,.55);
+  transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1);
+}
+.nr-side.is-ready .nr-ready-stamp{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+.nr-wait-overlay{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:rgba(12,7,14,.86);padding:12px;text-align:center;
+}
+.nr-wait-overlay.hidden{display:none}
+.nr-wait-lantern{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#ff8c3a,#a82018 70%,#400a08);
+  border:1.5px solid var(--gold-hi);color:#fff6dc;font-family:var(--font-serif);font-size:18px;font-weight:800;
+  box-shadow:0 0 22px rgba(255,120,52,.45);
+  animation:superPulse 1.8s ease-in-out infinite;
+}
+.nr-wait-overlay strong{font-family:var(--font-serif);font-size:15px;color:var(--gold-hi);letter-spacing:.12em}
+.nr-wait-overlay span{font-size:11.5px;color:var(--paper-dim);line-height:1.45}
+.nr-side-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;
+}
+.nr-char-info{display:flex;flex-direction:column;line-height:1.2}
+.nr-char-info strong{font-family:var(--font-serif);font-size:clamp(15px,2.3vh,19px);color:#fff6e2}
+.nr-char-info span{font-size:10.5px;color:var(--paper-dim)}
+.nr-alt-btn{
+  padding:4px 9px;min-height:28px;border-radius:4px;font-size:11px;font-weight:800;
+  background:rgba(34,21,28,.92);border:1px solid rgba(216,168,74,.58);color:var(--gold-hi);
+}
+.nr-alt-btn.is-alt{background:linear-gradient(180deg,#5b2f78,#2c1640);border-color:#d8b4ff;color:#f6e8ff}
+.nr-alt-btn:disabled{opacity:.42;cursor:not-allowed}
+
+.nr-center{
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:0;
+  padding:clamp(6px,1.2vh,10px);border-radius:6px;
+  background:linear-gradient(180deg,rgba(24,14,20,.90),rgba(13,8,14,.94));
+  border:1.5px solid rgba(207,163,86,.42);
+}
+.nr-vs-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.nr-vs-crest{
+  font-family:var(--font-en);font-size:clamp(26px,4.8vh,40px);font-weight:700;font-style:italic;
+  line-height:1;letter-spacing:.08em;
+  background:linear-gradient(180deg,#fff6d6 0%,#f2c45a 55%,#c43222 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.85));
+}
+.nr-status-text{
+  font-size:11.5px;font-weight:700;color:#f3e5c7;line-height:1.35;text-align:center;min-height:28px;
+  display:flex;align-items:center;justify-content:center;
+}
+.nr-roster{
+  width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;align-content:center;
+}
+.nr-tile{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:4px;border-radius:5px;min-height:66px;
+  background:linear-gradient(180deg,rgba(38,24,31,.94),rgba(17,11,16,.96));
+  border:2px solid rgba(216,168,74,.36);
+  transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.nr-tile:hover:not(:disabled){border-color:rgba(246,212,125,.8);transform:translateY(-2px)}
+.nr-tile:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.nr-tile.sel-p1{border-color:#ffd86b;box-shadow:0 0 12px rgba(242,196,90,.42)}
+.nr-tile.sel-p2{border-color:#5ad9ca;box-shadow:0 0 12px rgba(90,217,202,.42)}
+.nr-tile.sel-p1.sel-p2{border-color:#ff9468;box-shadow:0 0 14px rgba(255,160,92,.55)}
+.nr-tile canvas{width:100%;height:46px;display:block;pointer-events:none}
+.nr-tile-q{
+  width:100%;height:46px;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:24px;font-weight:900;color:var(--gold-hi);
+  text-shadow:0 2px 8px rgba(0,0,0,.85);
+}
+.nr-tile-name{font-family:var(--font-serif);font-size:11.5px;font-weight:700;color:#f6ead2;line-height:1.1}
+.nr-tile-badges{
+  position:absolute;left:3px;right:3px;top:3px;display:flex;justify-content:space-between;pointer-events:none;
+}
+.nr-b-p1,.nr-b-p2{
+  padding:0 4px;border-radius:2px;font-size:9px;font-weight:900;line-height:1.35;display:none;
+}
+.nr-b-p1{background:#b92820;color:#fff4d2;border:1px solid #ffe08a}
+.nr-b-p2{background:#12756e;color:#e6ffff;border:1px solid #8ef8ee}
+.nr-tile.sel-p1 .nr-b-p1{display:inline-block}
+.nr-tile.sel-p2 .nr-b-p2{display:inline-block}
+
+.nr-center-foot{
+  width:100%;display:flex;flex-direction:column;gap:6px;flex:none;
+}
+.nr-center-foot .seg{justify-content:center;width:100%}
+.nr-btn-row{display:flex;flex-direction:column;gap:5px;width:100%}
+.nr-ready-btn{width:100%;min-height:38px;font-size:15px;letter-spacing:.12em}
+.nr-start-btn{width:100%;min-height:42px;font-size:16px;letter-spacing:.14em}
+.nr-start-btn:not(:disabled){animation:superPulse 1.25s ease-in-out infinite}
+
+/* Waiting Room Avatar Click-to-Chat & Speech Bubbles */
+.nr-side.is-me .nr-stage-box{cursor:pointer}
+.nr-side.is-me .nr-stage-box:hover{border-color:rgba(246,212,125,.78)}
+.nr-quick-trigger{
+  position:absolute;right:6px;bottom:6px;z-index:3;display:none;
+  padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  background:rgba(20,12,18,.86);border:1px solid rgba(242,210,136,.68);color:#ffe9b5;
+  box-shadow:0 2px 8px rgba(0,0,0,.65);
+}
+.nr-side.is-me .nr-quick-trigger{display:inline-flex;align-items:center;gap:3px}
+.nr-quick-trigger:hover{background:rgba(150,32,26,.92);color:#fff}
+.nr-chat-bubble{
+  position:absolute;left:50%;top:8px;transform:translate(-50%,-6px) scale(.94);z-index:5;
+  max-width:88%;padding:5px 11px;border-radius:10px;pointer-events:none;opacity:0;
+  background:rgba(22,14,22,.88);border:1.5px solid var(--gold-hi);
+  color:#fff8e6;font-size:12px;font-weight:800;line-height:1.3;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.72);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.nr-side.is-guest .nr-chat-bubble{border-color:var(--jade-hi);color:#e4fffb}
+.nr-chat-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* Waiting Room Quick Phrases Popover (15 Phrases) */
+.nr-quick-pop{
+  display:none;position:fixed;left:50%;bottom:max(72px,var(--safe-b));transform:translateX(-50%);z-index:120;
+  width:min(540px,94vw);padding:10px 12px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(32,19,26,.97),rgba(14,9,15,.98));
+  border:1.5px solid var(--gold-hi);box-shadow:0 12px 32px rgba(0,0,0,.85);
+  flex-direction:column;gap:7px;
+}
+.nr-quick-pop.open{display:flex}
+.nr-quick-pop-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--font-serif);font-size:13px;font-weight:700;color:var(--gold-hi);letter-spacing:.08em;
+}
+.nr-quick-pop-head button{
+  padding:2px 8px;border-radius:4px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.08);border:1px solid rgba(216,168,74,.45);color:var(--paper);
+}
+.nr-quick-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:46vh;overflow-y:auto;
+}
+.nr-quick-grid button{
+  padding:6px 6px;min-height:32px;border-radius:4px;font-size:12px;font-weight:700;
+  background:rgba(42,26,33,.92);border:1px solid rgba(216,168,74,.42);color:#fff4dc;
+  text-align:center;transition:background .12s ease,border-color .12s ease;
+}
+.nr-quick-grid button:hover,.nr-quick-grid button:active{
+  background:linear-gradient(180deg,#b92820,#7a1612);border-color:var(--gold-hi);color:#fff;
+}
+
+/* Waiting Room Live Chat Panel */
+.nr-chat-panel{
+  flex:none;display:flex;flex-direction:column;gap:5px;
+  padding:6px 9px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(22,13,19,.92),rgba(13,8,14,.95));
+  border:1px solid rgba(207,163,86,.38);
+}
+.nr-chat-log{
+  height:68px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:3px;padding-right:4px;
+  font-size:12px;line-height:1.4;text-align:left;
+  scrollbar-width:thin;scrollbar-color:rgba(216,168,74,.55) transparent;
+}
+.nr-chat-line{word-break:break-word;color:#f3e7cf}
+.nr-chat-line b.is-p1{color:#ffd875;margin-right:4px}
+.nr-chat-line b.is-p2{color:#72f2e4;margin-right:4px}
+.nr-chat-line.is-sys{color:var(--paper-dim);font-style:italic;font-size:11px}
+.nr-chat-bar{display:flex;align-items:center;gap:6px}
+.nr-chat-inp{
+  flex:1;min-width:0;min-height:32px;padding:4px 9px;border-radius:4px;
+  background:#110a10;border:1px solid rgba(216,168,74,.48);color:#fff6e2;font-size:12.5px;outline:none;
+}
+.nr-chat-inp:focus{border-color:var(--gold-hi)}
+.nr-chat-qbtn,.nr-chat-send{min-height:32px;padding:4px 10px;font-size:12px;flex:none}
+
+/* ===== In-Battle HUD Portrait Quick Chat Hotspot & Dropdown ===== */
+.hud-chat-btn{
+  position:absolute;z-index:31;padding:0;border-radius:10px;
+  background:transparent;border:1.5px solid transparent;cursor:pointer;
+  transition:border-color .14s ease,box-shadow .14s ease;
+}
+.hud-chat-btn:hover,.hud-chat-btn.open{
+  border-color:rgba(246,212,125,.85);
+  box-shadow:0 0 12px rgba(246,212,125,.42);
+}
+.hud-chat-dot{
+  position:absolute;right:-3px;bottom:-3px;
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(20,12,18,.88);border:1px solid rgba(242,210,136,.78);
+  font-size:10px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;
+}
+.battle-quick-menu{
+  display:none;position:absolute;z-index:35;
+  width:154px;padding:5px;border-radius:6px;
+  background:rgba(18,11,17,.88);border:1.5px solid rgba(216,168,74,.72);
+  box-shadow:0 8px 24px rgba(0,0,0,.76);
+  flex-direction:column;gap:4px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.battle-quick-menu.open{display:flex}
+.battle-quick-menu button{
+  width:100%;padding:5px 8px;min-height:28px;border-radius:4px;text-align:left;
+  font-size:11.5px;font-weight:700;color:#fff4dc;
+  background:rgba(44,27,34,.82);border:1px solid rgba(216,168,74,.32);
+  transition:background .1s ease,border-color .1s ease;
+}
+.battle-quick-menu button:hover,.battle-quick-menu button:active{
+  background:rgba(176,38,30,.92);border-color:var(--gold-hi);color:#fff;
+}
+
+/* Safe Flexbox vertical alignment so #home NEVER clips top/bottom on short screens */
+#home{align-items:flex-start}
+.home-left{margin:auto 0}
+
+/* Hide desktop keyboard legend on touch devices */
+@media (pointer:coarse){
+  .key-strip{display:none}
+}
+
+/* Responsive tweaks for short phone landscape (e.g. 20:9 fullscreen) */
+@media (max-height:540px){
+  .screen{padding:max(6px,var(--safe-t)) max(14px,var(--safe-r)) max(6px,var(--safe-b)) max(14px,var(--safe-l))}
+  .home-frame{inset:max(5px,var(--safe-t)) max(8px,var(--safe-r)) max(5px,var(--safe-b)) max(8px,var(--safe-l))}
+  .home-left{gap:5px;padding-left:8px;width:min(460px,58%)}
+  .kicker,.home-sub,.brand-rule,.key-strip{display:none}
+  .brand-row{gap:10px}
+  #home h1{font-size:clamp(24px,6.4vh,36px);letter-spacing:.14em}
+  .hanko{width:clamp(22px,5.2vh,28px);height:clamp(22px,5.2vh,28px);font-size:clamp(13px,2.9vh,16px)}
+  .title-equip-row{gap:4px 6px;margin-top:1px}
+  .title-seal-badge{padding:2px 7px 2px 5px;font-size:10.5px}
+  .title-seal-badge i{width:15px;height:15px;font-size:9px}
+  .player-name-bar{padding:2px 6px;margin-top:0}
+  .player-name-lbl{font-size:10.5px}
+  .player-name-inp{width:88px;font-size:11px;padding:1px 5px}
+  .auth-pill-btn{padding:2px 7px 2px 4px;font-size:10.5px;margin-top:0}
+  .auth-g-icon{width:15px;height:15px;font-size:10px}
+  .title-mini-stat{font-size:10px}
+  .home-nav{gap:4px;margin-top:1px;max-width:356px}
+  .slat{padding:3px 11px;min-height:clamp(28px,6.4vh,35px)}
+  .slat .slat-num{font-size:10.5px;padding-right:8px}
+  .slat .slat-title{font-size:clamp(13.5px,3.3vh,16.5px);letter-spacing:.14em}
+  .slat .slat-sub{font-size:9.5px}
+  .slat.armed{transform:translateX(10px) scale(1.015)}
+  .home-right{padding-bottom:6px;padding-right:6px}
+  .hero-badge{padding:5px 9px;gap:8px}
+  .hero-badge button{width:24px;height:24px;font-size:10px}
+  .hero-meta{min-width:92px}
+  .hero-meta strong{font-size:14px}
+  .hero-meta span{font-size:9.5px}
   .modal-card{max-width:min(620px,92%);padding:9px 14px;gap:6px}
   .modal-card h3{font-size:19px}
   .opt-grid{grid-template-columns:repeat(3,1fr);gap:5px 6px}
@@ -1348,10 +1690,6 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   .preview-frame{min-height:190px;max-height:240px}
   .char-list{flex:none;grid-template-columns:repeat(4,minmax(122px,1fr));overflow:visible}
   .char-card{min-height:200px}
-  .home-left{gap:7px;padding-left:10px}
-  .home-sub,.brand-rule{display:none}
-  .slat{padding:6px 12px;min-height:38px}
-  .key-strip{padding:6px 9px;gap:4px 8px}
   .help-menu-grid{grid-template-columns:repeat(3,minmax(180px,1fr))}
   .help-menu-card{min-height:142px;padding:12px}
   .char-card{padding:6px;gap:4px}
@@ -1362,19 +1700,48 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   .btn-grid{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px}
   .act-btn{font-size:13.5px}
   .demo-btn{min-height:30px;padding:4px 2px;font-size:9.5px}
+  /* Compact Net Waiting Room on mobile landscape fullscreen */
+  #net-room{gap:5px}
+  .nr-topbar{padding-bottom:4px;gap:4px 8px}
+  .nr-topbar .btn-wood{min-height:30px;padding:3px 10px;font-size:12px}
+  .nr-settings-bar{padding:4px 8px;gap:4px 8px}
+  .nr-set-item{font-size:11px}
+  .nr-set-item select{min-height:24px;padding:2px 5px;font-size:11px}
+  .nr-arena{grid-template-columns:1fr minmax(215px,33%) 1fr;gap:6px}
+  .nr-side{padding:5px 7px;gap:4px}
+  .nr-stage-box{min-height:90px}
+  .nr-center{padding:5px 7px;gap:4px}
+  .nr-vs-crest{font-size:22px}
+  .nr-status-text{font-size:10.5px;min-height:20px}
+  .nr-roster{gap:4px}
+  .nr-tile{min-height:48px;padding:2px}
+  .nr-tile canvas,.nr-tile-q{height:32px}
+  .nr-tile-q{font-size:18px}
+  .nr-tile-name{font-size:10px}
+  .nr-center-foot .seg button{min-height:24px;padding:2px 8px;font-size:11px}
+  .nr-btn-row{flex-direction:row;gap:4px}
+  .nr-ready-btn,.nr-start-btn{min-height:32px;font-size:12.5px;padding:3px 6px;letter-spacing:.05em}
+  .nr-chat-panel{padding:4px 7px;gap:3px}
+  .nr-chat-log{height:44px;font-size:11px}
+  .nr-chat-inp,.nr-chat-qbtn,.nr-chat-send{min-height:26px;font-size:11px;padding:2px 7px}
+  .nr-quick-grid{grid-template-columns:repeat(5,1fr);gap:4px}
+  .nr-quick-grid button{min-height:26px;padding:3px 4px;font-size:11px}
 }
 @media (max-width:760px){
   .help-menu-grid{grid-template-columns:1fr}
   .help-menu-card{min-height:auto}
 }
 @media (max-width:700px) and (orientation:portrait){
-  #home{flex-direction:column;justify-content:center;align-items:stretch}
-  .home-left{width:100%;padding:0 8px}
-  .home-right{height:auto;align-items:center;margin-top:12px;padding:0}
+  #home{flex-direction:column;justify-content:flex-start;align-items:stretch}
+  .home-left{width:100%;padding:8px 8px 0;margin:auto 0 0}
+  .home-right{height:auto;align-items:center;margin:10px 0 auto;padding:0}
   .pick-body{grid-template-columns:1fr;overflow-y:auto}
   .preview-frame{min-height:200px;flex:none}
   .char-list{grid-template-columns:1fr;flex:none}
   .card-portrait{aspect-ratio:16/10;min-height:112px;max-height:152px}
+  .nr-arena{grid-template-columns:1fr 1fr;grid-template-rows:minmax(180px,auto) auto;gap:8px;flex:none}
+  .nr-center{grid-column:1 / -1;grid-row:2}
+  .nr-roster{grid-template-columns:repeat(5,1fr)}
 }
 </style>
 </head>
@@ -1417,7 +1784,7 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker">LANTERN ARENA · 水墨格鬥 v9.7</span>
+        <span class="kicker">LANTERN ARENA · 水墨格鬥 v9.9</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -1563,6 +1930,141 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
         <button type="button" class="btn-wood" id="btn-turn-clear">清除恢復預設</button>
       </div>
     </details>
+  </div>
+</section>
+
+<!-- ===== 2.5 NET ROOM: Classic Flash Fighting Game Waiting Room ===== -->
+<section id="net-room" class="screen panel-screen" aria-label="連線對戰大廳">
+  <div class="nr-topbar">
+    <div class="nr-top-left">
+      <h2>對戰待機室</h2>
+      <div class="nr-code-pill">
+        <span>房號 <b id="nr-code-val">0000</b></span>
+        <button type="button" id="btn-nr-copy">複製</button>
+      </div>
+      <span class="nr-conn-pill" id="nr-conn-pill">等待對手加入…</span>
+    </div>
+    <button type="button" class="btn-wood" id="btn-nr-leave">離開房間</button>
+  </div>
+
+  <div class="nr-settings-bar" aria-label="房間對戰設定">
+    <label class="nr-set-item">場景
+      <select id="nr-set-stage">
+        <option value="0">月夜道場</option>
+        <option value="1">雪夜竹林</option>
+        <option value="2">楓橋雨夜</option>
+        <option value="-1">🎲 隨機</option>
+      </select>
+    </label>
+    <label class="nr-set-item">賽制
+      <select id="nr-set-wins">
+        <option value="1">一戰定勝負</option>
+        <option value="2" selected>三戰兩勝</option>
+        <option value="3">五戰三勝</option>
+      </select>
+    </label>
+    <label class="nr-set-item">回合時間
+      <select id="nr-set-time">
+        <option value="60">60 秒</option>
+        <option value="99" selected>99 秒</option>
+        <option value="0">無限時間</option>
+      </select>
+    </label>
+    <span class="nr-role-note" id="nr-role-note">你是房主，可調整上方房間設定</span>
+  </div>
+
+  <div class="nr-arena">
+    <!-- Left Card: P1 Host -->
+    <div class="nr-side is-host" id="nr-p1-card">
+      <div class="nr-side-head">
+        <span class="nr-slot-tag" id="nr-p1-tag">P1 房主</span>
+        <div class="nr-player-meta">
+          <strong id="nr-p1-name">房主</strong>
+          <span id="nr-p1-title">無名浪人</span>
+        </div>
+      </div>
+      <div class="nr-stage-box" id="nr-p1-stage" title="點擊自己頭像展開快速聊天">
+        <canvas id="nr-p1-canvas" width="320" height="240"></canvas>
+        <div class="nr-chat-bubble" id="nr-p1-bubble"></div>
+        <div class="nr-ready-stamp">READY!</div>
+        <button type="button" class="nr-quick-trigger" id="btn-nr-p1-quick">💬 快捷語</button>
+      </div>
+      <div class="nr-side-foot">
+        <div class="nr-char-info">
+          <strong id="nr-p1-char">阿焰</strong>
+          <span id="nr-p1-arch">赤炎武道 · 均衡</span>
+        </div>
+        <button type="button" class="nr-alt-btn" id="btn-nr-p1-alt">原色</button>
+      </div>
+    </div>
+
+    <!-- Center Column: VS + Character Portrait Tiles + Lock & Host Start CTA -->
+    <div class="nr-center">
+      <div class="nr-vs-head">
+        <div class="nr-vs-crest">VS</div>
+        <div class="nr-status-text" id="nr-status-text">請選擇武者並點擊「鎖定武者」</div>
+      </div>
+      <div class="nr-roster" id="nr-roster" aria-label="武者頭像選單"></div>
+      <div class="nr-center-foot">
+        <div class="seg" role="group" aria-label="移動方式">
+          <span class="seg-lbl">移動</span>
+          <button type="button" data-ctl="stick" aria-pressed="true">搖桿</button>
+          <button type="button" data-ctl="pad" aria-pressed="false">按鍵</button>
+        </div>
+        <div class="nr-btn-row">
+          <button type="button" class="btn-wood jade nr-ready-btn" id="btn-nr-ready">鎖定武者</button>
+          <button type="button" class="btn-wood cta nr-start-btn" id="btn-nr-start" disabled>開始戰鬥</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: P2 Challenger -->
+    <div class="nr-side is-guest" id="nr-p2-card">
+      <div class="nr-wait-overlay" id="nr-p2-wait">
+        <div class="nr-wait-lantern">待</div>
+        <strong>等待對手加入…</strong>
+        <span id="nr-wait-hint">將四位數房號分享給對手，對方加入後即可在右側選角並開戰！</span>
+      </div>
+      <div class="nr-side-head">
+        <span class="nr-slot-tag" id="nr-p2-tag">P2 挑戰者</span>
+        <div class="nr-player-meta">
+          <strong id="nr-p2-name">等待加入</strong>
+          <span id="nr-p2-title">無名浪人</span>
+        </div>
+      </div>
+      <div class="nr-stage-box" id="nr-p2-stage" title="點擊自己頭像展開快速聊天">
+        <canvas id="nr-p2-canvas" width="320" height="240"></canvas>
+        <div class="nr-chat-bubble" id="nr-p2-bubble"></div>
+        <div class="nr-ready-stamp">READY!</div>
+        <button type="button" class="nr-quick-trigger" id="btn-nr-p2-quick">💬 快捷語</button>
+      </div>
+      <div class="nr-side-foot">
+        <div class="nr-char-info">
+          <strong id="nr-p2-char">阿焰</strong>
+          <span id="nr-p2-arch">赤炎武道 · 均衡</span>
+        </div>
+        <button type="button" class="nr-alt-btn" id="btn-nr-p2-alt">原色</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Chat Panel -->
+  <div class="nr-chat-panel" aria-label="待機室聊天室">
+    <div class="nr-chat-log" id="nr-chat-log"></div>
+    <div class="nr-chat-bar">
+      <button type="button" class="btn-wood nr-chat-qbtn" id="btn-nr-chat-quick">💬 快捷</button>
+      <input type="text" id="nr-chat-inp" class="nr-chat-inp" maxlength="40" placeholder="輸入聊天內容（按 Enter 送出）…" autocomplete="off" aria-label="聊天訊息">
+      <button type="button" class="btn-wood jade nr-chat-send" id="btn-nr-chat-send">送出</button>
+    </div>
+  </div>
+
+  <!-- 15-Phrase Quick Chat Popover -->
+  <div class="nr-quick-pop" id="nr-quick-pop" aria-label="快速聊天選單">
+    <div class="nr-quick-pop-head">
+      <span>💬 快速聊天（點擊即發送）</span>
+      <button type="button" id="btn-nr-quick-close">✕</button>
+    </div>
+    <div class="nr-quick-grid" id="nr-quick-grid"></div>
   </div>
 </section>
 
@@ -1944,6 +2446,10 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   <div class="play-top" id="play-top">
     <button type="button" class="hud-btn" id="btn-pause" aria-label="暫停">⏸ 暫停</button>
   </div>
+  <button type="button" class="hud-chat-btn" id="hud-chat-btn" aria-label="點擊頭像展開快捷對話" title="點擊頭像展開快捷對話">
+    <span class="hud-chat-dot">💬</span>
+  </button>
+  <div class="battle-quick-menu" id="battle-quick-menu" aria-label="戰鬥快捷對話選單"></div>
   <button type="button" class="hud-btn skip-replay" id="btn-skip-replay" style="display:none">跳過重播 ▸</button>
 
   <!-- On-screen Touch Controls -->
@@ -2919,6 +3425,7 @@ function defaultCareer() {
     matches: 0, wins: 0, losses: 0,
     winStreak: 0, bestStreak: 0,
     diffWins: [0, 0, 0, 0, 0],
+    diffLosses: [0, 0, 0, 0, 0],
     charPlays: [0, 0, 0, 0],
     charWins: [0, 0, 0, 0],
     vsWins: [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
@@ -2962,6 +3469,7 @@ function loadCareer() {
         if (p[k] !== undefined && p[k] !== null) base[k] = p[k];
       });
       if (!Array.isArray(base.diffWins) || base.diffWins.length !== 5) base.diffWins = [0,0,0,0,0];
+      if (!Array.isArray(base.diffLosses) || base.diffLosses.length !== 5) base.diffLosses = [0,0,0,0,0];
       if (!Array.isArray(base.charPlays) || base.charPlays.length !== 4) base.charPlays = [0,0,0,0];
       if (!Array.isArray(base.charWins) || base.charWins.length !== 4) base.charWins = [0,0,0,0];
       if (!Array.isArray(base.vsWins) || base.vsWins.length !== 4) base.vsWins = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
@@ -3353,21 +3861,37 @@ function recordMatchOutcome(p1Won) {
   const foeC = clamp(p2.charIdx | 0, 0, 3);
   const eligiblePos = isPositiveAchEligible();
 
-  // 敗場（負面歷練）：無論難度或模式皆採計並歸零連勝！
+  // 敗場（負面歷練 + 五段難度敗場統計）：無論難度或模式皆採計並歸零連勝！
   if (p1Won === false) {
     career.losses += 1;
     career.winStreak = 0;
+    if (mode === 'solo' && aiDiff >= 0 && aiDiff < 5) {
+      if (!Array.isArray(career.diffLosses) || career.diffLosses.length !== 5) career.diffLosses = [0,0,0,0,0];
+      career.diffLosses[aiDiff] = (career.diffLosses[aiDiff] || 0) + 1;
+    }
     if (eligiblePos) {
       career.matches += 1;
       career.charPlays[myC] = (career.charPlays[myC] || 0) + 1;
     }
-    saveCareer();
+    saveCareer(true);
+    if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
     evaluateAchievements(false);
     return;
   }
 
-  // 正面戰績與勝場：僅採計單機困難以上（困難／地獄）與連線對戰！
-  if (!eligiblePos) return;
+  // 單機五段難度勝場完整記錄（新手～地獄均記錄於難度勝/敗統計，不影響正面成就採計門檻）
+  if (p1Won === true && mode === 'solo' && aiDiff >= 0 && aiDiff < 5) {
+    career.diffWins[aiDiff] = (career.diffWins[aiDiff] || 0) + 1;
+  }
+
+  // 正面戰績與勝場成就：僅採計單機困難以上（困難／地獄）與連線對戰！
+  if (!eligiblePos) {
+    if (p1Won === true && mode === 'solo') {
+      saveCareer(true);
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
+    }
+    return;
+  }
   career.matches += 1;
   career.charPlays[myC] = (career.charPlays[myC] || 0) + 1;
   const ctrlSec = Math.round(((matchStats[0].controlFrames || 0) / 60) * 10) / 10;
@@ -3385,9 +3909,6 @@ function recordMatchOutcome(p1Won) {
     if (career.winStreak > career.bestStreak) career.bestStreak = career.winStreak;
     career.charWins[myC] = (career.charWins[myC] || 0) + 1;
     career.vsWins[myC][foeC] = (career.vsWins[myC][foeC] || 0) + 1;
-    if (mode === 'solo' && aiDiff >= 3 && aiDiff < 5) {
-      career.diffWins[aiDiff] = (career.diffWins[aiDiff] || 0) + 1;
-    }
   }
   saveCareer(true);
   if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
@@ -3416,14 +3937,30 @@ function normalizeCareerObj(raw) {
     if (raw[k] !== undefined && raw[k] !== null) base[k] = raw[k];
   });
   if (!Array.isArray(base.diffWins) || base.diffWins.length !== 5) base.diffWins = [0,0,0,0,0];
+  if (!Array.isArray(base.diffLosses) || base.diffLosses.length !== 5) base.diffLosses = [0,0,0,0,0];
   if (!Array.isArray(base.charPlays) || base.charPlays.length !== 4) base.charPlays = [0,0,0,0];
   if (!Array.isArray(base.charWins) || base.charWins.length !== 4) base.charWins = [0,0,0,0];
-  if (!Array.isArray(base.vsWins) || base.vsWins.length !== 4) base.vsWins = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
-  for (let i = 0; i < 4; i++) {
-    if (!Array.isArray(base.vsWins[i]) || base.vsWins[i].length !== 4) base.vsWins[i] = [0,0,0,0];
+  if (Array.isArray(raw.vsWinsFlat) && raw.vsWinsFlat.length === 16) {
+    base.vsWins = [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => Number(raw.vsWinsFlat[i * 4 + j]) || 0));
+  } else {
+    if (!Array.isArray(base.vsWins) || base.vsWins.length !== 4) base.vsWins = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    for (let i = 0; i < 4; i++) {
+      if (!Array.isArray(base.vsWins[i]) || base.vsWins[i].length !== 4) base.vsWins[i] = [0,0,0,0];
+      else base.vsWins[i] = base.vsWins[i].map(v => Number(v) || 0);
+    }
   }
   if (!base.unlocked || typeof base.unlocked !== 'object') base.unlocked = {};
   return base;
+}
+function serializeCareerForCloud(raw) {
+  const norm = normalizeCareerObj(raw);
+  const flat = [];
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) flat.push(Number(norm.vsWins[i][j]) || 0);
+  }
+  const cloudObj = { ...norm, vsWinsFlat: flat };
+  delete cloudObj.vsWins; // Firestore forbids nested arrays!
+  return cloudObj;
 }
 function mergeCareerData(localRaw, remoteRaw) {
   const a = normalizeCareerObj(localRaw);
@@ -3446,7 +3983,10 @@ function mergeCareerData(localRaw, remoteRaw) {
   ];
   for (const k of maxKeys) out[k] = Math.max(Number(a[k]) || 0, Number(b[k]) || 0);
   out.winStreak = (b.updatedAt || 0) >= (a.updatedAt || 0) ? (Number(b.winStreak) || 0) : (Number(a.winStreak) || 0);
-  for (let i = 0; i < 5; i++) out.diffWins[i] = Math.max(Number(a.diffWins[i]) || 0, Number(b.diffWins[i]) || 0);
+  for (let i = 0; i < 5; i++) {
+    out.diffWins[i] = Math.max(Number(a.diffWins[i]) || 0, Number(b.diffWins[i]) || 0);
+    out.diffLosses[i] = Math.max(Number(a.diffLosses[i]) || 0, Number(b.diffLosses[i]) || 0);
+  }
   for (let i = 0; i < 4; i++) {
     out.charPlays[i] = Math.max(Number(a.charPlays[i]) || 0, Number(b.charPlays[i]) || 0);
     out.charWins[i] = Math.max(Number(a.charWins[i]) || 0, Number(b.charWins[i]) || 0);
@@ -3566,7 +4106,7 @@ async function pushCloudSaveNow() {
   try {
     const ref = fbDb.collection('users').doc(cloudUser.uid);
     await ref.set({
-      career: normalizeCareerObj(career),
+      career: serializeCareerForCloud(career),
       playerName: sanitizePlayerName(playerName),
       displayName: cloudUser.displayName || '',
       photoURL: cloudUser.photoURL || '',
@@ -3744,7 +4284,8 @@ function renderRecordsScreen() {
     const favChar = (career.charWins[favIdx] || 0) > 0 ? `${CHARS[favIdx].name}（${career.charWins[favIdx]}勝）` : '尚未紀錄';
     const maxCharW = Math.max(1, ...career.charWins);
     const diffNames = ['新手', '簡單', '普通', '困難', '地獄'];
-    const maxDiffW = Math.max(1, ...career.diffWins);
+    const dLosses = (Array.isArray(career.diffLosses) && career.diffLosses.length === 5) ? career.diffLosses : [0,0,0,0,0];
+    const maxDiffTot = Math.max(1, ...diffNames.map((_, idx) => (career.diffWins[idx] || 0) + (dLosses[idx] || 0)));
     ov.innerHTML = `
       <div class="rec-rule-banner"><b>採計規則</b>：正面成就與勝場戰績僅採計<b>單機「困難／地獄」</b>與<b>「連線對戰」</b>（困難以下與雙人不採計）；負面歷練（<b>敗場／被擊飛／被確反</b>）<b>全難度皆採計</b>。</div>
       <div class="rec-summary-grid">
@@ -3772,15 +4313,24 @@ function renderRecordsScreen() {
           </div>
         </div>
         <div class="rec-panel">
-          <h3>單機難度征服 <small>五段難度勝場</small></h3>
+          <h3>單機難度征服 <small>五段難度 勝 / 敗</small></h3>
           <div class="rec-bar-list">
-            ${diffNames.map((dn, i) => `
+            ${diffNames.map((dn, i) => {
+              const dw = career.diffWins[i] || 0;
+              const dl = dLosses[i] || 0;
+              const wPct = Math.round((dw / maxDiffTot) * 100);
+              const lPct = Math.round((dl / maxDiffTot) * 100);
+              const wCol = i >= 3 ? '#ff7048' : i === 2 ? '#f2c95d' : '#5ad9ca';
+              return `
               <div class="rec-bar-row">
                 <span style="color:#efe2ca;font-weight:700">${dn}電腦</span>
-                <div class="rec-bar-track"><i style="width:${Math.round((career.diffWins[i] || 0) / maxDiffW * 100)}%;background:${i>=3?'#ff7048':i===2?'#f2c95d':'#5ad9ca'}"></i></div>
-                <span class="rec-bar-val">${career.diffWins[i] || 0} 勝</span>
-              </div>
-            `).join('')}
+                <div class="rec-bar-track" title="${dn}電腦：${dw}勝 / ${dl}敗">
+                  ${wPct > 0 ? `<i style="width:${wPct}%;background:${wCol}"></i>` : ''}
+                  ${lPct > 0 ? `<i class="loss-seg" style="width:${lPct}%"></i>` : ''}
+                </div>
+                <span class="rec-bar-val">${dw}勝 / ${dl}敗</span>
+              </div>`;
+            }).join('')}
           </div>
         </div>
       </div>
@@ -3911,6 +4461,7 @@ function makeFighter(slot, charIdx, x, facing) {
     stun: 0, juggleHits: 0, bounced: false, canWallBounce: false, wallBounced: false, airCaught: false,
     invuln: 0, armor: 0, hitFlash: 0,
     burnFrames: 0, burnTick: 0, slowFrames: 0, guardLock: 0, curseFrames: 0,
+    chatBubble: null,
     afterimages: [],
     aiThink: 0, aiAct: {}, aiDashAtk: false, aiDashSkill: false, aiComboLow: false, aiParryCd: 0, aiGuardSeq: -1, aiGuardWant: false, aiParryRoll: false, aiAllowParry: false, aiJumpKick: false, aiProjSeq: 0, aiHzId: -1, aiHzAct: null, aiHzDelay: 10, aiUkemiSeq: -1
   };
@@ -3924,8 +4475,38 @@ let roomApi = null, nr = null, bc = null, netPeer = null, netConn = null, manual
 let netOnline = false, netHost = false, netCode = '';
 let netPeerId = 'p-' + Math.random().toString(36).slice(2, 9);
 let netFoeId = null, netJoined = 0, netLastSend = 0, netFoePaused = false, netFoeSeenSeq = 0;
-let netFoeRematch = 0, netMyRematch = 0, netSynced = false, netPeerConnected = false, netFoeScreen = 'pick', netMatchSynced = false, netRematchWaitAt = 0;
+let netFoeRematch = 0, netMyRematch = 0, netSynced = false, netPeerConnected = false, netFoeScreen = 'net-room', netMatchSynced = false, netRematchWaitAt = 0;
 let netLastFoeAt = 0, netLastPingAt = 0, netPingMs = null, netLastHitConfAt = 0, netLastHitInfo = null;
+// Classic Flash-Fighter Waiting Room state
+let netRoomSettings = { stagePref: 0, winTarget: 2, roundSec: 99 };
+let netMyReady = false, netFoeReady = false;
+let netMyRand = false, netFoeRand = false, netFoeAlt = false;
+let netFoeTitle = '無名浪人', netFoeTitleTier = 0;
+let netLaunchSeq = 0, netSeenLaunchSeq = 0, netLaunching = false, netLaunchPayload = null, netLaunchTimer = null;
+let nrLastUiSig = '';
+let nrChatMessages = [];
+let nrBubbleTimers = [null, null];
+let nrRoomChatLastAt = 0;
+let battleChatLastAt = 0;
+const ROOM_QUICK_CHATS = [
+  '哈哈哈哈哈', '太棒了！', '你太菜了', '我很強喔', '等一下打爆你',
+  '手下留情啦', '放馬過來', '快選好啦', '對不起對不起', '哇好猛！',
+  '先暖身一下', '這把認真了', '運氣真好', '再來一場！', '請多指教'
+];
+const BATTLE_QUICK_CHATS = [
+  '哈哈哈哈哈', '你好菜喔', '啊好痛好痛！', '對不起對不起', '太神啦！',
+  '別跑！', '手下留情', '看我反殺！', '失誤了…', '帥呆了！'
+];
+function getMatchWinTarget() {
+  return mode === 'net' ? clamp(Number(netRoomSettings.winTarget) || 2, 1, 3) : 2;
+}
+function getMatchRoundSec() {
+  if (mode === 'net') {
+    const rs = Number(netRoomSettings.roundSec);
+    return (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
+  }
+  return ROUND_SEC;
+}
 let netChannelType = 'idle'; // 'idle' | 'detecting' | 'claude' | 'webrtc' | 'manual' | 'bc' | 'none'
 let netRoomReady = false;
 let netHitSeq = 0;
@@ -8456,6 +9037,42 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
     ctx.fillStyle = isTaunt ? '#ffe8b8' : (isP1Side ? '#ffe69f' : '#aef6ff'); ctx.fillText(showTxt, f.x, tagY + 1);
     ctx.restore();
   }
+
+  // Low-opacity floating quick-chat speech bubble above the fighting character!
+  if (f.chatBubble && f.chatBubble.life > 0) {
+    const cb = f.chatBubble;
+    const elapsed = cb.maxLife - cb.life;
+    const fadeIn = clamp(elapsed / 10, 0, 1);
+    const fadeOut = cb.life < 26 ? clamp(cb.life / 26, 0, 1) : 1;
+    const alpha = 0.64 * fadeIn * fadeOut; // intentionally translucent so combat stays 100% readable
+    if (alpha > 0.02) {
+      const bY = f.y + (pose.head[1] - 66) * sc - (1 - fadeIn) * 6;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = '700 13.5px "PingFang TC","Noto Sans TC",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const txt = cb.text;
+      const bw = Math.max(54, ctx.measureText(txt).width + 20);
+      const bh = 25;
+      const bx = clamp(f.x, LEFT_W + bw / 2, RIGHT_W - bw / 2);
+      ctx.fillStyle = isP1Side ? 'rgba(26,15,22,0.88)' : 'rgba(12,24,30,0.88)';
+      ctx.strokeStyle = isP1Side ? 'rgba(246,212,125,0.85)' : 'rgba(122,232,255,0.85)';
+      ctx.lineWidth = 1.4;
+      rRect(ctx, bx - bw / 2, bY - bh / 2, bw, bh, 10);
+      ctx.fill(); ctx.stroke();
+      // Small speech pointer tail
+      ctx.beginPath();
+      ctx.moveTo(bx - 5, bY + bh / 2 - 0.5);
+      ctx.lineTo(bx + 5, bY + bh / 2 - 0.5);
+      ctx.lineTo(bx, bY + bh / 2 + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#fff9ec';
+      ctx.fillText(txt, bx, bY + 0.5);
+      ctx.restore();
+    }
+  }
 }
 
 /* ===== 9. Dual Stage Backdrops (0: Moonlit Lantern Dojo, 1: Snowy Bamboo Torii) ===== */
@@ -9341,7 +9958,8 @@ function drawHud(ctx) {
     }
 
     if (mode !== 'train') {
-      for (let w = 0; w < 2; w++) {
+      const winNeed = getMatchWinTarget();
+      for (let w = 0; w < winNeed; w++) {
         const lx = isL ? xOuter + 14 + w * 22 : xOuter + barW - 14 - w * 22;
         const lit = wins[f === p1 ? 0 : 1] > w;
         ctx.fillStyle = lit ? '#ff4a36' : 'rgba(40,26,30,0.85)';
@@ -9362,8 +9980,9 @@ function drawHud(ctx) {
   ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
   ctx.font = '900 28px "Noto Serif TC",system-ui,serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = (mode !== 'train' && roundTimer <= 15) ? '#ff5f4c' : '#fff0cb';
-  ctx.fillText(mode === 'train' ? '∞' : String(Math.ceil(roundTimer)), 0, 2);
+  const isInfTimer = mode === 'train' || getMatchRoundSec() <= 0;
+  ctx.fillStyle = (!isInfTimer && roundTimer <= 15) ? '#ff5f4c' : '#fff0cb';
+  ctx.fillText(isInfTimer ? '∞' : String(Math.ceil(roundTimer)), 0, 2);
   ctx.restore();
 
   // Training live readout card + Visual Startup/Active/Recovery Frame Data Bar!
@@ -11119,18 +11738,19 @@ function startMatchIntro() {
   const key = `${leftF.charIdx}-${rightF.charIdx}`;
   const pair = MATCHUP_BANTER[key] || ['請多指教，一決勝負吧。', '正合我意，放馬過來。'];
   matchIntro = {
-    t: 0, dur: 244,
+    t: 0, dur: 304,
     leftF, rightF,
     lineA: pair[0], lineB: pair[1],
-    sfxA: false, sfxB: false, sfxRound: false, sfxFight: false
+    sfxA: false, sfxB: false, sfxRound: false, sfx3: false, sfx2: false, sfx1: false, sfxFight: false
   };
 }
 
 function skipMatchIntro() {
   if (!matchIntro || mode === 'net') return false;
-  if (matchIntro.t < 18 || matchIntro.t >= 210) return false;
-  matchIntro.t = 210;
+  if (matchIntro.t < 18 || matchIntro.t >= 282) return false;
+  matchIntro.t = 282;
   matchIntro.sfxA = true; matchIntro.sfxB = true; matchIntro.sfxRound = true;
+  matchIntro.sfx3 = true; matchIntro.sfx2 = true; matchIntro.sfx1 = true;
   if (!matchIntro.sfxFight) {
     matchIntro.sfxFight = true;
     playSfx('gong', W / 2);
@@ -11142,7 +11762,7 @@ function skipMatchIntro() {
 function triggerRoundCallout(kind, sub, main, accent = '#b82b22') {
   roundCallout = {
     t: 0,
-    dur: kind === 'fight' ? 46 : 44,
+    dur: kind === 'fight' ? 46 : kind === 'count' ? 24 : 44,
     kind, sub, main, accent
   };
 }
@@ -11407,6 +12027,22 @@ function drawRoundCallout(ctx) {
     ctx.font = `600 15px ${INTRO_SERIF_EN}`;
     ctx.fillStyle = '#d8bc88';
     drawSpacedText(ctx, rc.sub, 0, 31, 6.5, 'center');
+  } else if (rc.kind === 'count') {
+    // Crisp 3 - 2 - 1 golden countdown numeral after opening banter!
+    const popSc = lerp(1.34, 0.98, _eOutCubic(clamp(p / 0.35, 0, 1)));
+    ctx.scale(popSc, popSc);
+    ctx.font = `600 12px ${INTRO_SERIF_EN}`;
+    ctx.fillStyle = '#cfb482';
+    drawSpacedText(ctx, rc.sub, 0, -34, 6.0, 'center');
+
+    ctx.font = `900 66px ${INTRO_SERIF_ZH}`;
+    const cg = ctx.createLinearGradient(0, -32, 0, 34);
+    cg.addColorStop(0, '#fff9e6');
+    cg.addColorStop(0.55, '#f4cf72');
+    cg.addColorStop(1, '#c9782a');
+    ctx.fillStyle = cg;
+    ctx.textAlign = 'center';
+    ctx.fillText(rc.main, 0, 12);
   } else {
     // Round / Time Up / KO refined serif presentation
     ctx.font = `600 13.5px ${INTRO_SERIF_EN}`;
@@ -14309,7 +14945,7 @@ function renderOverStats() {
 function resetRound(keepWins = true, rollRandom = !keepWins) {
   if (!keepWins) {
     wins = [0, 0]; roundNum = 1; resetMatchStats();
-    if (rollRandom) {
+    if (rollRandom && mode !== 'net') {
       if (p1RandomMode) pickIdx = Math.floor(Math.random() * CHARS.length);
       if (stagePref === -1) stageIdx = Math.floor(Math.random() * 3);
       else stageIdx = stagePref;
@@ -14321,12 +14957,14 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   const p1Left = mode !== 'net' || netHost;
   p1 = makeFighter(p1Left ? 0 : 1, pickIdx, p1Left ? WORLD_W / 2 - 220 : WORLD_W / 2 + 220, p1Left ? 1 : -1);
   p2 = makeFighter(p1Left ? 1 : 0, p2Char, p1Left ? WORLD_W / 2 + 220 : WORLD_W / 2 - 220, p1Left ? -1 : 1);
+  if (typeof syncHudChatPos === 'function') syncHudChatPos();
   updateCamera(true);
   projectiles = []; groundHazards = []; vfx = []; popups = []; inputBuf.length = 0; inputBuf2.length = 0;
   cheatStep = 0; cheatCut = null; superCut = null; matchIntro = null; roundCallout = null; clearKoRing(); koReplay = null; koMeta = null; koPostRec = 0; hitstop = 0; superDim = 0; impactFlash = 0; camPunch = 0; slowMoFrames = 0;
   $('btn-skip-replay').style.display = 'none'; $('controls').style.visibility = '';
   netFoeSeenSeq = 0; netRematchWaitAt = 0; p1.lastHzSeq = 0; p2.lastHzSeq = 0;
-  roundTimer = ROUND_SEC;
+  const rSecCfg = getMatchRoundSec();
+  roundTimer = rSecCfg > 0 ? rSecCfg : ROUND_SEC;
   roundPhase = mode === 'train' ? 'fight' : 'intro';
   matchOver = false; paused = false; resumeCdMs = 0; resumeCdLastSec = 0; resumeGoMs = 0;
   trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0; trainLastMove = '—'; trainLastMoveId = 0;
@@ -14339,8 +14977,12 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
     } else {
       phaseTimer = 72;
       playSfx('gong', W / 2);
-      const rRom = roundNum === 2 ? 'R O U N D   I I' : 'F I N A L   R O U N D';
-      const rZh = roundNum === 2 ? '第 貳 回 合' : '決 勝 回 合';
+      const wt = getMatchWinTarget();
+      const isFinal = (wins[0] === wt - 1 && wins[1] === wt - 1) || roundNum >= wt * 2 - 1;
+      const roms = ['R O U N D   I', 'R O U N D   I I', 'R O U N D   I I I', 'R O U N D   I V', 'F I N A L   R O U N D'];
+      const zhs  = ['第 壹 回 合', '第 貳 回 合', '第 參 回 合', '第 肆 回 合', '決 勝 回 合'];
+      const rRom = isFinal ? 'F I N A L   R O U N D' : (roms[roundNum - 1] || `R O U N D   ${roundNum}`);
+      const rZh  = isFinal ? '決 勝 回 合' : (zhs[roundNum - 1] || `第 ${roundNum} 回 合`);
       triggerRoundCallout('round', rRom, rZh);
     }
   } else {
@@ -14352,6 +14994,12 @@ function stepCombat() {
   frameCount += 1;
   simTime += 1 / 60;
   stepPetals();
+  for (const ff of [p1, p2]) {
+    if (ff && ff.chatBubble) {
+      ff.chatBubble.life -= 1;
+      if (ff.chatBubble.life <= 0) ff.chatBubble = null;
+    }
+  }
 
   // KO Slow-Motion Replay Playback!
   if (koReplay) {
@@ -14520,11 +15168,26 @@ function stepCombat() {
         matchIntro.sfxB = true;
         playSfx(matchIntro.rightF.charIdx === 1 ? 'slash' : matchIntro.rightF.charIdx === 2 ? 'bell' : 'taunt', matchIntro.rightF.x);
       }
-      if (mt === 190 && !matchIntro.sfxRound) {
+      if (mt === 188 && !matchIntro.sfxRound) {
         matchIntro.sfxRound = true;
         triggerRoundCallout('round', 'R O U N D   I', '第 壹 回 合');
       }
-      if (mt === 222 && !matchIntro.sfxFight) {
+      if (mt === 214 && !matchIntro.sfx3) {
+        matchIntro.sfx3 = true;
+        playSfx('block', W / 2);
+        triggerRoundCallout('count', 'R E A D Y', '3');
+      }
+      if (mt === 238 && !matchIntro.sfx2) {
+        matchIntro.sfx2 = true;
+        playSfx('block', W / 2);
+        triggerRoundCallout('count', 'R E A D Y', '2');
+      }
+      if (mt === 262 && !matchIntro.sfx1) {
+        matchIntro.sfx1 = true;
+        playSfx('block', W / 2);
+        triggerRoundCallout('count', 'R E A D Y', '1');
+      }
+      if (mt === 286 && !matchIntro.sfxFight) {
         matchIntro.sfxFight = true;
         playSfx('gong', W / 2);
         triggerRoundCallout('fight', 'F I G H T', '決 戰');
@@ -14580,7 +15243,8 @@ function stepCombat() {
       else { wins[0] += 1; wins[1] += 1; }
       recordRoundOutcome(p1WonRnd);
 
-      if (mode !== 'train' && (wins[0] >= 2 || wins[1] >= 2)) {
+      const winNeed = getMatchWinTarget();
+      if (mode !== 'train' && (wins[0] >= winNeed || wins[1] >= winNeed)) {
         roundPhase = 'over'; matchOver = true;
         const p1WonMatch = wins[0] > wins[1] ? true : wins[1] > wins[0] ? false : null;
         recordMatchOutcome(p1WonMatch);
@@ -14622,7 +15286,7 @@ function stepCombat() {
       }
     }
     if (trainAutoMp) p1.mp = Math.min(100, p1.mp + 0.25);
-  } else if (mode !== 'net' || !netOnline || netHost) {
+  } else if (getMatchRoundSec() > 0 && (mode !== 'net' || !netOnline || netHost)) {
     roundTimer = Math.max(0, roundTimer - 1 / 60);
     if (roundTimer <= 0) {
       playSfx('gong', W / 2);
@@ -14859,7 +15523,7 @@ function renderKoReplay(ctx) {
   drawGroundHazards(ctx, 'telegraph', snap.groundHazards, snap.simTime);
 
   const p1Alt = !!p1AltColor;
-  const p2Alt = mode === 'versus' ? (p1.charIdx === p2.charIdx && p1Alt === p2AltColor ? !p1Alt : !!p2AltColor) : (snap.p1.charIdx === snap.p2.charIdx ? !p1Alt : false);
+  const p2Alt = (mode === 'versus' || mode === 'net') ? (snap.p1.charIdx === snap.p2.charIdx && p1Alt === p2AltColor ? !p1Alt : !!p2AltColor) : (snap.p1.charIdx === snap.p2.charIdx ? !p1Alt : false);
   const p1Label = getP1Tag();
   const p2Label = getP2Tag();
   if (snap.p1.state === 'attack') {
@@ -15103,12 +15767,16 @@ function renderArena(tickFx) {
     $('btn-skip-replay').style.display = 'inline-block';
     $('btn-pause').style.display = 'none';
     $('controls').style.visibility = 'hidden';
+    if ($('hud-chat-btn')) $('hud-chat-btn').style.display = 'none';
+    if ($('battle-quick-menu')) $('battle-quick-menu').classList.remove('open');
     return;
   }
   const inBanterZoom = !!(matchIntro && matchIntro.t < 204);
   $('btn-skip-replay').style.display = 'none';
   $('btn-pause').style.display = inBanterZoom ? 'none' : '';
   $('controls').style.visibility = inBanterZoom ? 'hidden' : '';
+  if ($('hud-chat-btn')) $('hud-chat-btn').style.display = inBanterZoom ? 'none' : '';
+  if (inBanterZoom && $('battle-quick-menu')) $('battle-quick-menu').classList.remove('open');
 
   gCtx.setTransform(1, 0, 0, 1, 0, 0);
   gCtx.globalAlpha = 1;
@@ -15151,7 +15819,7 @@ function renderArena(tickFx) {
 
   // 3. Fighters (proportionally scaled with viewScale + custom alternate palettes!)
   const p1Alt = !!p1AltColor;
-  const p2Alt = mode === 'versus' ? (p1.charIdx === p2.charIdx && p1Alt === p2AltColor ? !p1Alt : !!p2AltColor) : (p1.charIdx === p2.charIdx ? !p1Alt : false);
+  const p2Alt = (mode === 'versus' || mode === 'net') ? (p1.charIdx === p2.charIdx && p1Alt === p2AltColor ? !p1Alt : !!p2AltColor) : (p1.charIdx === p2.charIdx ? !p1Alt : false);
   const p1Label = getP1Tag();
   const p2Label = getP2Tag();
   if (p1.state === 'attack') {
@@ -15404,7 +16072,7 @@ fitBgCanvas();
 const homeHeroDummy = { slot: 0, charIdx: 0, state: 'idle', vx: 0, vy: 0, facing: -1, moveId: 0, moveFrame: 0, crouchFlag: false };
 
 function renderHomeBg(tSec) {
-  if (currentScreen !== 'home' && currentScreen !== 'lobby' && currentScreen !== 'help') return;
+  if (currentScreen !== 'home' && currentScreen !== 'lobby' && currentScreen !== 'help' && currentScreen !== 'records' && currentScreen !== 'net-room') return;
   fitBgCanvas();
   const cw = bgCanvas.width, ch = bgCanvas.height;
   if (cw <= 1 || ch <= 1) return;
@@ -15419,25 +16087,30 @@ function renderHomeBg(tSec) {
   bgCtx.translate(ox, oy);
   bgCtx.scale(scale, scale);
   drawDojoScene(bgCtx, tSec, true, 468);
+  bgCtx.restore();
 
-  // Showcase Featured Sculpted Vector Fighter HUGE on the right side of Home Screen!
+  // Showcase Featured Sculpted Vector Fighter framed to viewport height (NEVER clipped on 20:9 fullscreen!)
   if (currentScreen === 'home') {
     const hero = CHARS[heroIdx];
     homeHeroDummy.charIdx = heroIdx;
     const pose = computeRigPose(homeHeroDummy, tSec);
-    const sc = heroIdx === 2 ? 2.12 : 1.98;
-    const hx = 685, hy = 466;
+    const isPort = ch > cw;
+    const fitH = ch / H;
+    const sc = fitH * (isPort ? 1.32 : (heroIdx === 2 ? 1.88 : 1.78));
+    const hx = isPort ? cw * 0.50 : cw * 0.74;
+    const hy = isPort ? ch * 0.86 : ch * 0.88;
+    const auraR = 205 * fitH;
     bgCtx.save();
     bgCtx.globalCompositeOperation = 'lighter';
-    const ag = bgCtx.createRadialGradient(hx, hy - 180, 20, hx, hy - 180, 236);
+    const ag = bgCtx.createRadialGradient(hx, hy - 156 * fitH, 16 * fitH, hx, hy - 156 * fitH, auraR);
     ag.addColorStop(0, hero.glow + '52'); ag.addColorStop(0.55, hero.color + '20'); ag.addColorStop(1, 'rgba(0,0,0,0)');
-    bgCtx.fillStyle = ag; bgCtx.beginPath(); bgCtx.arc(hx, hy - 180, 236, 0, Math.PI * 2); bgCtx.fill();
+    bgCtx.fillStyle = ag; bgCtx.beginPath(); bgCtx.arc(hx, hy - 156 * fitH, auraR, 0, Math.PI * 2); bgCtx.fill();
     bgCtx.restore();
     if (!isEco()) {
       const mStyle = heroIdx === 0 ? 'lotus' : heroIdx === 1 ? 'wind' : heroIdx === 2 ? 'bell' : 'jade';
       bgCtx.save();
       bgCtx.globalAlpha = 0.24;
-      drawOrnateRing(bgCtx, hx, hy - 182, 168, 1, mStyle, hero.color, 0.72, (tSec * 0.08) % 1);
+      drawOrnateRing(bgCtx, hx, hy - 156 * fitH, 146 * fitH, 1, mStyle, hero.color, 0.72, (tSec * 0.08) % 1);
       bgCtx.restore();
     }
     bgCtx.save();
@@ -15445,8 +16118,118 @@ function renderHomeBg(tSec) {
     drawVectorBody(bgCtx, homeHeroDummy, pose, tSec, false);
     bgCtx.restore();
   }
-  bgCtx.restore();
   stepPetals();
+}
+
+// Live Renderer for Classic Flash Fighting Game Online Waiting Room (#net-room)
+const nrDummyL = { slot: 0, charIdx: 0, state: 'idle', vx: 0, vy: 0, facing: 1, moveId: 0, moveFrame: 0, crouchFlag: false };
+const nrDummyR = { slot: 1, charIdx: 1, state: 'idle', vx: 0, vy: 0, facing: -1, moveId: 0, moveFrame: 0, crouchFlag: false };
+let nrTileRendered = false;
+function renderNetRoom(tSec) {
+  if (currentScreen !== 'net-room') return;
+  const hostChar = netHost ? pickIdx : p2.charIdx;
+  const hostRand = netHost ? netMyRand : netFoeRand;
+  const hostAlt  = netHost ? p1AltColor : netFoeAlt;
+  const hostReady = netHost ? netMyReady : netFoeReady;
+  const guestChar = netHost ? p2.charIdx : pickIdx;
+  const guestRand = netHost ? netFoeRand : netMyRand;
+  const guestAlt  = netHost ? netFoeAlt : p1AltColor;
+  const guestReady = netHost ? netFoeReady : netMyReady;
+
+  const drawSidePreview = (cvId, dummy, charIdx, isRand, isAlt, isReady, facingDir, active) => {
+    const cv = $(cvId);
+    if (!cv) return;
+    const r = cv.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    const dpr = isEco() ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const tw = Math.round(r.width * dpr), th = Math.round(r.height * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, tw, th);
+
+    const floorY = th * 0.87;
+    const bg = ctx.createLinearGradient(0, 0, 0, th);
+    bg.addColorStop(0, '#140c1d'); bg.addColorStop(0.75, '#261420'); bg.addColorStop(1, '#120910');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, tw, th);
+
+    if (!active) return;
+
+    const ch = CHARS[clamp(charIdx | 0, 0, CHARS.length - 1)];
+    const u = Math.min(tw / 260, th / 220);
+    const halo = ctx.createRadialGradient(tw * 0.5, floorY - 82 * u, 10 * u, tw * 0.5, floorY - 82 * u, 128 * u);
+    halo.addColorStop(0, (isRand ? '#cfa356' : ch.glow) + (isReady ? '88' : '52'));
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo; ctx.fillRect(0, 0, tw, th);
+    ctx.fillStyle = '#2a161d'; ctx.fillRect(0, floorY, tw, th - floorY);
+    ctx.fillStyle = isReady ? '#ffe28a' : '#cfa356'; ctx.fillRect(0, floorY, tw, Math.max(2, 2.5 * u));
+
+    if (isRand && !netLaunching) {
+      // Mystery Random Fighter Emblem
+      const mStyle = 'lotus';
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      drawOrnateRing(ctx, tw * 0.5, floorY - 82 * u, 74 * u, 1, mStyle, '#f2d288', 0.8, (tSec * 0.14) % 1);
+      ctx.restore();
+      ctx.save();
+      ctx.font = `900 ${Math.round(78 * u)}px "Noto Serif TC",serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffe599';
+      ctx.shadowColor = 'rgba(255,140,48,0.65)'; ctx.shadowBlur = 18 * u;
+      ctx.fillText('?', tw * 0.5, floorY - 82 * u + Math.sin(tSec * 3.6) * 5 * u);
+      ctx.restore();
+      return;
+    }
+
+    if (!isEco()) {
+      const mStyle = ch.id === 'ayan' ? 'lotus' : ch.id === 'xiaolan' ? 'wind' : ch.id === 'tieshan' ? 'bell' : 'jade';
+      ctx.save();
+      ctx.globalAlpha = isReady ? 0.36 : 0.18;
+      drawOrnateRing(ctx, tw * 0.5, floorY - 84 * u, 72 * u, 1, mStyle, ch.color, 0.78, (tSec * (isReady ? 0.18 : 0.08)) % 1);
+      ctx.restore();
+    }
+
+    dummy.charIdx = clamp(charIdx | 0, 0, CHARS.length - 1);
+    dummy.facing = facingDir;
+    dummy.state = isReady ? 'taunt' : 'idle';
+    dummy.tauntFrames = isReady ? Math.round(((Math.sin(tSec * 3.2) + 1) * 0.5) * TAUNT_FRAMES) : 0;
+    const pose = computeRigPose(dummy, tSec + (facingDir < 0 ? 1.3 : 0));
+    const sc = Math.min((th * 0.76) / 186, (tw * 0.68) / (dummy.charIdx === 2 ? 190 : 165));
+    ctx.save();
+    ctx.translate(tw * 0.5, floorY);
+    ctx.scale(facingDir * sc, sc);
+    ctx.rotate(pose.tilt);
+    drawVectorBody(ctx, dummy, pose, tSec, !!isAlt);
+    ctx.restore();
+  };
+
+  drawSidePreview('nr-p1-canvas', nrDummyL, hostChar, hostRand, hostAlt, hostReady, 1, true);
+  drawSidePreview('nr-p2-canvas', nrDummyR, guestChar, guestRand, guestAlt, guestReady, -1, netPeerConnected);
+
+  // Render roster tile portraits once or slowly
+  if (!nrTileRendered || (!isEco() && frameCount % 3 === 0)) {
+    nrTileRendered = true;
+    for (let i = 0; i < CHARS.length; i++) {
+      const tc = $('nr-tile-cv-' + i);
+      if (!tc) continue;
+      const r = tc.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      const dpr = isEco() ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      const tw = Math.round(r.width * dpr), th = Math.round(r.height * dpr);
+      if (tc.width !== tw || tc.height !== th) { tc.width = tw; tc.height = th; }
+      const ctx = tc.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, tw, th);
+      const td = { slot: i, charIdx: i, state: 'idle', vx: 0, vy: 0, facing: 1, moveId: 0, moveFrame: 0, crouchFlag: false };
+      const tp = computeRigPose(td, tSec * 0.5 + i);
+      const sc = Math.min((th * 1.48) / 172, (tw * 1.12) / 145);
+      ctx.save();
+      ctx.translate(tw * 0.5, th * 1.56);
+      ctx.scale(sc, sc);
+      drawVectorBody(ctx, td, tp, tSec * 0.5 + i, false);
+      ctx.restore();
+    }
+  }
 }
 
 function renderPickPreview(tSec) {
@@ -16058,6 +16841,382 @@ function buildCharCards() {
     });
     wrap.appendChild(btn);
   });
+  buildNetRoomRoster();
+}
+
+function buildNetRoomRoster() {
+  const wrap = $('nr-roster');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const items = [
+    ...CHARS.map((c, idx) => ({ idx, name: c.name, isRand: false })),
+    { idx: -1, name: '隨機', isRand: true }
+  ];
+  items.forEach(it => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nr-tile';
+    btn.dataset.nrChar = String(it.idx);
+    btn.innerHTML = `
+      <div class="nr-tile-badges"><span class="nr-b-p1">P1</span><span class="nr-b-p2">P2</span></div>
+      ${it.isRand ? '<div class="nr-tile-q">?</div>' : `<canvas id="nr-tile-cv-${it.idx}" width="90" height="60"></canvas>`}
+      <span class="nr-tile-name">${it.name}</span>
+    `;
+    btn.addEventListener('click', () => {
+      if (netMyReady || netLaunching) {
+        showToast('已鎖定準備，請先點「取消準備」再更換武者！', 1800);
+        return;
+      }
+      playSfx('ui');
+      if (it.isRand) {
+        netMyRand = true;
+      } else {
+        netMyRand = false;
+        pickIdx = it.idx;
+      }
+      savePrefs();
+      syncNetRoomUi();
+      if (netOnline) sendNetMsg(packLocalState());
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function buildQuickChatMenus() {
+  const nrGrid = $('nr-quick-grid');
+  if (nrGrid && !nrGrid.dataset.built) {
+    nrGrid.dataset.built = '1';
+    nrGrid.innerHTML = '';
+    ROOM_QUICK_CHATS.forEach(txt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = txt;
+      b.addEventListener('click', () => {
+        if ($('nr-quick-pop')) $('nr-quick-pop').classList.remove('open');
+        sendRoomChatMessage(txt);
+      });
+      nrGrid.appendChild(b);
+    });
+  }
+  const btMenu = $('battle-quick-menu');
+  if (btMenu && !btMenu.dataset.built) {
+    btMenu.dataset.built = '1';
+    btMenu.innerHTML = '';
+    BATTLE_QUICK_CHATS.forEach(txt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = txt;
+      b.addEventListener('pointerdown', e => e.stopPropagation());
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        closeBattleQuickMenu();
+        sendBattleQuickChat(txt);
+      });
+      btMenu.appendChild(b);
+    });
+  }
+}
+
+function appendRoomChatLine(kind, sender, text) {
+  const clean = String(text || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 48);
+  if (!clean) return;
+  nrChatMessages.push({ kind, sender, text: clean });
+  if (nrChatMessages.length > 40) nrChatMessages.shift();
+  const log = $('nr-chat-log');
+  if (!log) return;
+  const div = document.createElement('div');
+  div.className = 'nr-chat-line' + (kind === 'sys' ? ' is-sys' : '');
+  if (kind === 'sys') {
+    div.textContent = `• ${clean}`;
+  } else {
+    const b = document.createElement('b');
+    b.className = kind === 'p1' ? 'is-p1' : 'is-p2';
+    b.textContent = `[${sender}]`;
+    div.appendChild(b);
+    div.appendChild(document.createTextNode(clean));
+  }
+  log.appendChild(div);
+  while (log.children.length > 40) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+
+function showRoomCardBubble(sideIdx, text) {
+  const el = $(sideIdx === 0 ? 'nr-p1-bubble' : 'nr-p2-bubble');
+  if (!el) return;
+  el.textContent = String(text || '').slice(0, 36);
+  el.classList.add('show');
+  if (nrBubbleTimers[sideIdx]) clearTimeout(nrBubbleTimers[sideIdx]);
+  nrBubbleTimers[sideIdx] = setTimeout(() => {
+    nrBubbleTimers[sideIdx] = null;
+    el.classList.remove('show');
+  }, 3200);
+}
+
+function sendRoomChatMessage(rawText) {
+  const text = String(rawText || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 40);
+  if (!text) return;
+  const now = performance.now();
+  if (now - nrRoomChatLastAt < 750) return;
+  nrRoomChatLastAt = now;
+  const myNm = sanitizePlayerName(playerName) || (netHost ? '房主' : '挑戰者');
+  const sideIdx = netHost ? 0 : 1;
+  appendRoomChatLine(sideIdx === 0 ? 'p1' : 'p2', myNm, text);
+  showRoomCardBubble(sideIdx, text);
+  playSfx('ui', W / 2);
+  if (netOnline) {
+    sendNetMsg({ type: 'chat', scope: 'room', peer: netPeerId, fromHost: netHost ? 1 : 0, nm: myNm, text });
+  }
+}
+
+function showFighterChatBubble(fighter, rawText) {
+  if (!fighter) return;
+  const text = String(rawText || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 24);
+  if (!text) return;
+  fighter.chatBubble = { text, life: 165, maxLife: 165 };
+}
+
+function closeBattleQuickMenu() {
+  if ($('battle-quick-menu')) $('battle-quick-menu').classList.remove('open');
+  if ($('hud-chat-btn')) $('hud-chat-btn').classList.remove('open');
+}
+
+function sendBattleQuickChat(text) {
+  if (currentScreen !== 'play' || paused || koReplay) return;
+  const now = performance.now();
+  if (now - battleChatLastAt < 1500) {
+    showToast('發言冷卻中，請稍候一下！', 1100);
+    return;
+  }
+  battleChatLastAt = now;
+  showFighterChatBubble(p1, text);
+  playSfx('ui', p1.x);
+  if (mode === 'net' && netOnline) {
+    sendNetMsg({ type: 'chat', scope: 'battle', peer: netPeerId, text });
+  }
+}
+
+function enterNetRoom() {
+  mode = 'net';
+  netMyReady = false;
+  netLaunching = false;
+  netLaunchPayload = null;
+  nrLastUiSig = '';
+  if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
+  nrTileRendered = false;
+  if (netHost) {
+    netRoomSettings.stagePref = stagePref;
+  }
+  buildQuickChatMenus();
+  if ($('nr-quick-pop')) $('nr-quick-pop').classList.remove('open');
+  goTo('net-room');
+  if (nrChatMessages.length === 0) {
+    appendRoomChatLine('sys', '', `已進入對戰待機室（房號 ${netCode || '----'}），點擊自己頭像或下方輸入框即可聊天！`);
+  }
+}
+
+function syncNetRoomUi(force = false) {
+  if (!$('net-room')) return;
+  const chTag = netChannelType === 'webrtc' ? 'P2P' : netChannelType === 'manual' ? '直連' : netChannelType === 'claude' ? '房間' : '雙分頁';
+  const pingTxt = netPingMs !== null ? ` · ${netPingMs}ms` : '';
+  const sig = [
+    netCode, chTag, pingTxt, netHost ? 1 : 0, netPeerConnected ? 1 : 0, netFoeScreen,
+    netRoomSettings.stagePref, netRoomSettings.winTarget, netRoomSettings.roundSec,
+    pickIdx, p2.charIdx, netMyReady ? 1 : 0, netFoeReady ? 1 : 0,
+    netMyRand ? 1 : 0, netFoeRand ? 1 : 0, p1AltColor ? 1 : 0, netFoeAlt ? 1 : 0,
+    netLaunching ? 1 : 0, playerName, netFoeName, career.equippedTitle, netFoeTitle
+  ].join('|');
+  if (!force && sig === nrLastUiSig) return;
+  nrLastUiSig = sig;
+
+  if ($('nr-code-val')) $('nr-code-val').textContent = netCode || '----';
+  const cp = $('nr-conn-pill');
+  if (cp) {
+    cp.classList.toggle('connected', !!netPeerConnected);
+    cp.textContent = netPeerConnected ? `對手已連線（${chTag}${pingTxt}）` : `等待對手加入（${chTag}）…`;
+  }
+
+  // Room settings dropdowns (Host controls, Guest mirrors; never overwrite an actively opened select!)
+  const stSel = $('nr-set-stage'), wtSel = $('nr-set-wins'), tmSel = $('nr-set-time');
+  const canEdit = netHost && !netLaunching;
+  if (stSel) {
+    const v = String(netRoomSettings.stagePref);
+    if (document.activeElement !== stSel && stSel.value !== v) stSel.value = v;
+    stSel.disabled = !canEdit;
+  }
+  if (wtSel) {
+    const v = String(netRoomSettings.winTarget);
+    if (document.activeElement !== wtSel && wtSel.value !== v) wtSel.value = v;
+    wtSel.disabled = !canEdit;
+  }
+  if (tmSel) {
+    const v = String(netRoomSettings.roundSec);
+    if (document.activeElement !== tmSel && tmSel.value !== v) tmSel.value = v;
+    tmSel.disabled = !canEdit;
+  }
+  if ($('nr-role-note')) {
+    $('nr-role-note').textContent = netHost ? '你是房主，雙方鎖定後按「開始戰鬥」開戰' : '由房主調整設定並確認開戰';
+  }
+
+  // Host (Left) & Challenger (Right) data
+  const myNm = sanitizePlayerName(playerName) || (netHost ? '房主' : '挑戰者');
+  const foeNm = sanitizePlayerName(netFoeName) || (netHost ? '挑戰者' : '房主');
+  const myTitle = career.equippedTitle || '無名浪人';
+  const hostName = netHost ? myNm : foeNm;
+  const hostTitle = netHost ? myTitle : (netFoeTitle || '無名浪人');
+  const hostChar = netHost ? pickIdx : p2.charIdx;
+  const hostRand = netHost ? netMyRand : netFoeRand;
+  const hostAlt = netHost ? p1AltColor : netFoeAlt;
+  const hostReady = netHost ? netMyReady : netFoeReady;
+
+  const guestName = netHost ? foeNm : myNm;
+  const guestTitle = netHost ? (netFoeTitle || '無名浪人') : myTitle;
+  const guestChar = netHost ? p2.charIdx : pickIdx;
+  const guestRand = netHost ? netFoeRand : netMyRand;
+  const guestAlt = netHost ? netFoeAlt : p1AltColor;
+  const guestReady = netHost ? netFoeReady : netMyReady;
+
+  // Left card (Host)
+  const c1 = $('nr-p1-card');
+  if (c1) {
+    c1.classList.toggle('is-me', !!netHost);
+    c1.classList.toggle('is-ready', !!hostReady);
+  }
+  if ($('nr-p1-tag')) $('nr-p1-tag').textContent = netHost ? 'P1 房主（你）' : 'P1 房主';
+  if ($('nr-p1-name')) $('nr-p1-name').textContent = hostName;
+  if ($('nr-p1-title')) $('nr-p1-title').textContent = `稱號「${hostTitle}」`;
+  const hCh = CHARS[clamp(hostChar | 0, 0, CHARS.length - 1)];
+  if ($('nr-p1-char')) $('nr-p1-char').textContent = (hostRand && !netLaunching) ? '🎲 隨機武者' : (hCh.name + (hostAlt ? '（異色）' : ''));
+  if ($('nr-p1-arch')) $('nr-p1-arch').textContent = (hostRand && !netLaunching) ? '開戰瞬間揭曉武者' : hCh.arch;
+  const a1 = $('btn-nr-p1-alt');
+  if (a1) {
+    a1.style.display = netHost ? '' : 'none';
+    a1.textContent = hostAlt ? '異色' : '原色';
+    a1.classList.toggle('is-alt', !!hostAlt);
+    a1.disabled = netMyReady || netLaunching;
+  }
+
+  // Right card (Guest)
+  const c2 = $('nr-p2-card');
+  if (c2) {
+    c2.classList.toggle('is-me', !netHost);
+    c2.classList.toggle('is-ready', !!netPeerConnected && !!guestReady);
+  }
+  if ($('nr-p2-wait')) $('nr-p2-wait').classList.toggle('hidden', !!netPeerConnected);
+  if ($('nr-wait-hint')) $('nr-wait-hint').textContent = `房號 ${netCode || '----'} · 對方輸入房號加入後即可在右側選角並鎖定！`;
+  if ($('nr-p2-tag')) $('nr-p2-tag').textContent = !netHost ? 'P2 挑戰者（你）' : 'P2 挑戰者';
+  if ($('nr-p2-name')) $('nr-p2-name').textContent = netPeerConnected ? guestName : '等待加入';
+  if ($('nr-p2-title')) $('nr-p2-title').textContent = netPeerConnected ? `稱號「${guestTitle}」` : '尚無挑戰者';
+  const gCh = CHARS[clamp(guestChar | 0, 0, CHARS.length - 1)];
+  if ($('nr-p2-char')) $('nr-p2-char').textContent = !netPeerConnected ? '—' : ((guestRand && !netLaunching) ? '🎲 隨機武者' : (gCh.name + (guestAlt ? '（異色）' : '')));
+  if ($('nr-p2-arch')) $('nr-p2-arch').textContent = !netPeerConnected ? '等待對手加入…' : ((guestRand && !netLaunching) ? '開戰瞬間揭曉武者' : gCh.arch);
+  const a2 = $('btn-nr-p2-alt');
+  if (a2) {
+    a2.style.display = !netHost ? '' : 'none';
+    a2.textContent = guestAlt ? '異色' : '原色';
+    a2.classList.toggle('is-alt', !!guestAlt);
+    a2.disabled = netMyReady || netLaunching;
+  }
+
+  // Roster tiles P1/P2 selection highlights
+  const hostTileKey = hostRand ? -1 : hostChar;
+  const guestTileKey = guestRand ? -1 : guestChar;
+  document.querySelectorAll('#nr-roster .nr-tile').forEach(el => {
+    const k = Number(el.dataset.nrChar);
+    el.classList.toggle('sel-p1', k === hostTileKey);
+    el.classList.toggle('sel-p2', !!netPeerConnected && k === guestTileKey);
+    el.disabled = netMyReady || netLaunching;
+  });
+
+  // Lock button + Host-only "開始戰鬥" button
+  const bothReady = !!(netPeerConnected && netFoeScreen === 'net-room' && netMyReady && netFoeReady);
+  const rBtn = $('btn-nr-ready');
+  if (rBtn) {
+    rBtn.disabled = !!netLaunching;
+    if (netLaunching) {
+      rBtn.textContent = '即將開戰…';
+    } else if (netMyReady) {
+      rBtn.textContent = '取消鎖定';
+      rBtn.classList.remove('jade');
+    } else {
+      rBtn.textContent = '鎖定武者';
+      rBtn.classList.add('jade');
+    }
+  }
+  const sBtn = $('btn-nr-start');
+  if (sBtn) {
+    sBtn.style.display = netHost ? '' : 'none';
+    sBtn.disabled = !bothReady || !!netLaunching;
+    sBtn.textContent = netLaunching ? '進入擂台中…' : bothReady ? '開始戰鬥！' : '等待雙方鎖定';
+  }
+  const stEl = $('nr-status-text');
+  if (stEl) {
+    if (netLaunching) stEl.textContent = '房主已確認開戰！即將進入擂台…';
+    else if (!netPeerConnected) stEl.textContent = netMyReady ? `你已鎖定！等待對手輸入房號 ${netCode} 加入…` : '可先選角並按「鎖定武者」，等待對手加入';
+    else if (netFoeScreen === 'play') stEl.textContent = '對手尚在上一場結算中，稍候即會回到待機室…';
+    else if (bothReady) stEl.textContent = netHost ? '雙方皆已鎖定！請按下「開始戰鬥！」開戰' : '雙方皆已鎖定！等待房主按下「開始戰鬥」…';
+    else if (netMyReady && !netFoeReady) stEl.textContent = '你已鎖定武者！等待對手選角鎖定…';
+    else if (!netMyReady && netFoeReady) stEl.textContent = '對手已鎖定！請選好武者後按「鎖定武者」';
+    else stEl.textContent = '雙方皆已入房，請各自選角並按「鎖定武者」';
+  }
+}
+
+function tryHostLaunchNetMatch() {
+  if (!netHost || !netOnline || currentScreen !== 'net-room' || netLaunching) return;
+  if (!netPeerConnected || netFoeScreen !== 'net-room') return;
+  if (!netMyReady || !netFoeReady) return;
+
+  const hc = netMyRand ? Math.floor(Math.random() * CHARS.length) : clamp(pickIdx | 0, 0, CHARS.length - 1);
+  const gc = netFoeRand ? Math.floor(Math.random() * CHARS.length) : clamp(p2.charIdx | 0, 0, CHARS.length - 1);
+  const ha = p1AltColor ? 1 : 0;
+  let ga = netFoeAlt ? 1 : 0;
+  if (hc === gc && ha === ga) ga = ha ? 0 : 1;
+  const st = netRoomSettings.stagePref >= 0 ? netRoomSettings.stagePref : Math.floor(Math.random() * 3);
+  const wt = clamp(Number(netRoomSettings.winTarget) || 2, 1, 3);
+  const rs = Number(netRoomSettings.roundSec);
+  const cleanRs = (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
+
+  netLaunchSeq += 1;
+  const payload = { seq: netLaunchSeq, hc, gc, ha, ga, st, wt, rs: cleanRs };
+  netLaunchPayload = payload;
+  sendNetMsg({ type: 'launch', peer: netPeerId, ...payload });
+  sendNetMsg(packLocalState());
+  beginNetRoomLaunch(payload);
+}
+
+function beginNetRoomLaunch(payload) {
+  if (!payload || !payload.seq) return;
+  if (payload.seq <= netSeenLaunchSeq) return;
+  netSeenLaunchSeq = payload.seq;
+  netLaunching = true;
+
+  if (netHost) {
+    pickIdx = clamp(Number(payload.hc) || 0, 0, CHARS.length - 1);
+    p2.charIdx = clamp(Number(payload.gc) || 0, 0, CHARS.length - 1);
+    p1AltColor = !!payload.ha;
+    p2AltColor = !!payload.ga;
+  } else {
+    pickIdx = clamp(Number(payload.gc) || 0, 0, CHARS.length - 1);
+    p2.charIdx = clamp(Number(payload.hc) || 0, 0, CHARS.length - 1);
+    p1AltColor = !!payload.ga;
+    p2AltColor = !!payload.ha;
+  }
+  stageIdx = clamp(Number(payload.st) || 0, 0, 2);
+  netRoomSettings.winTarget = clamp(Number(payload.wt) || 2, 1, 3);
+  const rs = Number(payload.rs);
+  netRoomSettings.roundSec = (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
+
+  playSfx('gong', W / 2);
+  syncNetRoomUi();
+  if (netLaunchTimer) clearTimeout(netLaunchTimer);
+  netLaunchTimer = setTimeout(() => {
+    netLaunchTimer = null;
+    if (currentScreen !== 'net-room' || !netOnline) { netLaunching = false; return; }
+    netLaunching = false;
+    netLaunchPayload = null;
+    netMyReady = false;
+    netFoeReady = false;
+    runScrollTransition({ seal:'陣', title:'進入擂台', sub:`ROOM ${netCode}` }, () => { goTo('play'); });
+  }, 850);
 }
 
 function syncPickUi() {
@@ -16221,10 +17380,32 @@ function handleNetPacket(d) {
     if (roundPhase === 'fight') triggerGuardCancel(p2, p1, true);
     return;
   }
+  if (d.type === 'chat') {
+    const cleanTxt = String(d.text || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, 40);
+    if (!cleanTxt) return;
+    if (d.scope === 'room') {
+      const sideIdx = Number(d.fromHost) ? 0 : 1;
+      const sender = sanitizePlayerName(d.nm) || (sideIdx === 0 ? '房主' : '挑戰者');
+      appendRoomChatLine(sideIdx === 0 ? 'p1' : 'p2', sender, cleanTxt);
+      showRoomCardBubble(sideIdx, cleanTxt);
+      if (currentScreen === 'net-room') playSfx('ui', W / 2);
+    } else if (d.scope === 'battle') {
+      showFighterChatBubble(p2, cleanTxt);
+      if (currentScreen === 'play') playSfx('ui', p2.x);
+    }
+    return;
+  }
+  if (d.type === 'launch') {
+    if (currentScreen === 'net-room') beginNetRoomLaunch(d);
+    return;
+  }
   if (d.type === 'bye') {
     if (!netFoeId || d.peer === netFoeId) {
       netSynced = false; netPeerConnected = false; netMatchSynced = false; netFoeId = null; netPingMs = null; netLastFoeAt = 0;
+      netFoeReady = false; netLaunching = false; netLaunchPayload = null;
+      if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
       updatePickNetBadge();
+      if (currentScreen === 'net-room') { syncNetRoomUi(); showToast('對手已離開房間，繼續等待新挑戰者…', 2400); }
       if (currentScreen === 'play') addPopup(W / 2, 160, '對手已離開房間', '#ff8b75', 1.05);
     }
     return;
@@ -16321,7 +17502,15 @@ function leaveNet() {
   if (manualPc) { try { manualPc.close(); } catch (e) {} manualPc = null; }
   if (bc) { try { bc.close(); } catch (e) {} bc = null; }
   netOnline = false; netRoomReady = false; netFoeId = null; netFoeName = ''; netSynced = false; netPeerConnected = false;
-  netFoeScreen = 'pick'; netMatchSynced = false; netFoePaused = false;
+  netFoeScreen = 'net-room'; netMatchSynced = false; netFoePaused = false;
+  netMyReady = false; netFoeReady = false; netMyRand = false; netFoeRand = false; netFoeAlt = false;
+  netFoeTitle = '無名浪人'; netFoeTitleTier = 0;
+  netLaunching = false; netLaunchPayload = null; netLaunchSeq = 0; netSeenLaunchSeq = 0; nrLastUiSig = '';
+  nrChatMessages = [];
+  if ($('nr-chat-log')) $('nr-chat-log').innerHTML = '';
+  if ($('nr-quick-pop')) $('nr-quick-pop').classList.remove('open');
+  if (typeof closeBattleQuickMenu === 'function') closeBattleQuickMenu();
+  if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
   netFoeSeenSeq = 0; netRematchWaitAt = 0; netLastFoeAt = 0; netPingMs = null; netLastHitConfAt = 0; netLastHitInfo = null;
   if (netChannelType === 'manual') netChannelType = (typeof window.Peer === 'function') ? 'webrtc' : 'idle';
   if ($('net-banner')) $('net-banner').innerHTML = '';
@@ -16335,6 +17524,7 @@ function bindPeerConn(conn, msgEl) {
     netLastFoeAt = performance.now();
     if (msgEl) msgEl.textContent = `已建立 P2P 連線（房號 ${netCode}）！`;
     updatePickNetBadge();
+    if (currentScreen === 'net-room') { syncNetRoomUi(); playSfx('ui'); }
     sendNetMsg(packLocalState());
     sendNetMsg({ type:'ping', peer:netPeerId, ts:performance.now() });
   });
@@ -16342,7 +17532,10 @@ function bindPeerConn(conn, msgEl) {
   conn.on('close', () => {
     if (netConn === conn) {
       netConn = null; netSynced = false; netPeerConnected = false; netMatchSynced = false; netPingMs = null;
+      netFoeReady = false; netLaunching = false; netLaunchPayload = null;
+      if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
       updatePickNetBadge();
+      if (currentScreen === 'net-room') { syncNetRoomUi(); showToast('對手連線已中斷', 2200); }
       if (currentScreen === 'play') addPopup(W / 2, 160, 'P2P 連線中斷', '#ff8b75', 1.0);
     }
   });
@@ -16571,11 +17764,11 @@ function bindManualDataChannel(dc) {
     netOnline = true; netRoomReady = true; netPeerConnected = true;
     netLastFoeAt = performance.now();
     mode = 'net';
-    $('lobby-msg').textContent = '免伺服器 P2P 直連成功！即將進入選角…';
+    $('lobby-msg').textContent = '免伺服器 P2P 直連成功！即將進入對戰大廳…';
     sendNetMsg(packLocalState());
     sendNetMsg({ type:'ping', peer:netPeerId, ts:performance.now() });
-    if (currentScreen === 'lobby') goTo('pick');
-    else updatePickNetBadge();
+    if (currentScreen === 'lobby') enterNetRoom();
+    else { updatePickNetBadge(); if (currentScreen === 'net-room') syncNetRoomUi(); }
   };
   dc.onmessage = ev => {
     try { handleNetPacket(JSON.parse(ev.data)); } catch (e) {}
@@ -16583,7 +17776,10 @@ function bindManualDataChannel(dc) {
   dc.onclose = () => {
     if (manualDc === dc) {
       manualDc = null; netSynced = false; netPeerConnected = false; netMatchSynced = false; netPingMs = null;
+      netFoeReady = false; netLaunching = false; netLaunchPayload = null;
+      if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
       updatePickNetBadge();
+      if (currentScreen === 'net-room') { syncNetRoomUi(); showToast('P2P 直連已中斷', 2200); }
       if (currentScreen === 'play') addPopup(W / 2, 160, 'P2P 直連已中斷', '#ff8b75', 1.0);
     }
   };
@@ -16662,7 +17858,7 @@ function packLocalState() {
     sc: currentScreen,
     peer: netPeerId, j: netJoined, h: netHost ? 1 : 0, p: paused ? 1 : 0,
     x: Math.round(p1.x), y: Math.round(p1.y), d: p1.facing,
-    c: currentScreen === 'pick' ? pickIdx : p1.charIdx, s: p1.state, m: p1.moveId, mf: p1.moveFrame, ms: p1.moveSeq,
+    c: (currentScreen === 'pick' || currentScreen === 'net-room') ? pickIdx : p1.charIdx, s: p1.state, m: p1.moveId, mf: p1.moveFrame, ms: p1.moveSeq,
     hp: Math.round(p1.hp), mh: p1.maxHp, mp: Math.round(p1.mp), g: Math.round(p1.guard),
     cf: p1.crouchFlag ? 1 : 0, as: p1.airSuper ? 1 : 0, tl: p1.throwLanded ? 1 : 0, tt: p1.thrownTimer || 0, ar: p1.armor > 0 ? 1 : 0, gb: Math.max(0, Math.round(p1.guardBroken || 0)),
     pf: p1.parryFlash > 0 ? 1 : 0, iv: p1.invuln > 0 ? 1 : 0, dw: p1.dashAtkWindow > 0 ? 1 : 0,
@@ -16671,6 +17867,13 @@ function packLocalState() {
     hx: p1.lastHzX, hs: p1.lastHzSeq, hk: p1.lastHzKind,
     rn: roundNum, rt: Math.round(roundTimer * 10) / 10, rp: roundPhase, hw, gw,
     nm: sanitizePlayerName(playerName),
+    ttL: career.equippedTitle || '無名浪人',
+    ttR: career.equippedTier || 0,
+    rd: netMyReady ? 1 : 0,
+    rnR: netMyRand ? 1 : 0,
+    al: p1AltColor ? 1 : 0,
+    rsCfg: netHost ? { sp: netRoomSettings.stagePref, wt: netRoomSettings.winTarget, rs: netRoomSettings.roundSec } : null,
+    go: (netHost && netLaunchPayload) ? netLaunchPayload : null,
     r: netMyRematch
   };
 }
@@ -16692,14 +17895,38 @@ function applyRemoteState(q) {
     }
   }
 
-  p2.charIdx = clamp(Number(q.c) || 0, 0, CHARS.length - 1);
+  if (!netLaunching) {
+    p2.charIdx = clamp(Number(q.c) || 0, 0, CHARS.length - 1);
+  }
   if (typeof q.nm === 'string') netFoeName = sanitizePlayerName(q.nm);
+  if (typeof q.ttL === 'string' && q.ttL) netFoeTitle = q.ttL.slice(0, 14);
+  if (Number.isFinite(q.ttR)) netFoeTitleTier = clamp(Number(q.ttR) | 0, 0, 4);
+  netFoeReady = !!q.rd;
+  netFoeRand = !!q.rnR;
+  netFoeAlt = !!q.al;
+  if (!netHost && q.rsCfg && typeof q.rsCfg === 'object') {
+    const sp = Number(q.rsCfg.sp);
+    if (sp === -1 || sp === 0 || sp === 1 || sp === 2) netRoomSettings.stagePref = sp;
+    const wt = Number(q.rsCfg.wt);
+    if (wt === 1 || wt === 2 || wt === 3) netRoomSettings.winTarget = wt;
+    const rs = Number(q.rsCfg.rs);
+    if (rs === 0 || rs === 60 || rs === 99) netRoomSettings.roundSec = rs;
+  }
+  if (!netHost && q.go && typeof q.go === 'object' && currentScreen === 'net-room') {
+    beginNetRoomLaunch(q.go);
+  }
 
-  // If either player is still on 'pick' or 'lobby', keep heartbeat alive & show status without starting fight!
+  // If either player is still on 'net-room', 'pick' or 'lobby', sync waiting room without starting fight!
   if (currentScreen !== 'play' || netFoeScreen !== 'play') {
     netSynced = false;
     netMatchSynced = false;
     updatePickNetBadge();
+    if (currentScreen === 'net-room') {
+      if (isNewPeer) appendRoomChatLine('sys', '', `${sanitizePlayerName(netFoeName) || '對手'} 已加入房間！`);
+      syncNetRoomUi();
+    } else if (currentScreen === 'play' && roundPhase === 'over' && netFoeScreen === 'net-room') {
+      $('over-sub').textContent = '對手已返回對戰大廳選角，點「更換角色」可一同回大廳！';
+    }
     return;
   }
 
@@ -16758,7 +17985,8 @@ function applyRemoteState(q) {
 
   // Host drives authoritative round timer & round transitions (Guest mirrors cleanly!)
   if (!netHost && Number.isFinite(q.rt)) {
-    roundTimer = clamp(Number(q.rt), 0, ROUND_SEC);
+    const maxRt = getMatchRoundSec() > 0 ? getMatchRoundSec() : ROUND_SEC;
+    roundTimer = clamp(Number(q.rt), 0, maxRt);
   }
   if (!netHost && Number.isFinite(q.hw) && Number.isFinite(q.gw)) {
     wins[0] = Number(q.gw) || 0;
@@ -16827,18 +18055,29 @@ function applyRemoteState(q) {
 }
 
 function tickNet(nowMs) {
-  if (!netOnline || (currentScreen !== 'play' && currentScreen !== 'pick')) return;
-  const interval = currentScreen === 'play' ? 50 : 350;
+  if (!netOnline || (currentScreen !== 'play' && currentScreen !== 'pick' && currentScreen !== 'net-room')) return;
+  const interval = currentScreen === 'play' ? 50 : 220;
   if (nowMs - netLastSend > interval) {
     netLastSend = nowMs;
     sendNetMsg(packLocalState());
   }
-  if (currentScreen === 'pick') {
+  if (currentScreen === 'pick' || currentScreen === 'net-room') {
+    if (nowMs - netLastPingAt > 1800 && netPeerConnected) {
+      netLastPingAt = nowMs;
+      sendNetMsg({ type:'ping', peer:netPeerId, ts:nowMs });
+    }
     if (nr && nr.peers) {
       const peers = nr.peers().filter(p => !p.sameTab && p.presence && Number.isFinite(p.presence.j));
       if (peers.length > 0) applyRemoteState({ peer: peers[0].peer, ...peers[0].presence });
+      else if (netPeerConnected) { netPeerConnected = false; netFoeReady = false; }
+    } else if (netPeerConnected && netLastFoeAt > 0 && nowMs - netLastFoeAt > 6500) {
+      netSynced = false; netPeerConnected = false; netMatchSynced = false; netFoeReady = false; netPingMs = null;
     }
-    updatePickNetBadge();
+    if (currentScreen === 'net-room') {
+      syncNetRoomUi();
+    } else {
+      updatePickNetBadge();
+    }
     return;
   }
   if (nowMs - netLastPingAt > 1500 && netSynced) {
@@ -16870,7 +18109,7 @@ function tickNet(nowMs) {
   const txt = netSynced
     ? `房號 ${netCode}（${chTag}${pingTxt}）${netFoePaused ? '・對手暫停中' : ''}`
     : netPeerConnected
-    ? `房號 ${netCode}（${chTag}）・對手選角中，請稍候…`
+    ? `房號 ${netCode}（${chTag}）・${netFoeScreen === 'net-room' ? '對手已返回大廳，點暫停可回大廳' : '同步載入擂台中，請稍候…'}`
     : `房號 ${netCode}（${chTag}）・等待對手加入…`;
   if (bn.dataset.txt !== txt) {
     bn.dataset.txt = txt;
@@ -16901,6 +18140,7 @@ function goTo(screenId) {
     $('btn-skip-replay').style.display = 'none';
     $('btn-pause').style.display = '';
     $('controls').style.visibility = '';
+    closeBattleQuickMenu();
   }
   if (screenId === 'home') {
     leaveNet(); paused = false; matchOver = false;
@@ -16914,6 +18154,12 @@ function goTo(screenId) {
   }
   if (screenId === 'help' && window.__showHelpMenu) window.__showHelpMenu();
   if (screenId === 'records') { _resetCareerArm = false; renderRecordsScreen(); }
+  if (screenId === 'net-room') {
+    netMyReady = false; netLaunching = false; netLaunchPayload = null; nrTileRendered = false;
+    if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
+    syncNetRoomUi();
+    if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
+  }
   if (screenId === 'pick') { syncPickUi(); updatePickNetBadge(); if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
   if (screenId === 'play') {
     netMatchSynced = false;
@@ -16923,7 +18169,12 @@ function goTo(screenId) {
     $('train-opts').style.display = mode === 'train' ? 'flex' : 'none';
     $('net-banner').innerHTML = '';
     $('net-banner').dataset.txt = '';
+    if ($('btn-pause-pick')) $('btn-pause-pick').textContent = mode === 'net' ? '返回待機室' : '回到選角';
+    if ($('btn-over-pick')) $('btn-over-pick').textContent = mode === 'net' ? '返回待機室' : '更換角色';
+    buildQuickChatMenus();
+    closeBattleQuickMenu();
     resetRound(false);
+    fitPlayRotate();
     if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
   }
 }
@@ -17031,10 +18282,44 @@ function fitPlayRotate() {
   // Place compact pause button strictly in the open dead-zone below the center gong timer (canvas y = 80)
   const sc = Math.min(pw / W, ph / H);
   const offY = (ph - H * sc) * 0.5;
+  const offX = (pw - W * sc) * 0.5;
   const topEl = $('play-top');
   if (topEl) topEl.style.top = Math.max(4, Math.round(offY + 80 * sc)) + 'px';
   const bn = $('net-banner');
   if (bn) bn.style.top = Math.max(30, Math.round(offY + 108 * sc)) + 'px';
+  syncHudChatPos(pw, ph, sc, offX, offY);
+}
+function syncHudChatPos(pwArg, phArg, scArg, offXArg, offYArg) {
+  const btn = $('hud-chat-btn'), menu = $('battle-quick-menu');
+  if (!btn || !menu) return;
+  let pw = pwArg, ph = phArg, sc = scArg, offX = offXArg, offY = offYArg;
+  if (!Number.isFinite(pw)) {
+    const [w, h] = getViewportSize();
+    const isRot = h > w;
+    pw = isRot ? h : w;
+    ph = isRot ? w : h;
+    sc = Math.min(pw / W, ph / H);
+    offX = (pw - W * sc) * 0.5;
+    offY = (ph - H * sc) * 0.5;
+  }
+  const isLeft = !p1 || p1.slot === 0;
+  const cx = isLeft ? 48 : (W - 48);
+  const ps = Math.max(32, Math.round(68 * sc));
+  const px = Math.round(offX + cx * sc - ps / 2);
+  const py = Math.round(offY + 48 * sc - ps / 2);
+  btn.style.left = px + 'px';
+  btn.style.top = py + 'px';
+  btn.style.width = ps + 'px';
+  btn.style.height = ps + 'px';
+  menu.style.top = Math.round(py + ps + 6) + 'px';
+  menu.style.maxHeight = Math.max(120, Math.round(ph - (py + ps + 18))) + 'px';
+  if (isLeft) {
+    menu.style.left = Math.max(6, px) + 'px';
+    menu.style.right = 'auto';
+  } else {
+    menu.style.right = Math.max(6, Math.round(pw - (px + ps))) + 'px';
+    menu.style.left = 'auto';
+  }
 }
 
 /* ===== 20. Synchronous UI & Combat Input Binding (Runs Immediately) ===== */
@@ -17116,7 +18401,7 @@ function bindUI() {
   document.addEventListener('gesturestart', e => { if (currentScreen === 'play') e.preventDefault(); }, { passive: false });
   document.addEventListener('gesturechange', e => { if (currentScreen === 'play') e.preventDefault(); }, { passive: false });
   $('play').addEventListener('touchmove', e => {
-    if (!e.target || !e.target.closest || !e.target.closest('.modal-scroll')) e.preventDefault();
+    if (!e.target || !e.target.closest || !e.target.closest('.modal-scroll, .battle-quick-menu')) e.preventDefault();
   }, { passive: false });
   // Bulletproof 90-degree rotated touch-drag scrolling inside Pause & Match-Over modals (non-fullscreen portrait phones!)
   document.querySelectorAll('.modal-scroll').forEach(scEl => {
@@ -17369,7 +18654,7 @@ function bindUI() {
         $('room-code').value = c;
         netCode = c;
         const ok = await joinNetRoom(c, true);
-        if (ok === true) { mode = 'net'; goTo('pick'); break; }
+        if (ok === true) { enterNetRoom(); break; }
         if (ok !== 'retry') break;
       }
     } finally { btn.disabled = false; }
@@ -17382,9 +18667,111 @@ function bindUI() {
     btn.disabled = true;
     try {
       const ok = await joinNetRoom(c, false);
-      if (ok === true) { mode = 'net'; goTo('pick'); }
+      if (ok === true) { enterNetRoom(); }
     } finally { btn.disabled = false; }
   });
+
+  // Online Waiting Room (#net-room) Controls
+  if ($('btn-nr-copy')) $('btn-nr-copy').addEventListener('click', () => { playSfx('ui'); copyCode(netCode); });
+  if ($('btn-nr-leave')) $('btn-nr-leave').addEventListener('click', () => {
+    if (scrollTransBusy) return;
+    runScrollTransition(RETURN_LOBBY_META, () => { leaveNet(); goTo('lobby'); });
+  });
+  if ($('nr-set-stage')) $('nr-set-stage').addEventListener('change', e => {
+    if (!netHost || netLaunching) return;
+    playSfx('ui');
+    netRoomSettings.stagePref = Number(e.target.value);
+    stagePref = netRoomSettings.stagePref;
+    stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 3);
+    savePrefs();
+    syncNetRoomUi();
+    if (netOnline) sendNetMsg(packLocalState());
+  });
+  if ($('nr-set-wins')) $('nr-set-wins').addEventListener('change', e => {
+    if (!netHost || netLaunching) return;
+    playSfx('ui');
+    netRoomSettings.winTarget = clamp(Number(e.target.value) || 2, 1, 3);
+    syncNetRoomUi();
+    if (netOnline) sendNetMsg(packLocalState());
+  });
+  if ($('nr-set-time')) $('nr-set-time').addEventListener('change', e => {
+    if (!netHost || netLaunching) return;
+    playSfx('ui');
+    const v = Number(e.target.value);
+    netRoomSettings.roundSec = (v === 0 || v === 60 || v === 99) ? v : 99;
+    syncNetRoomUi();
+    if (netOnline) sendNetMsg(packLocalState());
+  });
+  ['btn-nr-p1-alt', 'btn-nr-p2-alt'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      if (netMyReady || netLaunching) return;
+      playSfx('ui');
+      p1AltColor = !p1AltColor;
+      savePrefs();
+      syncNetRoomUi();
+      if (netOnline) sendNetMsg(packLocalState());
+    });
+  });
+  if ($('btn-nr-ready')) $('btn-nr-ready').addEventListener('click', () => {
+    if (netLaunching) return;
+    ensureAudio();
+    netMyReady = !netMyReady;
+    playSfx(netMyReady ? 'parry' : 'ui', W / 2);
+    syncNetRoomUi(true);
+    if (netOnline) sendNetMsg(packLocalState());
+  });
+  if ($('btn-nr-start')) $('btn-nr-start').addEventListener('click', () => {
+    if (!netHost || netLaunching) return;
+    ensureAudio();
+    if (!netPeerConnected || netFoeScreen !== 'net-room' || !netMyReady || !netFoeReady) {
+      showToast('請等待雙方都選好角色並按「鎖定武者」後再開戰！', 2000);
+      return;
+    }
+    tryHostLaunchNetMatch();
+  });
+  const toggleNrQuickPop = (forceOpen) => {
+    const pop = $('nr-quick-pop');
+    if (!pop) return;
+    buildQuickChatMenus();
+    const want = typeof forceOpen === 'boolean' ? forceOpen : !pop.classList.contains('open');
+    pop.classList.toggle('open', want);
+    if (want) playSfx('ui');
+  };
+  if ($('nr-p1-stage')) $('nr-p1-stage').addEventListener('click', () => { if (netHost) toggleNrQuickPop(); });
+  if ($('nr-p2-stage')) $('nr-p2-stage').addEventListener('click', () => { if (!netHost) toggleNrQuickPop(); });
+  if ($('btn-nr-p1-quick')) $('btn-nr-p1-quick').addEventListener('click', e => { e.stopPropagation(); if (netHost) toggleNrQuickPop(); });
+  if ($('btn-nr-p2-quick')) $('btn-nr-p2-quick').addEventListener('click', e => { e.stopPropagation(); if (!netHost) toggleNrQuickPop(); });
+  if ($('btn-nr-chat-quick')) $('btn-nr-chat-quick').addEventListener('click', () => toggleNrQuickPop());
+  if ($('btn-nr-quick-close')) $('btn-nr-quick-close').addEventListener('click', () => { playSfx('ui'); toggleNrQuickPop(false); });
+  const submitNrChat = () => {
+    const inp = $('nr-chat-inp');
+    if (!inp) return;
+    const val = inp.value.trim();
+    if (!val) return;
+    inp.value = '';
+    sendRoomChatMessage(val);
+  };
+  if ($('btn-nr-chat-send')) $('btn-nr-chat-send').addEventListener('click', submitNrChat);
+  if ($('nr-chat-inp')) $('nr-chat-inp').addEventListener('keydown', e => {
+    if (e.code === 'Enter') { e.preventDefault(); submitNrChat(); }
+  });
+  // In-battle HUD portrait click -> toggle quick chat dropdown
+  if ($('hud-chat-btn')) {
+    $('hud-chat-btn').addEventListener('pointerdown', e => e.stopPropagation());
+    $('hud-chat-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      if (paused || koReplay || (matchIntro && matchIntro.t < 204)) return;
+      buildQuickChatMenus();
+      const m = $('battle-quick-menu');
+      if (!m) return;
+      const opening = !m.classList.contains('open');
+      m.classList.toggle('open', opening);
+      $('hud-chat-btn').classList.toggle('open', opening);
+      playSfx('ui');
+    });
+  }
   $('btn-copy').addEventListener('click', () => {
     const c = $('room-code').value.trim();
     if (!c) { $('lobby-msg').textContent = '請先點擊「創建房間」產生房號。'; return; }
@@ -17602,6 +18989,7 @@ function bindUI() {
 
   const openPause = () => {
     if (matchOver || roundPhase === 'over' || paused || scrollTransBusy) return;
+    closeBattleQuickMenu();
     // Immediately freeze combat & notify netplay so fighter never takes hits during scroll curtain!
     paused = true;
     resumeCdMs = 0; resumeCdLastSec = 0; resumeGoMs = 0;
@@ -17633,7 +19021,7 @@ function bindUI() {
   $('btn-pause').addEventListener('click', openPause);
   $('btn-resume').addEventListener('click', () => { playSfx('ui'); closePause(true); });
   $('btn-exit-train').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
-  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
+  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; if (mode === 'net' && netOnline) enterNetRoom(); else goTo('pick'); });
   $('btn-pause-home').addEventListener('click', () => { goHomeWithScroll(() => { paused = false; resumeCdMs = 0; }); });
   $('train-ai-mode').addEventListener('change', e => { trainAiMode = e.target.value; if (trainAiMode === 'cpu') { p1.hp = p1.maxHp; p1.hpTrail = p1.maxHp; p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; } });
   $('train-opp-char').addEventListener('change', e => { p2PickIdx = Number(e.target.value); playSfx('ui'); resetRound(false, false); });
@@ -17664,9 +19052,11 @@ function bindUI() {
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
   document.addEventListener('msfullscreenchange', onFsChange);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { fitBgCanvas(); if (currentScreen === 'play') fitPlayRotate(); });
   syncFullscreenUi();
   $('btn-skip-replay').addEventListener('click', () => { if (koReplay) { playSfx('ui'); finishKoReplay(); } });
   $('game-canvas').addEventListener('pointerdown', () => {
+    if ($('battle-quick-menu') && $('battle-quick-menu').classList.contains('open')) { closeBattleQuickMenu(); return; }
     if (koReplay && koReplay.elapsed >= 18) { playSfx('ui'); finishKoReplay(); return; }
     if (matchIntro && skipMatchIntro()) playSfx('ui');
   });
@@ -17689,7 +19079,7 @@ function bindUI() {
     }
     resetRound(false);
   });
-  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); goTo('pick'); });
+  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); if (mode === 'net' && netOnline) enterNetRoom(); else goTo('pick'); });
   $('btn-over-home').addEventListener('click', () => { goHomeWithScroll(); });
 
   // Joystick (strict pointerId isolation + auto-rotation aware)
@@ -17848,6 +19238,17 @@ function bindUI() {
       else if (e.code === 'Escape') { $('pick-back').click(); e.preventDefault(); }
       return;
     }
+    if (currentScreen === 'net-room') {
+      if (e.code === 'Escape') {
+        e.preventDefault();
+        if ($('nr-quick-pop') && $('nr-quick-pop').classList.contains('open')) {
+          playSfx('ui'); $('nr-quick-pop').classList.remove('open');
+        } else if ($('btn-nr-leave')) {
+          $('btn-nr-leave').click();
+        }
+      }
+      return;
+    }
     if (currentScreen !== 'play') {
       if (e.code === 'Escape' && !scrollTransBusy) { e.preventDefault(); goHomeWithScroll(); }
       return;
@@ -17860,6 +19261,9 @@ function bindUI() {
     }
     if (e.code === 'Escape' || e.code === 'KeyP') {
       e.preventDefault();
+      if (e.code === 'Escape' && $('battle-quick-menu') && $('battle-quick-menu').classList.contains('open')) {
+        playSfx('ui'); closeBattleQuickMenu(); return;
+      }
       if (scrollTransBusy) return;
       paused ? closePause(true) : openPause();
       return;
@@ -18023,7 +19427,7 @@ function mainLoop(wall) {
   const tSec = wall / 1000;
 
   try { tickBgm(wall); } catch (err) {}
-  if (mode === 'net' && (currentScreen === 'play' || currentScreen === 'pick')) {
+  if (mode === 'net' && (currentScreen === 'play' || currentScreen === 'pick' || currentScreen === 'net-room')) {
     try { tickNet(wall); } catch (err) { console.error(err); }
   }
   if (currentScreen === 'play') {
@@ -18063,6 +19467,8 @@ function mainLoop(wall) {
     try { renderArena(ticked); } catch (err) { console.error(err); }
   } else if (currentScreen === 'pick') {
     try { renderPickPreview(tSec); } catch (err) { console.error(err); }
+  } else if (currentScreen === 'net-room') {
+    try { renderHomeBg(tSec); renderNetRoom(tSec); } catch (err) { console.error(err); }
   } else {
     try { renderHomeBg(tSec); } catch (err) { console.error(err); }
   }

@@ -14,7 +14,7 @@
 <title>燈籠擂台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#120d11;
@@ -421,17 +421,17 @@ input{font:inherit;color:var(--paper);user-select:text;-webkit-user-select:text}
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
 .fs-float-btn{
-  position:fixed;top:max(8px,var(--safe-t));right:max(10px,var(--safe-r));z-index:45;
-  width:28px;height:28px;padding:0;border-radius:5px;
+  position:fixed;top:max(8px,var(--safe-t));right:max(10px,var(--safe-r));z-index:320;
+  width:30px;height:30px;padding:0;border-radius:5px;
   display:grid;place-items:center;
-  background:rgba(24,14,19,.86);border:1px solid rgba(216,168,74,.75);
-  color:var(--gold-hi);font-weight:800;font-size:13px;line-height:1;
-  opacity:.5;box-shadow:0 2px 8px rgba(0,0,0,.5);
-  transition:opacity .14s ease,background .12s ease,border-color .12s ease;
+  background:rgba(24,14,19,.90);border:1px solid rgba(226,184,96,.82);
+  color:var(--gold-hi);font-weight:800;font-size:14px;line-height:1;
+  opacity:.78;box-shadow:0 3px 12px rgba(0,0,0,.62);
+  transition:opacity .14s ease,background .12s ease,border-color .12s ease,transform .12s ease;
 }
-.fs-float-btn:hover,.fs-float-btn:active{opacity:.92;background:rgba(76,34,30,.94);border-color:var(--gold-hi)}
+.fs-float-btn:hover,.fs-float-btn:active{opacity:1;background:rgba(82,36,30,.96);border-color:#fff0b8;transform:scale(1.05)}
 .fs-float-btn.is-fs{
-  background:linear-gradient(180deg,var(--jade),#135e56);border-color:var(--jade-hi);color:#effffc;
+  background:linear-gradient(180deg,var(--jade),#135e56);border-color:var(--jade-hi);color:#effffc;opacity:.86;
 }
 .fs-float-btn.hidden{display:none}
 .top-actions{display:flex;align-items:center;gap:8px;flex:none}
@@ -561,20 +561,27 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
 }
 #solo-mode-modal .modal-card{
-  position:relative;max-width:min(620px,94vw);width:100%;padding:0;gap:0;
-  border:1.5px solid rgba(242,210,136,.78);border-radius:11px;
+  position:relative;max-width:min(660px,93vw);width:100%;padding:0;gap:0;
+  border:1.5px solid rgba(242,210,136,.82);border-radius:12px;
   background:
-    radial-gradient(ellipse at 50% -18%,rgba(242,182,82,.20) 0%,rgba(24,13,20,0) 62%),
-    repeating-linear-gradient(90deg,rgba(242,210,136,.024) 0 1px,transparent 1px 42px),
-    linear-gradient(180deg,rgba(29,17,24,.985) 0%,rgba(13,8,15,.995) 100%);
-  box-shadow:0 22px 58px rgba(0,0,0,.92),0 0 38px rgba(207,163,86,.18),inset 0 1px 0 rgba(255,244,205,.26);
+    radial-gradient(ellipse at 22% 0%,rgba(92,188,214,.14) 0%,transparent 50%),
+    radial-gradient(ellipse at 78% 0%,rgba(255,112,52,.18) 0%,transparent 52%),
+    repeating-linear-gradient(90deg,rgba(242,210,136,.022) 0 1px,transparent 1px 44px),
+    linear-gradient(180deg,rgba(30,17,25,.985) 0%,rgba(12,7,14,.995) 100%);
+  box-shadow:0 24px 64px rgba(0,0,0,.94),0 0 44px rgba(207,163,86,.20),inset 0 1px 0 rgba(255,246,214,.28);
 }
 #solo-mode-modal .modal-card::before,#solo-mode-modal .modal-card::after{
-  content:"";position:absolute;left:18px;right:18px;height:1px;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,transparent,rgba(242,210,136,.65),transparent);
+  content:"";position:absolute;left:24px;right:24px;height:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(242,210,136,.72) 30%,rgba(255,244,205,.88) 50%,rgba(242,210,136,.72) 70%,transparent);
 }
 #solo-mode-modal .modal-card::before{top:6px}
 #solo-mode-modal .modal-card::after{bottom:6px}
+.sm-corners{position:absolute;inset:7px;pointer-events:none;z-index:3}
+.sm-corners i{position:absolute;width:13px;height:13px;border-color:rgba(242,210,136,.68);border-style:solid;border-width:0}
+.sm-corners .sc-tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
+.sm-corners .sc-tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
+.sm-corners .sc-bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
+.sm-corners .sc-br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
 #fun-hub-modal .modal-card{
   position:relative;max-width:min(650px,95vw);max-height:90dvh;padding:0;gap:0;
   border:1.5px solid rgba(255,178,92,.78);border-radius:11px;
@@ -615,48 +622,67 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 .sm-close-x:hover{background:var(--vermilion);border-color:#ffe49c;color:#fff}
 .sm-body{padding:14px 16px 12px;flex:1 1 auto;min-height:0;overflow-y:auto}
 
-.solo-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.solo-pick-grid{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.solo-pick-grid::after{
+  content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;pointer-events:none;z-index:4;
+  font-size:9px;color:var(--gold-hi);
+  background:radial-gradient(circle,#2f1b24 0%,#140b14 78%);
+  border:1px solid rgba(242,210,136,.52);
+  box-shadow:0 0 12px rgba(0,0,0,.85),0 0 10px rgba(242,210,136,.22);
+}
 .solo-pick-card{
   position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:stretch;gap:9px;
-  padding:15px 15px 12px;border-radius:9px;text-align:left;
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
+  padding:16px 16px 13px;border-radius:10px;text-align:left;
   background:
-    radial-gradient(ellipse at 14% 0%,rgba(120,192,235,.16) 0%,rgba(22,20,30,0) 60%),
-    linear-gradient(168deg,rgba(31,26,38,.96) 0%,rgba(15,12,21,.98) 100%);
-  border:1.5px solid rgba(216,184,116,.52);
-  box-shadow:0 10px 26px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,246,216,.20);
-  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s ease,box-shadow .16s ease;
+    radial-gradient(ellipse at 16% 0%,rgba(90,217,202,.18) 0%,rgba(22,20,30,0) 58%),
+    radial-gradient(ellipse at 85% 100%,rgba(207,163,86,.10) 0%,transparent 55%),
+    linear-gradient(168deg,rgba(28,25,39,.97) 0%,rgba(14,11,20,.99) 100%);
+  border:1.5px solid rgba(216,184,116,.55);
+  box-shadow:0 12px 28px rgba(0,0,0,.64),inset 0 1px 0 rgba(255,248,220,.22);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease;
 }
 .solo-pick-card::before{
   content:"";position:absolute;left:0;right:0;top:0;height:2.5px;
-  background:linear-gradient(90deg,transparent,rgba(242,210,136,.92),rgba(130,224,230,.65),transparent);
+  background:linear-gradient(90deg,transparent,rgba(90,217,202,.85),rgba(242,210,136,.95),transparent);
 }
+.solo-pick-card::after{
+  content:"";position:absolute;inset:0;width:46%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,248,220,.12),transparent);
+  transform:translateX(-140%) skewX(-22deg);transition:transform .48s ease,opacity .2s ease;
+}
+.solo-pick-card:hover::after{opacity:1;transform:translateX(260%) skewX(-22deg)}
 .solo-pick-card:hover{
-  transform:translateY(-4px);border-color:#ffe8a4;
-  box-shadow:0 16px 32px rgba(0,0,0,.78),0 0 26px rgba(242,210,136,.28),inset 0 1px 0 rgba(255,250,224,.36);
+  transform:translateY(-3px);border-color:#ffe8a4;
+  box-shadow:0 16px 34px rgba(0,0,0,.80),0 0 26px rgba(130,224,230,.24),inset 0 1px 0 rgba(255,250,224,.38);
 }
+.solo-pick-card:active{transform:translateY(-1px) scale(.99)}
 .solo-pick-card.is-fun{
   background:
-    radial-gradient(ellipse at 86% 0%,rgba(255,112,38,.28) 0%,rgba(36,15,20,0) 62%),
-    linear-gradient(168deg,rgba(62,21,24,.96) 0%,rgba(20,10,16,.99) 100%);
-  border-color:rgba(255,158,76,.72);
+    radial-gradient(ellipse at 84% 0%,rgba(255,112,38,.30) 0%,rgba(36,15,20,0) 60%),
+    radial-gradient(ellipse at 14% 100%,rgba(218,52,36,.16) 0%,transparent 55%),
+    linear-gradient(168deg,rgba(62,21,24,.97) 0%,rgba(19,10,16,.99) 100%);
+  border-color:rgba(255,164,82,.74);
 }
 .solo-pick-card.is-fun::before{
   background:linear-gradient(90deg,transparent,#ff6e36,#ffe698,#ff6e36,transparent);
 }
 .solo-pick-card.is-fun:hover{
   border-color:#ffe8a4;
-  box-shadow:0 16px 32px rgba(0,0,0,.80),0 0 30px rgba(255,112,42,.38),inset 0 1px 0 rgba(255,244,205,.36);
+  box-shadow:0 16px 34px rgba(0,0,0,.82),0 0 30px rgba(255,112,42,.36),inset 0 1px 0 rgba(255,244,205,.38);
 }
 .sp-wm{
-  position:absolute;right:-6px;bottom:14px;pointer-events:none;z-index:0;
-  font-family:var(--font-serif);font-size:94px;font-weight:900;line-height:1;
-  color:rgba(242,210,136,.06);transform:rotate(-8deg);
+  position:absolute;right:6px;bottom:26px;pointer-events:none;z-index:0;
+  font-family:var(--font-serif);font-size:84px;font-weight:900;line-height:1;
+  color:rgba(242,210,136,.048);transform:rotate(-8deg);
   transition:transform .22s ease,color .22s ease;
 }
-.solo-pick-card.is-fun .sp-wm{color:rgba(255,140,62,.09)}
-.solo-pick-card:hover .sp-wm{transform:rotate(-4deg) scale(1.06);color:rgba(242,210,136,.11)}
-.solo-pick-card.is-fun:hover .sp-wm{color:rgba(255,154,72,.15)}
+.solo-pick-card.is-fun .sp-wm{color:rgba(255,140,62,.072)}
+.solo-pick-card:hover .sp-wm{transform:rotate(-4deg) scale(1.05);color:rgba(242,210,136,.09)}
+.solo-pick-card.is-fun:hover .sp-wm{color:rgba(255,154,72,.12)}
 
 .sp-card-top{position:relative;z-index:1;display:flex;align-items:center;gap:11px}
 .sp-crest{
@@ -697,39 +723,60 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 }
 .solo-pick-card.is-fun .sp-chips span{border-color:rgba(255,172,92,.36);color:#ffe2b5}
 .sp-enter-bar{
-  position:relative;z-index:1;margin-top:auto;padding-top:9px;
-  border-top:1px solid rgba(242,210,136,.20);
+  position:relative;z-index:1;margin-top:auto;padding:7px 11px;border-radius:6px;
+  background:linear-gradient(90deg,rgba(207,163,86,.16),rgba(90,217,202,.10));
+  border:1px solid rgba(242,210,136,.34);
   display:flex;align-items:center;justify-content:space-between;
-  font-family:var(--font-serif);font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--gold-hi);
+  font-family:var(--font-serif);font-size:13px;font-weight:800;letter-spacing:.12em;color:#fff4d2;
+  transition:background .16s ease,border-color .16s ease;
 }
-.solo-pick-card.is-fun .sp-enter-bar{color:#ffcf78;border-top-color:rgba(255,156,78,.28)}
+.solo-pick-card:hover .sp-enter-bar{
+  background:linear-gradient(90deg,rgba(207,163,86,.30),rgba(90,217,202,.20));
+  border-color:#ffe69b;color:#fff;
+}
+.solo-pick-card.is-fun .sp-enter-bar{
+  color:#ffe3a8;border-color:rgba(255,156,78,.42);
+  background:linear-gradient(90deg,rgba(196,48,30,.36),rgba(255,148,54,.14));
+}
+.solo-pick-card.is-fun:hover .sp-enter-bar{
+  background:linear-gradient(90deg,rgba(218,54,34,.56),rgba(255,158,62,.26));
+  border-color:#ffe69b;color:#fff;
+}
 .sp-enter-bar em{font-style:normal;transition:transform .16s ease}
 .solo-pick-card:hover .sp-enter-bar em{transform:translateX(4px)}
 
 .solo-modal-foot{
-  flex:none;display:flex;align-items:center;justify-content:center;
-  padding:9px 16px 12px;border-top:1px solid rgba(216,168,74,.20);
+  flex:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 16px 10px;border-top:1px solid rgba(216,168,74,.20);
   background:rgba(8,5,11,.46);
 }
-.solo-modal-foot .btn-wood{width:auto;min-width:168px;min-height:34px;padding:5px 20px;font-size:13px}
+#solo-mode-modal .solo-modal-foot .btn-wood,
+#fun-hub-modal .solo-modal-foot .btn-wood{
+  width:auto!important;min-width:152px;max-width:240px;
+  min-height:32px;padding:4px 20px;font-size:12.5px;border-radius:999px;
+}
 
 @media (max-height:540px){
-  #solo-mode-modal .modal-card{max-width:min(640px,92vw)}
+  #solo-mode-modal .modal-card{max-width:min(650px,92vw)}
   .sm-head{padding:8px 40px 7px}
   .sm-kicker{display:none}
   .sm-head h3{font-size:19px}
   .sm-head p{font-size:10.5px;margin-top:1px}
   .sm-close-x{top:7px;right:9px;width:26px;height:26px;font-size:12px}
-  .sm-body{padding:8px 12px}
-  .solo-pick-grid{gap:9px}
-  .solo-pick-card{padding:10px 12px 9px;gap:6px}
-  .sp-crest{width:34px;height:34px;font-size:16px}
-  .sp-head-txt strong{font-size:16px}
-  .solo-pick-card p{font-size:11px;line-height:1.42}
-  .sp-chips span{font-size:9.5px;padding:1px 6px}
-  .sp-enter-bar{padding-top:6px;font-size:12px}
-  .solo-modal-foot{padding:6px 12px 8px}
-  .solo-modal-foot .btn-wood{min-height:30px;font-size:12px;padding:3px 16px}
+  .sm-body{padding:9px 13px}
+  .solo-pick-grid{gap:11px}
+  .solo-pick-card{padding:11px 13px 10px;gap:7px}
+  .sp-crest{width:36px;height:36px;font-size:17px}
+  .sp-head-txt strong{font-size:16.5px}
+  .solo-pick-card p{font-size:11.5px;line-height:1.45}
+  .sp-chips span{font-size:9.5px;padding:1.5px 6px}
+  .sp-enter-bar{padding:5px 9px;font-size:12px}
+  .solo-modal-foot{padding:6px 12px 7px}
+  #solo-mode-modal .solo-modal-foot .btn-wood,
+  #fun-hub-modal .solo-modal-foot .btn-wood{min-height:28px;font-size:11.5px;padding:3px 16px;min-width:136px}
+}
+@media (max-width:560px){
+  .solo-pick-grid::after{display:none}
 }
 
 .fun-card{
@@ -883,6 +930,39 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:none;
 }
 .pick-footer .cta{min-width:150px;min-height:44px;font-size:17px}
+@keyframes pickHintBobUp{
+  0%,100%{transform:translateY(0);opacity:.55}
+  50%{transform:translateY(-3px);opacity:1}
+}
+@keyframes pickHintBobDn{
+  0%,100%{transform:translateY(0);opacity:.55}
+  50%{transform:translateY(3px);opacity:1}
+}
+.pick-scroll-hint{
+  position:fixed;left:50%;bottom:max(18px,calc(var(--safe-b) + 12px));transform:translate(-50%,8px);
+  z-index:220;pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(16,10,17,.68);
+  border:1px solid rgba(242,210,136,.48);
+  box-shadow:0 6px 20px rgba(0,0,0,.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  color:rgba(255,244,214,.92);font-size:12px;font-weight:700;letter-spacing:.06em;white-space:nowrap;
+  opacity:0;visibility:hidden;
+  transition:opacity .32s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility .32s ease;
+}
+.pick-scroll-hint.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pick-scroll-hint .psh-arrows{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  line-height:1;color:#ffe694;font-size:10px;
+}
+.pick-scroll-hint .psh-up{animation:pickHintBobUp 1.3s ease-in-out infinite}
+.pick-scroll-hint .psh-dn{animation:pickHintBobDn 1.3s ease-in-out infinite}
+.pick-scroll-hint small{color:rgba(218,198,164,.82);font-weight:600;font-size:11px}
+@media (max-width:700px) and (orientation:portrait){
+  .pick-scroll-hint{bottom:max(66px,calc(var(--safe-b) + 58px));font-size:11.5px;padding:6px 12px}
+}
+body.perf-eco .pick-scroll-hint .psh-up,body.perf-eco .pick-scroll-hint .psh-dn{animation:none}
 
 /* ===== LOBBY (v9.21 Moonlit Lantern Matchmaking Hall) ===== */
 .lobby-shell{
@@ -1325,6 +1405,109 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 }
 .cl-new-dot.hidden{display:none}
 #changelog-modal{position:fixed;inset:0;z-index:265}
+/* v11.4.74 Settings Pill, Admin Crown Badge, Admin Console & Customer Support Modals */
+.settings-pill-btn,.admin-pill-btn{
+  position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:2px;
+  padding:3px 9px;border-radius:3px;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.44);
+  transition:transform .14s ease,border-color .14s ease,background .14s ease;
+}
+.settings-pill-btn{
+  background:linear-gradient(90deg,rgba(32,36,48,.92),rgba(18,14,24,.94));
+  border:1px solid rgba(176,198,224,.52);color:#e6f0ff;
+}
+.settings-pill-btn:hover{transform:translateY(-1px);border-color:#d6e8ff;background:linear-gradient(90deg,rgba(48,58,78,.95),rgba(26,20,34,.96));color:#fff}
+.admin-pill-btn{
+  display:none;
+  background:linear-gradient(90deg,rgba(156,28,24,.95),rgba(78,24,18,.95));
+  border:1px solid #ffe488;color:#fff7d6;
+  box-shadow:0 3px 12px rgba(220,64,38,.45),inset 0 1px 0 rgba(255,244,196,.32);
+}
+.admin-pill-btn.is-admin-on{display:inline-flex}
+.admin-pill-btn:hover{transform:translateY(-1px);border-color:#fff6c8;background:linear-gradient(90deg,rgba(188,38,30,.98),rgba(104,32,20,.96));color:#fff}
+
+.admin-badge{
+  display:inline-flex;align-items:center;gap:2px;padding:0 5px;border-radius:3px;flex:none;
+  font-family:var(--font-serif);font-size:9.5px;font-weight:900;letter-spacing:.06em;line-height:1.55;
+  background:linear-gradient(180deg,#d83024,#821210);
+  border:1px solid #ffe384;color:#fff7d6;
+  box-shadow:0 1px 6px rgba(235,76,48,.48);vertical-align:middle;
+}
+.admin-badge.sm{font-size:8.5px;padding:0 4px;line-height:1.45}
+.gc-name.is-admin-name{color:#ffe478!important;text-shadow:0 0 8px rgba(255,204,78,.42)}
+.gc-del-btn{
+  margin-left:auto;padding:0 5px;min-height:17px;border-radius:3px;flex:none;
+  font-size:9.5px;font-weight:900;line-height:1;
+  background:rgba(168,34,28,.38);border:1px solid rgba(255,135,115,.52);color:#ffc8be;
+  cursor:pointer;opacity:.75;transition:opacity .12s ease,background .12s ease;
+}
+.gc-del-btn:hover{opacity:1;background:rgba(212,42,32,.92);color:#fff;border-color:#ffe49c}
+.gc-sys-card.is-admin{
+  background:linear-gradient(90deg,rgba(26,10,14,.55),rgba(132,26,22,.88) 20%,rgba(132,26,22,.88) 80%,rgba(26,10,14,.55));
+  border-top:1.5px solid #ffe388;border-bottom:1.5px solid rgba(255,212,110,.65);
+  box-shadow:0 4px 16px rgba(186,38,24,.36);color:#fff7dc;font-weight:700;
+}
+.gc-sys-card.is-admin .gc-sys-tag{
+  background:linear-gradient(180deg,#ffce54,#b87414);border-color:#fff8d6;color:#1d0d04;
+}
+
+#settings-modal{position:fixed;inset:0;z-index:266}
+#settings-modal .modal-card{max-width:min(490px,94vw);max-height:90dvh}
+#support-modal{position:fixed;inset:0;z-index:292}
+#support-modal .modal-card{max-width:min(490px,94vw);max-height:92dvh}
+#admin-modal{position:fixed;inset:0;z-index:288}
+#admin-modal .modal-card{max-width:min(560px,95vw);max-height:90dvh;border-color:#ffe384}
+
+.sup-form{display:flex;flex-direction:column;gap:8px;text-align:left}
+.sup-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#eadbc0}
+.sup-field label{font-weight:800;color:var(--gold-hi);display:flex;align-items:center;justify-content:space-between}
+.sup-sel,.sup-inp,.sup-ta{
+  width:100%;padding:7px 9px;border-radius:4px;
+  background:#110a10;border:1px solid rgba(216,168,74,.48);color:#fff6e2;
+  font:inherit;font-size:12.5px;outline:none;
+}
+.sup-sel:focus,.sup-inp:focus,.sup-ta:focus{border-color:var(--gold-hi)}
+.sup-ta{min-height:92px;max-height:170px;resize:vertical;line-height:1.5;user-select:text;-webkit-user-select:text}
+.sup-chk{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#d6c6ab;cursor:pointer}
+.sup-chk input{accent-color:#f2d288;width:14px;height:14px;margin:0}
+.sup-dest-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:6px 10px;border-radius:5px;font-size:11.5px;color:#e6fffb;
+  background:linear-gradient(90deg,rgba(24,70,66,.52),rgba(18,12,20,.88));
+  border:1px solid rgba(90,217,202,.46);
+}
+.sup-dest-bar b{color:#ffe694;font-family:var(--font-en),monospace}
+
+.adm-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:5px;flex:none;
+  background:rgba(14,8,14,.88);border:1px solid rgba(242,210,136,.44);
+}
+.adm-tabs button{
+  padding:6px 4px;min-height:31px;border-radius:4px;font-size:11.5px;font-weight:800;color:var(--paper-dim);
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.adm-tabs button.active{background:linear-gradient(180deg,#ffce54,#b87414);color:#1a0d04}
+.adm-box{
+  display:flex;flex-direction:column;gap:7px;padding:10px 11px;border-radius:6px;text-align:left;
+  background:rgba(0,0,0,.30);border:1px solid rgba(216,168,74,.30);
+}
+.adm-ticket{
+  display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:5px;text-align:left;
+  background:linear-gradient(180deg,rgba(32,20,27,.94),rgba(16,10,16,.97));
+  border:1px solid rgba(216,168,74,.34);border-left:3px solid #ff9e42;
+}
+.adm-ticket.is-done{border-left-color:#52c7b8;opacity:.76}
+.adm-tk-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11px}
+.adm-tk-cat{padding:1px 6px;border-radius:3px;font-weight:800;background:rgba(207,163,86,.18);border:1px solid rgba(242,210,136,.45);color:#ffe494}
+.adm-tk-st{padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(232,96,42,.26);border:1px solid #ffae72;color:#ffdfc2}
+.adm-ticket.is-done .adm-tk-st{background:rgba(35,156,142,.24);border-color:#7ef7e6;color:#c8fff8}
+.adm-tk-msg{font-size:12px;line-height:1.5;color:#f4e8d2;white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);padding:6px 8px;border-radius:4px}
+.adm-tk-meta{font-size:10.5px;color:var(--paper-dim);display:flex;flex-wrap:wrap;gap:4px 9px}
+.adm-tk-btns{display:flex;gap:5px;flex-wrap:wrap}
+.adm-tk-btns .btn-wood{width:auto;min-height:26px;padding:2px 9px;font-size:11px}
+@media (max-height:540px){
+  .settings-pill-btn,.admin-pill-btn{padding:2px 7px;font-size:10.5px;margin-top:0}
+}
 #changelog-modal .modal-card{max-width:min(540px,94vw);max-height:88dvh}
 .cl-list{display:flex;flex-direction:column;gap:9px;text-align:left;padding:2px 0 4px}
 .cl-entry{
@@ -2064,18 +2247,173 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 .ov-track.l i{background:linear-gradient(90deg,#e0482b,#ffd06b)}
 .ov-track.r i{background:linear-gradient(90deg,#5be8f5,#2394b8)}
 
-#over-modal .over-actions{
-  padding:9px 14px 12px;border-top:1px solid rgba(216,168,74,.26);
-  background:rgba(10,6,12,.42);display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px;
+/* v11.4.74 Intuitive Mode-Aware 2x2 Match Summary Grid (Zero Half-Cut Lines!) */
+.over-grade-pill{
+  margin-left:auto;padding:2px 9px;border-radius:5px;flex:none;
+  display:flex;flex-direction:column;align-items:center;line-height:1.05;
+  background:linear-gradient(145deg,rgba(255,212,92,.24),rgba(138,34,22,.46));
+  border:1.5px solid #ffe592;box-shadow:0 2px 10px rgba(255,176,62,.32);
 }
-#over-modal .over-actions .btn-wood{min-height:38px;font-size:13.5px;padding:6px 8px}
-#play.rot #over-modal .modal-card{max-width:min(620px,90%)}
-#play.rot .over-banner{padding:7px 12px 6px}
-#play.rot .over-body-pad{padding:6px 12px 5px;gap:5px}
+.over-grade-pill small{font-size:8.5px;letter-spacing:.12em;color:#f3dfc2;opacity:.9}
+.over-grade-pill strong{font-family:"Cinzel",var(--font-en),Georgia,serif;font-size:19px;font-weight:800;letter-spacing:.06em;color:#fff6cc;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+
+/* ===== v11.5.75 Engraved Japanese Lacquer & Foil Ghost Rarity Seals (N / R / SR / SSR / UR) ===== */
+@keyframes foilSweep{
+  0%{transform:translateX(-150%) skewX(-24deg);opacity:0}
+  18%{opacity:.85}
+  42%{transform:translateX(230%) skewX(-24deg);opacity:0}
+  100%{transform:translateX(230%) skewX(-24deg);opacity:0}
+}
+@keyframes urAura{
+  0%,100%{box-shadow:0 2px 10px rgba(0,0,0,.78),0 0 10px rgba(235,176,78,.36),inset 0 0 0 1px rgba(255,234,174,.45)}
+  50%{box-shadow:0 2px 12px rgba(0,0,0,.84),0 0 18px rgba(255,198,92,.64),0 0 6px rgba(210,56,42,.45),inset 0 0 0 1px rgba(255,244,205,.72)}
+}
+.g-rarity{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:34px;height:20px;padding:0 7px;border-radius:3px;
+  font-family:"Cinzel","Cormorant Garamond",Georgia,serif;
+  font-size:11px;font-weight:800;letter-spacing:.11em;padding-left:calc(7px + .11em);line-height:1;
+  vertical-align:middle;text-transform:uppercase;
+  box-shadow:0 2px 6px rgba(0,0,0,.62);
+}
+.g-rarity.lg{
+  min-width:50px;height:26px;padding:0 10px;padding-left:calc(10px + .14em);
+  font-size:14px;letter-spacing:.14em;border-radius:4px;
+}
+.g-rarity::before{
+  content:"";position:absolute;inset:1.5px;border-radius:2px;pointer-events:none;
+  border:1px solid rgba(255,248,224,.18);
+}
+.g-rarity.r-n{
+  background:linear-gradient(180deg,#2a2628 0%,#161316 100%);
+  border:1px solid rgba(168,154,136,.52);
+  color:#cfc3b0;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
+}
+.g-rarity.r-r{
+  background:linear-gradient(180deg,#243942 0%,#111e26 100%);
+  border:1px solid rgba(132,202,214,.68);
+  color:#d9f3f7;
+  text-shadow:0 1px 3px rgba(0,0,0,.9);
+}
+.g-rarity.r-r::before{border-color:rgba(176,232,240,.28)}
+.g-rarity.r-sr{
+  background:linear-gradient(165deg,#3e244f 0%,#1f112b 65%,#140b1d 100%);
+  border:1px solid rgba(208,166,246,.76);
+  color:#f3e2ff;
+  text-shadow:0 1px 4px rgba(14,4,24,.95);
+  box-shadow:0 2px 8px rgba(0,0,0,.7),0 0 8px rgba(168,112,232,.26);
+}
+.g-rarity.r-sr::before{border-color:rgba(242,212,148,.34)}
+.g-rarity.r-ssr{
+  background:linear-gradient(160deg,#6e1e1c 0%,#3c1114 58%,#1d090d 100%);
+  border:1px solid #ecc676;
+  color:#fce5a2;
+  text-shadow:0 1px 3px rgba(24,4,4,.95),0 0 8px rgba(248,200,104,.35);
+  box-shadow:0 2px 9px rgba(0,0,0,.76),0 0 11px rgba(224,148,58,.32);
+}
+.g-rarity.r-ssr::before{border-color:rgba(255,234,174,.44)}
+.g-rarity.r-ssr::after{
+  content:"";position:absolute;inset:0;width:48%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,244,205,.42),transparent);
+  animation:foilSweep 3.8s ease-in-out infinite;
+}
+.g-rarity.r-ur{
+  background:linear-gradient(148deg,#261614 0%,#4a1b16 38%,#2b1710 72%,#120a0d 100%);
+  border:1.5px solid #f7dc8e;
+  color:#fff4c8;
+  text-shadow:0 1px 2px #1a0804,0 0 10px rgba(255,214,112,.68);
+  animation:urAura 2.8s ease-in-out infinite;
+}
+.g-rarity.r-ur::before{
+  border:1px solid rgba(255,236,176,.62);
+}
+.g-rarity.r-ur::after{
+  content:"";position:absolute;inset:0;width:52%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,246,214,.58) 50%,transparent);
+  animation:foilSweep 2.6s ease-in-out infinite;
+}
+body.perf-eco .g-rarity.r-ssr::after,body.perf-eco .g-rarity.r-ur::after,body.perf-eco .g-rarity.r-ur{animation:none}
+#over-modal.is-loss .over-grade-pill{
+  background:linear-gradient(145deg,rgba(116,174,230,.22),rgba(24,42,68,.55));
+  border-color:#98c8f2;box-shadow:none;
+}
+#over-modal .over-bars-box{
+  padding:0;background:transparent;border:none;gap:6px;
+}
+.ov-summary-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+}
+.ov-card{
+  display:flex;flex-direction:column;gap:4px;padding:7px 9px;border-radius:6px;text-align:left;
+  background:rgba(8,5,12,.54);border:1px solid rgba(216,168,74,.26);
+  box-shadow:inset 0 1px 0 rgba(255,242,208,.07);
+}
+.ov-card.is-hero{
+  grid-column:1 / -1;
+  background:linear-gradient(90deg,rgba(156,42,26,.22),rgba(14,10,20,.64) 50%,rgba(26,120,132,.22));
+  border-color:rgba(242,210,136,.42);
+}
+.ov-c-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:10.5px;color:var(--paper-dim);font-weight:700;
+}
+.ov-c-head b{color:#ffe494;font-weight:800;font-variant-numeric:tabular-nums}
+.ov-c-nums{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  font-family:var(--font-serif);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.ov-c-nums .l{color:#ffd878}.ov-c-nums .r{color:#80edf5}.ov-c-nums .dim{color:#9a8d7a;font-size:12px}
+.ov-c-nums .big{font-size:17px;color:#fff7dc}
+.ov-c-sub{font-size:10px;color:#d6c6ab;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ov-split-bar{
+  height:6px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;display:flex;gap:2px;
+}
+.ov-split-bar .bl{height:100%;background:linear-gradient(90deg,#e0482b,#ffd06b);border-radius:999px 0 0 999px}
+.ov-split-bar .br{height:100%;background:linear-gradient(90deg,#5be8f5,#2394b8);border-radius:0 999px 999px 0}
+.ov-mini-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;
+  padding:4px 8px;border-radius:5px;background:rgba(0,0,0,.28);border:1px solid rgba(216,168,74,.18);
+  font-size:10.5px;color:#d8cab0;
+}
+.ov-mini-foot b{color:#ffe494;font-variant-numeric:tabular-nums}
+
+#over-modal .over-actions{
+  padding:8px 14px 10px;border-top:1px solid rgba(216,168,74,.26);
+  background:rgba(10,6,12,.46);display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px;
+}
+#over-modal .over-actions .btn-wood{min-height:36px;font-size:13px;padding:5px 8px}
+#over-modal #btn-naiwa-next{min-height:34px;font-size:13px;padding:4px 10px}
+@media (max-height:540px){
+  #over-modal .modal-card{max-width:min(620px,92%);max-height:94%}
+  #over-modal .over-banner{padding:6px 12px 5px}
+  #over-modal .over-seal{width:28px;height:28px;font-size:15px}
+  #over-modal .over-title-col h3{font-size:18px}
+  #over-modal .over-title-col p{font-size:10.5px}
+  .over-grade-pill{padding:1px 7px}.over-grade-pill strong{font-size:16px}
+  #over-modal .over-body-pad{padding:6px 11px 5px;gap:5px}
+  #over-modal .over-duel-bar{padding:5px 8px}
+  #over-modal .over-av-wrap{width:34px;height:34px}
+  #over-modal .over-score-num{font-size:19px}
+  #over-modal .over-badge{font-size:9.5px;padding:1.5px 7px}
+  .ov-summary-grid{gap:5px}
+  .ov-card{padding:5px 8px;gap:2.5px}
+  .ov-c-head{font-size:9.5px}
+  .ov-c-nums{font-size:13.5px}.ov-c-nums .big{font-size:15px}
+  .ov-c-sub{font-size:9px}
+  .ov-mini-foot{padding:3px 7px;font-size:9.5px}
+  #over-modal .over-actions{padding:6px 11px 7px;gap:5px}
+  #over-modal .over-actions .btn-wood{min-height:31px;font-size:12px;padding:3px 7px}
+  #over-modal #btn-naiwa-next{min-height:29px;font-size:12px;padding:2px 8px}
+}
+#play.rot #over-modal .modal-card{max-width:min(620px,92%);max-height:94%}
+#play.rot .over-banner{padding:6px 12px 5px}
+#play.rot .over-body-pad{padding:6px 11px 5px;gap:5px}
 #play.rot .over-duel-bar{padding:5px 8px}
 #play.rot .over-av-wrap{width:34px;height:34px}
-#play.rot .ov-stat-row{font-size:10.5px;gap:4px}
-#play.rot #over-modal .over-actions{padding:6px 12px 8px}
+#play.rot .ov-card{padding:5px 8px;gap:2.5px}
+#play.rot .ov-c-nums{font-size:13.5px}
+#play.rot #over-modal .over-actions{padding:6px 11px 7px}
 
 /* ===== NET ROOM: Classic Flash Fighting Game Waiting Room ===== */
 #net-room{
@@ -3362,6 +3700,18 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 }
 .gc-room-join-btn:hover{background:#c63428;border-color:#ffe8a6}
 .gc-room-sent{font-size:10px;color:rgba(218,184,116,.78);font-weight:700;letter-spacing:.05em}
+.gc-room-card.is-closed{
+  opacity:.72;background:rgba(16,13,18,.78);
+  border-color:rgba(150,140,132,.30);border-left-color:#746c72;
+}
+.gc-room-card.is-closed .gc-room-info strong{
+  color:#a89ea0;text-decoration:line-through;text-decoration-color:rgba(210,130,120,.65);
+}
+.gc-room-card.is-closed .gc-room-info small{color:#9a8e90}
+.gc-room-closed-tag{
+  flex:none;padding:3px 9px;border-radius:3px;font-size:10.5px;font-weight:800;letter-spacing:.05em;
+  background:rgba(92,72,78,.36);border:1px solid rgba(180,152,156,.36);color:#cdb8ba;white-space:nowrap;
+}
 .gc-empty{
   padding:32px 14px;text-align:center;color:var(--paper-dim);
   display:flex;flex-direction:column;align-items:center;gap:5px;
@@ -3615,18 +3965,105 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   .help-menu-grid{grid-template-columns:1fr}
   .help-menu-card{min-height:auto}
 }
-@media (max-width:700px) and (orientation:portrait){
-  #home{flex-direction:column;justify-content:flex-start;align-items:stretch}
-  .home-left{width:100%;padding:8px 8px 0;margin:auto 0 0}
-  .home-right{height:auto;align-items:center;margin:10px 0 auto;padding:0}
-  .pick-body{grid-template-columns:1fr;overflow-y:auto}
-  .preview-frame{min-height:200px;flex:none}
-  .char-list{grid-template-columns:1fr;flex:none}
-  .card-portrait{aspect-ratio:16/10;min-height:112px;max-height:152px}
-  .nr-arena{grid-template-columns:1fr 1fr;grid-template-rows:minmax(180px,auto) auto;gap:8px;flex:none}
-  .nr-center{grid-column:1 / -1;grid-row:2}
-  .nr-roster{grid-template-columns:repeat(5,1fr)}
+/* ===== v11.5.75 Comprehensive Portrait & Narrow-Screen Layout Overhaul (All Non-Play Screens & Modals) ===== */
+@media (max-width:700px){
+  /* 1) Universal Top Bar: Never crush h2 vertically or clip buttons off the right edge! */
+  .screen:not(#play){
+    padding:max(10px,var(--safe-t)) max(12px,var(--safe-r)) max(14px,var(--safe-b)) max(12px,var(--safe-l));
+  }
+  .top-bar{
+    flex-direction:column;align-items:stretch;gap:7px;
+    padding-right:0;padding-bottom:8px;
+  }
+  .top-bar h2{
+    flex-wrap:wrap;gap:6px 8px;
+    padding-right:38px; /* Reserve corner for #btn-fs-float */
+    font-size:clamp(18px,5.2vw,22px);letter-spacing:.10em;line-height:1.25;
+  }
+  .top-bar .mode-pill{
+    white-space:nowrap;font-size:11px;padding:2px 8px;line-height:1.3;
+  }
+  .top-bar .top-actions{
+    width:100%;display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .top-bar .top-actions .btn-wood{
+    flex:1 1 0;min-width:0;min-height:34px;padding:5px 10px;font-size:12.5px;white-space:nowrap;
+  }
+
+  /* 2) Help (玩法介紹): Zero horizontal overflow, readable KV rows & wrapping footer */
+  .help-menu-lead{flex-direction:column;align-items:flex-start;gap:3px}
+  .help-detail-grid{grid-template-columns:minmax(0,1fr)}
+  .help-card{padding:12px 12px;font-size:12.5px}
+  .help-kv{grid-template-columns:72px minmax(0,1fr);gap:6px;font-size:12px}
+  .move-row{grid-template-columns:58px minmax(0,1fr);gap:6px;font-size:12px}
+  .help-detail-foot{flex-wrap:wrap;gap:6px}
+  .help-detail-foot .btn-wood{flex:1 1 auto;min-height:34px;font-size:12px;padding:5px 10px}
+
+  /* 3) Records & Achievements (戰績與成就): Zero overflow, neat 2-col KPIs & crisp tables */
+  .rec-tabs{flex-direction:column;align-items:stretch;gap:6px}
+  .rec-tab-group{width:100%;display:flex;flex-wrap:wrap}
+  .rec-tab-group button{flex:1 1 auto;min-height:30px;padding:4px 8px;font-size:11.5px;white-space:nowrap}
+  .rec-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .rec-two-col,.rec-fun-grid,.ach-grid{grid-template-columns:minmax(0,1fr)}
+  .rec-fun-subgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;font-size:9px}
+  .rec-fun-subgrid div{flex-direction:column;align-items:center;text-align:center;gap:1px;padding:3px 3px}
+  .rec-bar-row{grid-template-columns:56px minmax(0,1fr) 68px;gap:5px;font-size:10.5px}
+  .vs-matrix{font-size:11px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vs-matrix th,.vs-matrix td{padding:6px 4px;white-space:nowrap}
+
+  /* 4) Lobby (連線大廳): Zero top-clipping, clean 1-col stack */
+  .lobby-shell{margin:0 auto;padding-bottom:18px}
   .lobby-main-grid,.lobby-adv-grid{grid-template-columns:1fr}
+  .lobby-tools{flex-direction:column;align-items:stretch;gap:6px;text-align:left}
+
+  /* 5) Net Room (待機室): Clean header + 2-slot top + center controls + chat below */
+  .nr-topbar{flex-direction:column;align-items:stretch;gap:6px;padding-right:0}
+  .nr-top-left{padding-right:38px}
+  .nr-topbar .top-actions{width:100%;display:flex;gap:6px}
+  .nr-topbar .top-actions .btn-wood{flex:1;min-height:32px;font-size:12px}
+  .nr-role-note{margin-left:0;width:100%}
+  .nr-arena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:7px;flex:none}
+  .nr-center{grid-column:1 / -1;grid-row:2}
+  .nr-stage-box{min-height:122px}
+  .nr-player-meta strong{max-width:96px;font-size:12.5px}
+  .nr-roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .nr-tile{min-height:52px;padding:3px 2px}
+  .nr-tile canvas,.nr-tile-q{height:30px}
+  .nr-tile-q{font-size:18px}
+  .nr-tile-name{font-size:10px}
+  .nr-quick-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* 6) All Modals & Right Social Drawer: Safe viewport bounds, zero off-screen clipping */
+  .modal-card{min-width:0;width:min(440px,94vw);max-width:94vw;max-height:90dvh;padding:12px 13px}
+  .sm-head{padding:12px 40px 9px}
+  .pf-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-header{gap:9px;padding:9px 10px}
+  #social-drawer{width:min(360px,88vw)}
+  .opt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .opt-item{font-size:11px;padding:4px 6px}
+}
+@media (max-width:700px) and (orientation:portrait){
+  /* Home in Portrait: Full visibility, clear right-edge social pull handle, zero armed-slat overflow */
+  #home{flex-direction:column;justify-content:flex-start;align-items:stretch;padding-bottom:max(18px,var(--safe-b))}
+  .home-left{width:100%;padding:6px 26px 0 4px;margin:0;gap:10px}
+  .title-equip-row{padding-right:18px;gap:5px}
+  .home-nav{max-width:100%}
+  .slat.armed{transform:translateX(6px) scale(1.01)}
+  .home-right{height:auto;align-items:center;margin:14px 0 8px;padding:0}
+  .home-frame .c-tr{right:42px}
+
+  /* Pick (選角) in Portrait: Unified smooth scroll (no nested scroll trap), 2x2 fighter cards & sticky CTA */
+  #pick{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .pick-body{grid-template-columns:minmax(0,1fr);overflow:visible;flex:none;gap:10px;padding-bottom:16px}
+  .pick-right{overflow:visible;flex:none;padding-right:0}
+  .preview-frame{min-height:192px;height:216px;flex:none}
+  .char-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:none}
+  .card-portrait{aspect-ratio:1/0.78;min-height:80px;max-height:112px}
+  .pick-footer{
+    position:sticky;bottom:0;z-index:5;padding:8px 0 4px;
+    background:linear-gradient(180deg,rgba(12,8,14,0),rgba(12,8,14,.94) 32%);
+  }
+  .pick-footer .cta{width:100%}
 }
 </style>
 </head>
@@ -3701,7 +4138,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.3.73</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.5.76</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3718,6 +4155,13 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <button type="button" class="changelog-pill-btn" id="home-changelog-btn" title="檢視歷代版本更新日誌">
             <span>📜 更新日誌</span>
             <i class="cl-new-dot" id="cl-new-dot" aria-hidden="true">NEW</i>
+          </button>
+          <button type="button" class="settings-pill-btn" id="home-settings-btn" title="遊戲設定與客服問題回報">
+            <span>⚙ 設定</span>
+          </button>
+          <button type="button" class="admin-pill-btn" id="home-admin-btn" title="開啟管理員專屬控制台">
+            <span>👑 管理員</span>
+            <i class="badge-dot hidden" id="admin-ticket-dot">0</i>
           </button>
         </div>
         <p class="home-sub">月下紅燈，勝負一瞬。手繪水墨武者・四段連續普攻・角色專屬冷卻技能・即時對決。</p>
@@ -4115,6 +4559,10 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
       </div>
     </div>
   </div>
+  <div class="pick-scroll-hint" id="pick-scroll-hint" aria-hidden="true">
+    <span class="psh-arrows"><i class="psh-up">▲</i><i class="psh-dn">▼</i></span>
+    <span>上下滑動可調整關卡設定 ／ 進入戰鬥</span>
+  </div>
 </section>
 
 <!-- ===== 4. HELP (Menu-Driven 3-Volume Scroll Manual) ===== -->
@@ -4379,7 +4827,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 
   <div class="rec-rule-pop" id="rec-rule-pop" role="region" aria-label="成就與戰績採計規則">
-    <div><b>統計範圍說明</b>：<b>戰績總覽</b>與<b>個人名片</b>收錄<b>全範圍正式對戰數據</b>（含好友約戰、連線對戰、影子分身、新手～地獄全難度單機與單機雙人，僅不含演武場）。<br><b>成就採計規則</b>：共 <b>35 項成就（161 枚稱號）</b>；戰鬥正面成就與宿敵矩陣維持採計<b>單機「困難／地獄」與「連線對戰」</b>；全模式紀錄與負面歷練全難度皆採計。</div>
+    <div><b>統計範圍說明</b>：<b>戰績總覽</b>與<b>個人名片</b>收錄<b>全範圍正式對戰數據</b>（含好友約戰、連線對戰、影子分身、新手～地獄全難度單機與單機雙人，僅不含演武場）。<br><b>成就採計規則</b>：共 <b>39 項成就（177 枚稱號）</b>；戰鬥正面成就與宿敵矩陣採計<b>單機「困難／地獄／影子分身」與「連線對戰」</b>；全模式紀錄與負面歷練全難度皆採計。</div>
     <button type="button" class="rec-rule-close" id="btn-rec-rule-close" aria-label="收合說明">✕</button>
   </div>
 
@@ -4414,6 +4862,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 
   <div class="play-top" id="play-top">
     <button type="button" class="hud-btn" id="btn-pause" aria-label="暫停">⏸ 暫停</button>
+    <button type="button" class="hud-btn" id="btn-play-fs" aria-label="切換全螢幕">⛶ 全螢幕</button>
   </div>
   <button type="button" class="hud-chat-btn" id="hud-chat-btn" aria-label="點擊頭像展開快捷對話" title="點擊頭像展開快捷對話">
     <span class="hud-chat-dot">💬</span>
@@ -4549,6 +4998,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <div class="opt-item"><span>全螢幕(F)</span><button type="button" class="btn-wood mini-toggle" id="btn-fs-toggle">關</button></div>
           <div class="opt-item"><span>雙擊衝刺</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-dtap-toggle">開</button></div>
           <div class="opt-item full"><span>觸控按鍵位置／大小</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-touch-edit">自訂觸控排版</button></div>
+          <div class="opt-item full"><span>客服回報問題（直傳開發者信箱）</span><button type="button" class="btn-wood mini-toggle" id="btn-pause-support" style="border-color:var(--gold-hi);color:#ffe694">📮 回報問題</button></div>
           <div class="opt-item full" id="pause-ai-diff-wrap" style="display:none">
             <span>電腦難度</span>
             <select id="pause-ai-diff">
@@ -4626,9 +5076,13 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
       <div class="over-banner">
         <div class="over-head-row">
           <span class="over-seal" id="over-seal">勝</span>
-          <div class="over-title-col">
+          <div class="over-title-col" style="flex:1;min-width:0">
             <h3 id="over-title">勝負已定</h3>
             <p id="over-sub"></p>
+          </div>
+          <div class="over-grade-pill" id="over-grade-pill" aria-label="戰績評等">
+            <small>評等</small>
+            <strong id="over-grade-val">S</strong>
           </div>
         </div>
       </div>
@@ -4774,14 +5228,15 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 </div>
 
-<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v9.40.64 Clean) ===== -->
+<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v11.4.74 Refined Lacquer Duel UI) ===== -->
 <div class="modal" id="solo-mode-modal" aria-label="單機模式選擇">
   <div class="modal-card">
+    <div class="sm-corners" aria-hidden="true"><i class="sc-tl"></i><i class="sc-tr"></i><i class="sc-bl"></i><i class="sc-br"></i></div>
     <div class="sm-head">
       <button type="button" class="sm-close-x" id="btn-solo-modal-x" aria-label="關閉">✕</button>
       <span class="sm-kicker">SOLO ARENA · 單機模式</span>
       <div class="sm-title-row"><i aria-hidden="true"></i><h3>單機對戰</h3><i class="r" aria-hidden="true"></i></div>
-      <p>選擇對戰類型：正統三戰兩勝，或特殊規則娛樂模式</p>
+      <p>擇一道場出陣：正統三戰兩勝，或特色娛樂玩法</p>
     </div>
     <div class="sm-body">
       <div class="solo-pick-grid">
@@ -4795,11 +5250,11 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
             </div>
             <span class="sp-pill">計入成就</span>
           </div>
-          <p>正統三戰兩勝水墨格鬥，完整連段、技能與奧義攻防。</p>
+          <p>正統三戰兩勝水墨格鬥，完整體驗連段、彈反與奧義攻防。</p>
           <div class="sp-chips">
-            <span>四武者自選</span><span>五段難度／分身</span><span>四大場景</span>
+            <span>四武者自選</span><span>五段 AI／分身</span><span>四大場景</span>
           </div>
-          <div class="sp-enter-bar"><span>選擇武者出陣</span><em>▸</em></div>
+          <div class="sp-enter-bar"><span>⚔ 選擇武者出陣</span><em>▸</em></div>
         </button>
 
         <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
@@ -4810,13 +5265,13 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
               <strong>娛樂模式</strong>
               <small>ARCADE PARTY</small>
             </div>
-            <span class="sp-pill">特殊玩法</span>
+            <span class="sp-pill">3 款玩法</span>
           </div>
-          <p>收錄特殊規則與巨型 Boss 討伐玩法，點入後可依項目瀏覽規則與開戰。</p>
+          <p>炎龍對波、巨型奶蛙三階討伐與燈籠結界搶點等趣味挑戰。</p>
           <div class="sp-chips">
             <span>炎龍對波</span><span>奶蛙大討伐</span><span>燈籠結界</span>
           </div>
-          <div class="sp-enter-bar"><span>進入娛樂遊廊</span><em>▸</em></div>
+          <div class="sp-enter-bar"><span>🏮 進入娛樂遊廊</span><em>▸</em></div>
         </button>
       </div>
     </div>
@@ -5137,13 +5592,128 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v11.3.73 · 收錄 v1.0 ～ v11.3.73 共 73 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v11.5.76 · 收錄 v1.0 ～ v11.5.76 共 76 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
     </div>
     <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
       <button type="button" class="btn-wood" id="btn-cl-close">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Global Settings & Customer Support Entry Modal (#settings-modal) ===== -->
+<div class="modal" id="settings-modal" aria-label="遊戲設定">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>遊戲設定</h3>
+      <p>調整音效、畫質與操控偏好，或直接回報問題給開發者</p>
+    </div>
+    <div class="modal-scroll" id="settings-scroll">
+      <div class="pause-opts" style="border-top:none;padding-top:2px">
+        <span class="pause-sec-lbl">常用系統設定</span>
+        <div class="opt-grid">
+          <div class="opt-item"><span>音效開關</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-sfx">開</button></div>
+          <div class="opt-item"><span>背景音樂</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-bgm">開</button></div>
+          <div class="opt-item"><span>效能畫質</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-perf">高品質</button></div>
+          <div class="opt-item"><span>移動方式</span><button type="button" class="btn-wood mini-toggle" id="btn-set-ctl">搖桿</button></div>
+          <div class="opt-item"><span>受傷數字</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-dmg">開</button></div>
+          <div class="opt-item"><span>KO 重播</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-replay">開</button></div>
+          <div class="opt-item"><span>雙擊衝刺</span><button type="button" class="btn-wood mini-toggle is-on" id="btn-set-dtap">開</button></div>
+          <div class="opt-item"><span>全螢幕(F)</span><button type="button" class="btn-wood mini-toggle" id="btn-set-fs">關</button></div>
+        </div>
+      </div>
+
+      <div class="adm-box" style="border-color:rgba(90,217,202,.42);background:linear-gradient(135deg,rgba(20,54,54,.42),rgba(14,10,18,.86))">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong style="font-family:var(--font-serif);font-size:14.5px;color:#fff6dc;letter-spacing:.08em">📮 客服與問題回報</strong>
+            <div style="font-size:11px;color:#d6c6ab;margin-top:2px">遇到 Bug、卡頓或有玩法建議？直接傳送至開發者信箱！</div>
+          </div>
+          <button type="button" class="btn-wood cta" id="btn-set-open-support" style="width:auto;min-height:34px;padding:4px 14px;font-size:12.5px">立即填寫回報</button>
+        </div>
+      </div>
+
+      <div class="adm-box" id="set-admin-shortcut" style="display:none;border-color:#ffe384;background:linear-gradient(135deg,rgba(116,24,22,.48),rgba(20,10,16,.90))">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong style="font-family:var(--font-serif);font-size:14px;color:#ffe694">👑 管理員專屬職位已認證</strong>
+            <div style="font-size:11px;color:#f3dfc2;margin-top:2px">ID 725411 · 全服公告、聊天室管理與客服收件匣</div>
+          </div>
+          <button type="button" class="btn-wood cta" id="btn-set-open-admin" style="width:auto;min-height:32px;padding:4px 12px;font-size:12px">開啟控制台</button>
+        </div>
+      </div>
+    </div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-set-close">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Customer Support / Bug Report Modal (#support-modal) ===== -->
+<div class="modal" id="support-modal" aria-label="客服回報問題">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>📮 客服問題回報</h3>
+      <p>輸入問題後將直接傳送至管理員信箱並同步留存雲端工單</p>
+    </div>
+    <div class="modal-scroll" id="sup-scroll">
+      <div class="sup-dest-bar">
+        <span>直傳信箱：<b>eeyyeeyy0925@gmail.com</b></span>
+        <span style="font-size:10.5px;opacity:.85" id="sup-ver-tag">v11.5.76</span>
+      </div>
+      <form id="sup-form" class="sup-form" autocomplete="off">
+        <div class="sup-field">
+          <label for="sup-cat">問題類型</label>
+          <select id="sup-cat" class="sup-sel">
+            <option value="Bug／異常回報">🐛 Bug ／ 畫面或操作異常</option>
+            <option value="連線／帳號問題">🌐 連線對戰 ／ 帳號存檔問題</option>
+            <option value="角色平衡建議">⚖ 角色招式 ／ 數值平衡建議</option>
+            <option value="新功能許願">💡 新玩法 ／ 功能許願</option>
+            <option value="其他回饋">📝 其他問題與意見</option>
+          </select>
+        </div>
+        <div class="sup-field">
+          <label for="sup-contact">聯絡方式（選填，方便開發者回覆）</label>
+          <input type="text" id="sup-contact" class="sup-inp" maxlength="80" placeholder="Email 或暱稱（已登入會自動帶入信箱）">
+        </div>
+        <div class="sup-field">
+          <label for="sup-msg"><span>問題詳細說明</span><small id="sup-cnt" style="color:var(--paper-dim);font-weight:600">0/500</small></label>
+          <textarea id="sup-msg" class="sup-ta" maxlength="500" placeholder="請描述遇到的狀況、觸發步驟或想建議的內容…"></textarea>
+        </div>
+        <label class="sup-chk">
+          <input type="checkbox" id="sup-attach-diag" checked>
+          <span>自動附帶武者名號、6 碼 ID、版本號與裝置資訊（有助快速排查）</span>
+        </label>
+        <div class="acc-status-note" id="sup-status" style="display:none"></div>
+        <div class="acc-btn-row" style="margin-top:2px">
+          <button type="submit" class="btn-wood cta" id="btn-sup-send">📨 直接傳送回報</button>
+          <button type="button" class="btn-wood jade" id="btn-sup-mailto">✉ 用本機信箱寄出</button>
+        </div>
+      </form>
+    </div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-sup-close">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Exclusive Admin Console Modal (#admin-modal · ID 725411 / eeyyeeyy0925@gmail.com) ===== -->
+<div class="modal" id="admin-modal" aria-label="管理員控制台">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>👑 管理員控制台</h3>
+      <p id="adm-sub">已認證擂台主 · ID 725411 · eeyyeeyy0925@gmail.com</p>
+    </div>
+    <div class="adm-tabs" role="tablist" aria-label="管理員功能分頁">
+      <button type="button" class="active" data-adm-tab="announce">📢 公告與聊天</button>
+      <button type="button" data-adm-tab="tickets">📬 客服收件匣<i class="badge-dot hidden" id="adm-tab-tk-cnt">0</i></button>
+      <button type="button" data-adm-tab="tools">🔍 查詢與狀態</button>
+    </div>
+    <div class="modal-scroll" id="adm-body"></div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-adm-close">關閉控制台</button>
     </div>
   </div>
 </div>
@@ -5179,7 +5749,7 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v11.3.73';
+const GAME_VERSION = 'v11.5.76';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const WELCOME_SEEN_KEY = 'lantern-fighters-welcome-v1';
 const CLOUD_OWNER_KEY = 'lantern-fighters-cloud-owner';
@@ -5187,8 +5757,45 @@ const WELCOMED_UIDS_KEY = 'lantern-fighters-welcomed-uids';
 const GLOBAL_CHAT_EPOCH = 2;
 const GLOBAL_CHAT_RESET_KEY = 'lantern-fighters-chat-reset-e2';
 const LOGIN_ANNOUNCED_SESS_KEY = 'lantern-fighters-login-ann-e2';
+const ADMIN_EMAIL = 'eeyyeeyy0925@gmail.com';
+const ADMIN_SHORT_ID = '725411';
+const SUPPORT_EMAIL = 'eeyyeeyy0925@gmail.com';
 let _fsHintShownThisSession = false;
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v11.5.76',
+    title: '全成就系統全面體檢與 9 項漏判根治（含舊紀錄自動補發）、選角畫面半透明上下滑動提示',
+    items: [
+      { tag: 'fix', text: '全面檢視並修復 9 項成就漏判 Bug：自動回補舊存檔之炎龍對波／燈籠結界困難與地獄勝場、奶蛙速通階數與狂熱以上無傷紀錄；開啟「戰績與成就」頁時自動補算並立即補發所有已達標稱號！' },
+      { tag: 'fix', text: '修正對戰落敗時提前跳出導致吃掉單場最佳控場、四連段、彈反、破防、投技與撞牆紀錄的問題；並將「影子分身」正式納入戰鬥正面成就採計（等同困難強度）。' },
+      { tag: 'fix', text: '統一《殘血逆轉》血量門檻為 ≤ 18%（與結算徽章一致）；放寬《四連擊大師》判定使首擊被擋或撞霸體後接滿四連終結仍正常計入；修復《見招拆投》單機先出投與連線拆投漏同步、修正《禁忌與膽識》挑釁後 5 秒計時漏觸發、補齊單機防禦削血傷害與破防控場秒數，以及連線客端最終局回合結算防漏。' },
+      { tag: 'new', text: '進入「選擇武者」畫面時新增半透明上下箭頭滑動提示（不擋點擊、滑動或數秒後自動淡出），直覺提醒玩家可上下滑動調整關卡設定或捲至底部進入戰鬥。' }
+    ]
+  },
+  {
+    ver: 'v11.5.75',
+    title: '影子分身 N/R/SR/SSR/UR 雕刻印章、對波／結界 AI 微調與 4 項新成就、全畫面全螢幕鈕、帳號遊玩時數、直式手機全頁排版修復與奶蛙無傷改判',
+    items: [
+      { tag: 'new', text: '為每位玩家的「影子分身」實裝 N / R / SR / SSR / UR 五階和風漆金雕刻印章（採古典羅馬襯線 Cinzel 字體、雙細金屬壓邊與高質感金箔流光），依學習樣本、實戰場次、七維 DNA 與戰績綜合評定，顯示於分身清單、詳情彈窗、武者名片與結算！' },
+      { tag: 'opt', text: '微幅調強娛樂模式《炎龍對波》與《燈籠結界》困難以下（新手／簡單／普通）電腦 AI，困難與地獄難度維持原樣不變。' },
+      { tag: 'new', text: '新增 4 項娛樂模式專屬成就（共 16 枚稱號）：《炎龍對波・困難制霸》與《燈籠結界・困難制霸》（1 / 5 / 20 / 50 勝），以及《炎龍對波・煉獄征伐》與《燈籠結界・煉獄領域》（地獄 1 / 3 / 5 / 10 勝）。' },
+      { tag: 'opt', text: '全螢幕／退出全螢幕按鈕現已全面常駐於所有非對戰畫面與彈窗右上角，對戰擂台頂部「⏸ 暫停」旁亦新增同步旋轉的「⛶ 全螢幕」快捷鍵。' },
+      { tag: 'new', text: '新增「帳號遊玩時數」自動累計（登入帳號且螢幕前景開啟時計時，未滿 1 小時顯示分鐘、滿 1 小時顯示 X.X 小時），同步雲端並顯示於名片、戰績總覽與帳號頁。' },
+      { tag: 'fix', text: '全面修復手機直式畫面排版：根治戰績與成就／玩法介紹／選角／連線大廳／待機室標題擠成縱向長條、右側按鈕被裁切、選角雙重捲動與彈窗溢出等問題（戰鬥畫面維持原橫屏旋轉設計）。' },
+      { tag: 'opt', text: '調整《奶蛙大討伐》無傷（《智慧的凝視》抽象聖體／👑無傷徽章）判定規則：改為「全程閃避或成功防下所有攻擊，未被確實擊中、未被破防、零復活」即達成，並略微緩和綠眼雷射單發護盾消耗，避免完美防禦仍遭誤判破功！' }
+    ]
+  },
+  {
+    ver: 'v11.4.74',
+    title: '全模式對戰結束總結直觀大改版、貼房號「房間已關閉」即時狀態、娛樂模式經典大捲軸過場、單機選單美化、設定客服直傳與管理員職位',
+    items: [
+      { tag: 'new', text: '全面重製所有模式「對戰結束畫面總結」（一般對戰／奶蛙大討伐／炎龍對波／燈籠結界）：新增戰績評等印章（S+／S／A／B）與「2×2 專屬關鍵數據格」，依玩法直覺呈現耗時、無傷／復活、佔領佔比、彈反破防與左右對比條，徹底消除手機橫屏數據遭截斷問題！' },
+      { tag: 'new', text: '全服聊天室「貼房號邀戰卡」支援即時房間狀態連動：只要房主關閉房間、離開待機室或直接關閉分頁導致房間無人，卡片將即時轉為「房間已關閉」並鎖定進房按鈕（RTDB onDisconnect 斷線自動偵測＋雙通道狀態同步）。' },
+      { tag: 'opt', text: '進入／離開「娛樂模式」改回經典全螢幕和風大捲軸過場（runScrollTransition），並同步精修「單機對戰」選擇彈窗視覺（修正底部按鈕過寬拉長、新增漆金角框與中線菱飾、優化雙卡文案與手機橫屏比例）。' },
+      { tag: 'new', text: '新增主選單「⚙ 設定」彈窗並於設定／暫停／名片全面整合「📮 客服回報問題」表單：支援問題分類、聯絡方式與版本環境自動附帶，送出後直接傳送至開發者信箱並同步建立雲端工單。' },
+      { tag: 'new', text: '實裝專屬「👑 管理員」職位系統（綁定 ID 725411 與管理員信箱）：於名片、全服聊天室、排行榜與好友名單顯示金紅「👑 管理員」認證徽章，並解鎖專屬「👑 管理員控制台」（全服金紅公告、單筆刪訊與清場、客服工單收件匣、6 碼 ID 玩家查詢）。' }
+    ]
+  },
   {
     ver: 'v11.3.73',
     title: '全服聊天室一次性重製清場（Epoch 2）與舊玩家／已註冊帳號登入系統公告',
@@ -7501,10 +8108,16 @@ function defaultCareer() {
     naiwaBestChars: [-1, -1, -1],
     naiwaBestNoHits: [0, 0, 0],
     fireballWins: 0,
+    fireballHardWins: 0,
+    fireballHellWins: 0,
     fireballBestDiff: -1,
     fireballBestSec: 0,
     domainWins: 0,
+    domainHardWins: 0,
+    domainHellWins: 0,
+    domainBestDiff: -1,
     domainBestSec: 0,
+    playTimeSec: 0,
     resetAt: 0,
     updatedAt: 0
   };
@@ -7548,6 +8161,15 @@ function hydrateAllScopeBackfill(base) {
   if ((base.naiwaHellClears || 0) > 0) base.naiwaClearTier = Math.max(Number(base.naiwaClearTier) || 0, 3);
   else if ((base.naiwaClears || 0) > 0) base.naiwaClearTier = Math.max(Number(base.naiwaClearTier) || 0, 1);
   if (base.fireballBestDiff == null || !Number.isFinite(Number(base.fireballBestDiff))) base.fireballBestDiff = -1;
+  if (base.domainBestDiff == null || !Number.isFinite(Number(base.domainBestDiff))) base.domainBestDiff = -1;
+  // v11.5.76: Backfill Hard/Hell fun mode wins from legacy best-difficulty records so already-cleared runs grant achievements!
+  if (base.fireballBestDiff === 4 && (Number(base.fireballHellWins) || 0) < 1) base.fireballHellWins = 1;
+  if (base.fireballBestDiff >= 3 && (Number(base.fireballHardWins) || 0) < 1) base.fireballHardWins = 1;
+  if (base.domainBestDiff === 4 && (Number(base.domainHellWins) || 0) < 1) base.domainHellWins = 1;
+  if (base.domainBestDiff >= 3 && (Number(base.domainHardWins) || 0) < 1) base.domainHardWins = 1;
+  base.fireballHardWins = Math.max(Number(base.fireballHardWins) || 0, Number(base.fireballHellWins) || 0);
+  base.domainHardWins = Math.max(Number(base.domainHardWins) || 0, Number(base.domainHellWins) || 0);
+  base.playTimeSec = Math.max(0, Math.floor(Number(base.playTimeSec) || 0));
   if (base.naiwaBestSecDiff == null || !Number.isFinite(Number(base.naiwaBestSecDiff))) base.naiwaBestSecDiff = -1;
   if (!Array.isArray(base.naiwaBestSecs) || base.naiwaBestSecs.length !== 3) base.naiwaBestSecs = [0, 0, 0];
   else base.naiwaBestSecs = base.naiwaBestSecs.map(v => Math.max(0, Number(v) || 0));
@@ -7559,6 +8181,19 @@ function hydrateAllScopeBackfill(base) {
     const curD = base.naiwaBestSecs[base.naiwaBestSecDiff] || 0;
     if (!curD || base.naiwaBestSec < curD) base.naiwaBestSecs[base.naiwaBestSecDiff] = Number(base.naiwaBestSec);
   }
+  // v11.5.76: Backfill Naiwa speed tier & hard no-hit flag from best time / per-diff no-hit records!
+  const bestNwSecCandidates = [Number(base.naiwaBestSec) || 0, ...base.naiwaBestSecs].filter(s => s > 0);
+  if (bestNwSecCandidates.length > 0) {
+    const minNwSec = Math.min(...bestNwSecCandidates);
+    const spBackfill = minNwSec <= 65 ? 3 : minNwSec <= 90 ? 2 : minNwSec <= 120 ? 1 : 0;
+    base.naiwaSpeedTier = Math.max(Number(base.naiwaSpeedTier) || 0, spBackfill);
+  }
+  if (base.naiwaBestNoHits[1] || base.naiwaBestNoHits[2]) {
+    base.naiwaNoHitHard = Math.max(Number(base.naiwaNoHitHard) || 0, 1);
+  }
+  // Backfill consistent losses / onlineMatches / allMatches floors
+  base.losses = Math.max(Number(base.losses) || 0, Number(base.allLosses) || 0);
+  base.onlineMatches = Math.max(Number(base.onlineMatches) || 0, (Number(base.onlineWins) || 0) + (Number(base.onlineLosses) || 0));
   return base;
 }
 
@@ -7621,7 +8256,7 @@ function getUniqueMatchupWins() {
   return cnt;
 }
 function isPositiveAchEligible() {
-  return mode === 'net' || (mode === 'solo' && (aiDiff === 3 || aiDiff === 4));
+  return mode === 'net' || (mode === 'solo' && (aiDiff === 3 || aiDiff === 4 || aiDiff === 5));
 }
 function getHighestDiffCleared() {
   const h = career.diffWins[3] || 0;
@@ -7632,6 +8267,12 @@ function getHighestDiffCleared() {
   if (h >= 5)  return 2;
   if (h >= 1)  return 1;
   return 0;
+}
+
+function formatPlayTime(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  if (s >= 3600) return `${(s / 3600).toFixed(1)} 小時`;
+  return `${Math.floor(s / 60)} 分鐘`;
 }
 
 const ACHIEVEMENTS = [
@@ -7853,7 +8494,7 @@ const ACHIEVEMENTS = [
   },
   {
     id:'comeback_king', name:'殘血逆轉', icon:'逆', cat:'combat',
-    desc:'單局剩餘血量 ≤ 15% 時反殺獲勝',
+    desc:'單局剩餘血量 ≤ 18% 時反殺獲勝',
     val:() => career.comebackWins || 0, unit:'次',
     tiers:[
       { req:1,  title:'絕境求生', tier:0 },
@@ -7877,8 +8518,8 @@ const ACHIEVEMENTS = [
   },
   {
     id:'total_wins', name:'百戰不殆', icon:'勝', cat:'career',
-    desc:'累積正式對戰總勝場（困難以上單機／連線）',
-    val:() => career.wins || 0, unit:'勝',
+    desc:'累積正式對戰總勝場（困難／地獄／分身單機或連線）',
+    val:() => Math.max(career.wins || 0, (career.diffWins[3] || 0) + (career.diffWins[4] || 0) + (career.onlineWins || 0)), unit:'勝',
     tiers:[
       { req:1,   title:'初試啼聲', tier:0 },
       { req:5,   title:'江湖好手', tier:1 },
@@ -7938,7 +8579,7 @@ const ACHIEVEMENTS = [
   {
     id:'online_duelist', name:'連線俠客', icon:'俠', cat:'career', scope:'meta',
     desc:'累積完成「連線對戰」總場次',
-    val:() => career.onlineMatches || 0, unit:'場',
+    val:() => Math.max(career.onlineMatches || 0, (career.onlineWins || 0) + (career.onlineLosses || 0)), unit:'場',
     tiers:[
       { req:1,   title:'初會俠友', tier:0 },
       { req:5,   title:'網路切磋', tier:1 },
@@ -7974,7 +8615,7 @@ const ACHIEVEMENTS = [
   {
     id:'total_losses', name:'越挫越勇', icon:'韌', cat:'career', scope:'neg',
     desc:'正式對戰輸掉累積場次——敗北是磨練武藝的基石',
-    val:() => career.losses || 0, unit:'敗',
+    val:() => Math.max(career.losses || 0, career.allLosses || 0), unit:'敗',
     tiers:[
       { req:1,  title:'初嘗敗績', tier:0 },
       { req:5,  title:'屢敗屢戰', tier:1 },
@@ -8004,6 +8645,50 @@ const ACHIEVEMENTS = [
     ]
   },
   {
+    id:'fireball_hard', name:'炎龍對波・困難制霸', icon:'波', cat:'combat', scope:'meta',
+    desc:'於娛樂模式「炎龍對波」擊敗困難或地獄難度電腦的累積勝場',
+    val:() => career.fireballHardWins || 0, unit:'勝',
+    tiers:[
+      { req:1,  title:'初破炎波', tier:0 },
+      { req:5,  title:'炙焰老手', tier:1 },
+      { req:20, title:'對波宗師', tier:2 },
+      { req:50, title:'紅蓮波神', tier:4 }
+    ]
+  },
+  {
+    id:'fireball_hell', name:'炎龍對波・煉獄征伐', icon:'焰', cat:'combat', scope:'meta',
+    desc:'於娛樂模式「炎龍對波」擊敗「地獄」難度電腦的累積勝場',
+    val:() => career.fireballHellWins || 0, unit:'勝',
+    tiers:[
+      { req:1,  title:'煉獄初勝', tier:1 },
+      { req:3,  title:'業火行者', tier:2 },
+      { req:5,  title:'無雙炎尊', tier:3 },
+      { req:10, title:'地獄火龍神', tier:4 }
+    ]
+  },
+  {
+    id:'domain_hard', name:'燈籠結界・困難制霸', icon:'界', cat:'combat', scope:'meta',
+    desc:'於娛樂模式「燈籠結界」擊敗困難或地獄難度電腦的累積勝場',
+    val:() => career.domainHardWins || 0, unit:'勝',
+    tiers:[
+      { req:1,  title:'初掌結界', tier:0 },
+      { req:5,  title:'神燈守衛', tier:1 },
+      { req:20, title:'領域霸主', tier:2 },
+      { req:50, title:'萬燈至尊', tier:4 }
+    ]
+  },
+  {
+    id:'domain_hell', name:'燈籠結界・煉獄領域', icon:'燈', cat:'combat', scope:'meta',
+    desc:'於娛樂模式「燈籠結界」擊敗「地獄」難度電腦的累積勝場',
+    val:() => career.domainHellWins || 0, unit:'勝',
+    tiers:[
+      { req:1,  title:'絕域初捷', tier:1 },
+      { req:3,  title:'魔燈征伐者', tier:2 },
+      { req:5,  title:'結界天尊', tier:3 },
+      { req:10, title:'地獄領域神', tier:4 }
+    ]
+  },
+  {
     id:'naiwa_clear', name:'奶蛙大討伐', icon:'蛙', cat:'career', scope:'meta',
     desc:'於「奶蛙大討伐」循序通關三段難度（1階 普通討伐 → 2階 狂熱奶潮 → 3階 地獄迷因王）',
     val:() => career.naiwaClearTier || 0, unit:'階',
@@ -8025,7 +8710,7 @@ const ACHIEVEMENTS = [
   },
   {
     id:'naiwa_nohit', name:'智慧的凝視', icon:'聖', cat:'combat', scope:'meta',
-    desc:'於「狂熱奶潮」或「地獄迷因王」難度全程零扣血、零復活無傷討伐巨型奶蛙',
+    desc:'於「狂熱奶潮」或「地獄迷因王」難度全程閃避或防下所有攻擊（未被確實擊中、未被破防、零復活）討伐巨型奶蛙',
     val:() => career.naiwaNoHitHard || 0, unit:'次',
     tiers:[
       { req:1, title:'抽象聖體', tier:4 }
@@ -8206,14 +8891,14 @@ function recordRoundOutcome(p1WonRound) {
   // 戰績總覽全範圍單局統計
   if (p1WonRound) {
     if (p1.hp >= p1.maxHp) career.allPerfectRounds = (career.allPerfectRounds || 0) + 1;
-    if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.15) career.allComebackWins = (career.allComebackWins || 0) + 1;
+    if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.18) career.allComebackWins = (career.allComebackWins || 0) + 1;
   }
   if (ctrlSec > (career.allBestMatchControlSec || 0)) career.allBestMatchControlSec = ctrlSec;
-  // 正面成就採計（困難+／連線）
+  // 正面成就採計（困難／地獄／分身／連線）
   if (isPositiveAchEligible()) {
     if (p1WonRound) {
       if (p1.hp >= p1.maxHp) career.perfectRounds += 1;
-      if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.15) career.comebackWins += 1;
+      if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.18) career.comebackWins += 1;
       if ((matchStats[0].tauntBoostFrames || 0) > 0) career.tauntWins += 1;
     }
     if (ctrlSec > career.bestMatchControlSec) career.bestMatchControlSec = ctrlSec;
@@ -8229,7 +8914,7 @@ function recordMatchOutcome(p1Won) {
       const diffIdx = clamp(naiwaDiff | 0, 0, 2);
       const tierNum = diffIdx + 1;
       const revUsed = naiwaBoss ? (naiwaBoss.revivesUsed || 0) : 0;
-      const dmgTaken = naiwaBoss ? (naiwaBoss.playerDmgTaken || 0) : 0;
+      const flawlessRun = typeof isNaiwaFlawlessRun === 'function' ? isNaiwaFlawlessRun(naiwaBoss) : false;
       const sec = Math.max(0.1, Math.round(((naiwaBoss && naiwaBoss.elapsedSec) || 0) * 10) / 10);
       const prevTier = career.naiwaClearTier || 0;
       if (naiwaBoss) naiwaBoss.justUnlockedNext = (tierNum > prevTier && diffIdx < 2) ? (diffIdx + 1) : -1;
@@ -8237,13 +8922,13 @@ function recordMatchOutcome(p1Won) {
       career.naiwaClearTier = Math.max(career.naiwaClearTier || 0, tierNum);
       if (diffIdx === 2) career.naiwaHellClears = (career.naiwaHellClears || 0) + 1;
       if (revUsed === 0) career.naiwaNoDeathTier = Math.max(career.naiwaNoDeathTier || 0, tierNum);
-      if (diffIdx >= 1 && revUsed === 0 && dmgTaken === 0) career.naiwaNoHitHard = 1;
+      if (diffIdx >= 1 && flawlessRun) career.naiwaNoHitHard = 1;
       const spTier = sec <= 65 ? 3 : sec <= 90 ? 2 : sec <= 120 ? 1 : 0;
       if (spTier > (career.naiwaSpeedTier || 0)) career.naiwaSpeedTier = spTier;
       if (!Array.isArray(career.naiwaBestSecs) || career.naiwaBestSecs.length !== 3) career.naiwaBestSecs = [0, 0, 0];
       if (!Array.isArray(career.naiwaBestChars) || career.naiwaBestChars.length !== 3) career.naiwaBestChars = [-1, -1, -1];
       if (!Array.isArray(career.naiwaBestNoHits) || career.naiwaBestNoHits.length !== 3) career.naiwaBestNoHits = [0, 0, 0];
-      const isNoHitRun = (revUsed === 0 && dmgTaken === 0);
+      const isNoHitRun = flawlessRun;
       if (isNoHitRun) career.naiwaBestNoHits[diffIdx] = 1;
       if (!career.naiwaBestSecs[diffIdx] || sec < career.naiwaBestSecs[diffIdx]) {
         career.naiwaBestSecs[diffIdx] = sec;
@@ -8265,8 +8950,11 @@ function recordMatchOutcome(p1Won) {
       const fDiff = clamp(aiDiff | 0, 0, 4);
       const fSec = Math.max(0.1, Math.round((fireballMatchElapsedSec || duelElapsedSec || 0) * 10) / 10);
       career.fireballWins = (career.fireballWins || 0) + 1;
+      if (fDiff >= 3) career.fireballHardWins = (career.fireballHardWins || 0) + 1;
+      if (fDiff === 4) career.fireballHellWins = (career.fireballHellWins || 0) + 1;
       career.fireballBestDiff = Math.max(career.fireballBestDiff != null ? career.fireballBestDiff : -1, fDiff);
       if (!career.fireballBestSec || fSec < career.fireballBestSec) career.fireballBestSec = fSec;
+      try { evaluateAchievements(false); } catch (e) { console.error(e); }
       try { saveCareer(true); } catch (e) { console.error(e); }
       if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
       if (typeof publishPublicProfile === 'function') publishPublicProfile(true);
@@ -8275,13 +8963,19 @@ function recordMatchOutcome(p1Won) {
   }
   if (isLanternDomain()) {
     if (p1Won === true && mode === 'solo') {
+      const dDiff = clamp(aiDiff | 0, 0, 4);
       career.domainWins = (career.domainWins || 0) + 1;
+      if (dDiff >= 3) career.domainHardWins = (career.domainHardWins || 0) + 1;
+      if (dDiff === 4) career.domainHellWins = (career.domainHellWins || 0) + 1;
+      career.domainBestDiff = Math.max(career.domainBestDiff != null ? career.domainBestDiff : -1, dDiff);
       if (domainState && domainState.winByCap) {
         const dSec = Math.max(0.1, Math.round((domainState.elapsedSec || 0) * 10) / 10);
         if (!career.domainBestSec || dSec < career.domainBestSec) career.domainBestSec = dSec;
       }
+      try { evaluateAchievements(false); } catch (e) { console.error(e); }
       try { saveCareer(true); } catch (e) { console.error(e); }
       if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
+      if (typeof publishPublicProfile === 'function') publishPublicProfile(true);
     }
     return;
   }
@@ -8346,6 +9040,13 @@ function recordMatchOutcome(p1Won) {
     if (eligiblePos) {
       career.matches += 1;
       career.charPlays[myC] = (career.charPlays[myC] || 0) + 1;
+      career.totalControlSec = Math.round(((career.totalControlSec || 0) + ctrlSec) * 10) / 10;
+      if (ctrlSec > career.bestMatchControlSec) career.bestMatchControlSec = ctrlSec;
+      if ((matchStats[0].fourCombos || 0) > career.bestMatchFourCombos) career.bestMatchFourCombos = matchStats[0].fourCombos;
+      if (matchStats[0].parries > career.bestMatchParries) career.bestMatchParries = matchStats[0].parries;
+      if (matchStats[0].guardBreaks > career.bestMatchGuardBreaks) career.bestMatchGuardBreaks = matchStats[0].guardBreaks;
+      if ((matchStats[0].throws || 0) > career.bestMatchThrows) career.bestMatchThrows = matchStats[0].throws;
+      if ((matchStats[0].wallBounces || 0) > career.bestMatchWallBounces) career.bestMatchWallBounces = matchStats[0].wallBounces;
     }
     saveCareer(true);
     if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
@@ -8487,7 +9188,7 @@ function mergeCareerData(localRaw, remoteRaw, additiveGuest = false) {
     'totalControlSec','allTotalControlSec',
     'perfectRounds','allPerfectRounds','comebackWins','allComebackWins','tauntWins',
     'forbiddenUsed','timesLaunched','timesParried',
-    'naiwaClears','naiwaHellClears','fireballWins','domainWins'
+    'naiwaClears','naiwaHellClears','fireballWins','fireballHardWins','fireballHellWins','domainWins','domainHardWins','domainHellWins','playTimeSec'
   ];
   const peakOnlyKeys = [
     'bestStreak','allBestStreak','bestComboHit','allBestComboHit',
@@ -8505,6 +9206,7 @@ function mergeCareerData(localRaw, remoteRaw, additiveGuest = false) {
     return x > 0 ? x : y;
   };
   out.fireballBestDiff = Math.max(a.fireballBestDiff != null ? Number(a.fireballBestDiff) : -1, b.fireballBestDiff != null ? Number(b.fireballBestDiff) : -1);
+  out.domainBestDiff = Math.max(a.domainBestDiff != null ? Number(a.domainBestDiff) : -1, b.domainBestDiff != null ? Number(b.domainBestDiff) : -1);
   out.fireballBestSec = bestMinPos(a.fireballBestSec, b.fireballBestSec);
   out.domainBestSec = bestMinPos(a.domainBestSec, b.domainBestSec);
   out.naiwaBestSec = bestMinPos(a.naiwaBestSec, b.naiwaBestSec);
@@ -8822,7 +9524,8 @@ function syncAccountUi() {
       nm.textContent = cloudUser.displayName || 'Google 武者';
       em.textContent = cloudUser.email || '';
       const tStr = cloudLastSyncAt ? new Date(cloudLastSyncAt).toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit', second:'2-digit' }) : '剛剛';
-      st.textContent = cloudSyncBusy ? '☁ 正在同步雲端紀錄…' : cloudLastErr ? `⚠ ${cloudLastErr}` : `☁ 雲端已同步（${tStr}）`;
+      const ptTxt = `遊玩 ${formatPlayTime(career.playTimeSec || 0)}`;
+      st.textContent = cloudSyncBusy ? `☁ 正在同步雲端紀錄… · ${ptTxt}` : cloudLastErr ? `⚠ ${cloudLastErr}` : `☁ 雲端已同步（${tStr}）· ${ptTxt}`;
       st.style.color = cloudLastErr ? '#ff9482' : '#7cf7c7';
     } else {
       av.textContent = '客';
@@ -8945,12 +9648,14 @@ function renderRecordsScreen() {
     const nwBestDiffTxt = nwTierNames[clamp(career.naiwaClearTier || 0, 0, 3)];
     const nwNoDeathTxt = nwTierNames[clamp(career.naiwaNoDeathTier || 0, 0, 3)];
     const fbBestDiffTxt = (career.fireballBestDiff != null && career.fireballBestDiff >= 0) ? (diffNames[clamp(career.fireballBestDiff, 0, 4)] + '電腦') : '未通關';
+    const domBestDiffTxt = (career.domainBestDiff != null && career.domainBestDiff >= 0) ? (diffNames[clamp(career.domainBestDiff, 0, 4)] + '電腦') : '未通關';
+    const ptDisp = formatPlayTime(career.playTimeSec || 0);
     ov.innerHTML = `
       <div class="rec-summary-grid">
         <div class="rec-kpi"><small>配戴稱號</small><strong style="font-size:14.5px">${career.equippedTitle}</strong><span>點「稱號與成就」切換</span></div>
         <div class="rec-kpi"><small>全範圍勝場 / 場次</small><strong>${aWins} / ${aMatches}</strong><span>勝率 ${wr}% · 全模式</span></div>
         <div class="rec-kpi"><small>最高連勝</small><strong>${career.allBestStreak || 0}</strong><span>目前連勝 ${career.allWinStreak || 0}</span></div>
-        <div class="rec-kpi"><small>開啟次數</small><strong>${career.launches}</strong><span>愛用：${favChar}</span></div>
+        <div class="rec-kpi"><small>遊玩時數</small><strong id="rec-playtime-val">${ptDisp}</strong><span>開啟 ${career.launches} 次 · ${favChar}</span></div>
         <div class="rec-kpi"><small>四連段 / 最高連</small><strong>${career.allBestMatchFourCombos || 0} / ${career.allBestComboHit || 0}連</strong><span>累積 ${career.allTotalFourCombos || 0} 次</span></div>
         <div class="rec-kpi"><small>控場 / 彈反</small><strong>${Number(career.allBestMatchControlSec || 0).toFixed(1)}s / ${career.allBestMatchParries || 0}</strong><span>總彈反 ${career.allTotalParries || 0} 次</span></div>
         <div class="rec-kpi"><small>完勝 / 破盾</small><strong>${career.allPerfectRounds || 0} / ${career.allTotalGuardBreaks || 0}</strong><span>摔 ${career.allTotalThrows || 0} · 撞牆 ${career.allTotalWallBounces || 0}</span></div>
@@ -8981,15 +9686,15 @@ function renderRecordsScreen() {
             <div class="rec-fun-stats">
               <div><span>最高擊敗難度</span><b>${fbBestDiffTxt}</b></div>
               <div><span>最快通關時間</span><b>${fmtBestT(career.fireballBestSec)}</b></div>
-              <div><span>模式統計</span><b>單人 AI</b></div>
+              <div><span>困難 / 地獄勝</span><b>${career.fireballHardWins || 0} / ${career.fireballHellWins || 0}</b></div>
             </div>
           </div>
           <div class="rec-fun-card">
             <div class="rec-fun-head"><strong>燈籠結界</strong><em>勝場 ${career.domainWins || 0} 場</em></div>
             <div class="rec-fun-stats">
+              <div><span>最高擊敗難度</span><b>${domBestDiffTxt}</b></div>
               <div><span>50秒最快制霸</span><b>${fmtBestT(career.domainBestSec)}</b></div>
-              <div><span>勝利目標</span><b>50s ／ 99s</b></div>
-              <div><span>模式統計</span><b>單人 AI</b></div>
+              <div><span>困難 / 地獄勝</span><b>${career.domainHardWins || 0} / ${career.domainHellWins || 0}</b></div>
             </div>
           </div>
         </div>
@@ -9277,6 +9982,38 @@ function samplePlayerForGhost(f, opp, inp) {
     g.favChar = g.charCounts.reduce((bi, v, idx, arr) => v > arr[bi] ? idx : bi, 0);
     saveGhostProfile(true);
   }
+}
+
+function computeGhostRarity(gRaw, statsObj = null) {
+  const g = normalizeGhost(gRaw || {});
+  const samples = Math.max(0, Number(g.samples) || 0);
+  const matches = Math.max(0, Number(g.matchesLearned) || 0);
+  const maturity = Math.min(1, samples / 80);
+  const samplePts = Math.min(35, Math.sqrt(samples) * 1.45);
+  const matchPts = Math.min(25, Math.sqrt(matches) * 4.2);
+  const rawDna = (g.parrySkill || 0) * 32 + (g.comboDepth || 0) * 22 + ((g.skillRate || 0) + (g.superRate || 0)) * 10 + (g.dashRate || 0) * 12 + (g.guardRate || 0) * 10;
+  const dnaPts = Math.min(25, rawDna * 0.65) * maturity;
+  let careerBonus = 0;
+  if (statsObj && typeof statsObj === 'object') {
+    careerBonus = Math.min(8, (Number(statsObj.wins) || 0) / 8) + Math.min(7, (Number(statsObj.achGot) || 0) / 15);
+  }
+  const score = Math.round(clamp(samplePts + matchPts + dnaPts + careerBonus, 0, 100));
+  if (score >= 82) return { tier: 'UR', cls: 'r-ur', score, label: '絕世殘影' };
+  if (score >= 64) return { tier: 'SSR', cls: 'r-ssr', score, label: '宗師殘影' };
+  if (score >= 44) return { tier: 'SR', cls: 'r-sr', score, label: '熟練殘影' };
+  if (score >= 22) return { tier: 'R', cls: 'r-r', score, label: '初成殘影' };
+  return { tier: 'N', cls: 'r-n', score, label: '初生殘影' };
+}
+function renderGhostRarityHtml(gOrSummary, statsObj = null, large = false) {
+  let info = null;
+  if (gOrSummary && typeof gOrSummary === 'object' && typeof gOrSummary.rarity === 'string' && ['N','R','SR','SSR','UR'].includes(gOrSummary.rarity) && gOrSummary.aggro == null) {
+    const t = gOrSummary.rarity;
+    const lblMap = { N:'初生殘影', R:'初成殘影', SR:'熟練殘影', SSR:'宗師殘影', UR:'絕世殘影' };
+    info = { tier: t, cls: 'r-' + t.toLowerCase(), score: Number(gOrSummary.rarityScore) || 0, label: lblMap[t] || '' };
+  } else {
+    info = computeGhostRarity(gOrSummary, statsObj);
+  }
+  return `<span class="g-rarity ${info.cls}${large ? ' lg' : ''}" title="影子分身評等 ${info.tier}（${info.label}${info.score ? ' · 綜合 ' + info.score : ''}）">${info.tier}</span>`;
 }
 
 function getGhostStyleSummary(g) {
@@ -9596,6 +10333,23 @@ function resolvePresenceInfo(uid) {
   return { state: st, label, dotCls: meta[1], txtCls: meta[2], roomCode: st === 'room' ? (p.roomCode || '') : '', lastSeen };
 }
 
+function isCurrentUserAdmin() {
+  if (!cloudUser) return false;
+  const em = String(cloudUser.email || '').trim().toLowerCase();
+  const sid = String(socialProfile.shortId || '').trim();
+  return em === ADMIN_EMAIL || sid === ADMIN_SHORT_ID;
+}
+function isProfileAdmin(prof) {
+  if (!prof || typeof prof !== 'object') return false;
+  if (prof.role === 'admin' || prof.isAdmin === true) return true;
+  if (String(prof.shortId || '').trim() === ADMIN_SHORT_ID) return true;
+  if (cloudUser && prof.uid && prof.uid === cloudUser.uid && isCurrentUserAdmin()) return true;
+  return false;
+}
+function renderAdminBadgeHtml(prof, compact = false) {
+  return isProfileAdmin(prof) ? `<span class="admin-badge${compact ? ' sm' : ''}" title="官方管理員認證">👑 管理員</span>` : '';
+}
+
 function buildMyPublicProfileObj() {
   const cnt = getAchUnlockedCounts();
   const aWins = career.allWins || career.wins || 0;
@@ -9609,6 +10363,7 @@ function buildMyPublicProfileObj() {
   return {
     uid: cloudUser ? cloudUser.uid : 'self',
     shortId: socialProfile.shortId || '',
+    role: isCurrentUserAdmin() ? 'admin' : 'player',
     name: sanitizePlayerName(playerName) || (cloudUser && sanitizePlayerName(cloudUser.displayName)) || '無名浪人',
     photoURL: (cloudUser && cloudUser.photoURL) || '',
     avatarType: socialProfile.avatarType || 'auto',
@@ -9632,9 +10387,13 @@ function buildMyPublicProfileObj() {
       naiwaBestSecDiff: career.naiwaBestSecDiff != null ? Number(career.naiwaBestSecDiff) : -1,
       naiwaClearTier: Number(career.naiwaClearTier) || 0,
       fireballBestSec: Number(career.fireballBestSec) || 0,
-      fireballBestDiff: career.fireballBestDiff != null ? Number(career.fireballBestDiff) : -1
+      fireballBestDiff: career.fireballBestDiff != null ? Number(career.fireballBestDiff) : -1,
+      playTimeSec: Math.max(0, Math.floor(Number(career.playTimeSec) || 0))
     },
-    ghostSummary: { styleName: gStyle.name, samples: gNorm.samples || 0, matchesLearned: gNorm.matchesLearned || 0, favChar: gNorm.favChar || 0 },
+    ghostSummary: (() => {
+      const gr = computeGhostRarity(gNorm, { wins: aWins, achGot: cnt.got });
+      return { styleName: gStyle.name, samples: gNorm.samples || 0, matchesLearned: gNorm.matchesLearned || 0, favChar: gNorm.favChar || 0, rarity: gr.tier, rarityScore: gr.score };
+    })(),
     ghostProfile: gNorm,
     presence: { state: st, roomCode: st === 'room' ? (netCode || '') : '', lastSeen: Date.now() },
     updatedAt: Date.now()
@@ -9659,8 +10418,13 @@ function syncHomeAvatarUi() {
   }
   const st = getEffectiveMyPresenceState();
   if (dot) dot.className = `pres-dot st-${st}`;
-  if (nm) nm.textContent = myProf.name;
-  if (idEl) idEl.textContent = myProf.shortId ? `ID ${myProf.shortId}` : (cloudUser ? '配發ID中…' : '點開名片');
+  const _isAdm = isCurrentUserAdmin();
+  if (nm) nm.textContent = _isAdm ? `👑 ${myProf.name}` : myProf.name;
+  if (idEl) idEl.textContent = _isAdm
+    ? `管理員 · ${myProf.shortId || ADMIN_SHORT_ID}`
+    : (myProf.shortId ? `ID ${myProf.shortId}` : (cloudUser ? '配發ID中…' : '點開名片'));
+  if ($('home-admin-btn')) $('home-admin-btn').classList.toggle('is-admin-on', _isAdm);
+  if ($('set-admin-shortcut')) $('set-admin-shortcut').style.display = _isAdm ? 'flex' : 'none';
 
   // Unread incoming friend request badge + online friends count
   const reqCnt = socialInRequests.length;
@@ -9847,6 +10611,9 @@ async function startSocialRuntime() {
   (async () => {
     try {
       if (typeof runOneTimeGlobalChatReset === 'function') await runOneTimeGlobalChatReset();
+      if (isCurrentUserAdmin() && typeof fetchAdminSupportTickets === 'function') {
+        fetchAdminSupportTickets(false).catch(() => {});
+      }
       if (_entryUid && cloudUser && cloudUser.uid === _entryUid && typeof announcePlayerEntryInGlobalChat === 'function') {
         await announcePlayerEntryInGlobalChat(_entryKind);
       }
@@ -9992,6 +10759,9 @@ async function stopSocialRuntime(markOffline = true) {
 }
 
 window.addEventListener('pagehide', () => {
+  if (netCode && (netHost || _myPostedRoomMsgs.length > 0) && typeof markPostedRoomsClosed === 'function') {
+    markPostedRoomsClosed(netCode);
+  }
   if (cloudUser) updateRealtimePresence(true);
 });
 
@@ -10408,7 +11178,7 @@ function renderProfileModal() {
 
   const sixthKpi = fRec
     ? `<div class="pf-kpi"><small>與你交手</small><strong style="font-size:14px">${fRec.wins || 0}勝 ${fRec.losses || 0}負</strong></div>`
-    : `<div class="pf-kpi"><small>分身場次</small><strong>${gSum.matchesLearned || 0}</strong></div>`;
+    : `<div class="pf-kpi"><small>遊玩時數</small><strong${isSelf ? ' id="pf-playtime-val"' : ''} style="font-size:14.5px">${formatPlayTime(st.playTimeSec || 0)}</strong></div>`;
 
   let extraHtml = '';
   if (isSelf) {
@@ -10487,6 +11257,8 @@ function renderProfileModal() {
         <div class="pf-actions" style="margin-top:4px">
           <button type="submit" class="btn-wood cta" id="btn-pf-save">儲存名片</button>
           <button type="button" class="btn-wood jade" id="btn-pf-account">${cloudUser ? '☁ 帳號／雲端同步' : 'G 登入領取 6 碼 ID'}</button>
+          <button type="button" class="btn-wood" id="btn-pf-support">📮 客服回報</button>
+          ${isCurrentUserAdmin() ? '<button type="button" class="btn-wood cta" id="btn-pf-admin">👑 管理員控制台</button>' : ''}
           ${!isStandalonePwa() ? '<button type="button" class="btn-wood" id="btn-pf-pwa">📲 安裝 App</button>' : ''}
         </div>
       </form>
@@ -10527,6 +11299,7 @@ function renderProfileModal() {
       <div class="pf-h-info">
         <div class="pf-name-line">
           <strong>${escHtml(prof.name)}</strong>
+          ${renderAdminBadgeHtml(prof, false)}
           <span class="title-seal-badge tier-${clamp(prof.titleTier || 0, 0, 4)}" style="pointer-events:none;padding:1px 7px 1px 4px;font-size:11px"><i>${prof.title === '無名浪人' ? '初' : (TIER_CHARS[prof.titleTier || 0] || '勳')}</i><span>${escHtml(prof.title || '無名浪人')}</span></span>
         </div>
         <div class="pf-pres-line">
@@ -10571,8 +11344,8 @@ function renderProfileModal() {
     })()}
     <div class="pf-ghost-card">
       <div>
-        <strong>👤 影子分身 · ${escHtml(gSum.styleName || '初生殘影')}</strong>
-        <span>學習樣本 ${gSum.samples || 0} 筆 · ${gSum.matchesLearned || 0} 場實戰</span>
+        <strong style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>👤 影子分身</span>${renderGhostRarityHtml(prof.ghostProfile || gSum, st, false)}<span>· ${escHtml(gSum.styleName || '初生殘影')}</span></strong>
+        <span>學習樣本 ${gSum.samples || 0} 筆 · ${gSum.matchesLearned || 0} 場實戰${fRec ? ` · 遊玩 ${formatPlayTime(st.playTimeSec || 0)}` : ''}</span>
       </div>
       ${isSelf
         ? '<button type="button" class="btn-wood jade" id="btn-pf-myghost" style="width:auto;min-height:32px;padding:4px 10px;font-size:12px">詳細數值</button>'
@@ -10676,6 +11449,8 @@ function renderProfileModal() {
       });
     });
     if ($('btn-pf-account')) $('btn-pf-account').addEventListener('click', () => { playSfx('ui'); closeProfileModal(); openAccountModal(); });
+    if ($('btn-pf-support')) $('btn-pf-support').addEventListener('click', () => { playSfx('ui'); closeProfileModal(); openSupportModal(); });
+    if ($('btn-pf-admin')) $('btn-pf-admin').addEventListener('click', () => { playSfx('ui'); closeProfileModal(); openAdminModal(); });
     if ($('btn-pf-pwa')) $('btn-pf-pwa').addEventListener('click', () => { playSfx('ui'); triggerPwaInstall(); });
   } else {
     if ($('btn-pf-invite')) $('btn-pf-invite').addEventListener('click', () => { playSfx('ui'); inviteFriendToBattle(prof.uid); });
@@ -10708,6 +11483,111 @@ let _gcLastSeenId = '';
 let _gcLastSendAt = 0;
 let _gcSending = false;
 let _gcRtdbBlocked = false;
+let globalActiveRoomsMap = {};
+let _gcRoomsUnsub = null;
+let _myPostedRoomMsgs = [];
+let _locallyClosedRoomCodes = new Set();
+
+function startActiveRoomsListener() {
+  if (_gcRoomsUnsub || !fbRtdb || _gcRtdbBlocked) return;
+  try {
+    const ref = fbRtdb.ref('activeRooms');
+    const cb = snap => {
+      const val = snap.val();
+      globalActiveRoomsMap = (val && typeof val === 'object') ? val : {};
+      if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
+    };
+    ref.on('value', cb, () => {});
+    _gcRoomsUnsub = () => { try { ref.off('value', cb); } catch (e) {} };
+  } catch (e) {}
+}
+function stopActiveRoomsListener() {
+  if (_gcRoomsUnsub) { try { _gcRoomsUnsub(); } catch (e) {} _gcRoomsUnsub = null; }
+}
+function publishActiveRoomOpen(code) {
+  if (!/^\d{4}$/.test(String(code || ''))) return;
+  _locallyClosedRoomCodes.delete(code);
+  if (!fbRtdb || _gcRtdbBlocked) return;
+  try {
+    const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
+      ? window.firebase.database.ServerValue.TIMESTAMP : Date.now();
+    const rRef = fbRtdb.ref('activeRooms/' + code);
+    rRef.onDisconnect().set({ open: false, closedAt: svTs, hostUid: (cloudUser && cloudUser.uid) || '' }).catch(() => {});
+    rRef.set({
+      open: true,
+      hostUid: (cloudUser && cloudUser.uid) || '',
+      ts: svTs
+    }).catch(() => {});
+  } catch (e) {}
+}
+function markPostedRoomsClosed(targetCode = '') {
+  const code = String(targetCode || '');
+  const toCloseCodes = new Set();
+  if (/^\d{4}$/.test(code)) toCloseCodes.add(code);
+  const remain = [];
+  const targets = [];
+  for (const rec of _myPostedRoomMsgs) {
+    if (!code || rec.code === code) {
+      targets.push(rec);
+      if (/^\d{4}$/.test(rec.code)) toCloseCodes.add(rec.code);
+    } else {
+      remain.push(rec);
+    }
+  }
+  _myPostedRoomMsgs = remain;
+
+  if (cloudUser && toCloseCodes.size > 0) {
+    for (const m of globalChatMsgs) {
+      if (m && m.id && m.uid === cloudUser.uid && m.roomCode && toCloseCodes.has(String(m.roomCode)) && !m.roomClosed) {
+        if (!targets.some(t => t.id === m.id)) targets.push({ id: m.id, code: String(m.roomCode), backend: globalChatBackend });
+      }
+    }
+  }
+
+  toCloseCodes.forEach(c => {
+    _locallyClosedRoomCodes.add(c);
+    if (globalActiveRoomsMap[c]) globalActiveRoomsMap[c] = { ...globalActiveRoomsMap[c], open: false, closedAt: Date.now() };
+    if (fbRtdb && !_gcRtdbBlocked) {
+      try {
+        const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
+          ? window.firebase.database.ServerValue.TIMESTAMP : Date.now();
+        const rRef = fbRtdb.ref('activeRooms/' + c);
+        rRef.onDisconnect().cancel().catch(() => {});
+        rRef.set({ open: false, closedAt: svTs, hostUid: (cloudUser && cloudUser.uid) || '' }).catch(() => {});
+      } catch (e) {}
+    }
+  });
+
+  targets.forEach(rec => {
+    const localM = globalChatMsgs.find(x => x.id === rec.id);
+    if (localM) localM.roomClosed = true;
+    if (fbRtdb && !_gcRtdbBlocked && rec.id) {
+      try { fbRtdb.ref('globalChat/messages/' + rec.id + '/roomClosed').set(true).catch(() => {}); } catch (e) {}
+    }
+    if (fbDb && rec.id) {
+      try { fbDb.collection('globalChat').doc(rec.id).set({ roomClosed: true }, { merge: true }).catch(() => {}); } catch (e) {}
+    }
+  });
+
+  if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
+}
+function isChatRoomMessageClosed(m) {
+  if (!m || !m.roomCode || !/^\d{4}$/.test(String(m.roomCode))) return false;
+  if (m.roomClosed === true) return true;
+  const code = String(m.roomCode);
+  if (_locallyClosedRoomCodes.has(code)) return true;
+  if (cloudUser && m.uid === cloudUser.uid) {
+    const stillInSameRoom = (currentScreen === 'net-room' || currentScreen === 'play') && mode === 'net' && netCode === code;
+    if (!stillInSameRoom) return true;
+  }
+  const rt = globalActiveRoomsMap[code];
+  if (rt && typeof rt === 'object') {
+    const msgTs = Number(m.ts) || 0;
+    const closedAt = Number(rt.closedAt) || 0;
+    if (rt.open === false && (closedAt === 0 || closedAt >= msgTs - 5000)) return true;
+  }
+  return false;
+}
 
 function withTimeout(promise, ms, label = 'TIMEOUT') {
   let tId = null;
@@ -10747,6 +11627,7 @@ function formatGlobalChatTime(ts) {
 
 function stopGlobalChatListener() {
   if (_gcUnsub) { try { _gcUnsub(); } catch (e) {} _gcUnsub = null; }
+  stopActiveRoomsListener();
   globalChatBackend = 'none';
 }
 
@@ -10823,6 +11704,7 @@ function startGlobalChatListener(preferFirestore = false) {
     try {
       globalChatBackend = 'rtdb';
       globalChatStatus = '即時通道連線中…';
+      startActiveRoomsListener();
       const ref = fbRtdb.ref('globalChat/messages').orderByKey().limitToLast(GLOBAL_CHAT_MAX);
       let gotFirstRtdb = false;
       const rtdbWatchdog = setTimeout(() => {
@@ -10890,9 +11772,13 @@ function syncGlobalChatSendBtn() {
   btn.textContent = _gcSending ? '送出中…' : '送出';
 }
 
-async function joinGlobalChatRoom(roomCode, hostName = '') {
+async function joinGlobalChatRoom(roomCode, hostName = '', msgId = '') {
   const code = String(roomCode || '').replace(/\D/g, '').slice(0, 4);
   if (!/^\d{4}$/.test(code)) return;
+  if (_locallyClosedRoomCodes.has(code)) {
+    showToast(`房號 ${code} 已關閉。`, 2000);
+    return;
+  }
   if (currentScreen === 'net-room' && netCode === code) {
     showToast(`你已經在房號 ${code} 的待機室裡了！`, 2000);
     return;
@@ -10906,9 +11792,15 @@ async function joinGlobalChatRoom(roomCode, hostName = '') {
   if (ok === true) {
     enterNetRoom();
   } else {
+    _locallyClosedRoomCodes.add(code);
+    if (msgId) {
+      const lm = globalChatMsgs.find(x => x.id === msgId);
+      if (lm) lm.roomClosed = true;
+    }
+    if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
     goTo('lobby');
     if ($('room-code')) $('room-code').value = code;
-    showToast(`無法直接連入房號 ${code}（對方可能已開戰、離房或網路受阻）`, 3200);
+    showToast(`房號 ${code} 已關閉或目前無玩家在房內。`, 3200);
   }
 }
 
@@ -10974,12 +11866,13 @@ async function sendGlobalSystemAnnouncement(text, extra = {}) {
     const payload = {
       isSys: true,
       sysKind: String(extra.sysKind || 'info'),
+      isAdmin: !!extra.isAdmin,
       chatEpoch: GLOBAL_CHAT_EPOCH,
       uid: cloudUser.uid,
       targetUid: String(extra.targetUid || cloudUser.uid),
       targetName: sanitizePlayerName(extra.targetName || '') || '無名武者',
       shortId: String(extra.shortId || ''),
-      name: '系統公告',
+      name: extra.sysKind === 'admin' ? '管理員公告' : '系統公告',
       text: cleanTxt,
       ts: now
     };
@@ -11055,14 +11948,17 @@ async function announcePlayerEntryInGlobalChat(entryKind = 'existing') {
       shortId: sid
     });
   } else {
+    const isAdm = isCurrentUserAdmin();
+    const rolePrefix = isAdm ? '管理員' : '武者';
     const msgTxt = sid
-      ? `武者「${dispName}」（ID ${sid}）踏入燈籠擂台！`
-      : `武者「${dispName}」踏入燈籠擂台！`;
+      ? `${rolePrefix}「${dispName}」（ID ${sid}）踏入燈籠擂台！`
+      : `${rolePrefix}「${dispName}」踏入燈籠擂台！`;
     return await sendGlobalSystemAnnouncement(msgTxt, {
       sysKind: 'login',
       targetUid: uid,
       targetName: dispName,
-      shortId: sid
+      shortId: sid,
+      isAdmin: isAdm
     });
   }
 }
@@ -11092,6 +11988,8 @@ async function sendGlobalChatMessage(rawText, roomCode = '') {
     const payload = {
       chatEpoch: GLOBAL_CHAT_EPOCH,
       uid: cloudUser.uid,
+      shortId: me.shortId || '',
+      isAdmin: isCurrentUserAdmin(),
       name: me.name || '無名浪人',
       avatarType: me.avatarType || 'auto',
       photoURL: me.photoURL || '',
@@ -11110,6 +12008,10 @@ async function sendGlobalChatMessage(rawText, roomCode = '') {
           ? window.firebase.database.ServerValue.TIMESTAMP : now;
         const pRef = fbRtdb.ref('globalChat/messages').push();
         await withTimeout(pRef.set({ ...payload, ts: svTs }), 3500, 'TIMEOUT');
+        if (cleanRoom && pRef.key) {
+          _myPostedRoomMsgs.push({ id: pRef.key, code: cleanRoom, backend: 'rtdb' });
+          publishActiveRoomOpen(cleanRoom);
+        }
         _gcLastSendAt = Date.now();
         pruneGlobalChatOldMessages();
         playSfx('ui');
@@ -11124,7 +12026,11 @@ async function sendGlobalChatMessage(rawText, roomCode = '') {
     if (fbDb) {
       try {
         if (globalChatBackend !== 'firestore') startGlobalChatFirestoreFallback();
-        await withTimeout(fbDb.collection('globalChat').add(payload), 4500, 'TIMEOUT');
+        const docRef = await withTimeout(fbDb.collection('globalChat').add(payload), 4500, 'TIMEOUT');
+        if (cleanRoom && docRef && docRef.id) {
+          _myPostedRoomMsgs.push({ id: docRef.id, code: cleanRoom, backend: 'firestore' });
+          publishActiveRoomOpen(cleanRoom);
+        }
         _gcLastSendAt = Date.now();
         pruneGlobalChatOldMessages();
         playSfx('ui');
@@ -11165,6 +12071,461 @@ function formatGlobalChatClock(ts) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
+async function adminDeleteGlobalChatMessage(msgId) {
+  if (!isCurrentUserAdmin() || !msgId) return false;
+  let ok = false;
+  try {
+    if (fbRtdb && !_gcRtdbBlocked) {
+      try {
+        await withTimeout(fbRtdb.ref('globalChat/messages/' + msgId).remove(), 3500, 'TIMEOUT');
+        ok = true;
+      } catch (e1) {}
+    }
+    if (fbDb) {
+      try {
+        await withTimeout(fbDb.collection('globalChat').doc(msgId).delete(), 4000, 'TIMEOUT');
+        ok = true;
+      } catch (e2) {}
+    }
+  } catch (e) {}
+  if (ok) {
+    globalChatMsgs = globalChatMsgs.filter(m => m.id !== msgId);
+    renderGlobalChatMessages(false);
+    showToast('👑 已刪除該則全服聊天訊息。', 1800);
+  } else {
+    showToast('刪除失敗，請確認網路與資料庫權限。', 2400);
+  }
+  return ok;
+}
+
+async function adminClearGlobalChatRoom(postNotice = true) {
+  if (!isCurrentUserAdmin()) return false;
+  let ok = false;
+  try {
+    if (fbRtdb && !_gcRtdbBlocked) {
+      try {
+        await withTimeout(fbRtdb.ref('globalChat/messages').remove(), 4000, 'TIMEOUT');
+        ok = true;
+      } catch (e1) {}
+    }
+    if (fbDb) {
+      try {
+        const snap = await withTimeout(fbDb.collection('globalChat').limit(200).get(), 4500, 'TIMEOUT');
+        if (snap && snap.size > 0) {
+          await Promise.all(snap.docs.map(d => d.ref.delete().catch(() => {})));
+        }
+        ok = true;
+      } catch (e2) {}
+    }
+  } catch (e) {}
+  if (ok) {
+    globalChatMsgs = [];
+    if (postNotice) {
+      await sendGlobalSystemAnnouncement('管理員已重整全服茶屋聊天室，歡迎重新交流！', { sysKind: 'admin', isAdmin: true });
+    }
+    renderGlobalChatMessages(true);
+  }
+  return ok;
+}
+
+// ===== Customer Support / Bug Report System (Direct Email + Firestore Backup) =====
+let _lastSupportSendAt = 0;
+let _supSending = false;
+function openSupportModal() {
+  const m = $('support-modal');
+  if (!m) return;
+  if ($('sup-ver-tag')) $('sup-ver-tag').textContent = GAME_VERSION;
+  const cInp = $('sup-contact');
+  if (cInp && !cInp.value && cloudUser && cloudUser.email) cInp.value = cloudUser.email;
+  const st = $('sup-status');
+  if (st) { st.style.display = 'none'; st.textContent = ''; }
+  m.classList.add('active');
+}
+function closeSupportModal() {
+  if ($('support-modal')) $('support-modal').classList.remove('active');
+}
+function buildSupportDiagObj() {
+  const me = buildMyPublicProfileObj();
+  return {
+    version: GAME_VERSION,
+    playerName: me.name || '訪客',
+    shortId: me.shortId || '未登入',
+    uid: cloudUser ? cloudUser.uid : 'guest',
+    email: (cloudUser && cloudUser.email) || '',
+    screen: currentScreen || 'home',
+    mode: funMode ? `${mode}/${funMode}` : mode,
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    ua: (navigator.userAgent || '').slice(0, 120)
+  };
+}
+async function submitSupportReport() {
+  if (_supSending) return;
+  const cat = ($('sup-cat') && $('sup-cat').value) || 'Bug／異常回報';
+  const contact = (($('sup-contact') && $('sup-contact').value) || '').trim().slice(0, 80);
+  const msg = (($('sup-msg') && $('sup-msg').value) || '').trim().slice(0, 500);
+  const attachDiag = !$('sup-attach-diag') || $('sup-attach-diag').checked;
+  const st = $('sup-status');
+  const btn = $('btn-sup-send');
+  if (msg.length < 4) {
+    showToast('請至少輸入 4 個字的問題說明！', 2200);
+    if ($('sup-msg')) $('sup-msg').focus();
+    return;
+  }
+  const now = Date.now();
+  if (now - _lastSupportSendAt < 30000) {
+    const left = Math.ceil((30000 - (now - _lastSupportSendAt)) / 1000);
+    showToast(`請稍候 ${left} 秒後再送出下一則回報！`, 2200);
+    return;
+  }
+  _supSending = true;
+  if (btn) { btn.disabled = true; btn.textContent = '傳送中…'; }
+  if (st) { st.style.display = 'block'; st.innerHTML = '正在傳送問題回報至 <b>eeyyeeyy0925@gmail.com</b>…'; }
+
+  const diag = buildSupportDiagObj();
+  const ticketPayload = {
+    category: cat,
+    contact: contact || diag.email || '未提供',
+    message: msg,
+    playerName: diag.playerName,
+    shortId: diag.shortId,
+    uid: diag.uid,
+    version: diag.version,
+    screen: diag.screen,
+    mode: diag.mode,
+    viewport: diag.viewport,
+    ua: attachDiag ? diag.ua : '',
+    status: 'open',
+    createdAt: now
+  };
+
+  let fsOk = false;
+  let mailOk = false;
+  let mailNeedActivate = false;
+
+  try {
+    if (!fbDb && hasFirebaseCfg() && isAuthHostedProto()) await ensureFirebaseReady();
+    if (fbDb) {
+      await withTimeout(fbDb.collection('supportTickets').add(ticketPayload), 4500, 'TIMEOUT');
+      fsOk = true;
+    }
+  } catch (e) {}
+
+  try {
+    const mailBody = {
+      _subject: `[燈籠擂台客服 ${diag.version}] ${cat} - ${diag.playerName}(${diag.shortId})`,
+      _template: 'table',
+      _captcha: 'false',
+      問題類型: cat,
+      玩家名號: diag.playerName,
+      武者ID: diag.shortId,
+      聯絡方式: ticketPayload.contact,
+      遊戲版本: diag.version,
+      問題內容: msg,
+      裝置環境: attachDiag ? `${diag.screen} (${diag.mode}) · ${diag.viewport} · ${diag.ua}` : '玩家選擇不附帶'
+    };
+    if (contact && contact.includes('@')) mailBody._replyto = contact;
+    const resp = await withTimeout(fetch(`https://formsubmit.co/ajax/${SUPPORT_EMAIL}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(mailBody)
+    }), 6500, 'TIMEOUT');
+    if (resp && resp.ok) {
+      const data = await resp.json().catch(() => ({}));
+      if (data && (data.success === 'true' || data.success === true)) {
+        mailOk = true;
+      } else if (data && String(data.message || '').toLowerCase().includes('activate')) {
+        mailNeedActivate = true;
+      }
+    }
+  } catch (e) {}
+
+  _supSending = false;
+  if (btn) { btn.disabled = false; btn.textContent = '📨 直接傳送回報'; }
+
+  if (mailOk || fsOk) {
+    _lastSupportSendAt = Date.now();
+    if ($('sup-msg')) $('sup-msg').value = '';
+    if ($('sup-cnt')) $('sup-cnt').textContent = '0/500';
+    playSfx('ui');
+    const detail = mailOk && fsOk
+      ? '✅ 已直接傳送至 <b>eeyyeeyy0925@gmail.com</b> 並同步建檔至管理員收件匣，感謝回報！'
+      : mailOk
+        ? '✅ 已直接傳送至 <b>eeyyeeyy0925@gmail.com</b>，感謝你的回報！'
+        : mailNeedActivate
+          ? '✅ 已同步寫入管理員雲端收件匣！（首次啟用直寄信箱需請管理員至 Gmail 點擊 FormSubmit 啟用信）'
+          : '✅ 已同步傳送至管理員雲端客服收件匣，我們會儘快處理！';
+    if (st) { st.style.display = 'block'; st.innerHTML = detail; }
+    showToast('📨 客服問題回報已送出！', 2800);
+    if (isCurrentUserAdmin()) fetchAdminSupportTickets(false).catch(() => {});
+  } else {
+    if (st) {
+      st.style.display = 'block';
+      st.innerHTML = '⚠ 自動傳送暫時受阻，請點右側「<b>✉ 用本機信箱寄出</b>」直接寄給 <b>eeyyeeyy0925@gmail.com</b>！';
+    }
+    showToast('自動傳送受阻，可改點「用本機信箱寄出」。', 3000);
+  }
+}
+
+function openSupportMailto() {
+  const cat = ($('sup-cat') && $('sup-cat').value) || 'Bug／異常回報';
+  const contact = (($('sup-contact') && $('sup-contact').value) || '').trim();
+  const msg = (($('sup-msg') && $('sup-msg').value) || '').trim();
+  const diag = buildSupportDiagObj();
+  const subj = `[燈籠擂台客服 ${diag.version}] ${cat} - ${diag.playerName}`;
+  const bodyLines = [
+    `問題類型：${cat}`,
+    `玩家名號：${diag.playerName}（ID ${diag.shortId}）`,
+    contact ? `聯絡方式：${contact}` : '',
+    `遊戲版本：${diag.version} · ${diag.screen} (${diag.mode}) · ${diag.viewport}`,
+    '',
+    '問題說明：',
+    msg || '（請在此填寫遇到的問題）'
+  ].filter(Boolean).join('\n');
+  const href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyLines)}`;
+  window.location.href = href;
+  showToast(`已開啟郵件軟體寄往 ${SUPPORT_EMAIL}`, 2400);
+}
+
+// ===== Exclusive Admin Console (ID 725411 / eeyyeeyy0925@gmail.com) =====
+let activeAdminTab = 'announce';
+let adminTicketsCache = [];
+let adminTicketsLoading = false;
+let adminTicketsErr = '';
+let _admClearArmedAt = 0;
+
+async function fetchAdminSupportTickets(renderAfter = true) {
+  if (!isCurrentUserAdmin() || !fbDb) return;
+  adminTicketsLoading = true;
+  adminTicketsErr = '';
+  if (renderAfter && $('admin-modal') && $('admin-modal').classList.contains('active') && activeAdminTab === 'tickets') renderAdminModal();
+  try {
+    const snap = await withTimeout(fbDb.collection('supportTickets').orderBy('createdAt', 'desc').limit(50).get(), 5000, 'TIMEOUT');
+    const list = [];
+    snap.forEach(doc => list.push({ id: doc.id, ...(doc.data() || {}) }));
+    adminTicketsCache = list;
+  } catch (e) {
+    try {
+      const snap2 = await withTimeout(fbDb.collection('supportTickets').limit(50).get(), 5000, 'TIMEOUT');
+      const list2 = [];
+      snap2.forEach(doc => list2.push({ id: doc.id, ...(doc.data() || {}) }));
+      list2.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      adminTicketsCache = list2;
+    } catch (e2) {
+      adminTicketsErr = describeFirebaseErr(e2);
+    }
+  } finally {
+    adminTicketsLoading = false;
+    const openCnt = adminTicketsCache.filter(t => t.status !== 'done').length;
+    const d1 = $('admin-ticket-dot'), d2 = $('adm-tab-tk-cnt');
+    if (d1) { d1.textContent = String(openCnt); d1.classList.toggle('hidden', openCnt <= 0); }
+    if (d2) { d2.textContent = String(openCnt); d2.classList.toggle('hidden', openCnt <= 0); }
+    if (renderAfter && $('admin-modal') && $('admin-modal').classList.contains('active')) renderAdminModal();
+  }
+}
+
+function openAdminModal(tab = 'announce') {
+  if (!isCurrentUserAdmin()) {
+    showToast('此控制台僅限官方管理員帳號使用。', 2200);
+    return;
+  }
+  activeAdminTab = tab || 'announce';
+  _admClearArmedAt = 0;
+  if ($('admin-modal')) $('admin-modal').classList.add('active');
+  renderAdminModal();
+  fetchAdminSupportTickets(true);
+}
+function closeAdminModal() {
+  if ($('admin-modal')) $('admin-modal').classList.remove('active');
+}
+
+function renderAdminModal() {
+  const body = $('adm-body');
+  if (!body || !isCurrentUserAdmin()) return;
+  document.querySelectorAll('[data-adm-tab]').forEach(b => b.classList.toggle('active', b.dataset.admTab === activeAdminTab));
+  if ($('adm-sub')) {
+    $('adm-sub').textContent = `已認證擂台主 · ID ${socialProfile.shortId || ADMIN_SHORT_ID} · ${(cloudUser && cloudUser.email) || ADMIN_EMAIL}`;
+  }
+
+  if (activeAdminTab === 'announce') {
+    const clearArmed = Date.now() - _admClearArmedAt < 6000;
+    body.innerHTML = `
+      <div class="adm-box">
+        <span class="pause-sec-lbl">📢 發送全服管理員系統公告</span>
+        <textarea id="adm-ann-inp" class="sup-ta" style="min-height:70px" maxlength="140" placeholder="輸入要發布到全服聊天室的金紅管理員公告內容…"></textarea>
+        <div class="acc-btn-row">
+          <button type="button" class="btn-wood cta" id="btn-adm-send-ann">📢 發布管理員公告</button>
+          <button type="button" class="btn-wood jade" id="btn-adm-open-chat">💬 查看全服聊天室</button>
+        </div>
+      </div>
+      <div class="adm-box" style="border-color:rgba(232,72,54,.48)">
+        <span class="pause-sec-lbl" style="color:#ff9e8a">🧹 全服聊天室管理</span>
+        <div style="font-size:11.5px;color:#dfd0b4;line-height:1.5">
+          • 打開右側「社群 → 聊天室」時，每則留言旁皆會顯示管理員專屬 <b>✕ 刪除</b>鈕，可即時單筆刪訊。<br>
+          • 如需一次清空目前所有全服留言（共 ${globalChatMsgs.length} 則），可使用下方按鈕：
+        </div>
+        <button type="button" class="btn-wood ${clearArmed ? 'cta' : ''}" id="btn-adm-clear-chat" style="min-height:36px;font-size:12.5px">
+          ${clearArmed ? '⚠ 再次點擊確認清空全部聊天室訊息！' : '🧹 一鍵清空全服聊天室'}
+        </button>
+      </div>
+    `;
+    if ($('btn-adm-send-ann')) $('btn-adm-send-ann').addEventListener('click', async () => {
+      const inp = $('adm-ann-inp');
+      const txt = inp ? inp.value.trim() : '';
+      if (!txt) { showToast('請先輸入公告內容！', 1800); return; }
+      playSfx('ui');
+      const ok = await sendGlobalSystemAnnouncement(txt, { sysKind: 'admin', isAdmin: true });
+      if (ok) {
+        if (inp) inp.value = '';
+        showToast('👑 管理員全服公告已發布！', 2400);
+      } else {
+        showToast('發布失敗，請檢查 Firebase 連線。', 2400);
+      }
+    });
+    if ($('btn-adm-open-chat')) $('btn-adm-open-chat').addEventListener('click', () => {
+      playSfx('ui'); closeAdminModal(); openFriendsModal('friends', 'chat');
+    });
+    if ($('btn-adm-clear-chat')) $('btn-adm-clear-chat').addEventListener('click', async () => {
+      playSfx('ui');
+      if (Date.now() - _admClearArmedAt >= 6000) {
+        _admClearArmedAt = Date.now();
+        renderAdminModal();
+        showToast('請在 6 秒內再點一次確認清空全服聊天室！', 2600);
+        return;
+      }
+      _admClearArmedAt = 0;
+      const ok = await adminClearGlobalChatRoom(true);
+      renderAdminModal();
+      showToast(ok ? '🧹 已清空全服聊天室並發布重整公告！' : '清空失敗，請檢查網路權限。', 2600);
+    });
+    return;
+  }
+
+  if (activeAdminTab === 'tickets') {
+    const openCnt = adminTicketsCache.filter(t => t.status !== 'done').length;
+    const listHtml = adminTicketsLoading && !adminTicketsCache.length
+      ? '<div class="fr-empty">正在讀取客服回報工單…</div>'
+      : adminTicketsErr
+        ? `<div class="acc-status-note">讀取異常：${escHtml(adminTicketsErr)}（請確認 Firestore supportTickets 規則）</div>`
+        : !adminTicketsCache.length
+          ? '<div class="fr-empty">目前沒有任何玩家回報的問題單！<br>玩家從設定頁提交的回報會同步寄至 <b>eeyyeeyy0925@gmail.com</b> 並出現在這裡。</div>'
+          : adminTicketsCache.map(tk => {
+              const isDone = tk.status === 'done';
+              const tStr = tk.createdAt ? formatGlobalChatTime(tk.createdAt) : '未知時間';
+              return `
+                <div class="adm-ticket${isDone ? ' is-done' : ''}">
+                  <div class="adm-tk-top">
+                    <span class="adm-tk-cat">${escHtml(tk.category || '問題回報')}</span>
+                    <span style="color:var(--paper-dim)">${escHtml(tStr)} · ${escHtml(tk.version || '')}</span>
+                    <span class="adm-tk-st">${isDone ? '✓ 已處理' : '● 待處理'}</span>
+                  </div>
+                  <div class="adm-tk-msg">${escHtml(tk.message || '')}</div>
+                  <div class="adm-tk-meta">
+                    <span>武者：<b>${escHtml(tk.playerName || '訪客')}</b> (ID ${escHtml(tk.shortId || '無')})</span>
+                    <span>聯絡：${escHtml(tk.contact || '未填')}</span>
+                    <span>場景：${escHtml(tk.screen || '')} ${escHtml(tk.viewport || '')}</span>
+                  </div>
+                  <div class="adm-tk-btns">
+                    <button type="button" class="btn-wood ${isDone ? '' : 'jade'}" data-tk-tog="${escHtml(tk.id)}">${isDone ? '↩ 設為待處理' : '✓ 標記已處理'}</button>
+                    <button type="button" class="btn-wood" data-tk-copy="${escHtml(tk.id)}">📋 複製</button>
+                    <button type="button" class="btn-wood" data-tk-del="${escHtml(tk.id)}">🗑 刪除</button>
+                  </div>
+                </div>`;
+            }).join('');
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span style="font-size:11.5px;color:#eadbc0">共 <b>${adminTicketsCache.length}</b> 筆回報 · 待處理 <b style="color:#ffbe6b">${openCnt}</b> 筆</span>
+        <button type="button" class="btn-wood" id="btn-adm-tk-ref" style="width:auto;min-height:28px;padding:2px 10px;font-size:11.5px">↻ 重新整理</button>
+      </div>
+      <div class="fr-list">${listHtml}</div>
+    `;
+    if ($('btn-adm-tk-ref')) $('btn-adm-tk-ref').addEventListener('click', () => { playSfx('ui'); fetchAdminSupportTickets(true); });
+    body.querySelectorAll('[data-tk-tog]').forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.tkTog;
+      const tk = adminTicketsCache.find(x => x.id === id);
+      if (!tk || !fbDb) return;
+      playSfx('ui');
+      const nextSt = tk.status === 'done' ? 'open' : 'done';
+      try {
+        await fbDb.collection('supportTickets').doc(id).set({ status: nextSt }, { merge: true });
+        tk.status = nextSt;
+        const oc = adminTicketsCache.filter(t => t.status !== 'done').length;
+        if ($('admin-ticket-dot')) { $('admin-ticket-dot').textContent = String(oc); $('admin-ticket-dot').classList.toggle('hidden', oc <= 0); }
+        if ($('adm-tab-tk-cnt')) { $('adm-tab-tk-cnt').textContent = String(oc); $('adm-tab-tk-cnt').classList.toggle('hidden', oc <= 0); }
+        renderAdminModal();
+      } catch (e) { showToast('更新狀態失敗。', 2000); }
+    }));
+    body.querySelectorAll('[data-tk-copy]').forEach(btn => btn.addEventListener('click', () => {
+      const tk = adminTicketsCache.find(x => x.id === btn.dataset.tkCopy);
+      if (!tk) return;
+      playSfx('ui');
+      copyTextSafe(`[${tk.category}] ${tk.playerName}(ID ${tk.shortId}) / ${tk.contact}\n${tk.message}`, '已複製客服工單內容！');
+    }));
+    body.querySelectorAll('[data-tk-del]').forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.tkDel;
+      if (!fbDb) return;
+      playSfx('ui');
+      try {
+        await fbDb.collection('supportTickets').doc(id).delete();
+        adminTicketsCache = adminTicketsCache.filter(x => x.id !== id);
+        renderAdminModal();
+        showToast('已刪除該筆客服工單。', 1800);
+      } catch (e) { showToast('刪除工單失敗。', 2000); }
+    }));
+    return;
+  }
+
+  body.innerHTML = `
+    <div class="adm-box">
+      <span class="pause-sec-lbl">🛡 管理員權限認證狀態</span>
+      <div style="font-size:12px;line-height:1.65;color:#efe2ca">
+        <div>職位：<b>👑 最高管理員（擂台主）</b></div>
+        <div>認證信箱：<b>${escHtml((cloudUser && cloudUser.email) || ADMIN_EMAIL)}</b></div>
+        <div>認證 ID：<b>${escHtml(socialProfile.shortId || ADMIN_SHORT_ID)}</b> · 版本 <b>${GAME_VERSION}</b></div>
+        <div>通道狀態：RTDB <b>${rtdbConnected ? '⚡ 已連線' : '待機／備援'}</b> · 聊天室 <b>${escHtml(globalChatBackend.toUpperCase())}</b></div>
+      </div>
+    </div>
+    <div class="adm-box">
+      <span class="pause-sec-lbl">🔍 依 6 碼 ID 查詢武者名片</span>
+      <div class="fr-search-bar">
+        <input type="text" id="adm-lookup-id" class="fr-search-inp" inputmode="numeric" maxlength="6" placeholder="輸入 6 碼 ID" style="font-size:15px;min-height:34px">
+        <button type="button" class="btn-wood cta" id="btn-adm-lookup" style="width:auto;min-height:34px;padding:3px 14px;font-size:12px">查看名片</button>
+      </div>
+    </div>
+    <div class="adm-box">
+      <span class="pause-sec-lbl">⚡ 快速管理操作</span>
+      <div class="acc-btn-row">
+        <button type="button" class="btn-wood jade" id="btn-adm-sync-lb">↻ 強制重整全服榜</button>
+        <button type="button" class="btn-wood" id="btn-adm-test-sup">📮 測試客服表單</button>
+      </div>
+    </div>
+  `;
+  if ($('btn-adm-lookup')) $('btn-adm-lookup').addEventListener('click', async () => {
+    const raw = (($('adm-lookup-id') && $('adm-lookup-id').value) || '').replace(/\D/g, '').slice(0, 6);
+    if (!/^\d{6}$/.test(raw)) { showToast('請輸入完整 6 位數武者 ID！', 2000); return; }
+    playSfx('ui');
+    try {
+      const snap = await fbDb.collection('shortIds').doc(raw).get();
+      if (!snap || !snap.exists || !snap.data() || !snap.data().uid) {
+        showToast(`查無 ID ${raw} 的武者。`, 2200);
+        return;
+      }
+      const uid = snap.data().uid;
+      await fetchPublicProfile(uid, true);
+      closeAdminModal();
+      openProfileModal(uid === cloudUser.uid ? 'self' : uid);
+    } catch (e) { showToast('查詢失敗，請稍後再試。', 2200); }
+  });
+  if ($('btn-adm-sync-lb')) $('btn-adm-sync-lb').addEventListener('click', () => {
+    playSfx('ui');
+    publishPublicProfile(true);
+    fetchGlobalLeaderboard(true);
+    showToast('已觸發全服排行榜重新同步！', 2000);
+  });
+  if ($('btn-adm-test-sup')) $('btn-adm-test-sup').addEventListener('click', () => {
+    playSfx('ui'); closeAdminModal(); openSupportModal();
+  });
+}
+
 function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) {
   const body = $('fr-body');
   if (!body || activeDrawerTab !== 'chat') return;
@@ -11202,19 +12563,26 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
         const tName = m.targetName || '';
         const tId = m.shortId || '';
         const isLoginSys = m.sysKind === 'login';
-        const sysTag = isLoginSys ? '登入' : '系統';
+        const isAdminSys = m.sysKind === 'admin';
+        const isTargetAdm = !!(m.isAdmin || String(tId) === ADMIN_SHORT_ID);
+        const sysTag = isAdminSys ? '👑 公告' : isLoginSys ? '登入' : '系統';
         const nameEl = `<span class="gc-sys-name"${tUid ? ` data-gc-uid="${escHtml(tUid)}" title="點擊查看名片或加好友"` : ''}>${escHtml(tName)}</span>`;
         const idEl = tId ? `<span class="gc-sys-id">ID ${escHtml(tId)}</span>` : '';
-        const sysBody = (m.sysKind === 'welcome' && tName)
-          ? `<span>🏮 歡迎新武者</span>${nameEl}${idEl}<span>初入燈籠擂台！</span>`
+        const admChip = isTargetAdm ? '<span class="admin-badge sm">👑 管理員</span>' : '';
+        const sysBody = isAdminSys
+          ? `<span>${escHtml(m.text || '')}</span>`
+          : (m.sysKind === 'welcome' && tName)
+          ? `<span>🏮 歡迎新武者</span>${admChip}${nameEl}${idEl}<span>初入燈籠擂台！</span>`
           : (isLoginSys && tName)
-          ? `<span>🏮 武者</span>${nameEl}${idEl}<span>踏入燈籠擂台！</span>`
+          ? `<span>🏮 ${isTargetAdm ? '管理員' : '武者'}</span>${admChip}${nameEl}${idEl}<span>踏入燈籠擂台！</span>`
           : `<span>${escHtml(m.text || '')}</span>`;
+        const delSysBtn = isCurrentUserAdmin() ? `<button type="button" class="gc-del-btn" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則系統訊息">✕</button>` : '';
         chunks.push(`
-          <div class="gc-sys-card${isLoginSys ? ' is-login' : ''}">
+          <div class="gc-sys-card${isAdminSys ? ' is-admin' : isLoginSys ? ' is-login' : ''}">
             <span class="gc-sys-tag">${sysTag}</span>
             ${sysBody}
             <span class="gc-sys-time">${formatGlobalChatClock(ts)}</span>
+            ${delSysBtn}
           </div>`);
         continue;
       }
@@ -11232,18 +12600,28 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
         stats: { favChar: clamp(m.favChar || 0, 0, 3) }
       };
       const uidAttr = m.uid ? ` data-gc-uid="${escHtml(m.uid)}"` : '';
-      const roomHtml = (m.roomCode && /^\d{4}$/.test(String(m.roomCode)))
-        ? `<div class="gc-room-card">
-             <div class="gc-room-info"><strong>房號 ${escHtml(m.roomCode)}</strong><small>${isMine ? '待機室已開放' : '點擊直接加入對戰'}</small></div>
-             ${isMine ? '<span class="gc-room-sent">已發佈</span>' : `<button type="button" class="gc-room-join-btn" data-gc-join="${escHtml(m.roomCode)}" data-gc-host="${escHtml(m.name || '')}">進房</button>`}
-           </div>`
+      const hasRoomCode = !!(m.roomCode && /^\d{4}$/.test(String(m.roomCode)));
+      const roomClosed = hasRoomCode && isChatRoomMessageClosed(m);
+      const roomHtml = hasRoomCode
+        ? (roomClosed
+          ? `<div class="gc-room-card is-closed">
+               <div class="gc-room-info"><strong>房號 ${escHtml(m.roomCode)}</strong><small>房間已關閉（房主已離房）</small></div>
+               <span class="gc-room-closed-tag">房間已關閉</span>
+             </div>`
+          : `<div class="gc-room-card">
+               <div class="gc-room-info"><strong>房號 ${escHtml(m.roomCode)}</strong><small>${isMine ? '待機室已開放' : '點擊直接加入對戰'}</small></div>
+               ${isMine ? '<span class="gc-room-sent">已發佈</span>' : `<button type="button" class="gc-room-join-btn" data-gc-join="${escHtml(m.roomCode)}" data-gc-host="${escHtml(m.name || '')}" data-gc-mid="${escHtml(m.id || '')}">進房</button>`}
+             </div>`)
         : '';
       const avCell = isCont
         ? '<div class="gc-av-spacer" aria-hidden="true"></div>'
         : `<div class="gc-av"${uidAttr} title="查看武者名片">${renderAvatarHtml(avProf, 'md')}</div>`;
+      const msgIsAdm = isProfileAdmin(m);
+      const admTag = msgIsAdm ? '<span class="admin-badge sm">👑 管理員</span>' : '';
+      const delMsgBtn = isCurrentUserAdmin() ? `<button type="button" class="gc-del-btn" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則訊息">✕</button>` : '';
       const metaHtml = isCont
-        ? ''
-        : `<div class="gc-meta"><span class="gc-name"${uidAttr}>${escHtml(m.name || '武者')}</span><span class="gc-time">${formatGlobalChatClock(ts)}</span></div>`;
+        ? (delMsgBtn ? `<div class="gc-meta">${delMsgBtn}</div>` : '')
+        : `<div class="gc-meta">${admTag}<span class="gc-name${msgIsAdm ? ' is-admin-name' : ''}"${uidAttr}>${escHtml(m.name || '武者')}</span><span class="gc-time">${formatGlobalChatClock(ts)}</span>${delMsgBtn}</div>`;
       chunks.push(`
         <div class="gc-msg${isMine ? ' is-mine' : ''}${isCont ? ' is-cont' : ''}">
           ${avCell}
@@ -11280,7 +12658,13 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
   });
   body.querySelectorAll('[data-gc-join]').forEach(btn => {
     btn.addEventListener('click', () => {
-      joinGlobalChatRoom(btn.dataset.gcJoin, btn.dataset.gcHost || '');
+      joinGlobalChatRoom(btn.dataset.gcJoin, btn.dataset.gcHost || '', btn.dataset.gcMid || '');
+    });
+  });
+  body.querySelectorAll('[data-gc-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('ui');
+      adminDeleteGlobalChatMessage(btn.dataset.gcDel);
     });
   });
   if (wasNearBottom) {
@@ -11375,9 +12759,10 @@ function renderGhostDetailModal() {
   if ($('gd-title')) $('gd-title').textContent = `👤 ${dispName} · 影子分身詳情`;
   if ($('gd-sub')) $('gd-sub').textContent = `${style.name} · 學習樣本 ${g.samples} 筆 · ${g.matchesLearned} 場實戰`;
 
+  const gRar = computeGhostRarity(g, isSelf ? buildMyPublicProfileObj().stats : (profObj && profObj.stats));
   body.innerHTML = `
     <div class="rec-panel" style="text-align:left">
-      <h3>流派解析 <span class="ghost-badge-tag">${escHtml(style.name)}</span></h3>
+      <h3><span style="display:inline-flex;align-items:center;gap:7px">流派解析 ${renderGhostRarityHtml(g, isSelf ? buildMyPublicProfileObj().stats : (profObj && profObj.stats), true)}</span><span class="ghost-badge-tag">${escHtml(style.name)} · 評分 ${gRar.score}</span></h3>
       <p style="margin:0 0 9px;font-size:12px;color:#dfd0b4;line-height:1.55">${escHtml(style.desc)}<br>愛用武者：<b style="color:${favCh.color}">${favCh.name}</b> · 累計場次：<b>${g.matchesLearned}</b> 場 · 樣本：<b>${g.samples}</b> 筆</p>
       <div class="rec-bar-list">
         ${bars.map(b => `
@@ -11507,7 +12892,7 @@ function renderFriendsModal() {
         <span class="pause-sec-lbl" style="margin-top:2px">已匯入分身碼</span>
         <div class="fr-row" style="border-left:3px solid #c78cff">
           <div class="fr-info" data-sd-gdet="imported">
-            <div class="fr-info-top"><strong>${escHtml(ig.name || '好友分身')}</strong><span class="ghost-badge-tag">${escHtml(isty.name)}</span></div>
+            <div class="fr-info-top"><strong>${escHtml(ig.name || '好友分身')}</strong>${renderGhostRarityHtml(ig, null, false)}<span class="ghost-badge-tag">${escHtml(isty.name)}</span></div>
             <div class="fr-sub"><span>愛用 <b style="color:${ifav.color}">${ifav.name}</b></span><span>${ig.matchesLearned} 場實戰</span></div>
           </div>
           <div class="fr-btns">
@@ -11531,7 +12916,7 @@ function renderFriendsModal() {
             <div class="fr-row">
               <div style="cursor:pointer" data-fr-prof="${escHtml(p.uid)}">${renderAvatarHtml(p, 'md', pres.state)}</div>
               <div class="fr-info" data-sd-gdet="${escHtml(p.uid)}">
-                <div class="fr-info-top"><strong>${escHtml(p.name)}</strong><span class="ghost-badge-tag" style="font-size:10px;padding:1px 6px">${escHtml(gSum.styleName || '初生殘影')}</span></div>
+                <div class="fr-info-top"><strong>${escHtml(p.name)}</strong>${renderGhostRarityHtml(p.ghostProfile || gSum, p.stats, false)}<span class="ghost-badge-tag" style="font-size:10px;padding:1px 6px">${escHtml(gSum.styleName || '初生殘影')}</span></div>
                 <div class="fr-sub"><span>愛用 <b style="color:${fc.color}">${fc.name}</b></span><span>${gSum.matchesLearned || 0} 場</span></div>
               </div>
               <div class="fr-btns">
@@ -11548,7 +12933,7 @@ function renderFriendsModal() {
         <div class="fr-row is-online" style="border-left-color:#9f78e8">
           <div style="cursor:pointer" data-sd-gdet="self">${renderAvatarHtml(myProf, 'md', getEffectiveMyPresenceState())}</div>
           <div class="fr-info" data-sd-gdet="self">
-            <div class="fr-info-top"><strong>${escHtml(myProf.name)}（你）</strong><span class="ghost-badge-tag" style="font-size:10px;padding:1px 6px">${escHtml(myStyle.name)}</span></div>
+            <div class="fr-info-top"><strong>${escHtml(myProf.name)}（你）</strong>${renderGhostRarityHtml(myG, myProf.stats, false)}<span class="ghost-badge-tag" style="font-size:10px;padding:1px 6px">${escHtml(myStyle.name)}</span></div>
             <div class="fr-sub"><span>愛用 <b style="color:${myFav.color}">${myFav.name}</b></span><span>樣本 ${myG.samples} · ${myG.matchesLearned} 場</span></div>
           </div>
           <div class="fr-btns">
@@ -11706,7 +13091,7 @@ function renderFriendsModal() {
               <div>${renderAvatarHtml(p, 'md', pres.state)}</div>
               <div style="min-width:0;text-align:left">
                 <div style="display:flex;align-items:center;gap:3px;flex-wrap:wrap">
-                  <strong style="font-family:var(--font-serif);font-size:13.5px;color:#fff6e2">${escHtml(p.name)}${isMe ? '（你）' : ''}</strong>${getSpeedBadges(p)}
+                  <strong style="font-family:var(--font-serif);font-size:13.5px;color:#fff6e2">${escHtml(p.name)}${isMe ? '（你）' : ''}</strong>${renderAdminBadgeHtml(p, true)}${getSpeedBadges(p)}
                 </div>
                 <div style="font-size:10.5px;color:var(--paper-dim)">${escHtml(p.title || '無名浪人')} · <span class="${pres.txtCls}">${escHtml(pres.label.split('·')[0])}</span></div>
               </div>
@@ -11798,7 +13183,7 @@ function renderFriendsModal() {
         <div class="fr-row" style="border-color:var(--gold-hi)">
           <div style="cursor:pointer" data-fr-prof="${escHtml(p.uid)}">${renderAvatarHtml(p, 'md', pres.state)}</div>
           <div class="fr-info" data-fr-prof="${escHtml(p.uid)}">
-            <div class="fr-info-top"><strong>${escHtml(p.name)}</strong><small>#${escHtml(p.shortId)}</small></div>
+            <div class="fr-info-top"><strong>${escHtml(p.name)}</strong>${renderAdminBadgeHtml(p, true)}<small>#${escHtml(p.shortId)}</small></div>
             <div class="fr-sub"><span class="${pres.txtCls}">${escHtml(pres.label)}</span></div>
           </div>
           <div class="fr-btns">
@@ -17507,6 +18892,8 @@ function createNaiwaBossState(x) {
     revivesLeft: cfg.revives,
     revivesUsed: 0,
     playerDmgTaken: 0,
+    playerCleanHits: 0,
+    playerGuardBreaks: 0,
     elapsedSec: 0,
     bannerT: 0, bannerMax: 72, bannerMain: '', bannerSub: '', bannerCol: '#e53935',
     shoutT: 0, shoutMax: 68, shoutSeal: '', shoutName: '', shoutLine: '', shoutColA: '#d89218', shoutColB: '#6e2e08', shoutAccent: '#fff0b2',
@@ -17620,6 +19007,11 @@ function checkNaiwaReviveP1() {
   return false;
 }
 
+function isNaiwaFlawlessRun(b) {
+  if (!b) return false;
+  return (b.playerCleanHits || 0) === 0 && (b.playerGuardBreaks || 0) === 0 && (b.revivesUsed || 0) === 0;
+}
+
 function hitPlayerFromBoss(dmgBase, gDmg, kb, vy, opts = {}) {
   if (!naiwaBoss || !p1 || p1.hp <= 0 || p1.state === 'ko') return 'skip';
   if (p1.invuln > 0 && !opts.ignoreInvuln) return 'skip';
@@ -17659,6 +19051,7 @@ function hitPlayerFromBoss(dmgBase, gDmg, kb, vy, opts = {}) {
     addSparks(hx, hy, opts.beamTick ? 5 : 8, opts.beamTick ? '#6eff88' : '#7ef2ff', 8, 0.14, 3.2);
     if (p1.guard <= 0) {
       p1.guardBroken = 180;
+      b.playerGuardBreaks = (b.playerGuardBreaks || 0) + 1;
       p1.state = 'hit'; p1.stun = 34; p1.dizzyFrames = 34;
       p1.crouchFlag = false; p1.moveId = 0; p1.moveFrame = 0; p1.airSuper = false;
       if (p1.y < FLOOR) p1.vy = Math.max(p1.vy || 0, 1.5);
@@ -17670,6 +19063,7 @@ function hitPlayerFromBoss(dmgBase, gDmg, kb, vy, opts = {}) {
 
   p1.hp = Math.max(0, p1.hp - dmg);
   b.playerDmgTaken = (b.playerDmgTaken || 0) + dmg;
+  b.playerCleanHits = (b.playerCleanHits || 0) + 1;
   matchStats[1].totalDmg += dmg;
   p1.hitFlash = opts.heavy ? 10 : 7;
   p1.hitFlashCol = opts.beamTick ? 'rgba(96,255,130,0.92)' : 'rgba(255,232,128,0.92)';
@@ -18167,7 +19561,7 @@ function stepNaiwaBoss() {
         }
         if (inBeam) {
           const wasBlocked = b.beamBlockedThisPulse;
-          const res = hitPlayerFromBoss(14, 5.5, 11, -5.5, {
+          const res = hitPlayerFromBoss(14, 3.2, 11, -5.5, {
             hx: pCx, hy: pCy, heavy: true, beamTick: true, blockPush: 2.5,
             sparkCol: '#56ff78',
             parryStagger: 16, parryText: '彈反綠眼波！+破防',
@@ -19574,7 +20968,7 @@ function drawNaiwaOverlay(ctx) {
   const sec = Math.floor(secF);
   const mm = String(Math.floor(sec / 60)).padStart(2, '0');
   const ss = String(sec % 60).padStart(2, '0');
-  const noHitOk = (b.playerDmgTaken || 0) === 0 && (b.revivesUsed || 0) === 0;
+  const noHitOk = isNaiwaFlawlessRun(b);
   const noDeathOk = (b.revivesUsed || 0) === 0;
   const paceCol = secF <= 65 ? '#7ef7ff' : secF <= 90 ? '#8cff9e' : secF <= 120 ? '#ffe688' : '#b8a894';
   const paceLbl = secF <= 65 ? '3階速通' : secF <= 90 ? '2階速通' : secF <= 120 ? '1階速通' : '一般';
@@ -25547,6 +26941,7 @@ function stepFighter(f, opp, inp, canAct) {
     }
     if (f.tauntFrames <= 0) {
       f.state = 'idle';
+      if (f === p1 && mode !== 'train') matchStats[0].tauntBoostFrames = 300;
       gainMp(f, TAUNT_MP_FINISH);
       playSfx('parry', f.x);
       addRing(f.x, f.y - 92, CHARS[f.charIdx].accent, 18, 96, 18, 3, 1, 'parry');
@@ -26110,7 +27505,10 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     def.x = clamp(def.x + att.facing * 52, _tb.L, _tb.R);
     att.state = def.state = 'idle'; att.moveId = def.moveId = 0; att.throwLanded = false; def.throwLanded = false;
     hitstop = 8;
-    if (def === p1 && mode !== 'train') recordLiveEvent('throwTech', 1);
+    if ((def === p1 || att === p1) && mode !== 'train') recordLiveEvent('throwTech', 1);
+    if (mode === 'net' && netOnline && def === p1) {
+      sendNetMsg({ type:'hit', peer:netPeerId, k:'throw_tech', hx:Math.round(hitX), hy:Math.round(def.y - 90), d:0 });
+    }
     return true;
   }
 
@@ -26181,6 +27579,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     const chipDmg = isFireballDuel() ? 0 : (m.superMove ? 3 : 1);
     if (!isTrainNoHp() && chipDmg > 0) def.hp = Math.max(1, def.hp - chipDmg);
     matchStats[attIdx].totalDmg += chipDmg;
+    if (chipDmg > 0 && attIsP1 && mode !== 'train') recordLiveEvent('dmg', chipDmg);
     if (chipDmg > 0) addDamagePopup(hx, hy - 22, chipDmg, 'chip');
     // Corner Pushback: if defender is pinned to wall, remaining pushback transfers back to melee attacker!
     const pushDir = (m.both && !fromProj) ? (Math.sign(def.x - att.x) || att.facing || 1) : (fromProj ? (att.d || 1) : (att.facing || 1));
@@ -26320,7 +27719,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     if (matchStats[attIdx].curCombo >= 3) recordLiveEvent('comboHit', matchStats[attIdx].curCombo);
     if (synTag) recordLiveEvent('synergy', 1);
   }
-  const isFourComboHit = (mId === 14 || mId === 24) && (matchStats[attIdx].curCombo >= 4 || def.juggleHits >= 3);
+  const isFourComboHit = (mId === 14 || mId === 24) && (matchStats[attIdx].curCombo >= 2 || def.juggleHits >= 1 || (realAtt && realAtt.comboStep >= 3));
   if (isFourComboHit) {
     matchStats[attIdx].fourCombos = (matchStats[attIdx].fourCombos || 0) + 1;
     if (attIsP1 && mode !== 'train') recordLiveEvent('fourCombo', 1);
@@ -27846,9 +29245,10 @@ function getFireballDuelAiInput() {
   const towardLeft = dx < 0;
   const towardRight = dx > 0;
   const diff = clamp(aiDiff, 0, 4);
-  const reactProb = [0.22, 0.42, 0.64, 0.80, 0.92][diff];
-  const parryProb = [0.00, 0.05, 0.16, 0.30, 0.46][diff];
-  const shootProb = [0.03, 0.05, 0.08, 0.12, 0.16][diff];
+  // v11.5.75: Slightly boost below-Hard (0/1/2) Fireball Duel AI; Hard (3) & Hell (4) unchanged!
+  const reactProb = [0.34, 0.54, 0.72, 0.80, 0.92][diff];
+  const parryProb = [0.04, 0.11, 0.22, 0.30, 0.46][diff];
+  const shootProb = [0.05, 0.075, 0.10, 0.12, 0.16][diff];
 
   if (p2.state === 'knocked') {
     if (p2.dashCd <= 0 && p2.y >= FLOOR - UKEMI_HEIGHT && p2.vy >= -2 && Math.random() < reactProb * 0.6) {
@@ -27988,6 +29388,16 @@ function getAiInput() {
     : diff === 3
     ? { thinkMin:12, thinkRnd:8,  guard:0.58, parry:0.15, tech:0.26, chain:0.64, antiAir:0.42, punish:0.56, projReact:0.58, dashAtk:0.30, skill:0.44, superUse:0.38, reactDelay:2 }
     : { thinkMin:7,  thinkRnd:5,  guard:0.72, parry:0.28, tech:0.44, chain:0.80, antiAir:0.60, punish:0.72, projReact:0.72, dashAtk:0.44, skill:0.58, superUse:0.54, reactDelay:1 };
+
+  // v11.5.75: Slightly boost below-Hard (0/1/2) Lantern Domain AI only; Hard (3) & Hell (4) unchanged!
+  if (!isGhost && isLanternDomain() && diff <= 2) {
+    const domBoost = diff === 0
+      ? { thinkMin:36, thinkRnd:18, guard:0.18, parry:0.02, tech:0.04, chain:0.16, antiAir:0.08, punish:0.14, projReact:0.16, dashAtk:0.08, skill:0.13, superUse:0.10, reactDelay:5 }
+      : diff === 1
+      ? { thinkMin:25, thinkRnd:13, guard:0.32, parry:0.04, tech:0.09, chain:0.30, antiAir:0.15, punish:0.25, projReact:0.27, dashAtk:0.14, skill:0.22, superUse:0.16, reactDelay:4 }
+      : { thinkMin:16, thinkRnd:10, guard:0.48, parry:0.09, tech:0.18, chain:0.52, antiAir:0.30, punish:0.44, projReact:0.47, dashAtk:0.24, skill:0.36, superUse:0.29, reactDelay:2 };
+    Object.assign(prof, domBoost);
+  }
 
   p2.aiParryCd = Math.max(0, (p2.aiParryCd || 0) - 1);
 
@@ -28213,10 +29623,12 @@ function getAiInput() {
       const zX = DOMAIN_LANTERN_XS[domainState.activeIdx];
       const zDx = zX - p2.x;
       const aiOutOfZone = Math.abs(zDx) > DOMAIN_ZONE_R - 26;
-      if (aiOutOfZone && (dist > 145 || Math.abs(zDx) > 220)) {
-        moveL = zDx < -18;
-        moveR = zDx > 18;
-        if (Math.abs(zDx) > 235 && p2.dashCd <= 0 && r < 0.72) act = 'dash';
+      const dashTriggerDist = (!isGhost && diff <= 2) ? 195 : 235;
+      const dashTriggerProb = (!isGhost && diff <= 2) ? 0.80 : 0.72;
+      if (aiOutOfZone && (dist > 135 || Math.abs(zDx) > 195)) {
+        moveL = zDx < -16;
+        moveR = zDx > 16;
+        if (Math.abs(zDx) > dashTriggerDist && p2.dashCd <= 0 && r < dashTriggerProb) act = 'dash';
       }
     }
     p2.aiDashAtk = false; p2.aiDashSkill = false;
@@ -28464,7 +29876,7 @@ function renderOverStats() {
       <div class="over-side right${outcome === 'loss' ? ' winner' : ''}">
         <div class="over-av-wrap">${outcome === 'loss' ? '<span class="over-crown">👑</span>' : ''}${av2 ? `<img src="${av2}" alt="">` : ''}</div>
         <div class="over-side-meta">
-          <strong>${p2L}</strong>
+          <strong style="display:inline-flex;align-items:center;gap:5px;justify-content:flex-end">${isGhostMatch() ? renderGhostRarityHtml(getActiveGhost(), null, false) : ''}<span>${p2L}</span></strong>
           <span style="color:${isNaiwaBoss() ? '#ffe668' : c2.color}">${isNaiwaBoss() && naiwaBoss ? `巨型 Boss · ${naiwaBoss.diffCfg.name}` : `${c2.name}${isFighterAlt(p2) ? '·異色' : ''}`}</span>
         </div>
       </div>
@@ -28475,7 +29887,7 @@ function renderOverStats() {
     const bList = [];
     if (isNaiwaBoss() && naiwaBoss) {
       if (outcome === 'win') {
-        if ((naiwaBoss.playerDmgTaken || 0) === 0 && (naiwaBoss.revivesUsed || 0) === 0) bList.push('👑 絕對無傷');
+        if (isNaiwaFlawlessRun(naiwaBoss)) bList.push('👑 絕對無傷');
         else if ((naiwaBoss.revivesUsed || 0) === 0) bList.push('🛡 不死通關');
         const es = naiwaBoss.elapsedSec || 0;
         if (es > 0 && es <= 65) bList.push('⚡ 光速切蛙 ≤65s');
@@ -28512,33 +29924,121 @@ function renderOverStats() {
     }
   }
 
-  const rows = [
-    ['累計傷害', s0.totalDmg || 0, s1.totalDmg || 0, v => String(v)],
-    ['最高連段', s0.maxCombo || 0, s1.maxCombo || 0, v => String(v)],
-    ['彈反次數', s0.parries || 0, s1.parries || 0, v => String(v)],
-    ['破防次數', s0.guardBreaks || 0, s1.guardBreaks || 0, v => String(v)],
-    ['四連段數', s0.fourCombos || 0, s1.fourCombos || 0, v => String(v)],
-    ['控場時間', Math.round(((s0.controlFrames || 0) / 60) * 10) / 10, Math.round(((s1.controlFrames || 0) / 60) * 10) / 10, v => v.toFixed(1) + 's'],
-    ['撞牆反彈', s0.wallBounces || 0, s1.wallBounces || 0, v => String(v)]
-  ];
-  barsBox.innerHTML = rows.map(([lbl, v0, v1, fmt]) => {
-    const mx = Math.max(1, v0, v1);
-    const p0 = Math.round((v0 / mx) * 100);
-    const p1p = Math.round((v1 / mx) * 100);
+  // Compute Intuitive Battle Grade (S+ / S / A / B / C)
+  const gradeEl = $('over-grade-val');
+  const gradePill = $('over-grade-pill');
+  const ctrl0 = Math.round(((s0.controlFrames || 0) / 60) * 10) / 10;
+  const ctrl1 = Math.round(((s1.controlFrames || 0) / 60) * 10) / 10;
+  const dmg0 = s0.totalDmg || 0, dmg1 = s1.totalDmg || 0;
+  let grade = 'A';
+  if (isNaiwaBoss() && naiwaBoss) {
+    if (outcome !== 'win') grade = (naiwaBoss.hp <= naiwaBoss.maxHp * 0.3) ? 'B' : 'C';
+    else if (isNaiwaFlawlessRun(naiwaBoss)) grade = 'S+';
+    else if ((naiwaBoss.elapsedSec || 999) <= 65 && (naiwaBoss.revivesUsed || 0) === 0) grade = 'S+';
+    else if ((naiwaBoss.elapsedSec || 999) <= 95 && (naiwaBoss.revivesUsed || 0) === 0) grade = 'S';
+    else grade = 'A';
+  } else if (isLanternDomain() && domainState) {
+    const diff = domainState.scores[0] - domainState.scores[1];
+    if (outcome !== 'win') grade = diff > -10 ? 'B' : 'C';
+    else if (domainState.winByCap && diff >= 18) grade = 'S+';
+    else if (domainState.winByCap || diff >= 10) grade = 'S';
+    else grade = 'A';
+  } else if (isFireballDuel()) {
+    if (outcome !== 'win') grade = w0 > 0 ? 'B' : 'C';
+    else if ((s0.parries || 0) >= 2 && w1 === 0) grade = 'S+';
+    else if (w1 === 0 || (s0.parries || 0) >= 1) grade = 'S';
+    else grade = 'A';
+  } else {
+    const perfPts = (outcome === 'win' ? 50 : outcome === 'draw' ? 25 : 0)
+      + (w1 === 0 && outcome === 'win' ? 20 : 0)
+      + Math.min(18, (s0.parries || 0) * 6 + (s0.guardBreaks || 0) * 6)
+      + Math.min(16, (s0.maxCombo || 0) * 2)
+      + (p1.hp >= p1.maxHp && outcome === 'win' ? 20 : 0);
+    grade = perfPts >= 92 ? 'S+' : perfPts >= 74 ? 'S' : perfPts >= 52 ? 'A' : perfPts >= 28 ? 'B' : 'C';
+  }
+  if (gradeEl) gradeEl.textContent = grade;
+  if (gradePill) gradePill.style.display = mode === 'versus' ? 'none' : 'flex';
+
+  const makeCompareCard = (title, lVal, rVal, lDisp, rDisp, subL = '', subR = '', isHero = false) => {
+    const tot = Math.max(1, (Number(lVal) || 0) + (Number(rVal) || 0));
+    const lPct = Math.round(((Number(lVal) || 0) / tot) * 100);
+    const rPct = 100 - lPct;
     return `
-      <div class="ov-stat-row">
-        <span class="ov-val l${v0 > v1 ? ' lead' : ''}">${fmt(v0)}</span>
-        <div class="ov-track l"><i style="width:${p0}%"></i></div>
-        <span class="ov-lbl">${lbl}</span>
-        <div class="ov-track r"><i style="width:${p1p}%"></i></div>
-        <span class="ov-val r${v1 > v0 ? ' lead' : ''}">${fmt(v1)}</span>
+      <div class="ov-card${isHero ? ' is-hero' : ''}">
+        <div class="ov-c-head"><span>${title}</span><b>${lPct}% : ${rPct}%</b></div>
+        <div class="ov-c-nums"><span class="l">${lDisp}</span><span class="r">${rDisp}</span></div>
+        <div class="ov-split-bar"><i class="bl" style="width:${lPct}%"></i><i class="br" style="width:${rPct}%"></i></div>
+        ${(subL || subR) ? `<div class="ov-c-sub"><span>${subL}</span><span>${subR}</span></div>` : ''}
       </div>`;
-  }).join('');
+  };
+  const makeMetricCard = (title, badgeTxt, mainHtml, subL = '', subR = '') => `
+    <div class="ov-card">
+      <div class="ov-c-head"><span>${title}</span><b>${badgeTxt}</b></div>
+      <div class="ov-c-nums">${mainHtml}</div>
+      ${(subL || subR) ? `<div class="ov-c-sub"><span>${subL}</span><span>${subR}</span></div>` : ''}
+    </div>`;
+
+  if (isNaiwaBoss() && naiwaBoss) {
+    const es = Math.max(0.1, Number(naiwaBoss.elapsedSec) || 0);
+    const taken = Number(naiwaBoss.playerDmgTaken) || 0;
+    const revUsed = Number(naiwaBoss.revivesUsed) || 0;
+    const bestS = Array.isArray(career.naiwaBestSecs) ? (Number(career.naiwaBestSecs[naiwaDiff]) || 0) : 0;
+    const speedTag = outcome === 'win'
+      ? (es <= 65 ? '⚡ 光速達標' : es <= 90 ? '⚡ 陰暗達標' : es <= 120 ? '⚡ 速通達標' : '通關完成')
+      : `Boss 剩 ${Math.max(0, Math.round(naiwaBoss.hp))} HP`;
+    const bestTxt = bestS > 0 ? `本難度最佳 ${bestS.toFixed(1)}s` : '首次紀錄';
+    const survivTag = isNaiwaFlawlessRun(naiwaBoss) ? '👑 無傷完勝' : revUsed === 0 ? '🛡 無死通關' : `復活 ${revUsed} 次`;
+    barsBox.innerHTML = `
+      <div class="ov-summary-grid">
+        ${makeMetricCard('⏱ 討伐耗時', speedTag, `<span class="big">${es.toFixed(1)}s</span><span class="dim">${naiwaBoss.diffCfg.name}</span>`, bestTxt, `DPS ${Math.round(dmg0 / es)}/s`)}
+        ${makeMetricCard('⚔ 輸出 ／ 受創', survivTag, `<span class="l">${dmg0}</span><span class="dim">vs</span><span class="r">${taken}</span>`, '累計輸出傷害', '自身承受傷害')}
+        ${makeMetricCard('⚡ 最高連段', `四連 ×${s0.fourCombos || 0}`, `<span class="big">${s0.maxCombo || 0} 連</span><span class="dim">控場 ${ctrl0.toFixed(1)}s</span>`, '最高連擊數', `破防 ×${s0.guardBreaks || 0}`)}
+        ${makeMetricCard('🛡 彈反 ／ 破防', `彈反 ×${s0.parries || 0}`, `<span class="l">${s0.parries || 0} 彈反</span><span class="r">${s0.guardBreaks || 0} 破防</span>`, '精準彈反次數', `投技 ×${s0.throws || 0}`)}
+      </div>`;
+  } else if (isLanternDomain() && domainState) {
+    const sc0 = domainState.scores[0] || 0, sc1 = domainState.scores[1] || 0;
+    barsBox.innerHTML = `
+      <div class="ov-summary-grid">
+        ${makeCompareCard('🏮 結界累計佔領時間（目標 50.0s）', sc0, sc1, `${sc0.toFixed(1)}s`, `${sc1.toFixed(1)}s`, p1L, p2L, true)}
+        ${makeCompareCard('⚔ 累計傷害', dmg0, dmg1, String(dmg0), String(dmg1))}
+        ${makeCompareCard('⚡ 最高連段', s0.maxCombo || 0, s1.maxCombo || 0, `${s0.maxCombo || 0} 連`, `${s1.maxCombo || 0} 連`)}
+      </div>
+      <div class="ov-mini-foot">
+        <span>彈反 <b>${s0.parries || 0}</b> : <b>${s1.parries || 0}</b></span>
+        <span>破防 <b>${s0.guardBreaks || 0}</b> : <b>${s1.guardBreaks || 0}</b></span>
+        <span>過肩摔 <b>${s0.throws || 0}</b> : <b>${s1.throws || 0}</b></span>
+        <span>撞牆 <b>${s0.wallBounces || 0}</b> : <b>${s1.wallBounces || 0}</b></span>
+      </div>`;
+  } else if (isFireballDuel()) {
+    const fSec = Math.max(0.1, Number(fireballMatchElapsedSec) || 0);
+    barsBox.innerHTML = `
+      <div class="ov-summary-grid">
+        ${makeCompareCard('✨ 精準彈反炎龍', s0.parries || 0, s1.parries || 0, `${s0.parries || 0} 次`, `${s1.parries || 0} 次`)}
+        ${makeCompareCard('🥋 奪盾過肩摔', s0.throws || 0, s1.throws || 0, `${s0.throws || 0} 次`, `${s1.throws || 0} 次`)}
+        ${makeCompareCard('💥 破盾次數', s0.guardBreaks || 0, s1.guardBreaks || 0, `${s0.guardBreaks || 0} 次`, `${s1.guardBreaks || 0} 次`)}
+        ${makeMetricCard('⏱ 本場對波耗時', outcome === 'win' ? '對波制勝' : '再接再厲', `<span class="big">${fSec.toFixed(1)}s</span><span class="dim">${w0} : ${w1}</span>`, career.fireballBestSec > 0 ? `最佳 ${career.fireballBestSec.toFixed(1)}s` : '一擊必殺', `傷害 ${dmg0}`)}
+      </div>`;
+  } else {
+    barsBox.innerHTML = `
+      <div class="ov-summary-grid">
+        ${makeCompareCard('⚔ 累計傷害', dmg0, dmg1, String(dmg0), String(dmg1))}
+        ${makeCompareCard('⚡ 最高連段', s0.maxCombo || 0, s1.maxCombo || 0, `${s0.maxCombo || 0} 連`, `${s1.maxCombo || 0} 連`)}
+        ${makeCompareCard('✨ 精準彈反', s0.parries || 0, s1.parries || 0, `${s0.parries || 0} 次`, `${s1.parries || 0} 次`)}
+        ${makeCompareCard('💥 破防次數', s0.guardBreaks || 0, s1.guardBreaks || 0, `${s0.guardBreaks || 0} 次`, `${s1.guardBreaks || 0} 次`)}
+      </div>
+      <div class="ov-mini-foot">
+        <span>四連段 <b>${s0.fourCombos || 0}</b> : <b>${s1.fourCombos || 0}</b></span>
+        <span>控場 <b>${ctrl0.toFixed(1)}s</b> : <b>${ctrl1.toFixed(1)}s</b></span>
+        <span>過肩摔 <b>${s0.throws || 0}</b> : <b>${s1.throws || 0}</b></span>
+        <span>撞牆 <b>${s0.wallBounces || 0}</b> : <b>${s1.wallBounces || 0}</b></span>
+      </div>`;
+  }
 }
 
+let _guestRecordedRoundNum = 0;
 function resetRound(keepWins = true, rollRandom = !keepWins) {
   if (!keepWins) {
-    wins = [0, 0]; roundNum = 1; fireballMatchElapsedSec = 0; resetMatchStats();
+    wins = [0, 0]; roundNum = 1; _guestRecordedRoundNum = 0; fireballMatchElapsedSec = 0; resetMatchStats();
     if (rollRandom && mode !== 'net') {
       if (p1RandomMode && !isFireballDuel()) { pickIdx = Math.floor(Math.random() * CHARS.length); if (p1AltColor && !isAltSkinUnlocked(pickIdx)) p1AltColor = false; }
       if (stagePref === -1) stageIdx = Math.floor(Math.random() * 4);
@@ -29420,15 +30920,13 @@ function stepCombat() {
   }
 
   if (mode !== 'train' && roundPhase === 'fight') {
-    if (p2.burnFrames > 0 || p2.dizzyFrames > 0 || p2.slowFrames > 0 || p2.curseFrames > 0 || p2.guardLock > 0 || p2.thrownTimer > 0) {
+    if (p2.burnFrames > 0 || p2.dizzyFrames > 0 || p2.slowFrames > 0 || p2.curseFrames > 0 || p2.guardLock > 0 || p2.guardBroken > 0 || p2.thrownTimer > 0) {
       matchStats[0].controlFrames = (matchStats[0].controlFrames || 0) + 1;
     }
-    if (p1.burnFrames > 0 || p1.dizzyFrames > 0 || p1.slowFrames > 0 || p1.curseFrames > 0 || p1.guardLock > 0 || p1.thrownTimer > 0) {
+    if (p1.burnFrames > 0 || p1.dizzyFrames > 0 || p1.slowFrames > 0 || p1.curseFrames > 0 || p1.guardLock > 0 || p1.guardBroken > 0 || p1.thrownTimer > 0) {
       matchStats[1].controlFrames = (matchStats[1].controlFrames || 0) + 1;
     }
-    if (p1.state === 'taunt' && p1.tauntFrames === 1) {
-      matchStats[0].tauntBoostFrames = 300;
-    } else if ((matchStats[0].tauntBoostFrames || 0) > 0) {
+    if ((matchStats[0].tauntBoostFrames || 0) > 0) {
       matchStats[0].tauntBoostFrames -= 1;
     }
   }
@@ -32430,7 +33928,14 @@ function handleNetPacket(d) {
         }
       }
     };
-    if (d.k === 'parry') {
+    if (d.k === 'throw_tech') {
+      resolveWaitHand(false);
+      if (mode !== 'train') recordLiveEvent('throwTech', 1);
+      playSfx('parry', d.hx);
+      addRing(d.hx, d.hy, '#72f7ff', 14, 110, 18, 10, 1);
+      addPopup(d.hx, d.hy - 50, '拆投！', '#7ef7ff', 1.15);
+      hitstop = 8;
+    } else if (d.k === 'parry') {
       resolveWaitHand(false);
       if (mode !== 'train') recordLiveEvent('gotParried', 1);
       playSfx('parry', d.hx);
@@ -32624,6 +34129,11 @@ function syncNetReconnModalUi(nowMs) {
 }
 
 function leaveNet() {
+  const _closingCode = netCode;
+  const _wasHost = netHost;
+  if (_closingCode && (_wasHost || _myPostedRoomMsgs.length > 0)) {
+    if (typeof markPostedRoomsClosed === 'function') markPostedRoomsClosed(_closingCode);
+  }
   if (netOnline) {
     try { sendNetMsg({ type:'bye', peer:netPeerId }); } catch (e) {}
   }
@@ -32687,6 +34197,7 @@ async function joinNetRoom(code, isHost) {
   }
   leaveNet();
   netCode = code; netHost = isHost; netJoined = Date.now();
+  if (isHost && typeof publishActiveRoomOpen === 'function') publishActiveRoomOpen(code);
   netMyRematch = 0; netFoeRematch = 0;
 
   // Channel 1: Claude Room API
@@ -33149,9 +34660,16 @@ function applyRemoteState(q) {
     wins[1] = Number(q.hw) || 0;
   }
   const _guestRoundScored = !netHost && (wins[0] > _prevW0 || wins[1] > _prevW1);
+  if (_guestRoundScored && _guestRecordedRoundNum < roundNum) {
+    _guestRecordedRoundNum = roundNum;
+    recordRoundOutcome(wins[0] > _prevW0);
+  }
   if (!netHost && q.rp === 'over' && roundPhase !== 'over') {
     if (koReplay) finishKoReplay();
-    if (_guestRoundScored) recordRoundOutcome(wins[0] > _prevW0);
+    if (_guestRecordedRoundNum < roundNum) {
+      _guestRecordedRoundNum = roundNum;
+      recordRoundOutcome(wins[0] > wins[1]);
+    }
     roundPhase = 'over'; matchOver = true;
     recordMatchOutcome(wins[0] > wins[1] ? true : wins[1] > wins[0] ? false : null);
     resultText = wins[0] > wins[1] ? '勝！' : wins[1] > wins[0] ? '敗' : '平手';
@@ -33165,7 +34683,6 @@ function applyRemoteState(q) {
     return;
   }
   if (!netHost && Number.isFinite(q.rn) && Number(q.rn) > roundNum && roundPhase !== 'over') {
-    if (_guestRoundScored) recordRoundOutcome(wins[0] > _prevW0);
     if (koReplay) finishKoReplay();
     roundNum = Number(q.rn);
     resetRound(true);
@@ -33300,12 +34817,40 @@ function copyCode(c) {
   });
 }
 
+let _pickHintTimer = null;
+function hidePickScrollHint() {
+  if (_pickHintTimer) { clearTimeout(_pickHintTimer); _pickHintTimer = null; }
+  const el = $('pick-scroll-hint');
+  if (el) el.classList.remove('show');
+}
+function showPickScrollHint() {
+  const el = $('pick-scroll-hint');
+  const pk = $('pick');
+  if (!el || !pk) return;
+  hidePickScrollHint();
+  const pr = pk.querySelector('.pick-right');
+  const dismiss = () => hidePickScrollHint();
+  if (!pk.dataset.scrollHintBound) {
+    pk.dataset.scrollHintBound = '1';
+    pk.addEventListener('scroll', dismiss, { passive: true });
+    if (pr) pr.addEventListener('scroll', dismiss, { passive: true });
+  }
+  requestAnimationFrame(() => {
+    if (currentScreen !== 'pick') return;
+    const canScrollPick = pk.scrollHeight > pk.clientHeight + 16;
+    const canScrollRight = !!(pr && pr.scrollHeight > pr.clientHeight + 16);
+    if (!canScrollPick && !canScrollRight && window.innerHeight > 680 && window.innerWidth > 900) return;
+    el.classList.add('show');
+    _pickHintTimer = setTimeout(() => hidePickScrollHint(), 4200);
+  });
+}
+
 /* ===== 19. Screen Navigation & Responsive Portrait Auto-Rotate ===== */
 function goTo(screenId) {
   currentScreen = screenId;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === screenId));
   const fsFloat = $('btn-fs-float');
-  if (fsFloat) fsFloat.classList.toggle('hidden', screenId === 'play');
+  if (fsFloat) fsFloat.classList.toggle('hidden', screenId === 'play' || !canFullscreen() || isStandalonePwa());
   if (screenId !== 'play') {
     koReplay = null; clearKoRing(); koMeta = null; koPostRec = 0; matchIntro = null; victoryCut = null; roundCallout = null;
     paused = false; resumeCdMs = 0; resumeCdLastSec = 0; resumeGoMs = 0; rebindTarget = null;
@@ -33346,14 +34891,26 @@ function goTo(screenId) {
     Promise.resolve(initNetDiscovery(false)).catch(() => {});
   }
   if (screenId === 'help' && window.__showHelpMenu) window.__showHelpMenu();
-  if (screenId === 'records') { _resetCareerArm = false; renderRecordsScreen(); }
+  if (screenId === 'records') {
+    _resetCareerArm = false;
+    career = hydrateAllScopeBackfill(career);
+    evaluateAchievements(false);
+    renderRecordsScreen();
+  }
   if (screenId === 'net-room') {
     netMyReady = false; netLaunching = false; netLaunchPayload = null; nrTileRendered = false;
     if (netLaunchTimer) { clearTimeout(netLaunchTimer); netLaunchTimer = null; }
     syncNetRoomUi();
     if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
   }
-  if (screenId === 'pick') { syncPickUi(); updatePickNetBadge(); if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
+  if (screenId === 'pick') {
+    syncPickUi();
+    updatePickNetBadge();
+    if (typeof showPickScrollHint === 'function') showPickScrollHint();
+    if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
+  } else if (typeof hidePickScrollHint === 'function') {
+    hidePickScrollHint();
+  }
   if (screenId !== 'play' && $('trial-hud')) $('trial-hud').classList.remove('active');
   if (screenId === 'play') {
     activeTrialIdx = 0; resetTrialProgress(false, false);
@@ -33404,6 +34961,7 @@ function canFullscreen() {
 }
 function syncFullscreenUi() {
   const fs = isFullscreen();
+  const supported = canFullscreen() && !isStandalonePwa();
   const fl = $('btn-fs-float');
   if (fl) {
     fl.textContent = fs ? '✕' : '⛶';
@@ -33411,11 +34969,24 @@ function syncFullscreenUi() {
     fl.setAttribute('aria-label', fs ? '退出全螢幕' : '切換全螢幕');
     fl.classList.toggle('is-fs', fs);
     fl.setAttribute('aria-pressed', fs ? 'true' : 'false');
+    fl.classList.toggle('hidden', !supported || currentScreen === 'play');
+  }
+  const pfs = $('btn-play-fs');
+  if (pfs) {
+    pfs.style.display = supported ? '' : 'none';
+    pfs.textContent = fs ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+    pfs.title = fs ? '退出全螢幕' : '切換全螢幕';
+    pfs.setAttribute('aria-label', fs ? '退出全螢幕' : '切換全螢幕');
   }
   const tog = $('btn-fs-toggle');
   if (tog) {
     tog.textContent = fs ? '退出' : '開啟';
     tog.classList.toggle('is-on', fs);
+  }
+  const setFs = $('btn-set-fs');
+  if (setFs) {
+    setFs.textContent = fs ? '退出' : '開啟';
+    setFs.classList.toggle('is-on', fs);
   }
 }
 let _toastTimer = null;
@@ -33687,11 +35258,11 @@ function bindUI() {
     }, 185);
     _modalCloseTimers.set(el, tid);
   };
-  const openSoloModeModal = (dir = '') => {
+  const openSoloModeModal = (dir = '', silent = false) => {
     const fEl = $('fun-hub-modal');
-    if (fEl && fEl.classList.contains('active')) _animModalClose(fEl, dir === 'back' ? 'back' : '', false);
+    if (fEl && fEl.classList.contains('active')) _animModalClose(fEl, dir === 'back' ? 'back' : '', silent);
     _animModalOpen($('solo-mode-modal'), dir);
-    playSfx('scroll', W / 2);
+    if (!silent) playSfx('scroll', W / 2);
   };
   const closeSoloModeModal = (immediate = false, dir = '') => {
     _animModalClose($('solo-mode-modal'), dir, immediate);
@@ -33747,13 +35318,13 @@ function bindUI() {
       }
     }
   };
-  const openFunHubModal = (initialView = 'menu', dir = '') => {
+  const openFunHubModal = (initialView = 'menu', dir = '', silent = false) => {
     const sEl = $('solo-mode-modal');
-    if (sEl && sEl.classList.contains('active')) _animModalClose(sEl, dir === 'fwd' ? 'fwd' : '', false);
+    if (sEl && sEl.classList.contains('active')) _animModalClose(sEl, dir === 'fwd' ? 'fwd' : '', silent);
     syncFunNaiwaAvatars();
     setFunHubView(initialView, '');
     _animModalOpen($('fun-hub-modal'), dir);
-    playSfx('scroll', W / 2);
+    if (!silent) playSfx('scroll', W / 2);
   };
   const closeFunHubModal = (immediate = false, dir = '') => {
     _animModalClose($('fun-hub-modal'), dir, immediate);
@@ -33803,8 +35374,11 @@ function bindUI() {
     runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { closeSoloModeModal(true); mode = 'solo'; goTo('pick'); });
   });
   if ($('btn-solo-fun')) $('btn-solo-fun').addEventListener('click', () => {
-    playSfx('ui');
-    openFunHubModal('menu', 'fwd');
+    if (scrollTransBusy) return;
+    runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => {
+      closeSoloModeModal(true);
+      openFunHubModal('menu', '', true);
+    });
   });
   if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
   if ($('btn-solo-modal-x')) $('btn-solo-modal-x').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
@@ -33878,9 +35452,12 @@ function bindUI() {
     });
   });
   if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => {
-    playSfx('ui');
-    if (activeFunHubView !== 'menu') { setFunHubView('menu', 'back'); return; }
-    openSoloModeModal('back');
+    if (scrollTransBusy) return;
+    if (activeFunHubView !== 'menu') { playSfx('ui'); setFunHubView('menu', 'back'); return; }
+    runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => {
+      closeFunHubModal(true);
+      openSoloModeModal('', true);
+    });
   });
   if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
   if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
@@ -34142,6 +35719,54 @@ function bindUI() {
   if ($('nr-p2-meta')) $('nr-p2-meta').addEventListener('click', () => openNetRoomSlotProfile(false));
 
   syncChangelogDot();
+
+  // ===== Home Settings Modal, Support Ticket Modal & Admin Console Bindings (v11.4.74) =====
+  const openSettingsModal = () => {
+    if (window.__syncAllOptionUi) window.__syncAllOptionUi();
+    if ($('set-admin-shortcut')) $('set-admin-shortcut').style.display = isCurrentUserAdmin() ? 'flex' : 'none';
+    if ($('settings-modal')) $('settings-modal').classList.add('active');
+  };
+  const closeSettingsModal = () => {
+    if ($('settings-modal')) $('settings-modal').classList.remove('active');
+  };
+  if ($('home-settings-btn')) $('home-settings-btn').addEventListener('click', () => { playSfx('ui'); openSettingsModal(); });
+  if ($('btn-set-close')) $('btn-set-close').addEventListener('click', () => { playSfx('ui'); closeSettingsModal(); });
+  if ($('settings-modal')) $('settings-modal').addEventListener('click', e => { if (e.target === $('settings-modal')) { playSfx('ui'); closeSettingsModal(); } });
+  if ($('btn-set-sfx')) $('btn-set-sfx').addEventListener('click', () => { if ($('btn-sfx-toggle')) $('btn-sfx-toggle').click(); });
+  if ($('btn-set-bgm')) $('btn-set-bgm').addEventListener('click', () => { if ($('btn-bgm-toggle')) $('btn-bgm-toggle').click(); });
+  if ($('btn-set-perf')) $('btn-set-perf').addEventListener('click', () => { if ($('btn-perf-toggle')) $('btn-perf-toggle').click(); });
+  if ($('btn-set-ctl')) $('btn-set-ctl').addEventListener('click', () => { if ($('btn-ctl-toggle')) $('btn-ctl-toggle').click(); });
+  if ($('btn-set-dmg')) $('btn-set-dmg').addEventListener('click', () => { if ($('btn-dmg-toggle')) $('btn-dmg-toggle').click(); });
+  if ($('btn-set-replay')) $('btn-set-replay').addEventListener('click', () => { if ($('btn-replay-toggle')) $('btn-replay-toggle').click(); });
+  if ($('btn-set-dtap')) $('btn-set-dtap').addEventListener('click', () => { if ($('btn-dtap-toggle')) $('btn-dtap-toggle').click(); });
+  if ($('btn-set-fs')) $('btn-set-fs').addEventListener('click', () => { playSfx('ui'); toggleFullscreen(); setTimeout(() => { if (window.__syncAllOptionUi) window.__syncAllOptionUi(); }, 120); });
+  if ($('btn-set-open-support')) $('btn-set-open-support').addEventListener('click', () => { playSfx('ui'); closeSettingsModal(); openSupportModal(); });
+  if ($('btn-set-open-admin')) $('btn-set-open-admin').addEventListener('click', () => { playSfx('ui'); closeSettingsModal(); openAdminModal(); });
+  if ($('btn-pause-support')) $('btn-pause-support').addEventListener('click', () => { playSfx('ui'); openSupportModal(); });
+
+  if ($('sup-msg')) $('sup-msg').addEventListener('input', e => {
+    if ($('sup-cnt')) $('sup-cnt').textContent = `${e.target.value.length}/500`;
+  });
+  if ($('sup-form')) $('sup-form').addEventListener('submit', e => {
+    e.preventDefault();
+    submitSupportReport();
+  });
+  if ($('btn-sup-mailto')) $('btn-sup-mailto').addEventListener('click', () => { playSfx('ui'); openSupportMailto(); });
+  if ($('btn-sup-close')) $('btn-sup-close').addEventListener('click', () => { playSfx('ui'); closeSupportModal(); });
+  if ($('support-modal')) $('support-modal').addEventListener('click', e => { if (e.target === $('support-modal')) { playSfx('ui'); closeSupportModal(); } });
+
+  if ($('home-admin-btn')) $('home-admin-btn').addEventListener('click', () => { playSfx('ui'); openAdminModal(); });
+  if ($('btn-adm-close')) $('btn-adm-close').addEventListener('click', () => { playSfx('ui'); closeAdminModal(); });
+  if ($('admin-modal')) $('admin-modal').addEventListener('click', e => { if (e.target === $('admin-modal')) { playSfx('ui'); closeAdminModal(); } });
+  document.querySelectorAll('[data-adm-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('ui');
+      activeAdminTab = btn.dataset.admTab;
+      renderAdminModal();
+      if (activeAdminTab === 'tickets') fetchAdminSupportTickets(true);
+    });
+  });
+
   // ===== PWA Installable App & Offline Service Worker (v9.14) =====
   let deferredInstallPrompt = null;
   const syncPwaUi = () => { if ($('profile-modal') && $('profile-modal').classList.contains('active')) renderProfileModal(); };
@@ -34265,7 +35890,49 @@ function bindUI() {
       }
     });
   }
+  // ===== v11.5.75 Account Foreground Playtime Tracker (Logged-In + Screen Visible Only) =====
+  let _ptLastMs = Date.now();
+  let _ptLocalBuf = 0;
+  let _ptCloudBuf = 0;
+  const tickAccountPlayTime = (forceFlush = false) => {
+    const now = Date.now();
+    const dtSec = Math.floor((now - _ptLastMs) / 1000);
+    if (cloudUser && document.visibilityState === 'visible' && dtSec > 0) {
+      const add = Math.min(12, dtSec);
+      career.playTimeSec = Math.max(0, Math.floor(Number(career.playTimeSec) || 0)) + add;
+      _ptLocalBuf += add;
+      _ptCloudBuf += add;
+      _ptLastMs = now;
+      if ($('rec-playtime-val')) $('rec-playtime-val').textContent = formatPlayTime(career.playTimeSec);
+      if ($('pf-playtime-val')) $('pf-playtime-val').textContent = formatPlayTime(career.playTimeSec);
+    } else if (!cloudUser || document.visibilityState !== 'visible') {
+      _ptLastMs = now;
+    }
+    if (forceFlush || _ptLocalBuf >= 30) {
+      if (_ptLocalBuf > 0) {
+        _ptLocalBuf = 0;
+        saveCareer(true);
+      }
+    }
+    if (forceFlush || _ptCloudBuf >= 90) {
+      if (_ptCloudBuf > 0 && cloudUser && fbDb) {
+        _ptCloudBuf = 0;
+        if (typeof scheduleCloudSync === 'function') scheduleCloudSync(false);
+        if (typeof publishPublicProfile === 'function') publishPublicProfile(false);
+      }
+    }
+  };
+  setInterval(() => tickAccountPlayTime(false), 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      tickAccountPlayTime(true);
+    } else {
+      _ptLastMs = Date.now();
+    }
+  });
+
   window.addEventListener('pagehide', () => {
+    tickAccountPlayTime(true);
     if (_liveAchFlushTimer) flushLiveCareerEval();
     if (cloudSyncTimer && cloudUser && fbDb) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; pushCloudSaveNow(); }
   });
@@ -34747,6 +36414,14 @@ function bindUI() {
     setToggleBtn('btn-replay-toggle', koReplayOn, '開', '關');
     setToggleBtn('btn-perf-toggle', perfMode === 'high', '高品質', '省電');
     setToggleBtn('btn-dtap-toggle', doubleTapDash, '開', '關');
+    setToggleBtn('btn-set-sfx', sfxOn, '開', '關');
+    setToggleBtn('btn-set-bgm', bgmOn, '開', '關');
+    setToggleBtn('btn-set-perf', perfMode === 'high', '高品質', '省電');
+    setToggleBtn('btn-set-ctl', ctlMode === 'pad', '按鍵', '搖桿');
+    setToggleBtn('btn-set-dmg', showDamageNumbers, '開', '關');
+    setToggleBtn('btn-set-replay', koReplayOn, '開', '關');
+    setToggleBtn('btn-set-dtap', doubleTapDash, '開', '關');
+    setToggleBtn('btn-set-fs', isFullscreenActive(), '開', '關');
     syncFullscreenUi();
     setToggleBtn('btn-train-heal', trainAutoHeal, '開', '關');
     setToggleBtn('btn-train-mp', trainAutoMp, '開', '關');
@@ -34851,7 +36526,7 @@ function bindUI() {
   $('btn-hitbox-toggle').addEventListener('click', () => { showHitboxes = !showHitboxes; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-replay-toggle').addEventListener('click', () => { koReplayOn = !koReplayOn; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-perf-toggle').addEventListener('click', () => { perfMode = perfMode === 'high' ? 'eco' : 'high'; savePrefs(); applyPerfModeUi(); syncAllOptionUi(); playSfx('ui'); });
-  ['btn-fs-float', 'btn-fs-toggle'].forEach(id => {
+  ['btn-fs-float', 'btn-play-fs', 'btn-fs-toggle'].forEach(id => {
     const el = $(id);
     if (el) el.addEventListener('click', toggleFullscreen);
   });
@@ -35306,6 +36981,18 @@ function bindUI() {
       if (e.code === 'Escape') { document.activeElement.blur(); e.preventDefault(); }
       return;
     }
+    if ($('support-modal') && $('support-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeSupportModal(); }
+      return;
+    }
+    if ($('admin-modal') && $('admin-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeAdminModal(); }
+      return;
+    }
+    if ($('settings-modal') && $('settings-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); $('settings-modal').classList.remove('active'); }
+      return;
+    }
     if ($('ghost-detail-modal') && $('ghost-detail-modal').classList.contains('active')) {
       if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeGhostDetailModal(); }
       return;
@@ -35336,9 +37023,13 @@ function bindUI() {
     }
     if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active') && !$('fun-hub-modal').classList.contains('is-closing')) {
       if (e.code === 'Escape') {
-        e.preventDefault(); playSfx('ui');
-        if (activeFunHubView !== 'menu') { setFunHubView('menu', 'back'); return; }
-        openSoloModeModal('back');
+        e.preventDefault();
+        if (scrollTransBusy) return;
+        if (activeFunHubView !== 'menu') { playSfx('ui'); setFunHubView('menu', 'back'); return; }
+        runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => {
+          closeFunHubModal(true);
+          openSoloModeModal('', true);
+        });
       }
       return;
     }

@@ -2921,7 +2921,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.28</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.29</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3982,7 +3982,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.28 · 收錄 v1.0 ～ v9.28 共 52 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.29 · 收錄 v1.0 ～ v9.29 共 53 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4024,9 +4024,17 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.28';
+const GAME_VERSION = 'v9.29';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.29',
+    title: '緊急修復 v9.28 載入語法錯誤（drawGroundHazards）與畫布堆疊防漏',
+    items: [
+      { tag: 'fix', text: '修復 v9.28 在 drawGroundHazards 套用零濾鏡異色引擎（withFastHue）時，內層殘留 continue 導致載入拋出 SyntaxError（行 20986）的問題，改以 else if 串接並同步修復原本陷阱分支漏呼叫 ctx.restore() 的潛在堆疊洩漏。' },
+      { tag: 'opt', text: '強制推進 PWA 離線快取版本至 v9.29，上傳覆蓋後自動清除舊快取並立即恢復正常啟動。' }
+    ]
+  },
   {
     ver: 'v9.28',
     title: '零濾鏡極速異色引擎（根治阿焰鏡像卡頓）、全套精緻異色造型、劇場版禁忌大招細緻升級與勝局殘留戰損細節',
@@ -20983,9 +20991,7 @@ function drawGroundHazards(ctx, layer, list = groundHazards, tNow = simTime) {
         ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(0, -curH * 0.85); ctx.lineTo(4, 0); ctx.closePath(); ctx.fill();
         ctx.restore();
       }
-      continue;
-    }
-    if (layer === 'telegraph') {
+    } else if (layer === 'telegraph') {
       if (hz.t < hz.delay + 6) {
         const prog = clamp(hz.t / hz.delay, 0, 1);
         const fade = hz.t >= hz.delay ? clamp(1 - (hz.t - hz.delay) / 6, 0, 1) : 1;

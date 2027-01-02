@@ -2913,64 +2913,157 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   display:inline-flex;align-items:center;justify-content:center;gap:3px;letter-spacing:.02em;white-space:nowrap;
 }
 
-/* Global Server-Wide Chat Room inside Social Drawer (v9.31 — 100-Msg Rolling Window) */
+/* Global Server-Wide Chat Room inside Social Drawer (v9.33 — Restrained Sumi-Ink & Lacquer Craft) */
 .gc-top-strip{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:5px 8px;border-radius:5px;flex:none;
-  background:rgba(12,7,14,.62);border:1px solid rgba(216,168,74,.24);
-  font-size:10.5px;color:var(--paper-dim);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:4px 2px 7px;margin-bottom:2px;flex:none;
+  border-bottom:1px solid rgba(216,168,74,.18);
+  font-size:11px;color:var(--paper-dim);letter-spacing:.03em;
 }
-.gc-top-strip b{color:var(--gold-hi)}
-.gc-list{display:flex;flex-direction:column;gap:8px;padding:2px 0 4px}
-.gc-msg{display:flex;align-items:flex-start;gap:8px;text-align:left}
+.gc-status-l{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.gc-status-dot{
+  width:6px;height:6px;border-radius:50%;flex:none;
+  background:#8a7d6d;
+}
+.gc-status-dot.is-ok{background:#52c7b8}
+.gc-status-dot.is-warn{background:#d96248}
+.gc-status-dot.is-wait{background:#cfa356}
+.gc-status-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-count{
+  font-family:var(--font-en),monospace;font-size:11px;font-weight:700;
+  color:rgba(218,184,116,.76);font-variant-numeric:tabular-nums;flex:none;
+}
+.gc-date-sep{
+  display:flex;align-items:center;gap:10px;margin:8px 0 4px;
+  font-size:10px;color:rgba(197,179,150,.56);letter-spacing:.12em;
+}
+.gc-date-sep::before,.gc-date-sep::after{
+  content:"";flex:1;height:1px;background:rgba(216,168,74,.14);
+}
+.gc-list{display:flex;flex-direction:column;gap:0;padding:4px 0 6px}
+.gc-msg{display:flex;align-items:flex-start;gap:8px;text-align:left;margin-top:9px}
+.gc-msg:first-child{margin-top:2px}
+.gc-msg.is-cont{margin-top:3px}
 .gc-msg.is-mine{flex-direction:row-reverse;text-align:right}
-.gc-av{flex:none;cursor:pointer;transition:transform .12s ease}
-.gc-av:hover{transform:scale(1.06)}
-.gc-col{display:flex;flex-direction:column;gap:3px;max-width:78%;min-width:0}
+.gc-av{width:32px;flex:none;cursor:pointer;transition:opacity .12s ease}
+.gc-av:hover{opacity:.86}
+.gc-av .av-ring.md{width:32px;height:32px;font-size:13.5px;border-width:1.5px}
+.gc-av-spacer{width:32px;flex:none}
+.gc-col{display:flex;flex-direction:column;gap:3px;max-width:79%;min-width:0}
 .gc-msg.is-mine .gc-col{align-items:flex-end}
 .gc-meta{
-  display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
-  font-size:10.5px;line-height:1.15;
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+  font-size:10.5px;line-height:1.15;padding:0 2px;
 }
 .gc-msg.is-mine .gc-meta{justify-content:flex-end}
 .gc-name{
-  font-family:var(--font-serif);font-size:12px;font-weight:800;color:#ffe6a6;
-  cursor:pointer;
+  font-family:var(--font-serif);font-size:12px;font-weight:700;color:#ebd9b3;
+  letter-spacing:.04em;cursor:pointer;
 }
-.gc-name:hover{text-decoration:underline}
-.gc-msg.is-mine .gc-name{color:#8bf6e8}
-.gc-time{font-size:9.5px;color:rgba(197,179,150,.72);font-variant-numeric:tabular-nums}
+.gc-name:hover{color:var(--gold-hi);text-decoration:underline;text-underline-offset:2px}
+.gc-msg.is-mine .gc-name{color:#9adbd3}
+.gc-time{font-size:9.5px;color:rgba(197,179,150,.52);font-variant-numeric:tabular-nums}
 .gc-bubble{
-  padding:6px 10px;border-radius:2px 10px 10px 10px;
-  font-size:12.5px;line-height:1.45;color:#f7edd9;word-break:break-word;
-  background:linear-gradient(180deg,rgba(42,27,36,.92),rgba(24,15,22,.96));
-  border:1px solid rgba(216,168,74,.34);
-  box-shadow:0 3px 10px rgba(0,0,0,.38);
+  padding:6px 10px;border-radius:3px 9px 9px 9px;
+  font-size:12.5px;line-height:1.48;color:#efe4ce;word-break:break-word;
+  background:rgba(28,19,25,.90);
+  border:1px solid rgba(207,163,86,.22);
 }
+.gc-msg.is-cont .gc-bubble{border-radius:7px 9px 9px 7px}
 .gc-msg.is-mine .gc-bubble{
-  border-radius:10px 2px 10px 10px;text-align:left;
-  background:linear-gradient(180deg,rgba(30,96,92,.82),rgba(18,52,56,.92));
-  border-color:rgba(90,217,202,.52);color:#ecfffd;
+  border-radius:9px 3px 9px 9px;text-align:left;
+  background:rgba(22,50,53,.88);
+  border-color:rgba(90,217,202,.32);color:#e4f7f4;
 }
+.gc-msg.is-mine.is-cont .gc-bubble{border-radius:9px 7px 7px 9px}
+.gc-room-card{
+  margin-top:6px;padding:7px 9px;border-radius:3px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(15,10,14,.92);
+  border:1px solid rgba(207,163,86,.32);
+  border-left:2.5px solid #c43628;
+}
+.gc-room-info{display:flex;flex-direction:column;gap:1px;text-align:left}
+.gc-room-info strong{
+  font-family:var(--font-serif);font-size:12.5px;font-weight:700;
+  color:#f6e8cb;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+}
+.gc-room-info small{font-size:10px;color:rgba(197,179,150,.76)}
+.gc-room-join-btn{
+  flex:none;padding:3px 10px;min-height:26px;border-radius:3px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;
+  background:rgba(168,38,30,.90);border:1px solid rgba(242,210,136,.65);color:#fff6e2;
+  white-space:nowrap;transition:background .12s ease,border-color .12s ease;
+}
+.gc-room-join-btn:hover{background:#c63428;border-color:#ffe8a6}
+.gc-room-sent{font-size:10px;color:rgba(218,184,116,.78);font-weight:700;letter-spacing:.05em}
+.gc-empty{
+  padding:32px 14px;text-align:center;color:var(--paper-dim);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.gc-empty strong{
+  font-family:var(--font-serif);font-size:14px;font-weight:600;
+  color:#e4d3b3;letter-spacing:.14em;
+}
+.gc-empty span{font-size:11.5px;color:rgba(197,179,150,.68)}
 .sd-chat-dock{
-  display:none;flex:none;flex-direction:column;gap:5px;
-  padding-top:7px;margin-top:6px;border-top:1px solid rgba(216,168,74,.32);
+  display:none;flex:none;flex-direction:column;gap:6px;
+  padding-top:7px;margin-top:4px;border-top:1px solid rgba(216,168,74,.22);
 }
 .sd-chat-dock.active{display:flex}
+.sd-chat-quick{
+  display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;
+}
+.sd-chat-quick::-webkit-scrollbar{display:none}
+.sd-chat-qchip{
+  flex:none;padding:2px 8px;min-height:23px;border-radius:3px;font-size:10.5px;font-weight:700;
+  letter-spacing:.03em;background:rgba(24,16,22,.85);
+  border:1px solid rgba(207,163,86,.26);color:#d7c6a8;white-space:nowrap;
+  transition:border-color .12s ease,color .12s ease,background .12s ease;
+}
+.sd-chat-qchip:hover,.sd-chat-qchip:active{
+  border-color:rgba(242,210,136,.68);color:#fff5dc;background:rgba(48,28,34,.92);
+}
+.sd-chat-qchip.is-room{
+  border-color:rgba(204,76,58,.58);color:#f6d4c6;background:rgba(76,22,22,.62);
+}
+.sd-chat-qchip.is-room:hover{background:rgba(136,34,28,.82);border-color:#f2d288;color:#fff}
 .sd-chat-bar{display:flex;align-items:center;gap:6px}
 .sd-chat-inp{
-  flex:1;min-width:0;min-height:34px;padding:5px 10px;border-radius:5px;
-  background:#110a10;border:1px solid rgba(216,168,74,.52);color:#fff6e2;font-size:12.5px;outline:none;
+  flex:1;min-width:0;min-height:34px;padding:5px 10px;border-radius:3px;
+  background:#0f090e;border:1px solid rgba(207,163,86,.36);color:#f7edd9;font-size:12.5px;outline:none;
+  transition:border-color .14s ease;
 }
-.sd-chat-inp:focus{border-color:var(--gold-hi)}
-.sd-chat-send{width:auto!important;min-height:34px!important;padding:4px 12px!important;font-size:12.5px!important;flex:none}
+.sd-chat-inp::placeholder{color:rgba(197,179,150,.45)}
+.sd-chat-inp:focus{border-color:rgba(242,210,136,.78)}
+.sd-chat-send{
+  width:auto!important;min-height:34px!important;padding:4px 13px!important;
+  font-size:12px!important;border-radius:3px!important;flex:none;letter-spacing:.08em;
+}
 .sd-chat-login-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:6px 9px;border-radius:5px;
-  background:rgba(28,36,52,.78);border:1px solid rgba(138,196,255,.45);
-  font-size:11.5px;color:#e6f2ff;
+  padding:7px 10px;border-radius:3px;
+  background:rgba(22,16,24,.90);border:1px solid rgba(207,163,86,.30);
+  font-size:11.5px;color:#dfd0b4;
 }
-.sd-chat-login-bar .btn-wood{width:auto;min-height:28px;padding:3px 10px;font-size:11.5px}
+.sd-chat-login-bar .btn-wood{width:auto;min-height:28px;padding:3px 11px;font-size:11.5px}
+.gc-jump-btn{
+  display:none;align-self:center;margin:2px 0 0;padding:3px 12px;border-radius:3px;
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  background:rgba(26,15,21,.96);border:1px solid rgba(242,210,136,.58);color:#f5e4bc;
+  box-shadow:0 4px 12px rgba(0,0,0,.62);flex:none;
+}
+.gc-jump-btn:hover{border-color:#ffe8a4;color:#fff}
+.gc-jump-btn.show{display:inline-flex;align-items:center;gap:4px}
+@media (max-height:540px){
+  #social-drawer.chat-typing .sd-head{padding-bottom:3px}
+  #social-drawer.chat-typing .sd-head-l h3{font-size:14px}
+  #social-drawer.chat-typing .sd-head-l span{display:none}
+  #social-drawer.chat-typing .sd-main-tabs{margin:3px 0;padding:2px}
+  #social-drawer.chat-typing .sd-main-tabs button{min-height:24px;padding:2px;font-size:10.5px}
+  #social-drawer.chat-typing .sd-chat-quick{display:none}
+  #social-drawer.chat-typing .sd-chat-dock{padding-top:4px;margin-top:3px}
+}
 .sd-main-tabs button.active{
   background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a100c;
 }
@@ -3212,7 +3305,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.31</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.34.58</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -4249,14 +4342,21 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 
   <div class="sd-scroll" id="fr-body"></div>
+  <button type="button" class="gc-jump-btn" id="gc-jump-btn">新訊息 ↓</button>
   <div class="sd-chat-dock" id="sd-chat-dock" aria-label="全服聊天輸入列">
+    <div class="sd-chat-quick" id="sd-chat-quick">
+      <button type="button" class="sd-chat-qchip is-room" id="btn-gc-post-room">貼房號</button>
+      <button type="button" class="sd-chat-qchip" data-gc-quick="有人要切磋一場嗎？">求切磋</button>
+      <button type="button" class="sd-chat-qchip" data-gc-quick="有人想打炎龍對波嗎？">炎龍對波</button>
+      <button type="button" class="sd-chat-qchip" data-gc-quick="好局，打得精彩。">好局</button>
+    </div>
     <div class="sd-chat-bar" id="sd-chat-bar">
-      <input type="text" id="gc-inp" class="sd-chat-inp" maxlength="120" enterkeyhint="send" placeholder="輸入全服聊天訊息（最多 120 字）…" autocomplete="off" aria-label="全服聊天訊息">
-      <button type="button" class="btn-wood jade sd-chat-send" id="btn-gc-send">送出</button>
+      <input type="text" id="gc-inp" class="sd-chat-inp" maxlength="120" enterkeyhint="send" placeholder="輸入訊息…" autocomplete="off" aria-label="全服聊天訊息">
+      <button type="button" class="btn-wood sd-chat-send" id="btn-gc-send">送出</button>
     </div>
     <div class="sd-chat-login-bar" id="sd-chat-login-bar" style="display:none">
-      <span>💬 登入 Google 即可在全服聊天室發言</span>
-      <button type="button" class="btn-wood jade" id="btn-gc-login">登入</button>
+      <span>登入 Google 帳號後即可發言</span>
+      <button type="button" class="btn-wood" id="btn-gc-login">登入</button>
     </div>
   </div>
 </aside>
@@ -4358,7 +4458,12 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <div><b>下蹲＋O</b>：慢速巨炎龍，可吞噬一般平波</div>
         </div>
         <div class="fun-cfg-row">
-          <div class="seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
+          <div class="seg" role="group" aria-label="炎龍對波模式">
+            <span class="seg-lbl">對手</span>
+            <button type="button" data-fun-vs="0" aria-pressed="true">電腦 AI</button>
+            <button type="button" data-fun-vs="1" aria-pressed="false">同機雙人</button>
+          </div>
+          <div class="seg" id="fun-ai-seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
             <span class="seg-lbl">難度</span>
             <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
             <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
@@ -4395,7 +4500,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.31 · 收錄 v1.0 ～ v9.31 共 55 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.34.58 · 收錄 v1.0 ～ v9.34.58 共 58 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4429,7 +4534,7 @@ window.onerror = function(msg, url, line) {
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCoE7Fgw8LV5OSHZuzqczpc56bKAnYguaE",
   authDomain: "d-lantern-ai.firebaseapp.com",
-  databaseURL: "https://d-lantern-ai-default-rtdb.firebaseio.com",
+  databaseURL: "https://d-lantern-ai-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "d-lantern-ai",
   storageBucket: "d-lantern-ai.firebasestorage.app",
   messagingSenderId: "483776923131",
@@ -4437,9 +4542,39 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.31';
+const GAME_VERSION = 'v9.34.58';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.34.58',
+    title: '修復 8 項實戰動畫、聊天室與火牆邊界 Bug，啟用累積改版次數版本號格式',
+    items: [
+      { tag: 'fix', text: '修復手機橫屏全服聊天室點擊「送出」時因輸入框失焦、快捷列回彈導致按鈕位移吃點擊的問題；同時修正往上翻閱舊訊時非新訊息重繪誤亮「新訊息 ↓」提示的 Bug。' },
+      { tag: 'fix', text: '修復 KO 倒地微彈與攤落動畫因空中累計幀數過大而跳過的問題：改為觸地後獨立計算 koGroundFrames，並同步寫入 KO 慢動作重播快照。' },
+      { tag: 'fix', text: '修復炎龍對波縮圈後 KO、過肩摔、衝刺、受身、行走與前衝可能穿出業火牆的問題：全面統一套用動態擂台邊界 getArenaBounds()。' },
+      { tag: 'fix', text: '修復實戰眼神追蹤抬眼時瞳孔與滿氣光暈微凸眼框的問題（加入眼白輪廓精準裁切），並補齊 KO 慢動作重播中的眼神追蹤目標、鬆開 L 鍵仍完整播完精準彈反收勢、選角預覽純色剪影殘影，以及從聊天室開房離開娛樂模式漏還原選角偏好的 Bug。' },
+      { tag: 'opt', text: '即日起版本號格式正式調整為「主版本.次版本.累計修改次數」（例：v9.34.58 代表第 58 次改版）。' }
+    ]
+  },
+  {
+    ver: 'v9.33',
+    title: '人物動作全面重構、四武者細節美術精雕與茶屋墨金質感聊天室美化',
+    items: [
+      { tag: 'new', text: '人物動作五項升級：導入真實二階阻尼彈簧物理（髮梢、額帶、披風、寬袖與鎖鏈自然甩動回彈）、四武者專屬「三段跳躍動態（起跳→滯空→落地蓄勢）」、各武者獨立下蹲與「防禦／精準彈反震開收勢」、專屬起身動作（鯉魚打挺／撐刀起身／砸地起勢／詭譎浮立）＋戲劇化 KO 倒地弧線，以及重招有效幀前伸透視微放大與自適應混幀！' },
+      { tag: 'new', text: '細節美術五項精雕：實戰眼神即時追蹤對手位置、滿氣（≥50 MP）瞳孔流光與核心微鬥氣、四武者頭部服飾深雕（阿焰火紋護額鉚釘與腰結流蘇／小嵐隨風鬢髮、銀月流蘇與青海波金紋／鐵山六點戒疤、白毫微光、鎖骨胸腹陰影與大鎧斜光／墨影狐面朱砂細紋、重襟暗金八卦紋與腰際雙符咒）、名刀《蒼雷》橫手線與互の目刃文，以及雙腳獨立接地暗影與地板微反光。' },
+      { tag: 'opt', text: '聊天室和風茶屋質感美化：收斂浮誇漸層與表情符號，改為沉穩墨金低調配色、連續同人發言自動折疊成組、日期細線分隔、木札風格房號邀戰帖與俐落純文字快捷列。' }
+    ]
+  },
+  {
+    ver: 'v9.32',
+    title: '全服聊天室發訊根治與一鍵約戰卡、炎龍對波支援雙人同機與 5 項實戰 Bug 修復',
+    items: [
+      { tag: 'fix', text: '徹底修復全服聊天室「無法發送訊息」四大根因：新增 3.5 秒寫入超時保護與智慧雙通道偵測（RTDB 未連線或權限受阻時自動無縫切換 Firestore）、完整顯示真實錯誤碼、登入／登出當下即時刷新輸入列，並修正失敗誤鎖冷卻與按鈕防連點。' },
+      { tag: 'new', text: '全服聊天室升級：支援「🏮 貼房號」發送可點擊的《一鍵進房邀戰卡》、免打字快捷招呼鈕、往上翻閱舊訊時浮現「↓ 有新訊息」提示、自動過濾黑名單訊息、僅達 100 則上限才觸發輕量清理，以及手機橫屏打字防遮擋壓縮排版。' },
+      { tag: 'new', text: '娛樂模式《🔥 炎龍對波》新增「單人打 AI ／ 同機雙人對波」切換，並於頂部資訊條加入雙方蓄彈進度條，即時掌握下一發炎龍充能！' },
+      { tag: 'fix', text: '修復炎龍對波 3 項手感與狀態 Bug：1 秒射擊冷卻期間保留 10 幀預輸入緩衝不再吃鍵、貼臉彈反自動前推安全位移防卡火牆，以及離開娛樂模式自動還原原本的一般對戰選角與隨機對手設定。' }
+    ]
+  },
   {
     ver: 'v9.31',
     title: '單機模式選擇介面漆金和風大美化、炎龍對波節奏冷卻微調與右側社群「全服聊天室」登場',
@@ -5657,7 +5792,9 @@ function playMoveSfx(f, mId) {
 let currentScreen = 'home';
 let mode = 'solo'; // 'solo' | 'versus' | 'train' | 'net'
 let funMode = null; // null | 'fireballDuel'
-const isFireballDuel = () => mode === 'solo' && funMode === 'fireballDuel';
+let funDuelVersus = false;
+let savedNormalPick = null;
+const isFireballDuel = () => (mode === 'solo' || mode === 'versus') && funMode === 'fireballDuel';
 let duelWallInset = 0;       // Shrinking flame wall inset from LEFT_W / RIGHT_W (0..460)
 let duelWallTargetInset = 0;
 let duelWallStage = 0;
@@ -7126,6 +7263,7 @@ async function handleAuthStateChange(user) {
   cloudLastErr = '';
   syncAccountUi();
   if (typeof syncHomeAvatarUi === 'function') syncHomeAvatarUi();
+  if (typeof isSocialDrawerOpen === 'function' && isSocialDrawerOpen() && typeof renderFriendsModal === 'function') renderFriendsModal();
   if (!cloudUser) return;
   await pullAndMergeCloudSave(true);
   if (typeof startSocialRuntime === 'function') startSocialRuntime();
@@ -8125,6 +8263,7 @@ async function startSocialRuntime() {
     if (cloudUser && !rtdbConnected) updateRealtimePresence(false);
   }, 55000);
   updateRealtimePresence(false);
+  _gcRtdbBlocked = false;
   stopGlobalChatListener();
   startGlobalChatListener();
 
@@ -8848,16 +8987,41 @@ function renderProfileModal() {
 }
 
 
-// ---- Global Server-Wide Chat Room (v9.31: Real-time RTDB + Firestore Fallback, Auto-Prunes to 100 Msgs!) ----
+// ---- Global Server-Wide Chat Room (v9.32: Timeout-Protected RTDB + Firestore Auto-Fallback, 100-Msg Cap, Invite Cards!) ----
 const GLOBAL_CHAT_MAX = 100;
-let globalChatMsgs = []; // [{ id, uid, name, avatarType, photoURL, titleTier, equippedFrame, favChar, text, ts }]
+let globalChatMsgs = []; // [{ id, uid, name, avatarType, photoURL, titleTier, equippedFrame, favChar, text, roomCode, ts }]
 let globalChatBackend = 'none'; // 'rtdb' | 'firestore' | 'none'
-let globalChatStatus = '尚未連線全服聊天室';
+let globalChatStatus = '連線全服聊天室中…';
 let globalChatUnread = 0;
+let globalChatHasBelow = false;
 let _gcUnsub = null;
 let _gcInitLoaded = false;
 let _gcLastSeenId = '';
 let _gcLastSendAt = 0;
+let _gcSending = false;
+let _gcRtdbBlocked = false;
+
+function withTimeout(promise, ms, label = 'TIMEOUT') {
+  let tId = null;
+  const tp = new Promise((_, rej) => {
+    tId = setTimeout(() => {
+      const e = new Error(label);
+      e.code = label;
+      rej(e);
+    }, ms);
+  });
+  return Promise.race([promise, tp]).finally(() => { if (tId) clearTimeout(tId); });
+}
+
+function describeFirebaseErr(err) {
+  const code = String((err && err.code) || '').toLowerCase();
+  const msg = String((err && err.message) || '');
+  if (code.includes('permission') || msg.toLowerCase().includes('permission')) return '權限不足（PERMISSION_DENIED）';
+  if (code === 'timeout' || msg.includes('TIMEOUT')) return '連線逾時（TIMEOUT）';
+  if (code.includes('unauthenticated')) return '請重新登入 Google 帳號';
+  if (code.includes('unavailable') || code.includes('network')) return '網路無法連線';
+  return (err && (err.code || err.message)) ? String(err.code || err.message).slice(0, 48) : '未知錯誤';
+}
 
 function formatGlobalChatTime(ts) {
   const n = Number(ts) || 0;
@@ -8884,19 +9048,22 @@ function applyGlobalChatSnapshot(rawList) {
     .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id).localeCompare(String(b.id)))
     .slice(-GLOBAL_CHAT_MAX);
 
+  const visible = sorted.filter(m => !m.uid || !socialBlocks.has(m.uid));
   const prevLastId = _gcLastSeenId;
-  const newLast = sorted.length ? sorted[sorted.length - 1] : null;
+  const newLast = visible.length ? visible[visible.length - 1] : null;
   const viewingChat = isSocialDrawerOpen() && activeDrawerTab === 'chat';
 
+  let hasNewMsg = false;
   if (!_gcInitLoaded) {
     _gcInitLoaded = true;
     _gcLastSeenId = newLast ? newLast.id : '';
   } else if (newLast && newLast.id !== prevLastId) {
+    hasNewMsg = true;
     if (!viewingChat) {
       let added = 0;
-      for (let i = sorted.length - 1; i >= 0; i--) {
-        if (sorted[i].id === prevLastId) break;
-        if (!(cloudUser && sorted[i].uid === cloudUser.uid)) added += 1;
+      for (let i = visible.length - 1; i >= 0; i--) {
+        if (visible[i].id === prevLastId) break;
+        if (!(cloudUser && visible[i].uid === cloudUser.uid)) added += 1;
       }
       if (added > 0) globalChatUnread = Math.min(99, globalChatUnread + added);
     }
@@ -8905,7 +9072,7 @@ function applyGlobalChatSnapshot(rawList) {
 
   globalChatMsgs = sorted;
   syncHomeAvatarUi();
-  if (viewingChat) renderGlobalChatMessages(false);
+  if (viewingChat) renderGlobalChatMessages(false, hasNewMsg);
 }
 
 function startGlobalChatFirestoreFallback() {
@@ -8916,7 +9083,7 @@ function startGlobalChatFirestoreFallback() {
   }
   try {
     globalChatBackend = 'firestore';
-    globalChatStatus = '☁ 全服雲端同步（保留最新 100 則）';
+    globalChatStatus = '雲端同步 · 保留最新 100 則';
     const q = fbDb.collection('globalChat').orderBy('ts', 'desc').limit(GLOBAL_CHAT_MAX);
     const unsub = q.onSnapshot(snap => {
       const list = [];
@@ -8924,30 +9091,43 @@ function startGlobalChatFirestoreFallback() {
         const d = doc.data() || {};
         list.push({ id: doc.id, ...d });
       });
+      globalChatStatus = '雲端同步 · 保留最新 100 則';
       applyGlobalChatSnapshot(list);
     }, err => {
-      globalChatStatus = cloudUser ? '⚠ 聊天室讀取受限（請確認 Firebase 安全規則）' : '🔒 請先登入 Google 帳號以連線全服聊天室';
+      const reason = describeFirebaseErr(err);
+      globalChatStatus = cloudUser ? `讀取受阻：${reason}` : '請先登入 Google 帳號';
       if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
     });
     _gcUnsub = unsub;
   } catch (e) {
     globalChatBackend = 'none';
-    globalChatStatus = '聊天室連線失敗';
+    globalChatStatus = `聊天室連線失敗：${describeFirebaseErr(e)}`;
   }
 }
 
-function startGlobalChatListener() {
+function startGlobalChatListener(preferFirestore = false) {
   if (_gcUnsub) return;
   if (!isAuthHostedProto() || !hasFirebaseCfg()) {
     globalChatStatus = '需以 HTTPS 網址開啟才可連線全服聊天室';
     return;
   }
-  if (fbRtdb) {
+  if (!preferFirestore && !_gcRtdbBlocked && fbRtdb) {
     try {
       globalChatBackend = 'rtdb';
-      globalChatStatus = '⚡ 全服即時連線（保留最新 100 則）';
+      globalChatStatus = '即時通道連線中…';
       const ref = fbRtdb.ref('globalChat/messages').orderByKey().limitToLast(GLOBAL_CHAT_MAX);
+      let gotFirstRtdb = false;
+      const rtdbWatchdog = setTimeout(() => {
+        // If RTDB never answers within 3.5s (e.g. wrong DB region URL or disabled), fail over to Firestore!
+        if (!gotFirstRtdb && globalChatBackend === 'rtdb' && fbDb) {
+          _gcRtdbBlocked = true;
+          startGlobalChatFirestoreFallback();
+        }
+      }, 3500);
       const cb = snap => {
+        gotFirstRtdb = true;
+        clearTimeout(rtdbWatchdog);
+        globalChatStatus = '即時連線 · 保留最新 100 則';
         const val = snap.val();
         const list = [];
         if (val && typeof val === 'object') {
@@ -8959,11 +9139,12 @@ function startGlobalChatListener() {
         applyGlobalChatSnapshot(list);
       };
       const errCb = () => {
-        // If RTDB rule blocks globalChat, seamlessly fall back to Firestore globalChat!
+        clearTimeout(rtdbWatchdog);
+        _gcRtdbBlocked = true;
         startGlobalChatFirestoreFallback();
       };
       ref.on('value', cb, errCb);
-      _gcUnsub = () => { try { ref.off('value', cb); } catch (e) {} };
+      _gcUnsub = () => { clearTimeout(rtdbWatchdog); try { ref.off('value', cb); } catch (e) {} };
       return;
     } catch (e) {}
   }
@@ -8971,9 +9152,10 @@ function startGlobalChatListener() {
 }
 
 async function pruneGlobalChatOldMessages() {
+  if (globalChatMsgs.length < GLOBAL_CHAT_MAX - 1) return;
   try {
     if (globalChatBackend === 'rtdb' && fbRtdb) {
-      const snap = await fbRtdb.ref('globalChat/messages').orderByKey().once('value');
+      const snap = await withTimeout(fbRtdb.ref('globalChat/messages').orderByKey().once('value'), 4000, 'TIMEOUT');
       const val = snap.val();
       if (!val || typeof val !== 'object') return;
       const keys = Object.keys(val).sort();
@@ -8981,10 +9163,10 @@ async function pruneGlobalChatOldMessages() {
         const excess = keys.slice(0, keys.length - GLOBAL_CHAT_MAX);
         const updates = {};
         excess.forEach(k => { updates[k] = null; });
-        await fbRtdb.ref('globalChat/messages').update(updates);
+        await withTimeout(fbRtdb.ref('globalChat/messages').update(updates), 4000, 'TIMEOUT');
       }
     } else if (globalChatBackend === 'firestore' && fbDb) {
-      const snap = await fbDb.collection('globalChat').orderBy('ts', 'desc').get();
+      const snap = await withTimeout(fbDb.collection('globalChat').orderBy('ts', 'desc').limit(GLOBAL_CHAT_MAX + 25).get(), 4500, 'TIMEOUT');
       if (snap.size > GLOBAL_CHAT_MAX) {
         const docs = snap.docs.slice(GLOBAL_CHAT_MAX);
         await Promise.all(docs.map(d => d.ref.delete().catch(() => {})));
@@ -8993,103 +9175,211 @@ async function pruneGlobalChatOldMessages() {
   } catch (e) {}
 }
 
-async function sendGlobalChatMessage(rawText) {
+function syncGlobalChatSendBtn() {
+  const btn = $('btn-gc-send');
+  if (!btn) return;
+  btn.disabled = _gcSending;
+  btn.textContent = _gcSending ? '送出中…' : '送出';
+}
+
+async function joinGlobalChatRoom(roomCode, hostName = '') {
+  const code = String(roomCode || '').replace(/\D/g, '').slice(0, 4);
+  if (!/^\d{4}$/.test(code)) return;
+  if (currentScreen === 'net-room' && netCode === code) {
+    showToast(`你已經在房號 ${code} 的待機室裡了！`, 2000);
+    return;
+  }
+  playSfx('ui');
+  closeFriendsModal(); closeProfileModal(); closeAccountModal(); closeChangelogModal();
+  if (currentScreen === 'play') { paused = false; resumeCdMs = 0; }
+  mode = 'net';
+  showToast(`正在加入${hostName ? ' ' + hostName + ' 的' : ''}房號 ${code}…`, 2400);
+  const ok = await joinNetRoom(code, false);
+  if (ok === true) {
+    enterNetRoom();
+  } else {
+    goTo('lobby');
+    if ($('room-code')) $('room-code').value = code;
+    showToast(`無法直接連入房號 ${code}（對方可能已開戰、離房或網路受阻）`, 3200);
+  }
+}
+
+async function sendGlobalChatMessage(rawText, roomCode = '') {
   const txt = String(rawText || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120);
-  if (!txt) return false;
+  const cleanRoom = /^\d{4}$/.test(String(roomCode || '')) ? String(roomCode) : '';
+  if (!txt && !cleanRoom) return false;
   if (!cloudUser) {
     showToast('請先登入 Google 帳號才能在全服聊天室發言！', 2600);
     openAccountModal();
     return false;
   }
+  if (_gcSending) return false;
   const now = Date.now();
   if (now - _gcLastSendAt < 1500) {
     showToast('發言間隔稍快，請稍候 1 秒再送出！', 1600);
     return false;
   }
-  _gcLastSendAt = now;
 
-  if (!_gcUnsub) startGlobalChatListener();
-  const me = buildMyPublicProfileObj();
-  const payload = {
-    uid: cloudUser.uid,
-    name: me.name || '無名浪人',
-    avatarType: me.avatarType || 'auto',
-    photoURL: me.photoURL || '',
-    titleTier: clamp(me.titleTier || 0, 0, 4),
-    equippedFrame: me.equippedFrame || 'default',
-    favChar: clamp((me.stats && me.stats.favChar) || 0, 0, 3),
-    text: txt,
-    ts: now
-  };
-
+  _gcSending = true;
+  syncGlobalChatSendBtn();
   try {
-    if (globalChatBackend === 'rtdb' && fbRtdb) {
-      const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
-        ? window.firebase.database.ServerValue.TIMESTAMP : now;
-      await fbRtdb.ref('globalChat/messages').push({ ...payload, ts: svTs });
-      pruneGlobalChatOldMessages();
-    } else if (fbDb) {
-      await fbDb.collection('globalChat').add(payload);
-      pruneGlobalChatOldMessages();
-    } else {
-      showToast('目前無法連線至雲端聊天伺服器。', 2400);
-      return false;
-    }
-    playSfx('ui');
-    renderGlobalChatMessages(true);
-    return true;
-  } catch (err) {
-    if (globalChatBackend === 'rtdb' && fbDb) {
+    if (!fbDb && !fbRtdb) await ensureFirebaseReady();
+    if (!_gcUnsub) startGlobalChatListener();
+    const me = buildMyPublicProfileObj();
+    const payload = {
+      uid: cloudUser.uid,
+      name: me.name || '無名浪人',
+      avatarType: me.avatarType || 'auto',
+      photoURL: me.photoURL || '',
+      titleTier: clamp(me.titleTier || 0, 0, 4),
+      equippedFrame: me.equippedFrame || 'default',
+      favChar: clamp((me.stats && me.stats.favChar) || 0, 0, 3),
+      text: txt || `房號 ${cleanRoom} 已開，歡迎來戰。`,
+      roomCode: cleanRoom,
+      ts: now
+    };
+
+    let rtdbErr = null;
+    if (globalChatBackend === 'rtdb' && fbRtdb && !_gcRtdbBlocked) {
       try {
-        startGlobalChatFirestoreFallback();
-        await fbDb.collection('globalChat').add(payload);
+        const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
+          ? window.firebase.database.ServerValue.TIMESTAMP : now;
+        const pRef = fbRtdb.ref('globalChat/messages').push();
+        await withTimeout(pRef.set({ ...payload, ts: svTs }), 3500, 'TIMEOUT');
+        _gcLastSendAt = Date.now();
         pruneGlobalChatOldMessages();
         playSfx('ui');
         renderGlobalChatMessages(true);
         return true;
-      } catch (e2) {}
+      } catch (e1) {
+        rtdbErr = e1;
+        _gcRtdbBlocked = true;
+      }
     }
-    showToast('送出失敗：請確認網路連線或 Firebase 資料庫安全規則。', 2800);
+
+    if (fbDb) {
+      try {
+        if (globalChatBackend !== 'firestore') startGlobalChatFirestoreFallback();
+        await withTimeout(fbDb.collection('globalChat').add(payload), 4500, 'TIMEOUT');
+        _gcLastSendAt = Date.now();
+        pruneGlobalChatOldMessages();
+        playSfx('ui');
+        renderGlobalChatMessages(true);
+        return true;
+      } catch (e2) {
+        const r1 = rtdbErr ? `RTDB:${describeFirebaseErr(rtdbErr)} / ` : '';
+        const r2 = `FS:${describeFirebaseErr(e2)}`;
+        globalChatStatus = `送出失敗：${r2}`;
+        renderGlobalChatMessages(false);
+        showToast(`送出失敗：${r1}${r2}`, 4200);
+        return false;
+      }
+    }
+
+    const rOnly = rtdbErr ? describeFirebaseErr(rtdbErr) : '雲端服務尚未連線';
+    showToast(`送出失敗：${rOnly}`, 3400);
     return false;
+  } finally {
+    _gcSending = false;
+    syncGlobalChatSendBtn();
   }
 }
 
-function renderGlobalChatMessages(forceScrollBottom = false) {
+function formatGlobalChatDateSep(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '';
+  const d = new Date(n), now = new Date();
+  if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) return '今天';
+  const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (d.getFullYear() === yest.getFullYear() && d.getMonth() === yest.getMonth() && d.getDate() === yest.getDate()) return '昨天';
+  return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+}
+function formatGlobalChatClock(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '剛剛';
+  const d = new Date(n);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) {
   const body = $('fr-body');
   if (!body || activeDrawerTab !== 'chat') return;
-  const nearBottom = forceScrollBottom || (body.scrollHeight - body.scrollTop - body.clientHeight < 90);
+  const wasNearBottom = forceScrollBottom || (body.scrollHeight - body.scrollTop - body.clientHeight < 90);
+  const prevTop = body.scrollTop;
   const myUid = cloudUser ? cloudUser.uid : '';
+  const visibleMsgs = globalChatMsgs.filter(m => !m.uid || !socialBlocks.has(m.uid));
 
-  const listHtml = globalChatMsgs.length
-    ? globalChatMsgs.map(m => {
-        const isMine = !!(myUid && m.uid === myUid);
-        const avProf = {
-          name: m.name || '武者',
-          avatarType: m.avatarType || 'auto',
-          photoURL: m.photoURL || '',
-          titleTier: clamp(m.titleTier || 0, 0, 4),
-          equippedFrame: m.equippedFrame || 'default',
-          stats: { favChar: clamp(m.favChar || 0, 0, 3) }
-        };
-        const uidAttr = m.uid ? ` data-gc-uid="${escHtml(m.uid)}"` : '';
-        return `
-          <div class="gc-msg${isMine ? ' is-mine' : ''}">
-            <div class="gc-av"${uidAttr} title="點擊查看武者名片">${renderAvatarHtml(avProf, 'md')}</div>
-            <div class="gc-col">
-              <div class="gc-meta">
-                <span class="gc-name"${uidAttr}>${escHtml(m.name || '武者')}</span>
-                <span class="gc-time">${formatGlobalChatTime(m.ts)}</span>
-              </div>
-              <div class="gc-bubble">${escHtml(m.text)}</div>
-            </div>
-          </div>`;
-      }).join('')
-    : `<div class="fr-empty">🏮 全服聊天室目前尚無訊息<br>${cloudUser ? '成為第一位在燈籠擂台留言的武者吧！' : '登入 Google 帳號即可與全服武者即時聊天！'}</div>`;
+  const postRoomBtn = $('btn-gc-post-room');
+  if (postRoomBtn) {
+    postRoomBtn.textContent = (netCode && currentScreen === 'net-room') ? `貼房號 ${netCode}` : '貼房號';
+  }
+
+  let listHtml = '';
+  if (visibleMsgs.length) {
+    let prevDateKey = '';
+    let prevUid = '';
+    let prevTs = 0;
+    const chunks = [];
+    for (const m of visibleMsgs) {
+      const ts = Number(m.ts) || 0;
+      const d = ts ? new Date(ts) : new Date();
+      const dateKey = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      const newDay = dateKey !== prevDateKey;
+      if (newDay) {
+        const lbl = formatGlobalChatDateSep(ts || Date.now());
+        if (lbl) chunks.push(`<div class="gc-date-sep"><span>${escHtml(lbl)}</span></div>`);
+        prevDateKey = dateKey;
+        prevUid = '';
+      }
+      const isMine = !!(myUid && m.uid === myUid);
+      const isCont = !newDay && !!(m.uid && m.uid === prevUid && Math.abs(ts - prevTs) < 180000);
+      prevUid = m.uid || '';
+      prevTs = ts;
+
+      const avProf = {
+        name: m.name || '武者',
+        avatarType: m.avatarType || 'auto',
+        photoURL: m.photoURL || '',
+        titleTier: clamp(m.titleTier || 0, 0, 4),
+        equippedFrame: m.equippedFrame || 'default',
+        stats: { favChar: clamp(m.favChar || 0, 0, 3) }
+      };
+      const uidAttr = m.uid ? ` data-gc-uid="${escHtml(m.uid)}"` : '';
+      const roomHtml = (m.roomCode && /^\d{4}$/.test(String(m.roomCode)))
+        ? `<div class="gc-room-card">
+             <div class="gc-room-info"><strong>房號 ${escHtml(m.roomCode)}</strong><small>${isMine ? '待機室已開放' : '點擊直接加入對戰'}</small></div>
+             ${isMine ? '<span class="gc-room-sent">已發佈</span>' : `<button type="button" class="gc-room-join-btn" data-gc-join="${escHtml(m.roomCode)}" data-gc-host="${escHtml(m.name || '')}">進房</button>`}
+           </div>`
+        : '';
+      const avCell = isCont
+        ? '<div class="gc-av-spacer" aria-hidden="true"></div>'
+        : `<div class="gc-av"${uidAttr} title="查看武者名片">${renderAvatarHtml(avProf, 'md')}</div>`;
+      const metaHtml = isCont
+        ? ''
+        : `<div class="gc-meta"><span class="gc-name"${uidAttr}>${escHtml(m.name || '武者')}</span><span class="gc-time">${formatGlobalChatClock(ts)}</span></div>`;
+      chunks.push(`
+        <div class="gc-msg${isMine ? ' is-mine' : ''}${isCont ? ' is-cont' : ''}">
+          ${avCell}
+          <div class="gc-col">
+            ${metaHtml}
+            <div class="gc-bubble">${escHtml(m.text)}${roomHtml}</div>
+          </div>
+        </div>`);
+    }
+    listHtml = chunks.join('');
+  } else {
+    listHtml = `<div class="gc-empty"><strong>尚無留言</strong><span>${cloudUser ? '寫下第一句話，或貼上房號約戰。' : '登入 Google 帳號後即可參與對話。'}</span></div>`;
+  }
+
+  const stCls = /失敗|受阻|需以|請先/.test(globalChatStatus)
+    ? 'is-warn'
+    : /即時連線|雲端同步/.test(globalChatStatus)
+      ? 'is-ok' : 'is-wait';
 
   body.innerHTML = `
     <div class="gc-top-strip">
-      <span>${escHtml(globalChatStatus)}</span>
-      <b>${globalChatMsgs.length} / ${GLOBAL_CHAT_MAX} 則</b>
+      <span class="gc-status-l"><i class="gc-status-dot ${stCls}"></i><span class="gc-status-txt">${escHtml(globalChatStatus)}</span></span>
+      <span class="gc-count">${visibleMsgs.length}/${GLOBAL_CHAT_MAX}</span>
     </div>
     <div class="gc-list">${listHtml}</div>
   `;
@@ -9101,7 +9391,20 @@ function renderGlobalChatMessages(forceScrollBottom = false) {
       openProfileModal(cloudUser && uid === cloudUser.uid ? 'self' : uid);
     });
   });
-  if (nearBottom) body.scrollTop = body.scrollHeight;
+  body.querySelectorAll('[data-gc-join]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      joinGlobalChatRoom(btn.dataset.gcJoin, btn.dataset.gcHost || '');
+    });
+  });
+  if (wasNearBottom) {
+    body.scrollTop = body.scrollHeight;
+    globalChatHasBelow = false;
+  } else {
+    body.scrollTop = prevTop;
+    if (hasNewMsg) globalChatHasBelow = true;
+  }
+  const jp = $('gc-jump-btn');
+  if (jp) jp.classList.toggle('show', activeDrawerTab === 'chat' && globalChatHasBelow && (body.scrollHeight - body.scrollTop - body.clientHeight > 60));
 }
 
 // ---- Right-Side Pull-Out Social Drawer (好友 / 排行榜 / 影子分身) + Ghost Detail Modal (v9.16) ----
@@ -9116,11 +9419,11 @@ function syncSocialDrawerVisibility() {
   const d = $('social-drawer'), h = $('sd-handle'), ez = $('sd-edge-zone');
   if (!d) return;
   const inPlay = currentScreen === 'play';
-  const onHome = currentScreen === 'home';
+  const showHandle = currentScreen === 'home' || currentScreen === 'net-room';
   d.classList.toggle('hide-all', inPlay);
   if (inPlay && d.classList.contains('open')) closeFriendsModal();
-  if (h) h.classList.toggle('hidden-handle', !onHome && !d.classList.contains('open'));
-  if (ez) ez.classList.toggle('hidden', !onHome || d.classList.contains('open'));
+  if (h) h.classList.toggle('hidden-handle', !showHandle && !d.classList.contains('open'));
+  if (ez) ez.classList.toggle('hidden', !showHandle || d.classList.contains('open'));
 }
 
 function openSocialDrawer(mainTab = null, subTab = null) {
@@ -9277,8 +9580,10 @@ function renderFriendsModal() {
   if (chatDock) {
     const isChat = activeDrawerTab === 'chat';
     chatDock.classList.toggle('active', isChat);
+    if ($('sd-chat-quick')) $('sd-chat-quick').style.display = (isChat && !!cloudUser) ? 'flex' : 'none';
     if ($('sd-chat-bar')) $('sd-chat-bar').style.display = (isChat && !!cloudUser) ? 'flex' : 'none';
     if ($('sd-chat-login-bar')) $('sd-chat-login-bar').style.display = (isChat && !cloudUser) ? 'flex' : 'none';
+    if (!isChat && $('gc-jump-btn')) $('gc-jump-btn').classList.remove('show');
   }
 
   if ($('fr-modal-sub')) {
@@ -9622,7 +9927,7 @@ function makeFighter(slot, charIdx, x, facing) {
     comboStep: 0, comboWindow: 0,
     skillCd: 0, dashCd: 0, dashFrames: 0, dashVx: 0, dashVy: 0, dashAtkWindow: 0,
     ukemiFrames: 0, ukemiDir: 0, tauntFrames: 0,
-    blockFrames: 0, parryFlash: 0,
+    blockFrames: 0, parryFlash: 0, koFrames: 0, koGroundFrames: 0,
     stun: 0, juggleHits: 0, bounced: false, canWallBounce: false, wallBounced: false, airCaught: false,
     invuln: 0, armor: 0, hitFlash: 0, hitFlashCol: '#fff4d2', hitZone: 'mid', hitDirX: 0, blockRecoil: 0, landSquash: 0, atkRecoil: 0, atkRecoilDir: 0,
     burnFrames: 0, burnTick: 0, slowFrames: 0, guardLock: 0, curseFrames: 0,
@@ -11997,7 +12302,8 @@ function _clonePose(p) {
     swordAng: p.swordAng, tilt: p.tilt, torsoTurn: p.torsoTurn,
     torsoYaw: p.torsoYaw || 0, spineBend: p.spineBend || 0, headTilt: p.headTilt || 0,
     expr: p.expr,
-    lagVx: p.lagVx || 0, clothLag: p.clothLag || 0, clothLift: p.clothLift || 0,
+    lagVx: p.lagVx || 0, clothLag: p.clothLag || 0, clothLift: p.clothLift || 0, hairLag: p.hairLag || 0,
+    fHandScale: p.fHandScale || 1, rFootScale: p.rFootScale || 1,
     crouchMove: !!p.crouchMove,
     sx: p.sx || 1, sy: p.sy || 1,
     fHandType: p.fHandType || 'fist', bHandType: p.bHandType || 'fist',
@@ -12038,6 +12344,9 @@ function _lerpPoseFields(a, b, t) {
     lagVx: lerp(a.lagVx || 0, b.lagVx || 0, t),
     clothLag: lerp(a.clothLag || 0, b.clothLag || 0, t),
     clothLift: lerp(a.clothLift || 0, b.clothLift || 0, t),
+    hairLag: lerp(a.hairLag || 0, b.hairLag || 0, t),
+    fHandScale: lerp(a.fHandScale || 1, b.fHandScale || 1, t),
+    rFootScale: lerp(a.rFootScale || 1, b.rFootScale || 1, t),
     crouchMove: b.crouchMove,
     fHandType: t > 0.35 ? (b.fHandType || 'fist') : (a.fHandType || 'fist'),
     bHandType: t > 0.35 ? (b.bHandType || 'fist') : (a.bHandType || 'fist'),
@@ -12679,55 +12988,161 @@ function _computeRawPose(f, tSec) {
     const dir = crouchMove ? ((f.vx * f.facing >= 0) ? 1 : -1) : 1;
     const s = crouchMove ? ws * dir : 0;
     const bob = crouchMove ? Math.abs(ws) * 4.5 : br * 1.4;
-    base.hip = [-5, -39 - bob]; base.sh = [11 * dir, -78 - bob]; base.head = [18 * dir, -100 - bob];
-    base.spineBend = 11; base.torsoYaw = 0.32 + s * 0.22;
+    const liftL = crouchMove ? Math.max(0, wc) : 0, liftR = crouchMove ? Math.max(0, -wc) : 0;
     base.sx = 1.04; base.sy = 0.96;
+    if (isC === 1) {
+      // 小嵐：低姿居合伏身蹲架（橫刀蓄勢貼地）
+      base.hip = [-6, -38 - bob]; base.sh = [14 * dir, -75 - bob]; base.head = [21 * dir, -96 - bob];
+      base.lFoot = crouchMove ? [-26 + s * 22, -liftL * 10] : [-36, 0];
+      base.rFoot = crouchMove ? [24 - s * 22, -liftR * 10] : [30, 0];
+      base.bElb = [-8 - s * 7, -58 - bob]; base.bHand = [14 - s * 8, -54 - bob];
+      base.fElb = [18 + s * 8, -56 - bob]; base.fHand = [36 + s * 8, -52 - bob];
+      base.swordAng = -0.06 + s * 0.06; base.spineBend = 13; base.torsoYaw = 0.44 + s * 0.20;
+    } else if (isC === 2) {
+      // 鐵山：沉重金剛四股蹲馬步（雙拳穩沉護膝）
+      base.hip = [-2, -37 - bob]; base.sh = [8 * dir, -79 - bob]; base.head = [13 * dir, -101 - bob];
+      base.lFoot = crouchMove ? [-28 + s * 18, -liftL * 9] : [-40, 0];
+      base.rFoot = crouchMove ? [28 - s * 18, -liftR * 9] : [38, 0];
+      base.bElb = [-18 - s * 8, -56 - bob]; base.bHand = [12 - s * 9, -58 - bob]; base.bHandType = 'open';
+      base.fElb = [24 + s * 8, -54 - bob]; base.fHand = [44 + s * 9, -62 - bob];
+      base.spineBend = 9; base.torsoYaw = 0.24 + s * 0.24; base.sx = 1.07; base.sy = 0.94;
+    } else if (isC === 3) {
+      // 墨影：伏地鬼狐獵襲蹲姿（前爪低懸貼地、後手蓄符）
+      base.hip = [-8, -38 - bob]; base.sh = [15 * dir, -74 - bob]; base.head = [23 * dir, -94 - bob];
+      base.lFoot = crouchMove ? [-24 + s * 20, -liftL * 11] : [-35, 0];
+      base.rFoot = crouchMove ? [24 - s * 20, -liftR * 11] : [28, 0];
+      base.bElb = [-14 - s * 6, -58 - bob]; base.bHand = [-22 - s * 8, -48 - bob]; base.bHandType = 'open';
+      base.fElb = [22 + s * 8, -54 - bob]; base.fHand = [46 + s * 10, -44 - bob]; base.fHandType = 'open';
+      base.spineBend = 14; base.torsoYaw = 0.50 + s * 0.18;
+    } else {
+      // 阿焰：緊湊低重心拳架蹲姿
+      base.hip = [-5, -39 - bob]; base.sh = [11 * dir, -78 - bob]; base.head = [18 * dir, -100 - bob];
+      base.lFoot = crouchMove ? [-24 + s * 21, -liftL * 11] : [-32, 0];
+      base.rFoot = crouchMove ? [24 - s * 21, -liftR * 11] : [29, 0];
+      base.bElb = [-6 - s * 8, -60 - bob]; base.bHand = [18 - s * 10, -68 - bob];
+      base.fElb = [20 + s * 8, -58 - bob]; base.fHand = [40 + s * 10, -72 - bob];
+      base.spineBend = 11; base.torsoYaw = 0.34 + s * 0.22;
+    }
     if (crouchMove) {
-      const liftL = Math.max(0, wc), liftR = Math.max(0, -wc);
-      base.lFoot = [-24 + s * 21, -liftL * 11];
-      base.rFoot = [24 - s * 21, -liftR * 11];
       base.lFootAng = -liftL * 0.22 * dir;
       base.rFootAng = -liftR * 0.22 * dir;
-      base.bElb = [-6 - s * 8, -60 - bob]; base.bHand = [18 - s * 10, -64 - bob];
-      base.fElb = [20 + s * 8, -58 - bob]; base.fHand = [40 + s * 10, -68 - bob];
-      base.swordAng = -0.14 + s * 0.07;
-    } else {
-      base.lFoot = [-32, 0]; base.rFoot = [29, 0];
-      base.bElb = [-6, -60]; base.bHand = [18, -64];
-      base.fElb = [20, -58]; base.fHand = [40, -68]; base.swordAng = -0.08;
     }
     return base;
   }
 
-  if (st === 'block') {
+  if (st === 'block' || ((f.parryFlash || 0) > 4 && (st === 'idle' || st === 'walk' || st === 'crouch'))) {
     const cr = !!f.crouchFlag;
     const rec = clamp((f.blockRecoil || 0) / 10, 0, 1);
+    const par = clamp((f.parryFlash || 0) / 14, 0, 1);
     base.expr = 'fierce';
-    base.hip = [-9 - rec * 6, (cr ? -38 : -61) + rec * 4];
-    base.sh = [(cr ? 6 : -3) - rec * 9, (cr ? -77 : -115) + rec * 4];
-    base.head = [(cr ? 11 : 3) - rec * 10, (cr ? -99 : -138) + rec * 4];
-    base.lFoot = [-33 - rec * 6, 0]; base.rFoot = [25 - rec * 3, 0];
-    base.bElb = [base.sh[0] + 18 - rec * 5, base.sh[1] + 16 + rec * 4]; base.bHand = [base.sh[0] + 30 - rec * 7, base.sh[1] - 18 + rec * 4];
-    base.fElb = [base.sh[0] + 26 - rec * 6, base.sh[1] + 18 + rec * 4]; base.fHand = [base.sh[0] + 38 - rec * 8, base.sh[1] - 12 + rec * 4];
-    base.bHandType = 'open'; base.fHandType = isC === 1 ? 'grip' : 'open';
-    base.swordAng = -1.38 - rec * 0.24; base.tilt = -0.10 - rec * 0.14;
-    base.torsoYaw = 0.52 + rec * 0.16; base.spineBend = 5 + rec * 4;
-    base.sx = 0.96 - rec * 0.04; base.sy = 1.03 - rec * 0.05;
+    const hy = cr ? -38 : -61, sy = cr ? -77 : -115, hdy = cr ? -99 : -138;
+    if (isC === 1) {
+      // 小嵐：雙手橫刀格架 → 彈反時蒼刃斜挑震飛！
+      base.hip = [-9 - rec * 6 + par * 8, hy + rec * 4];
+      base.sh = [(cr ? 6 : -2) - rec * 8 + par * 10, sy + rec * 4];
+      base.head = [(cr ? 12 : 4) - rec * 9 + par * 10, hdy + rec * 4];
+      base.lFoot = [-34 - rec * 6, 0]; base.rFoot = [28 - rec * 3 + par * 6, 0];
+      base.bElb = [base.sh[0] + 10 - par * 14, base.sh[1] + 14];
+      base.bHand = [base.sh[0] + 24 - par * 10, base.sh[1] - 6 - par * 12];
+      base.fElb = [base.sh[0] + 24 + par * 12, base.sh[1] + 12 - par * 10];
+      base.fHand = [base.sh[0] + 34 + par * 26, base.sh[1] - 18 - par * 22];
+      base.bHandType = 'grip'; base.fHandType = 'grip';
+      base.swordAng = -1.48 - rec * 0.22 + par * 0.88;
+      base.tilt = -0.09 - rec * 0.14 + par * 0.18;
+      base.torsoYaw = 0.50 + rec * 0.14 - par * 0.32;
+    } else if (isC === 2) {
+      // 鐵山：金剛雙臂立盾硬扛 → 彈反時雙掌前推震退！
+      base.hip = [-6 - rec * 4 + par * 6, hy + rec * 3];
+      base.sh = [(cr ? 5 : 0) - rec * 6 + par * 10, sy + rec * 3];
+      base.head = [(cr ? 10 : 5) - rec * 6 + par * 8, hdy + rec * 3];
+      base.lFoot = [-38 - rec * 5, 0]; base.rFoot = [32 - rec * 2 + par * 5, 0];
+      base.bElb = [base.sh[0] + 20, base.sh[1] + 16];
+      base.bHand = [base.sh[0] + 32 + par * 24, base.sh[1] - 14 + par * 6];
+      base.fElb = [base.sh[0] + 28 + par * 10, base.sh[1] + 18];
+      base.fHand = [base.sh[0] + 40 + par * 28, base.sh[1] - 10 + par * 4];
+      base.bHandType = par > 0.15 ? 'open' : 'fist'; base.fHandType = par > 0.15 ? 'open' : 'fist';
+      base.tilt = -0.06 - rec * 0.10 + par * 0.14;
+      base.torsoYaw = 0.42 + rec * 0.12 - par * 0.28;
+    } else if (isC === 3) {
+      // 墨影：寬袖掩面結印 → 彈反時雙袖翻飛爪印張開！
+      base.hip = [-10 - rec * 6 + par * 7, hy + rec * 4];
+      base.sh = [(cr ? 5 : -4) - rec * 9 + par * 11, sy + rec * 4];
+      base.head = [(cr ? 11 : 2) - rec * 9 + par * 10, hdy + rec * 4];
+      base.lFoot = [-32 - rec * 5, 0]; base.rFoot = [26 - rec * 3 + par * 5, 0];
+      base.bElb = [base.sh[0] + 12 - par * 26, base.sh[1] + 14 - par * 8];
+      base.bHand = [base.sh[0] + 24 - par * 48, base.sh[1] - 16 - par * 6];
+      base.fElb = [base.sh[0] + 24 + par * 18, base.sh[1] + 12 - par * 10];
+      base.fHand = [base.sh[0] + 34 + par * 34, base.sh[1] - 18 - par * 14];
+      base.bHandType = 'open'; base.fHandType = 'open';
+      base.tilt = -0.11 - rec * 0.14 + par * 0.18;
+      base.torsoYaw = 0.56 + rec * 0.15 - par * 0.40;
+    } else {
+      // 阿焰：雙臂交叉高護架 → 彈反時雙臂猛彈震開！
+      base.hip = [-9 - rec * 6 + par * 7, hy + rec * 4];
+      base.sh = [(cr ? 6 : -3) - rec * 9 + par * 10, sy + rec * 4];
+      base.head = [(cr ? 11 : 3) - rec * 10 + par * 10, hdy + rec * 4];
+      base.lFoot = [-33 - rec * 6, 0]; base.rFoot = [25 - rec * 3 + par * 6, 0];
+      base.bElb = [base.sh[0] + 18 - rec * 5 - par * 24, base.sh[1] + 16 + rec * 4 - par * 6];
+      base.bHand = [base.sh[0] + 30 - rec * 7 - par * 42, base.sh[1] - 18 + rec * 4 - par * 8];
+      base.fElb = [base.sh[0] + 26 - rec * 6 + par * 14, base.sh[1] + 18 + rec * 4 - par * 8];
+      base.fHand = [base.sh[0] + 38 - rec * 8 + par * 28, base.sh[1] - 12 + rec * 4 - par * 12];
+      base.bHandType = par > 0.15 ? 'open' : 'fist'; base.fHandType = par > 0.15 ? 'open' : 'fist';
+      base.tilt = -0.10 - rec * 0.14 + par * 0.16;
+      base.torsoYaw = 0.52 + rec * 0.16 - par * 0.34;
+    }
+    base.spineBend = 5 + rec * 4 - par * 6;
+    base.sx = (0.96 - rec * 0.04) + par * 0.08;
+    base.sy = (1.03 - rec * 0.05) + par * 0.02;
     return base;
   }
 
   if (st === 'jump') {
-    const up = (f.vy || 0) < 0;
-    const sp = clamp(Math.abs(f.vy || 0) / 16, 0, 1);
-    base.hip = [0, -76]; base.sh = [up ? 8 : -6, -132]; base.head = [up ? 12 : -1, -156];
-    base.lFoot = [-30, up ? -6 : -18]; base.lFootAng = up ? 0.42 : 0.18;
-    base.rFoot = [22, up ? -36 : -12]; base.rFootAng = up ? 0.48 : 0.15;
-    base.bElb = [-22, -110]; base.bHand = [-12, -84];
-    base.fElb = [22, -112]; base.fHand = [38, up ? -140 : -96];
-    base.swordAng = up ? -0.92 : 0.38;
-    base.spineBend = up ? 6 : -5; base.torsoYaw = up ? 0.25 : -0.15;
-    base.sx = 1 - sp * 0.06; base.sy = 1 + sp * 0.08;
-    return base;
+    // v9.33 Bespoke 3-Phase Aerial Motion per Fighter (Ascent -> Apex -> Descent)!
+    const vy = f.vy || 0;
+    const jp = clamp((vy + 13) / 26, 0, 1); // 0 = fast ascent, 0.5 = apex hang, 1 = fast descent
+    const sp = clamp(Math.abs(vy) / 16, 0, 1);
+    const vxDir = clamp((f.vx || 0) * (f.facing || 1) / 6, -1, 1);
+    if (isC === 1) {
+      // 小嵐：反握拔刀凌空翻躍（起跳刀拖身後 → 頂點輕靈收膝 → 下墜預備落斬）
+      const resJ = _sampleKF(base, jp, [
+        { p: 0.00, hip:[2,-78], sh:[12,-136], head:[16,-160], lFoot:[-22,-4], rFoot:[26,-44], lFootAng:0.55, rFootAng:0.58, bElb:[-16,-116], bHand:[10,-128], fElb:[-14,-114], fHand:[-34,-104], swordAng:-2.85, tilt:0.12, spineBend:8, torsoYaw:0.35 },
+        { p: 0.50, ease:_eInOutQuad, hip:[0,-74], sh:[4,-128], head:[9,-151], lFoot:[-30,-22], rFoot:[26,-36], lFootAng:0.36, rFootAng:0.42, bElb:[-18,-108], bHand:[14,-116], fElb:[18,-112], fHand:[38,-126], swordAng:-1.18, tilt:0.04, spineBend:2, torsoYaw:0.15 },
+        { p: 1.00, ease:_eInOutQuad, hip:[-4,-70], sh:[-6,-124], head:[0,-148], lFoot:[-28,-8], rFoot:[26,-4], lFootAng:0.12, rFootAng:0.14, bElb:[-22,-102], bHand:[-12,-86], fElb:[20,-104], fHand:[44,-92], swordAng:0.36, tilt:-0.08, spineBend:-5, torsoYaw:-0.12 }
+      ]);
+      resJ.tilt += vxDir * 0.12;
+      resJ.sx = 1 - sp * 0.06; resJ.sy = 1 + sp * 0.08;
+      return resJ;
+    } else if (isC === 2) {
+      // 鐵山：金剛提膝破空（起跳收拳蓄勢 → 頂點寬肩懸勢 → 下墜重踏蓄壓）
+      const resJ = _sampleKF(base, jp, [
+        { p: 0.00, hip:[0,-74], sh:[8,-132], head:[11,-156], lFoot:[-26,-6], rFoot:[30,-42], lFootAng:0.42, rFootAng:0.46, bElb:[-24,-108], bHand:[12,-124], fElb:[24,-110], fHand:[46,-132], bHandType:'fist', tilt:0.08, spineBend:6, torsoYaw:0.22 },
+        { p: 0.50, ease:_eInOutQuad, hip:[0,-72], sh:[2,-128], head:[6,-152], lFoot:[-34,-18], rFoot:[32,-30], lFootAng:0.28, rFootAng:0.34, bElb:[-28,-106], bHand:[8,-110], fElb:[28,-108], fHand:[48,-116], bHandType:'open', tilt:0.02, spineBend:2, torsoYaw:0.12 },
+        { p: 1.00, ease:_eInOutQuad, hip:[-3,-68], sh:[-4,-122], head:[2,-146], lFoot:[-34,-4], rFoot:[32,-2], lFootAng:0.08, rFootAng:0.08, bElb:[-26,-102], bHand:[-10,-88], fElb:[26,-102], fHand:[44,-92], bHandType:'open', tilt:-0.05, spineBend:-3, torsoYaw:-0.06 }
+      ]);
+      resJ.tilt += vxDir * 0.08;
+      resJ.sx = 1 - sp * 0.05; resJ.sy = 1 + sp * 0.07;
+      return resJ;
+    } else if (isC === 3) {
+      // 墨影：幽冥凌空張袖浮躍（起跳雙足併懸 → 頂點寬袖舒張 → 下墜滑翔蓄爪）
+      const resJ = _sampleKF(base, jp, [
+        { p: 0.00, hip:[-2,-78], sh:[10,-134], head:[16,-157], lFoot:[-22,-10], rFoot:[8,-28], lFootAng:0.62, rFootAng:0.66, bElb:[-24,-114], bHand:[-44,-104], fElb:[24,-116], fHand:[48,-132], bHandType:'open', fHandType:'open', tilt:0.14, spineBend:9, torsoYaw:0.38 },
+        { p: 0.50, ease:_eInOutQuad, hip:[-4,-76], sh:[6,-130], head:[12,-153], lFoot:[-26,-22], rFoot:[14,-32], lFootAng:0.54, rFootAng:0.58, bElb:[-28,-112], bHand:[-50,-118], fElb:[26,-114], fHand:[52,-124], bHandType:'open', fHandType:'open', tilt:0.08, spineBend:6, torsoYaw:0.25 },
+        { p: 1.00, ease:_eInOutQuad, hip:[-6,-72], sh:[4,-126], head:[10,-149], lFoot:[-24,-12], rFoot:[18,-10], lFootAng:0.42, rFootAng:0.38, bElb:[-24,-108], bHand:[-42,-92], fElb:[24,-106], fHand:[46,-98], bHandType:'open', fHandType:'open', tilt:0.02, spineBend:4, torsoYaw:0.15 }
+      ]);
+      resJ.tilt += vxDir * 0.14;
+      resJ.sx = 1 - sp * 0.05; resJ.sy = 1 + sp * 0.07;
+      return resJ;
+    } else {
+      // 阿焰：赤炎武者提膝蓄拳躍空（起跳蓄右拳 → 頂點空中武架 → 下墜穩腳準備落地）
+      const resJ = _sampleKF(base, jp, [
+        { p: 0.00, hip:[2,-78], sh:[10,-134], head:[14,-158], lFoot:[-26,-4], rFoot:[26,-42], lFootAng:0.46, rFootAng:0.52, bElb:[-20,-112], bHand:[10,-122], fElb:[22,-114], fHand:[42,-142], tilt:0.10, spineBend:7, torsoYaw:0.28 },
+        { p: 0.50, ease:_eInOutQuad, hip:[0,-75], sh:[4,-130], head:[8,-154], lFoot:[-30,-18], rFoot:[24,-34], lFootAng:0.34, rFootAng:0.40, bElb:[-22,-110], bHand:[-8,-96], fElb:[22,-112], fHand:[42,-124], tilt:0.02, spineBend:2, torsoYaw:0.10 },
+        { p: 1.00, ease:_eInOutQuad, hip:[-4,-70], sh:[-6,-124], head:[-1,-148], lFoot:[-28,-8], rFoot:[24,-4], lFootAng:0.14, rFootAng:0.12, bElb:[-22,-104], bHand:[-12,-84], fElb:[22,-104], fHand:[38,-94], tilt:-0.07, spineBend:-5, torsoYaw:-0.14 }
+      ]);
+      resJ.tilt += vxDir * 0.11;
+      resJ.sx = 1 - sp * 0.06; resJ.sy = 1 + sp * 0.08;
+      return resJ;
+    }
   }
 
   if (st === 'dash') {
@@ -13648,16 +14063,64 @@ function _computeRawPose(f, tSec) {
   }
   if (st === 'wakeup') {
     const upT = clamp(1 - (f.stun || 0) / 16, 0, 1);
-    return _sampleKF(base, upT, [
-      { p: 0.00, hip:[-12,-28], sh:[4,-60], head:[10,-84], lFoot:[-30,0], rFoot:[24,0], fElb:[24,-30], fHand:[32,0], fHandType:'open', tilt:0.20 },
-      { p: 0.65, ease:_eOutCubic, hip:[-6,-48], sh:[6,-98], head:[10,-122], lFoot:[-28,0], rFoot:[26,0], fElb:[20,-74], fHand:[38,-82], tilt:0.08 },
-      { p: 1.00, ease:_eInOutQuad }
-    ]);
+    if (isC === 0) {
+      // 阿焰：鯉魚打挺（縮身捲背 → 猛彈騰空 → 穩踏武架）
+      return _sampleKF(base, upT, [
+        { p: 0.00, hip:[-14,-20], sh:[-24,-46], head:[-18,-68], lFoot:[6,-18], rFoot:[24,-24], bElb:[-30,-32], bHand:[-12,-14], fElb:[8,-36], fHand:[24,-20], fHandType:'open', tilt:-0.65, sx:1.08, sy:0.90 },
+        { p: 0.45, ease:_eOutExpo, hip:[2,-64], sh:[14,-114], head:[18,-138], lFoot:[-22,-22], rFoot:[28,-16], bElb:[-16,-92], bHand:[14,-104], fElb:[24,-96], fHand:[48,-116], tilt:0.14, sx:0.94, sy:1.07 },
+        { p: 0.78, ease:_eOutCubic, hip:[-2,-56], sh:[8,-110], head:[12,-134], lFoot:[-28,0], rFoot:[30,0], bElb:[-14,-88], bHand:[18,-96], fElb:[18,-88], fHand:[42,-104], tilt:0.06, sx:1.05, sy:0.95 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else if (isC === 1) {
+      // 小嵐：蒼刃撐地俐落立起
+      return _sampleKF(base, upT, [
+        { p: 0.00, hip:[-14,-28], sh:[6,-62], head:[12,-84], lFoot:[-34,0], rFoot:[22,0], bElb:[-14,-46], bHand:[-26,-32], fElb:[26,-42], fHand:[38,-22], fHandType:'grip', swordAng:1.48, tilt:0.24 },
+        { p: 0.58, ease:_eOutCubic, hip:[-4,-58], sh:[10,-112], head:[14,-136], lFoot:[-30,0], rFoot:[30,0], bElb:[-12,-90], bHand:[14,-88], fElb:[20,-90], fHand:[40,-86], fHandType:'grip', swordAng:0.42, tilt:0.10 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else if (isC === 2) {
+      // 鐵山：單拳砸地沉腰猛起
+      return _sampleKF(base, upT, [
+        { p: 0.00, hip:[-10,-28], sh:[10,-62], head:[16,-86], lFoot:[-36,0], rFoot:[30,0], bElb:[-22,-48], bHand:[-10,-36], fElb:[26,-34], fHand:[34,-4], fHandType:'fist', tilt:0.22, sx:1.10, sy:0.90 },
+        { p: 0.55, ease:_eOutCubic, hip:[-2,-52], sh:[8,-108], head:[12,-132], lFoot:[-38,0], rFoot:[36,0], bElb:[-24,-84], bHand:[14,-90], fElb:[26,-86], fHand:[48,-102], tilt:0.06, sx:1.04, sy:0.96 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else {
+      // 墨影：幽冥詭譎浮立起身
+      return _sampleKF(base, upT, [
+        { p: 0.00, hip:[-12,-24], sh:[-18,-54], head:[-14,-74], lFoot:[-24,-4], rFoot:[16,-8], bElb:[-28,-40], bHand:[-44,-26], fElb:[12,-42], fHand:[30,-28], bHandType:'open', fHandType:'open', tilt:-0.52 },
+        { p: 0.60, ease:_eOutCubic, hip:[-4,-66], sh:[6,-118], head:[8,-140], lFoot:[-26,-10], rFoot:[22,-12], lFootAng:0.42, rFootAng:0.42, bElb:[-22,-94], bHand:[-36,-82], fElb:[22,-94], fHand:[44,-96], bHandType:'open', fHandType:'open', tilt:-0.08 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    }
   }
   if (st === 'ko') {
-    base.expr = 'ko'; base.tilt = -1.50; base.hip = [-10, -16]; base.sh = [-10, -68]; base.head = [-10, -92];
-    base.lFoot = [-20, 0]; base.rFoot = [14, -4]; base.bHand = [-28, -50]; base.fHand = [22, -54];
-    base.bHandType = 'open'; base.fHandType = 'open';
+    const kf = f.koFrames || 0;
+    const airH = Math.max(0, FLOOR - (f.y || FLOOR));
+    base.expr = 'ko'; base.bHandType = 'open'; base.fHandType = 'open';
+    if (airH > 8) {
+      // Dramatic mid-air KO tumble arc before hitting the floorboards
+      const vyN = clamp((f.vy || 0) / 13, -1, 1);
+      base.tilt = -0.82 - vyN * 0.56;
+      base.hip = [-12, -46]; base.sh = [-16 + vyN * 6, -98]; base.head = [-22 + vyN * 10, -122];
+      base.lFoot = [-38, -2 - vyN * 14]; base.lKnee = [-22, -26];
+      base.rFoot = [28, -20 + vyN * 16]; base.rKnee = [14, -36];
+      base.bElb = [-36, -88]; base.bHand = [-52, -112 + vyN * 18];
+      base.fElb = [14, -92]; base.fHand = [34, -120 + vyN * 16];
+      base.swordAng = -2.15 - vyN * 0.35;
+      return base;
+    }
+    // Grounded bounce & dramatic sprawl settlement (timed strictly from actual floor touchdown!)
+    const kgf = f.koGroundFrames || 0;
+    const settle = clamp(kgf / 20, 0, 1);
+    const bounce = kgf < 11 ? Math.sin((kgf / 11) * Math.PI) * 8.5 : 0;
+    base.tilt = lerp(-1.24, -1.52, _eOutCubic(settle));
+    base.hip = [-10, -16 - bounce]; base.sh = [-10, -68 - bounce * 0.7]; base.head = [-12, -92 - bounce * 0.5];
+    base.lFoot = [-22, -bounce * 0.4]; base.lKnee = [-14, -12 - bounce * 0.3];
+    base.rFoot = [16, -4 - bounce * 0.6]; base.rKnee = [6, -16 - bounce * 0.4];
+    base.bElb = [-24, -56 - bounce * 0.5]; base.bHand = [-34, -46 - bounce * 0.8];
+    base.fElb = [14, -60 - bounce * 0.5]; base.fHand = [26, -50 - bounce * 0.8];
+    base.swordAng = 1.65;
     return base;
   }
   return base;
@@ -13670,32 +14133,58 @@ function refinePoseKinematics(f, pose, tSec, isBlendPass = false) {
   const st = f ? f.state : 'idle';
   const mId = f ? (f.moveId || 0) : 0;
 
-  // 1. Inertial Spring Physics for Cloth, Hair, Sleeves, Beads & Chains (stepped strictly once per frame!)
+  // 1. True Second-Order Damped Spring Physics for Cloth, Hair, Sleeves, Beads & Chains (v9.33!)
   if (!isBlendPass) {
     let sp = (f && typeof f === 'object') ? _kinSpringMap.get(f) : null;
     if (!sp && f && typeof f === 'object') {
-      sp = { prevX: f.x || 0, prevY: f.y || FLOOR, lagX: 0, lagY: 0, lastT: tSec };
+      sp = { prevX: f.x || 0, prevY: f.y || FLOOR, lagX: 0, lagY: 0, velX: 0, velY: 0, hairLag: 0, hairVel: 0, lastT: tSec };
       _kinSpringMap.set(f, sp);
     }
-    let clothLag = pose.lagVx || 0, clothLift = 0;
+    let clothLag = pose.lagVx || 0, clothLift = 0, hairLag = 0;
     if (sp) {
-      const dt = clamp(tSec - sp.lastT, 0, 0.06);
+      const rawDt = clamp(tSec - sp.lastT, 0, 0.05);
       sp.lastT = tSec;
-      if (dt > 0.001) {
+      if (rawDt > 0.001) {
+        const dt = Math.min(rawDt, 0.025);
         const fx = f.x || 0, fy = f.y || FLOOR;
         const dx = clamp((fx - sp.prevX) * (f.facing || 1), -28, 28);
         const dy = clamp(fy - sp.prevY, -24, 24);
         sp.prevX = fx; sp.prevY = fy;
-        const targetLagX = clamp((pose.lagVx || 0) * 0.7 + dx * 0.72 + (pose.sh[0] - pose.hip[0]) * 0.16, -18, 18);
-        const targetLagY = clamp(dy * 0.65, -14, 14);
-        sp.lagX = lerp(sp.lagX, targetLagX, 0.24);
-        sp.lagY = lerp(sp.lagY, targetLagY, 0.26);
+        const targetLagX = clamp((pose.lagVx || 0) * 0.65 + dx * 0.78 + (pose.sh[0] - pose.hip[0]) * 0.18, -20, 20);
+        const targetLagY = clamp(dy * 0.72, -15, 15);
+        // Underdamped cloth spring (overshoots & settles gracefully on abrupt punch stops / landings!)
+        const kC = 92, cC = 11.5;
+        sp.velX = clamp(sp.velX + ((targetLagX - sp.lagX) * kC - sp.velX * cC) * dt, -140, 140);
+        sp.lagX = clamp(sp.lagX + sp.velX * dt, -22, 22);
+        sp.velY = clamp(sp.velY + ((targetLagY - sp.lagY) * kC - sp.velY * cC) * dt, -120, 120);
+        sp.lagY = clamp(sp.lagY + sp.velY * dt, -16, 16);
+        // Snappier secondary spring for hair tips, side locks & tassels
+        const targetHair = clamp(targetLagX * 0.85 + (pose.head[0] - pose.sh[0]) * 0.25, -18, 18);
+        const kH = 148, cH = 13.5;
+        sp.hairVel = clamp(sp.hairVel + ((targetHair - sp.hairLag) * kH - sp.hairVel * cH) * dt, -160, 160);
+        sp.hairLag = clamp(sp.hairLag + sp.hairVel * dt, -18, 18);
       }
       clothLag = sp.lagX;
       clothLift = sp.lagY;
+      hairLag = sp.hairLag;
     }
     pose.clothLag = clothLag;
     pose.clothLift = clothLift;
+    pose.hairLag = hairLag;
+  }
+
+  // 1.5 Dynamic 3D Foreshortening Scale on Active Heavy/Skill/Super Striking Limbs (v9.33)
+  pose.fHandScale = 1.0;
+  pose.rFootScale = 1.0;
+  if (st === 'attack' && mId && MOVES[mId]) {
+    const mm = MOVES[mId];
+    const mf = f.moveFrame || 0;
+    if (mf >= Math.max(1, mm.h0 - 1) && mf <= mm.h1 + 2) {
+      const heavyBoost = (mm.heavy || mm.superMove || mm.skill) ? 0.16 : 0.08;
+      const isKickMove = mId === 12 || mId === 22 || mId === 31 || mId === 71 || mId === 81 || mId === 91;
+      if (isKickMove) pose.rFootScale = 1.0 + heavyBoost;
+      else pose.fHandScale = 1.0 + heavyBoost;
+    }
   }
 
   // 2. Infer dynamic 3D torsoYaw from hand extension when not explicitly set by a keyframe!
@@ -13790,11 +14279,13 @@ function computeRigPose(f, tSec) {
   entry.lastT = tSec;
   if (entry.key !== stKey) {
     const crisp = f.state === 'hit' || f.state === 'knocked' || f.state === 'ko' || f.parryFlash > 0 || f.state === 'dash';
+    const atkSnap = f.state === 'attack';
     entry.prev = _clonePose(entry.curr);
     entry.key = stKey;
-    entry.blend = crisp ? 0.62 : 0.16;
+    entry.blend = crisp ? 0.64 : atkSnap ? 0.36 : 0.16;
   } else {
-    entry.blend = Math.min(1, entry.blend + (dt > 0 ? dt * 15.0 : 0.25));
+    const rate = f.state === 'attack' ? 19.5 : 14.5;
+    entry.blend = Math.min(1, entry.blend + (dt > 0 ? dt * rate : 0.25));
   }
   let out = entry.blend >= 0.99 ? target : _lerpPoseFields(entry.prev, target, _eOutCubic(entry.blend));
   // Re-run light IK constraint after cross-state blending so mid-transition knees/elbows NEVER shrink!
@@ -13906,16 +14397,21 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
   ctx.fillStyle = '#f2c85c'; ctx.fillRect(-29, -4.8, 4.5, 9.6);
   ctx.fillRect(-3, -4.8, 4, 9.6);
   ctx.beginPath();
-  ctx.moveTo(0, -12); ctx.quadraticCurveTo(6, -15, 7, -6);
-  ctx.lineTo(7, 6); ctx.quadraticCurveTo(6, 15, 0, 12); ctx.closePath();
+  ctx.moveTo(0, -12.5); ctx.quadraticCurveTo(6.5, -15.5, 7.5, -6);
+  ctx.lineTo(7.5, 6); ctx.quadraticCurveTo(6.5, 15.5, 0, 12.5); ctx.closePath();
   ctx.fill(); ctx.stroke();
+  // Pierced thunder-crest tsuba detail & gilded habaki blade collar
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(3.5, -6.2, 1.5, 0, Math.PI * 2); ctx.arc(3.5, 6.2, 1.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e8ba4c'; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+  ctx.fillRect(7, -4.3, 6.5, 8.6); ctx.strokeRect(7, -4.3, 6.5, 8.6);
   ctx.beginPath();
-  ctx.moveTo(7, -4.2);
-  ctx.quadraticCurveTo(58, -12, 114, -19.5);
+  ctx.moveTo(13, -4.2);
+  ctx.quadraticCurveTo(60, -12, 114, -19.5);
   ctx.lineTo(126, -12.5);
-  ctx.quadraticCurveTo(60, 0.8, 7, 4.2);
+  ctx.quadraticCurveTo(62, 0.8, 13, 4.2);
   ctx.closePath();
-  const bg = ctx.createLinearGradient(7, -14, 7, 5);
+  const bg = ctx.createLinearGradient(13, -14, 13, 5);
   if (isAlt) {
     bg.addColorStop(0, '#fff7fc'); bg.addColorStop(0.38, '#f5c8e8'); bg.addColorStop(0.75, '#a85a98'); bg.addColorStop(1, '#4a1b45');
   } else {
@@ -13923,12 +14419,16 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
   }
   ctx.fillStyle = bg; ctx.fill();
   ctx.strokeStyle = INK; ctx.lineWidth = 2.0; ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 1.4;
+  // Crisp blade ridge (shinogi) + kissaki yokote tip divider + wavy gunome hamon!
+  ctx.strokeStyle = 'rgba(28,46,68,0.45)'; ctx.lineWidth = 1.0;
+  ctx.beginPath(); ctx.moveTo(14, -1.6); ctx.quadraticCurveTo(62, -7.8, 111, -15.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(111, -19.0); ctx.lineTo(112.5, -10.8); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 1.45;
   ctx.beginPath();
-  for (let x = 11; x <= 114; x += 8) {
+  for (let x = 15; x <= 112; x += 6) {
     const u = x / 118;
-    const yy = lerp(1.0, -11.5, u * u) + Math.sin(x * 0.45) * 1.4;
-    x === 11 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+    const yy = lerp(1.2, -11.4, u * u) + Math.sin(x * 0.58) * 1.55;
+    x === 15 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
   }
   ctx.stroke();
   if (!isSilhouette) {
@@ -13959,7 +14459,7 @@ function getFighterBattleWear(f) {
   if (roundNum >= 2) return hpPct < 0.35 ? 2 : 1;
   return hpPct < 0.42 ? 1 : 0;
 }
-function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, isAlt = false, dmgLvl = 0) {
+function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, isAlt = false, dmgLvl = 0, opts = null) {
   ctx.save();
   ctx.translate(head[0], head[1]);
   if (headTilt) ctx.rotate(headTilt);
@@ -14020,48 +14520,63 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, is
     ctx.beginPath(); ctx.arc(-5.5, 10, 4.4, 0, Math.PI * 2); ctx.stroke();
   }
 
-  // Distinct layered hairstyles, ornaments & accessories (Full Alt-Color Harmony!)
+  // Distinct layered hairstyles, spring-swaying hair tips, ornaments & accessories (v9.33!)
+  const hLag = clamp((opts && opts.hairLag !== undefined ? opts.hairLag : lag) * 0.34, -6, 6);
+  const mpGlow = !!(opts && opts.mpGlow);
   if (cIdx === 0) {
     ctx.fillStyle = isAlt ? '#1a2438' : '#241614'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(-16, 0); ctx.lineTo(-28, -15); ctx.lineTo(-15, -14);
-    ctx.lineTo(-22, -34); ctx.lineTo(-6, -21); ctx.lineTo(2, -39);
-    ctx.lineTo(10, -21); ctx.lineTo(24, -32); ctx.lineTo(17, -14);
-    ctx.lineTo(27, -10); ctx.lineTo(15, -4); ctx.lineTo(6, -10); ctx.lineTo(-4, -6);
+    ctx.moveTo(-16, 0); ctx.lineTo(-28 - hLag * 0.9, -15); ctx.lineTo(-15, -14);
+    ctx.lineTo(-22 - hLag * 1.2, -34); ctx.lineTo(-6, -21); ctx.lineTo(2 - hLag * 1.3, -40);
+    ctx.lineTo(10, -21); ctx.lineTo(24 - hLag * 0.9, -32); ctx.lineTo(17, -14);
+    ctx.lineTo(27 - hLag * 0.5, -10); ctx.lineTo(15, -4); ctx.lineTo(6, -10); ctx.lineTo(-4, -6);
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = isAlt ? '#4ea8ff' : '#f58c28';
-    ctx.beginPath(); ctx.moveTo(-22, -34); ctx.lineTo(-10, -24); ctx.lineTo(-16, -18); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(2, -39); ctx.lineTo(8, -24); ctx.lineTo(-1, -23); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(24, -32); ctx.lineTo(16, -18); ctx.lineTo(11, -21); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-22 - hLag * 1.2, -34); ctx.lineTo(-10, -24); ctx.lineTo(-16, -18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(2 - hLag * 1.3, -40); ctx.lineTo(8, -24); ctx.lineTo(-1, -23); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(24 - hLag * 0.9, -32); ctx.lineTo(16, -18); ctx.lineTo(11, -21); ctx.closePath(); ctx.fill();
     ctx.fillStyle = isAlt ? '#e0f6ff' : '#ffe082';
-    ctx.beginPath(); ctx.moveTo(2, -39); ctx.lineTo(5, -29); ctx.lineTo(0, -28); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(2 - hLag * 1.3, -40); ctx.lineTo(5 - hLag * 0.5, -29); ctx.lineTo(0, -28); ctx.closePath(); ctx.fill();
     ctx.fillStyle = isAlt ? '#1b4796' : '#c8261e'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(-16, -10); ctx.quadraticCurveTo(0, -14, 17, -9);
     ctx.lineTo(17, -2); ctx.quadraticCurveTo(0, -7, -16, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = isAlt ? '#d6ecff' : '#f5c74c';
     ctx.beginPath(); ctx.moveTo(-15, -7); ctx.quadraticCurveTo(0, -11, 16, -6);
     ctx.lineTo(16, -4); ctx.quadraticCurveTo(0, -9, -15, -5); ctx.closePath(); ctx.fill();
+    // Embossed metallic forehead plate with flame emblem & side rivets
     ctx.fillStyle = isAlt ? '#dce8f6' : '#f2c95d'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
-    rRect(ctx, 4, -12, 12, 8, 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = isAlt ? '#36b8ff' : '#d93226'; ctx.beginPath(); ctx.arc(10, -8, 2.0, 0, Math.PI * 2); ctx.fill();
+    rRect(ctx, 3.5, -12.5, 13, 8.5, 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.52)'; ctx.fillRect(5, -11.4, 9.5, 1.6);
+    ctx.fillStyle = isAlt ? '#36b8ff' : '#d93226';
+    ctx.beginPath(); ctx.moveTo(10, -11.4); ctx.quadraticCurveTo(13, -8.5, 10, -5.2); ctx.quadraticCurveTo(7, -8.5, 10, -11.4); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(5.3, -8.2, 0.9, 0, Math.PI * 2); ctx.arc(14.7, -8.2, 0.9, 0, Math.PI * 2); ctx.fill();
   } else if (cIdx === 1) {
     ctx.fillStyle = isAlt ? '#2c1630' : '#202e45'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(-16, 4); ctx.lineTo(-23, -11); ctx.lineTo(-13, -23); ctx.lineTo(0, -31);
-    ctx.lineTo(14, -25); ctx.lineTo(25, -10); ctx.lineTo(18, -1);
+    ctx.moveTo(-16, 4); ctx.lineTo(-23 - hLag * 0.6, -11); ctx.lineTo(-13, -23); ctx.lineTo(0 - hLag * 0.5, -31);
+    ctx.lineTo(14, -25); ctx.lineTo(25 - hLag * 0.4, -10); ctx.lineTo(18, -1);
     ctx.lineTo(12, -10); ctx.lineTo(8, 2); ctx.lineTo(2, -8); ctx.lineTo(-3, 2); ctx.lineTo(-8, -8);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = isAlt ? '#ffb4e0' : '#a4f0fa'; ctx.lineWidth = 2.2;
+    // Flowing wind-blown side hair locks (鬢髮) framing cheek
+    ctx.beginPath();
+    ctx.moveTo(-11, -3); ctx.quadraticCurveTo(-13 - hLag * 0.7, 9, -8 - hLag * 1.1, 18);
+    ctx.quadraticCurveTo(-5 - hLag * 0.5, 9, -6, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = isAlt ? '#ffb4e0' : '#a4f0fa'; ctx.lineWidth = 2.1;
     ctx.beginPath(); ctx.moveTo(-9, -17); ctx.quadraticCurveTo(2, -24, 14, -15); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-4, -13); ctx.quadraticCurveTo(4, -17, 10, -12); ctx.stroke();
+    // Silver crescent hairpin + hanging metallic tassel!
+    ctx.strokeStyle = isAlt ? '#ff9ed6' : '#7ef2ff'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-15, -10); ctx.quadraticCurveTo(-18 - hLag * 1.1, -1, -16 - hLag * 1.5, 8); ctx.stroke();
     ctx.fillStyle = isAlt ? '#ffe28a' : '#d8ffff'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(-13, -15, 5.5, 0.4, Math.PI * 1.75); ctx.quadraticCurveTo(-13, -15, -13 + Math.cos(0.4)*5.5, -15 + Math.sin(0.4)*5.5); ctx.fill(); ctx.stroke();
   } else if (cIdx === 3) {
     ctx.fillStyle = isAlt ? '#200f14' : '#142020'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(-17, 5); ctx.lineTo(-24, -13); ctx.lineTo(-9, -30); ctx.lineTo(8, -27);
-    ctx.lineTo(23, -11); ctx.lineTo(16, -4); ctx.lineTo(6, -12); ctx.lineTo(1, 0); ctx.lineTo(-5, -10);
+    ctx.moveTo(-17, 5); ctx.lineTo(-24 - hLag * 0.7, -13); ctx.lineTo(-9, -30); ctx.lineTo(8, -27);
+    ctx.lineTo(23 - hLag * 0.4, -11); ctx.lineTo(16, -4); ctx.lineTo(6, -12); ctx.lineTo(1, 0); ctx.lineTo(-5, -10);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Loose wispy side strand
+    ctx.beginPath(); ctx.moveTo(-12, -1); ctx.quadraticCurveTo(-16 - hLag * 0.9, 10, -11 - hLag * 1.2, 19); ctx.lineTo(-8, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = isAlt ? '#ff8a9c' : '#9efbe0'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-9, -19); ctx.quadraticCurveTo(3, -25, 14, -16); ctx.stroke();
   } else {
@@ -14069,6 +14584,17 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, is
     ctx.beginPath(); ctx.arc(0, -4, 15.5, Math.PI * 1.05, Math.PI * 1.98); ctx.fill();
     ctx.fillStyle = 'rgba(255,230,200,0.45)';
     ctx.beginPath(); ctx.ellipse(4, -15, 6.2, 2.5, 0.2, 0, Math.PI * 2); ctx.fill();
+    // Six traditional monk ordination dots (戒疤) across forehead + luminous Vajra urna (白毫)!
+    ctx.fillStyle = '#4a2b1c';
+    for (const [dx, dy] of [[3,-17],[7,-17.2],[11,-16.4],[4.5,-14.4],[8.5,-14.6],[12,-13.8]]) {
+      ctx.beginPath(); ctx.arc(dx, dy, 0.95, 0, Math.PI * 2); ctx.fill();
+    }
+    if (mpGlow) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = isAlt ? 'rgba(110,255,204,0.48)' : 'rgba(255,216,107,0.48)';
+      ctx.beginPath(); ctx.arc(11, -11.5, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     ctx.fillStyle = isAlt ? '#6effcc' : '#ffd86b'; ctx.strokeStyle = isAlt ? '#0c4a38' : '#3b146e'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(11, -15.5); ctx.lineTo(14.5, -11.5); ctx.lineTo(11, -7.5); ctx.lineTo(7.5, -11.5); ctx.closePath(); ctx.fill(); ctx.stroke();
     // Thick fierce warrior-monk beard
@@ -14094,14 +14620,36 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, is
   } else if (expr === 'hit') {
     ctx.beginPath(); ctx.moveTo(ex - 4, ey - 3); ctx.lineTo(ex + 3, ey); ctx.lineTo(ex - 4, ey + 3); ctx.stroke();
   } else {
+    const traceEye = () => {
+      ctx.beginPath();
+      ctx.moveTo(ex - 4, ey - 1.5); ctx.lineTo(ex + 5.6, ey - 2.3);
+      ctx.lineTo(ex + 4.6, ey + 2.8); ctx.lineTo(ex - 3, ey + 2.5);
+      ctx.closePath();
+    };
+    const eyeLookX = (opts && opts.eyeDx !== undefined) ? clamp(opts.eyeDx, -1.5, 1.65) : Math.sin(tSec * 1.4 + cIdx) * 0.45;
+    const eyeLookY = (opts && opts.eyeDy !== undefined) ? clamp(opts.eyeDy, -1.15, 1.15) : 0;
+    const irisCol = isAlt ? (cIdx === 0 ? '#45b8ff' : cIdx === 1 ? '#ff5ca8' : cIdx === 3 ? '#ff4a62' : '#3ce8a8') : (cIdx === 0 ? '#e68c1c' : cIdx === 1 ? '#18bfd8' : cIdx === 3 ? '#52f7bc' : '#a968ff');
+    traceEye();
     ctx.fillStyle = cIdx === 3 ? (isAlt ? '#24090e' : '#0c1c1a') : '#ffffff';
-    ctx.beginPath(); ctx.moveTo(ex - 4, ey - 1.5); ctx.lineTo(ex + 5.6, ey - 2.3); ctx.lineTo(ex + 4.6, ey + 2.8); ctx.lineTo(ex - 3, ey + 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-    const eyeLook = Math.sin(tSec * 1.4 + cIdx) * 0.45;
-    ctx.fillStyle = isAlt ? (cIdx === 0 ? '#45b8ff' : cIdx === 1 ? '#ff5ca8' : cIdx === 3 ? '#ff4a62' : '#3ce8a8') : (cIdx === 0 ? '#e68c1c' : cIdx === 1 ? '#18bfd8' : cIdx === 3 ? '#52f7bc' : '#a968ff');
-    ctx.beginPath(); ctx.arc(ex + 1.5 + eyeLook, ey + 0.5, 2.3, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#120a0e'; ctx.fillRect(ex + 1.0 + eyeLook, ey - 0.5, 1.6, 2.0);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + 0.1 + eyeLook * 0.5, ey - 1.5, 1.3, 1.3);
-    ctx.fillRect(ex + 2.6 + eyeLook * 0.5, ey + 1.2, 0.9, 0.9);
+    ctx.fill();
+    // Clip iris, pupil & full-MP iris glow cleanly inside sclera bounds!
+    ctx.save();
+    traceEye();
+    ctx.clip();
+    ctx.fillStyle = irisCol;
+    ctx.beginPath(); ctx.arc(ex + 1.4 + eyeLookX, ey + 0.4 + eyeLookY, 2.35, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#120a0e'; ctx.fillRect(ex + 0.9 + eyeLookX, ey - 0.5 + eyeLookY, 1.5, 1.9);
+    if (mpGlow) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = irisCol; ctx.globalAlpha = 0.65;
+      ctx.beginPath(); ctx.arc(ex + 1.4 + eyeLookX, ey + 0.4 + eyeLookY, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + 0.1 + eyeLookX * 0.5, ey - 1.4 + eyeLookY * 0.4, 1.35, 1.35);
+    ctx.fillRect(ex + 2.6 + eyeLookX * 0.5, ey + 1.1 + eyeLookY * 0.4, 0.9, 0.9);
+    ctx.restore();
+    traceEye();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.0; ctx.stroke();
     ctx.fillStyle = '#1a1214';
     ctx.beginPath();
     ctx.moveTo(ex - 6.2, ey - (expr === 'fierce' ? 6.8 : 5.2));
@@ -14166,11 +14714,21 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, is
     ctx.beginPath(); ctx.moveTo(3, 3.5); ctx.lineTo(11, 2.5); ctx.lineTo(7, 6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(7, 3.8, 1.1, 0, Math.PI * 2); ctx.fill();
+    // Hanging braided mask cord & gold bead tassel swaying with spring!
+    ctx.strokeStyle = isAlt ? '#f2c95d' : '#c92a24'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-13, 1); ctx.quadraticCurveTo(-18 - hLag * 0.9, 9, -15 - hLag * 1.4, 17); ctx.stroke();
+    ctx.fillStyle = '#f2c95d'; ctx.beginPath(); ctx.arc(-15 - hLag * 1.4, 17, 1.7, 0, Math.PI * 2); ctx.fill();
     if (dmgLvl >= 2) {
       ctx.strokeStyle = isAlt ? '#ff9aa8' : '#1a0c10'; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(12, -12); ctx.lineTo(6, -3); ctx.lineTo(9, 2); ctx.lineTo(3, 8); ctx.stroke();
     }
     ctx.restore();
+  }
+  // Subtle temple sweat drop during intense battle wear
+  if (dmgLvl >= 1 && expr !== 'ko') {
+    const swY = -5 + ((tSec * 1.8) % 1) * 5;
+    ctx.fillStyle = 'rgba(218,244,255,0.78)';
+    ctx.beginPath(); ctx.moveTo(1.5, swY - 2.2); ctx.quadraticCurveTo(3.2, swY + 1, 1.5, swY + 1.8); ctx.quadraticCurveTo(-0.2, swY + 1, 1.5, swY - 2.2); ctx.fill();
   }
 
   if (cIdx === 0) {
@@ -14238,6 +14796,26 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
       : { main:'#184742', dark:'#0b2422', deep:'#061312', hi:'#52e3a8', pant:'#131c1e', pantDark:'#091012', skin:'#e4ddd4', skinDark:'#a69d96', wrap:'#e7f7f0', belt:'#52e3a8', boot:'#152121', gaunt:'#1d3632', trim:'#7cf7c7', cloakA:'#102624', cloakB:'#061312', ribA:'#163430', chain:'#6ef5c4', clawHi:'#c4ffea', cowl:'#122926', cowlInner:'#0c1918', sash:'#13302c', talBg:'#efe0a8', talInk:'#188f68', wisp0:'rgba(235,255,248,0.92)', wisp1:'rgba(82,227,168,0.52)', wisp2:'rgba(26,166,120,0)', shin:'#1b3430' });
 
   const activePower = f.state === 'attack' && (f.moveId >= 41 || f.moveId === 14 || f.moveId === 24);
+  const fullMpReady = !isSil && (f.mp || 0) >= 50 && f.state !== 'ko';
+  const hairLag = pose.hairLag !== undefined ? pose.hairLag : lagVx;
+  // Compute real-time eye gaze direction toward live opponent (works in Arena AND KO slow-mo Replay!)
+  let eyeDx = undefined, eyeDy = undefined;
+  if (!isSil && currentScreen === 'play') {
+    let opp = null;
+    if (f === p1) opp = p2;
+    else if (f === p2) opp = p1;
+    else if (koReplay && koReplay.frames && typeof f._isP1 === 'boolean') {
+      const rf = koReplay.frames[clamp(Math.floor(koReplay.cursor || 0), 0, koReplay.frames.length - 1)];
+      if (rf) opp = f._isP1 ? rf.p2 : rf.p1;
+    }
+    if (opp && opp.state !== 'ko') {
+      const rx = (opp.x - f.x) * (f.facing || 1);
+      const ry = (opp.y - 128) - (f.y + head[1]);
+      const rd = Math.hypot(rx, ry) || 1;
+      eyeDx = clamp((rx / rd) * 1.45, -1.2, 1.6);
+      eyeDy = clamp((ry / rd) * 1.25, -1.1, 1.1);
+    }
+  }
   const coolRim = stageIdx === 1
     ? 'rgba(165,232,255,0.34)'
     : stageIdx === 2
@@ -14420,16 +14998,27 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
       ctx.lineTo(hip[0]+4, hip[1]+16); ctx.lineTo(hip[0]-hw-12, hip[1]+14); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = col.trim; ctx.lineWidth = 2.6;
       ctx.beginPath(); ctx.moveTo(hip[0]-hw-8, hip[1]+4); ctx.quadraticCurveTo(hip[0]-3, hip[1]+10, hip[0]+3, hip[1]+3); ctx.stroke();
-      ctx.strokeStyle = '#f2cf72'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(waist[0]-6, waist[1]-10); ctx.quadraticCurveTo(waist[0]+3, waist[1]-6, waist[0]+11, waist[1]-11); ctx.stroke();
+      // Haori braided chest cord (羽織紐) with twin gold knots & seigaiha hem wave accent!
+      ctx.strokeStyle = '#f2cf72'; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(waist[0]-7, waist[1]-11); ctx.quadraticCurveTo(waist[0]+3, waist[1]-5, waist[0]+11, waist[1]-11); ctx.stroke();
+      ctx.fillStyle = '#ffe9a4'; ctx.beginPath(); ctx.arc(waist[0]-7, waist[1]-11, 2.2, 0, Math.PI * 2); ctx.arc(waist[0]+11, waist[1]-11, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 1.2;
+      for (let wi = -12; wi <= 0; wi += 6) {
+        ctx.beginPath(); ctx.arc(hip[0] + wi, hip[1] + 10, 4.5, Math.PI, 0); ctx.stroke();
+      }
     } else if (isC === 3) {
       ctx.fillStyle = col.cowlInner;
       ctx.beginPath(); ctx.moveTo(sh[0]-8, sh[1]-4); ctx.lineTo(sh[0]+10, sh[1]-4); ctx.lineTo(hip[0]+6, hip[1]); ctx.lineTo(hip[0]-6, hip[1]); ctx.closePath(); ctx.fill();
+      // Multi-layered onmyoji inner-outer collar (重襟) + dark-gold chest clasp
+      ctx.strokeStyle = col.wrap; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(sh[0]-6, sh[1]-4); ctx.lineTo(waist[0]+2, waist[1]+2); ctx.lineTo(sh[0]+7, sh[1]-4); ctx.stroke();
       ctx.strokeStyle = col.trim; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.moveTo(sh[0]-10, sh[1]-3); ctx.lineTo(hip[0]+8, hip[1]-2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(sh[0]+10, sh[1]-3); ctx.lineTo(hip[0]-6, hip[1]-2); ctx.stroke();
+      ctx.fillStyle = '#e5be52'; ctx.strokeStyle = INK; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(waist[0]+2, waist[1]-12); ctx.lineTo(waist[0]+6, waist[1]-8); ctx.lineTo(waist[0]+2, waist[1]-4); ctx.lineTo(waist[0]-2, waist[1]-8); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = col.clawHi;
-      ctx.beginPath(); ctx.arc(waist[0]+2, waist[1]-8, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(waist[0]+2, waist[1]-8, 2.0, 0, Math.PI * 2); ctx.fill();
     } else {
       ctx.fillStyle = col.skin;
       ctx.beginPath(); ctx.moveTo(sh[0]-3, sh[1]-6); ctx.lineTo(sh[0]+sw+4, sh[1]-6);
@@ -14441,9 +15030,14 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
       ctx.beginPath(); ctx.moveTo(sh[0]+12, sh[1]+21); ctx.lineTo(waist[0]+10, hip[1]-8); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(waist[0]+3, waist[1]+6); ctx.lineTo(waist[0]+18, waist[1]+6); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(waist[0]+4, waist[1]+16); ctx.lineTo(waist[0]+16, waist[1]+16); ctx.stroke();
+      // Clavicle ridge + sculpted Sanskrit chest mantra tattoo (梵字護身紋)
+      ctx.strokeStyle = col.skinDark; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(sh[0]+1, sh[1]+5); ctx.quadraticCurveTo(sh[0]+12, sh[1]+2, sh[0]+24, sh[1]+4); ctx.stroke();
       ctx.strokeStyle = tintOverlay ? '#10362a' : '#251d33'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(sh[0]+18, sh[1]+9, 9.5, 0.25, 2.8); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(sh[0]+21, sh[1]+2); ctx.lineTo(sh[0]+27, sh[1]-2); ctx.stroke();
+      ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(sh[0]+14, sh[1]+8); ctx.lineTo(sh[0]+22, sh[1]+8); ctx.moveTo(sh[0]+18, sh[1]+6); ctx.lineTo(sh[0]+17, sh[1]+14); ctx.stroke();
       ctx.strokeStyle = col.strap; ctx.lineWidth = 8.5;
       ctx.beginPath(); ctx.moveTo(sh[0]-5, sh[1]-5); ctx.lineTo(hip[0]+7, hip[1]-2); ctx.stroke();
       ctx.strokeStyle = '#f2c95d'; ctx.lineWidth = 1.6;
@@ -14482,6 +15076,15 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
       ctx.fillStyle = col.belt; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
       rRect(ctx, hip[0]-hw-3, hip[1]-8, hw*2+6, 13, 3); ctx.fill(); ctx.stroke();
       ctx.fillStyle = tintOverlay ? '#68b8ff' : '#fff0b2'; ctx.fillRect(hip[0]+2, hip[1]-6, 9, 4);
+      // Sculpted obi knot & twin swaying gold-tipped cords
+      const kSw = -lagVx * 0.55 + Math.sin(tSec * 8.2) * 3.0;
+      ctx.strokeStyle = col.belt; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hip[0]+6, hip[1]+3); ctx.quadraticCurveTo(hip[0]+10+kSw*0.5, hip[1]+14, hip[0]+13+kSw, hip[1]+23);
+      ctx.moveTo(hip[0]+4, hip[1]+3); ctx.quadraticCurveTo(hip[0]+2+kSw*0.6, hip[1]+15, hip[0]+4+kSw*1.1, hip[1]+26);
+      ctx.stroke();
+      ctx.fillStyle = col.trim;
+      ctx.beginPath(); ctx.arc(hip[0]+13+kSw, hip[1]+23, 2.2, 0, Math.PI*2); ctx.arc(hip[0]+4+kSw*1.1, hip[1]+26, 2.2, 0, Math.PI*2); ctx.fill();
     }
     const swFlap = -lagVx * 0.45 + Math.sin(tSec * 7.2) * 2.5;
     ctx.fillStyle = col.main; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
@@ -14521,6 +15124,15 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     ctx.moveTo(hip[0]-7, hip[1]+4); ctx.lineTo(hip[0]+7, hip[1]+4);
     ctx.lineTo(hip[0]+10+swS, hip[1]+34); ctx.lineTo(hip[0]+swS, hip[1]+26); ctx.lineTo(hip[0]-9+swS, hip[1]+35);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (!isSil && !eco) {
+      // Fluttering paper waist talisman tucked at hip
+      ctx.save(); ctx.translate(hip[0]+10, hip[1]+5); ctx.rotate(-0.18 + swS * 0.035);
+      ctx.fillStyle = col.talBg; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+      ctx.fillRect(-3.5, 0, 7, 17); ctx.strokeRect(-3.5, 0, 7, 17);
+      ctx.strokeStyle = col.talInk; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(0, 3); ctx.lineTo(0, 14); ctx.moveTo(-2, 7); ctx.lineTo(2, 7); ctx.stroke();
+      ctx.restore();
+    }
   } else {
     if (!isSil) {
       ctx.fillStyle = col.belt; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
@@ -14571,7 +15183,10 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     ctx.fillStyle = col.knee; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.ellipse(rKnee[0]+4, rKnee[1], isC===2?8:6, isC===2?9:7, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
+  ctx.save();
+  if ((pose.rFootScale || 1) > 1.01) { ctx.translate(rFoot[0], rFoot[1]); ctx.scale(pose.rFootScale, pose.rFootScale); ctx.translate(-rFoot[0], -rFoot[1]); }
   drawFighterFoot(ctx, rFoot, pose.rFootAng || 0, isC, col, false);
+  ctx.restore();
 
   if (isSil) {
     ctx.save(); ctx.translate(head[0], head[1]);
@@ -14584,7 +15199,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     else if (isC === 3) { drawFlowRibbon(ctx, -12, -12, 64, 12, 8.2, tSec, lagVx, col.main, null, 12, true); }
     ctx.restore();
   } else {
-    drawSculptedFace(ctx, isC, head, pose.expr, tSec, lagVx, pose.headTilt || 0, tintOverlay, dmgLvl);
+    drawSculptedFace(ctx, isC, head, pose.expr, tSec, lagVx, pose.headTilt || 0, tintOverlay, dmgLvl, { eyeDx, eyeDy, mpGlow: fullMpReady || activePower, hairLag });
   }
 
   drawTaperedLimb(ctx, fSh, fElb, fHand, spec.armR[0], spec.armR[1], spec.armR[2], col.skin, col.skinDark, 'rgba(255,228,185,0.40)', isC===2?3.6:1.8, coolRim);
@@ -14621,6 +15236,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
       if (!isSil) {
         ctx.strokeStyle = col.cord; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(-pw*0.65, py-4); ctx.lineTo(-pw*0.65, py+4); ctx.moveTo(pw*0.65, py-4); ctx.lineTo(pw*0.65, py+4); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,244,215,0.22)'; ctx.fillRect(-pw + 3, py - 4, pw * 1.4, 2.2);
         ctx.fillStyle = '#e0b34c';
         for (const rx of [-pw*0.42, 0, pw*0.42]) { ctx.beginPath(); ctx.arc(rx, py, 1.7, 0, Math.PI*2); ctx.fill(); }
       }
@@ -14635,12 +15251,19 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
         const cp = _lerpPt(fElb, fHand, u);
         ctx.beginPath(); ctx.ellipse(cp[0], cp[1], 6.5, 3.2, fHandAng + 1.2, 0, Math.PI * 2); ctx.stroke();
       }
+      // Subtle dark-gold octagonal bagua seal near sleeve cuff
+      const bgPt = _lerpPt(fElb, fHand, 0.62);
+      ctx.strokeStyle = 'rgba(232,190,94,0.62)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(bgPt[0], bgPt[1] + 10, 5.2, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
   }
 
   if (isC === 1 && !pose.sheathed) {
-    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower, isSil, tintOverlay);
+    ctx.save();
+    if ((pose.fHandScale || 1) > 1.01) { ctx.translate(fHand[0], fHand[1]); ctx.scale(pose.fHandScale, pose.fHandScale); ctx.translate(-fHand[0], -fHand[1]); }
+    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower || fullMpReady, isSil, tintOverlay);
+    ctx.restore();
   }
   const brTop = _lerpPt(fElb, fHand, 0.34);
   drawTaperedLimb(ctx, brTop, _lerpPt(brTop, fHand, 0.5), fHand, isC===2?11.0:7.4, isC===2?10.4:7.1, isC===2?9.8:6.6, col.gaunt, '#1f161b', 'rgba(255,220,165,0.34)', 0);
@@ -14650,7 +15273,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     rRect(ctx, -3, -(isC===2?11:8), 6, isC===2?22:16, 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
-  drawFighterHand(ctx, fHand, isC===2?12.4:10.0, pose.fHandType || 'fist', isC, col, fHandAng, false, !silhouetteColor && activePower, tintOverlay);
+  drawFighterHand(ctx, fHand, (isC===2?12.4:10.0) * (pose.fHandScale || 1), pose.fHandType || 'fist', isC, col, fHandAng, false, !silhouetteColor && (activePower || (fullMpReady && isC !== 1)), tintOverlay);
 
   // =========================================================================
   // LAYER 7.5: Signature Ambient Character Flair (Embers / Beads Glow / Kitsune Wisp)
@@ -14776,12 +15399,37 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
   const pose = overridePose || computeRigPose(f, tSec);
   const isP1Side = (f === p1 || !!f._isP1);
 
-  // Ground shadow & ownership ring
+  // Ground shadow, independent dual-foot contact occlusion & subtle elemental floor bounce (v9.33!)
   const airH = Math.max(0, FLOOR - f.y);
   const shScale = clamp(1 - airH / 260, 0.35, 1);
   ctx.save();
-  ctx.fillStyle = `rgba(0,0,0,${0.48 * shScale})`;
+  ctx.fillStyle = `rgba(0,0,0,${0.44 * shScale})`;
   ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 3, 56 * shScale, 11 * shScale, 0, 0, Math.PI * 2); ctx.fill();
+  // Independent left/right foot contact shadows when feet are close to floorboards!
+  if (f.state !== 'ko' && f.state !== 'ukemi' && airH < 28 && pose.lFoot && pose.rFoot) {
+    for (const fp of [pose.lFoot, pose.rFoot]) {
+      const fLift = airH + Math.max(0, -fp[1] * sc);
+      if (fLift < 26) {
+        const fa = clamp(1 - fLift / 26, 0, 1);
+        const fxW = f.x + fp[0] * f.facing * sc * (pose.sx || 1);
+        ctx.fillStyle = `rgba(0,0,0,${0.46 * fa})`;
+        ctx.beginPath(); ctx.ellipse(fxW, FLOOR + 2, 16 * fa + 4, 4.2 * fa + 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  // Subtle elemental floor bounce light on heavy attacks / full MP (>=50)
+  const _bounceAct = f.state === 'attack' && (f.moveId >= 41 || f.moveId === 14 || f.moveId === 24);
+  if (!isEco() && f.state !== 'ko' && ((f.mp || 0) >= 50 || _bounceAct)) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const bAlpha = _bounceAct ? 0.24 : 0.12;
+    const fg = ctx.createRadialGradient(f.x, FLOOR + 3, 6, f.x, FLOOR + 3, 68 * shScale);
+    fg.addColorStop(0, ch.color + (_bounceAct ? '44' : '24'));
+    fg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = bAlpha * 3.2;
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 3, 68 * shScale, 15 * shScale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   ctx.strokeStyle = isP1Side ? 'rgba(246,212,125,.6)' : 'rgba(130,220,255,.48)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 3, 45 * shScale, 8 * shScale, 0, 0, Math.PI * 2); ctx.stroke();
@@ -16728,12 +17376,12 @@ function drawHud(ctx) {
   ctx.fillText(tStr, 0, 2);
   ctx.restore();
 
-  // Fireball Duel Mode Live Rule & Ammo/Wall Strip (v9.30)
+  // Fireball Duel Mode Live Rule, Ammo Recharge Bars & Wall Strip (v9.32)
   if (isFireballDuel()) {
     ctx.save();
-    ctx.fillStyle = 'rgba(20,9,14,0.82)';
-    ctx.strokeStyle = 'rgba(255,168,78,0.68)'; ctx.lineWidth = 1.4;
-    rRect(ctx, cx - 178, 84, 356, 26, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(20,9,14,0.84)';
+    ctx.strokeStyle = 'rgba(255,168,78,0.70)'; ctx.lineWidth = 1.4;
+    rRect(ctx, cx - 184, 83, 368, 30, 6); ctx.fill(); ctx.stroke();
     const p1Ammo = Math.floor((p1.mp + 0.01) / 50);
     const p2Ammo = Math.floor((p2.mp + 0.01) / 50);
     const p1Sh = Math.ceil(p1.guard / 34);
@@ -16742,7 +17390,17 @@ function drawHud(ctx) {
     const wallTxt = duelWallStage >= 4 ? '🔥 業火最大縮圈' : `🔥 縮圈 ${nextWallSec}s`;
     ctx.font = '800 11px "PingFang TC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffe294';
-    ctx.fillText(`彈${'●'.repeat(p1Ammo)}${'○'.repeat(2 - p1Ammo)} 盾${'◆'.repeat(p1Sh)}${'◇'.repeat(Math.max(0, 3 - p1Sh))}   ${wallTxt}   盾${'◆'.repeat(p2Sh)}${'◇'.repeat(Math.max(0, 3 - p2Sh))} 彈${'●'.repeat(p2Ammo)}${'○'.repeat(2 - p2Ammo)}`, cx, 97);
+    ctx.fillText(`彈${'●'.repeat(p1Ammo)}${'○'.repeat(2 - p1Ammo)} 盾${'◆'.repeat(p1Sh)}${'◇'.repeat(Math.max(0, 3 - p1Sh))}   ${wallTxt}   盾${'◆'.repeat(p2Sh)}${'◇'.repeat(Math.max(0, 3 - p2Sh))} 彈${'●'.repeat(p2Ammo)}${'○'.repeat(2 - p2Ammo)}`, cx, 94);
+    // Miniature ammo recharge progress bars (left = P1, right = P2)
+    const p1Prog = p1Ammo >= 2 ? 1 : ((p1.mp % 50) / 50);
+    const p2Prog = p2Ammo >= 2 ? 1 : ((p2.mp % 50) / 50);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    rRect(ctx, cx - 172, 105, 86, 4, 2); ctx.fill();
+    rRect(ctx, cx + 86, 105, 86, 4, 2); ctx.fill();
+    ctx.fillStyle = (p1.duelShotCd || 0) > 0 ? '#78d2f5' : '#ffaa44';
+    if (p1Prog > 0.01) { rRect(ctx, cx - 172, 105, 86 * clamp(p1Prog, 0, 1), 4, 2); ctx.fill(); }
+    ctx.fillStyle = (p2.duelShotCd || 0) > 0 ? '#78d2f5' : '#58e4f0';
+    if (p2Prog > 0.01) { const pw = 86 * clamp(p2Prog, 0, 1); rRect(ctx, cx + 172 - pw, 105, pw, 4, 2); ctx.fill(); }
     ctx.restore();
   }
 
@@ -19717,7 +20375,7 @@ function startMove(f, mId) {
   if (isFireballDuel() && mId === 51) f.duelShotCd = 60;
   if (m.skill) f.skillCd = CHARS[f.charIdx].skillCd;
   if (m.selfVy) { f.vy = m.selfVy; if (f.y >= FLOOR) f.y = FLOOR - 2; }
-  if (m.lunge) f.x = clamp(f.x + f.facing * m.lunge * 0.55, LEFT_W, RIGHT_W);
+  if (m.lunge) { const _abL = getArenaBounds(); f.x = clamp(f.x + f.facing * m.lunge * 0.55, _abL.L, _abL.R); }
   if (m.chain || m.heavy) f.comboStep = (mId % 10);
   else f.comboStep = 0;
   f.comboWindow = 0;
@@ -19852,10 +20510,15 @@ function stepFighter(f, opp, inp, canAct) {
     if (f.afterimages[i].alpha <= 0) f.afterimages.splice(i, 1);
   }
 
+  const _ab = getArenaBounds();
   if (f.state === 'ko') {
+    f.koFrames = (f.koFrames || 0) + 1;
     f.vy += GRAVITY; f.y = Math.min(FLOOR, f.y + f.vy);
-    f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W); f.vx *= 0.88;
+    if (f.y >= FLOOR - 2) f.koGroundFrames = (f.koGroundFrames || 0) + 1;
+    f.x = clamp(f.x + f.vx, _ab.L, _ab.R); f.vx *= 0.88;
     return;
+  } else if (f.koFrames || f.koGroundFrames) {
+    f.koFrames = 0; f.koGroundFrames = 0;
   }
 
   const grounded = f.y >= FLOOR;
@@ -19889,7 +20552,7 @@ function stepFighter(f, opp, inp, canAct) {
         ax = att.x + d * (18 + Math.cos(ang) * 86);
         ay = att.y - 44 + Math.sin(ang) * 84;
       }
-      f.x = clamp(ax, LEFT_W + 8, RIGHT_W - 8);
+      f.x = clamp(ax, _ab.L + 8, _ab.R - 8);
       f.y = clamp(ay, 56, FLOOR - 6);
       f.vx = 0; f.vy = 0;
       if (f.thrownTimer === 6) {
@@ -19950,7 +20613,7 @@ function stepFighter(f, opp, inp, canAct) {
     f.stun -= 1;
     if (f.state === 'hit') {
       f.vy += f.y < FLOOR ? JUGGLE_G : GRAVITY;
-      f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+      f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
       f.vx *= 0.90;
       f.y += f.vy;
       // Low controlled juggle cap so Hit 4 ALWAYS connects!
@@ -20038,7 +20701,7 @@ function stepFighter(f, opp, inp, canAct) {
     f.ukemiFrames -= 1;
     const uProg = 1 - f.ukemiFrames / UKEMI_FRAMES;
     const rSpd = (UKEMI_DIST / UKEMI_FRAMES) * (1.30 - uProg * 0.60);
-    f.x = clamp(f.x + (f.ukemiDir || f.facing) * rSpd, LEFT_W, RIGHT_W);
+    f.x = clamp(f.x + (f.ukemiDir || f.facing) * rSpd, _ab.L, _ab.R);
     f.y = FLOOR; f.vy = 0; f.vx = (f.ukemiDir || f.facing) * rSpd;
     if (f.ukemiFrames % 3 === 0) {
       recordAfterimage(f);
@@ -20074,7 +20737,7 @@ function stepFighter(f, opp, inp, canAct) {
   // Dash (3x fighter width displacement) + cancel into Dash-Attack mini-skill
   if (f.state === 'dash') {
     f.dashFrames -= 1;
-    f.x = clamp(f.x + f.dashVx, LEFT_W, RIGHT_W);
+    f.x = clamp(f.x + f.dashVx, _ab.L, _ab.R);
     f.y = clamp(f.y + f.dashVy, 80, FLOOR);
     if (f.dashFrames % 2 === 0) recordAfterimage(f);
     if (inp && (inp.act === 'normal' || (inp.act === 'skill' && f.skillCd <= 0)) && f.dashFrames <= DASH_FRAMES - 3) {
@@ -20115,7 +20778,7 @@ function stepFighter(f, opp, inp, canAct) {
         f.vy *= 0.45; f.vx *= 0.45;
       } else if (f.y < FLOOR && f.moveFrame <= m.h1) {
         const diveVx = f.facing * 13.5, diveVy = 14.2;
-        f.x = clamp(f.x + diveVx, LEFT_W, RIGHT_W);
+        f.x = clamp(f.x + diveVx, _ab.L, _ab.R);
         f.y = Math.min(FLOOR, f.y + diveVy);
         f.vy = diveVy;
         if (f.moveFrame % 2 === 0) recordAfterimage(f);
@@ -20137,7 +20800,7 @@ function stepFighter(f, opp, inp, canAct) {
         f.vy = -8.6;
       }
       if (f.moveFrame >= 5 && f.moveFrame <= 18) {
-        f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+        f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
         f.vx *= 0.94;
         if (f.moveFrame % 2 === 0) recordAfterimage(f);
       }
@@ -20170,7 +20833,7 @@ function stepFighter(f, opp, inp, canAct) {
         f.vy = -4.6;
       }
       if (f.moveFrame > m.h0 && Math.abs(f.vx) > 0.2) {
-        f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+        f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
         f.vx *= 0.92;
       }
     }
@@ -20191,7 +20854,7 @@ function stepFighter(f, opp, inp, canAct) {
       }
     }
     if (m.rush && f.moveFrame >= 7 && f.moveFrame <= 18) {
-      f.x = clamp(f.x + f.facing * (f.airSuper ? 20.5 : 20), LEFT_W, RIGHT_W);
+      f.x = clamp(f.x + f.facing * (f.airSuper ? 20.5 : 20), _ab.L, _ab.R);
       if (f.airSuper && f.y < FLOOR) {
         const tgtY = (opp && opp.y < FLOOR - 45) ? opp.y : FLOOR;
         const stepY = clamp((tgtY - f.y) * 0.28 + 3.2, 2.5, 16);
@@ -20219,8 +20882,8 @@ function stepFighter(f, opp, inp, canAct) {
       const oldX = f.x, oldDir = f.facing;
       recordAfterimage(f);
       const distToOpp = Math.abs(opp.x - f.x);
-      let newX = distToOpp <= 360 ? clamp(opp.x + oldDir * 94, LEFT_W + 8, RIGHT_W - 8) : clamp(f.x + oldDir * 220, LEFT_W + 8, RIGHT_W - 8);
-      if (Math.abs(newX - opp.x) < 28) newX = clamp(opp.x - oldDir * 82, LEFT_W + 8, RIGHT_W - 8);
+      let newX = distToOpp <= 360 ? clamp(opp.x + oldDir * 94, _ab.L + 8, _ab.R - 8) : clamp(f.x + oldDir * 220, _ab.L + 8, _ab.R - 8);
+      if (Math.abs(newX - opp.x) < 28) newX = clamp(opp.x - oldDir * 82, _ab.L + 8, _ab.R - 8);
       f.x = newX;
       f.invuln = Math.max(f.invuln, 10);
       f.facing = opp.x >= f.x ? 1 : -1;
@@ -20237,7 +20900,7 @@ function stepFighter(f, opp, inp, canAct) {
       addRing(f.x + f.facing * 6, f.y - 74, '#7dfaff', 10, 74, 16, 3, 1, 'wind');
       addImpactStar(f.x + f.facing * 6, f.y - 74, '#baffff', 40, 12);
     }
-    if (m.lunge && f.moveFrame === m.h0) f.x = clamp(f.x + f.facing * m.lunge * 0.45, LEFT_W, RIGHT_W);
+    if (m.lunge && f.moveFrame === m.h0) f.x = clamp(f.x + f.facing * m.lunge * 0.45, _ab.L, _ab.R);
     if (m.proj && f.moveFrame === m.h0 && opp) {
       const px = clamp(f.x + f.facing * 52, 42, WORLD_W - 42);
       if (m.proj === 'fireball') {
@@ -20365,7 +21028,7 @@ function stepFighter(f, opp, inp, canAct) {
       else if (f.moveId === 93 && f.moveFrame <= 17) gMul = 0.16;
       else if (f.moveId === 94 && f.moveFrame <= 12) gMul = 0.20;
       if (f.airSuper && f.moveId === 51 && f.moveFrame >= m.h0 && Math.abs(f.vx) > 0.2) {
-        f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+        f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
         f.vx *= 0.92;
       }
       const preVyA = f.vy;
@@ -20493,7 +21156,7 @@ function stepFighter(f, opp, inp, canAct) {
       const mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
       if (turnOnWalk && mx !== 0) f.facing = mx > 0 ? 1 : -1;
       f.vx = mx * ch.spd * 0.50 * spdMul;
-      f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+      f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
       f.state = 'crouch';
       if (mx !== 0 && frameCount % 13 === 0) addDust(f.x - Math.sign(mx) * 14, FLOOR, Math.sign(mx), 2);
     }
@@ -20501,7 +21164,7 @@ function stepFighter(f, opp, inp, canAct) {
       const mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
       if (turnOnWalk && mx !== 0) f.facing = mx > 0 ? 1 : -1;
       f.vx = mx * ch.spd * spdMul;
-      f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+      f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
       f.state = mx !== 0 ? 'walk' : 'idle';
       if (mx !== 0 && !isEco()) {
         const stepGap = f.charIdx === 2 ? 13 : (stageIdx === 2 ? 14 : 18);
@@ -20512,7 +21175,7 @@ function stepFighter(f, opp, inp, canAct) {
     const mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
     if (turnOnWalk && mx !== 0) f.facing = mx > 0 ? 1 : -1;
     f.vx = mx * ch.spd * 0.85 * spdMul;
-    f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
+    f.x = clamp(f.x + f.vx, _ab.L, _ab.R);
   }
 }
 
@@ -21263,8 +21926,10 @@ function updateProjectiles(tick) {
               projectiles.splice(i, 1); continue;
             }
             if (p.type === 'fireball' && res === 'reflected') {
+              const _rb = getArenaBounds();
               p.owner = def.slot;
               p.d = -p.d;
+              p.x = clamp(def.x + p.d * 46, _rb.L - 8, _rb.R + 8);
               const newSpd = Math.min(25, Math.max(15.6, Math.abs(p.vx || 12.6) * 1.35));
               p.vx = p.d * newSpd;
               p.vy = 0;
@@ -22779,7 +23444,7 @@ function cloneFighterForReplay(f, isP1) {
       slot: f.slot, charIdx: f.charIdx, x: f.x, y: f.y, vx: f.vx, vy: f.vy, facing: f.facing,
       hp: f.hp, maxHp: f.maxHp, hpTrail: f.hpTrail, mp: f.mp, guard: f.guard, guardBroken: f.guardBroken, guardHits: f.guardHits || 0,
       state: f.state, moveId: f.moveId, moveFrame: f.moveFrame, crouchFlag: f.crouchFlag,
-      hitFlash: f.hitFlash, hitFlashCol: f.hitFlashCol || '#fff4d2', hitZone: f.hitZone || 'mid', hitDirX: f.hitDirX || 0, blockRecoil: f.blockRecoil || 0, landSquash: f.landSquash || 0, atkRecoil: f.atkRecoil || 0, atkRecoilDir: f.atkRecoilDir || 0, invuln: f.invuln, armor: f.armor, parryFlash: f.parryFlash,
+      hitFlash: f.hitFlash, hitFlashCol: f.hitFlashCol || '#fff4d2', hitZone: f.hitZone || 'mid', hitDirX: f.hitDirX || 0, blockRecoil: f.blockRecoil || 0, landSquash: f.landSquash || 0, atkRecoil: f.atkRecoil || 0, atkRecoilDir: f.atkRecoilDir || 0, invuln: f.invuln, armor: f.armor, parryFlash: f.parryFlash, koFrames: f.koFrames || 0, koGroundFrames: f.koGroundFrames || 0,
       burnFrames: f.burnFrames, slowFrames: f.slowFrames, guardLock: f.guardLock, curseFrames: f.curseFrames, dizzyFrames: f.dizzyFrames || 0,
       dashAtkWindow: f.dashAtkWindow, stun: f.stun,
       ukemiFrames: f.ukemiFrames, ukemiDir: f.ukemiDir, tauntFrames: f.tauntFrames,
@@ -23452,7 +24117,12 @@ function stepCombat() {
         }
       }
     } else {
-      allowedActs = isFireballDuel() ? ['super','throw','dash','taunt'] : ['super','skill','throw','dash','normal','taunt'];
+      if (isFireballDuel()) {
+        const canFireNow = f.mp >= 50 && (f.duelShotCd || 0) <= 0;
+        allowedActs = canFireNow ? ['super','throw','dash','taunt'] : ['throw','dash','taunt'];
+      } else {
+        allowedActs = ['super','skill','throw','dash','normal','taunt'];
+      }
     }
     return { ...h, act: consumeBuf(allowedActs, false, buf) };
   };
@@ -25369,10 +26039,27 @@ function renderPickPreview(tSec) {
   for (const g of pvFighter.afterimages) {
     pvCtx.save();
     pvCtx.globalCompositeOperation = 'lighter';
-    pvCtx.translate(g.x, g.y != null ? g.y : pvFighter.y); pvCtx.scale(scPv, scPv);
-    pvCtx.globalAlpha = g.alpha * 0.34;
-    if (g.pose && !isEco()) drawVectorBody(pvCtx, pvFighter, { ...g.pose, smear: null }, tSec, true, ch.color);
-    else { pvCtx.fillStyle = ch.color; pvCtx.beginPath(); pvCtx.ellipse(0, -84, 34, 70, 0, 0, Math.PI * 2); pvCtx.fill(); }
+    pvCtx.globalAlpha = g.alpha * 0.36;
+    const gy = g.y != null ? g.y : pvFighter.y;
+    if (g.pose && !isEco()) {
+      const aw = 460, ah = 370;
+      if (flashCanvas.width !== aw || flashCanvas.height !== ah) { flashCanvas.width = aw; flashCanvas.height = ah; }
+      flashCtx.clearRect(0, 0, aw, ah);
+      flashCtx.save();
+      flashCtx.translate(aw / 2, ah - 48);
+      flashCtx.scale(scPv, scPv);
+      flashCtx.rotate(g.tilt || 0);
+      drawVectorBody(flashCtx, pvFighter, { ...g.pose, smear: null }, tSec, true, ch.color);
+      flashCtx.restore();
+      flashCtx.globalCompositeOperation = 'source-atop';
+      flashCtx.fillStyle = ch.color;
+      flashCtx.fillRect(0, 0, aw, ah);
+      flashCtx.globalCompositeOperation = 'source-over';
+      pvCtx.drawImage(flashCanvas, g.x - aw / 2, gy - (ah - 48));
+    } else {
+      pvCtx.translate(g.x, gy); pvCtx.scale(scPv, scPv);
+      pvCtx.fillStyle = ch.color; pvCtx.beginPath(); pvCtx.ellipse(0, -84, 34, 70, 0, 0, Math.PI * 2); pvCtx.fill();
+    }
     pvCtx.restore();
   }
   pvCtx.save();
@@ -27297,7 +27984,15 @@ function goTo(screenId) {
   if (typeof updateRealtimePresence === 'function') updateRealtimePresence(false);
   if (typeof syncSocialDrawerVisibility === 'function') syncSocialDrawerVisibility();
   if (screenId !== 'play') {
-    if (screenId === 'home' || screenId === 'pick' || screenId === 'lobby' || screenId === 'net-room') funMode = null;
+    if (screenId === 'home' || screenId === 'pick' || screenId === 'lobby' || screenId === 'net-room') {
+      if (savedNormalPick) {
+        pickIdx = savedNormalPick.pickIdx;
+        p2PickIdx = savedNormalPick.p2PickIdx;
+        p1AltColor = savedNormalPick.p1AltColor;
+        savedNormalPick = null;
+      }
+      funMode = null;
+    }
   }
   if (screenId === 'home') {
     leaveNet(); paused = false; matchOver = false;
@@ -27593,6 +28288,8 @@ function bindUI() {
 
   const syncFunHubUi = () => {
     const fAi = clamp(aiDiff, 0, 4);
+    document.querySelectorAll('[data-fun-vs]').forEach(b => b.setAttribute('aria-pressed', (Number(b.dataset.funVs) === 1) === funDuelVersus ? 'true' : 'false'));
+    if ($('fun-ai-seg')) $('fun-ai-seg').style.display = funDuelVersus ? 'none' : 'inline-flex';
     document.querySelectorAll('[data-fun-ai]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funAi) === fAi ? 'true' : 'false'));
     document.querySelectorAll('[data-fun-stage]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funStage) === stagePref ? 'true' : 'false'));
   };
@@ -27666,6 +28363,11 @@ function bindUI() {
   if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); openSoloModeModal(); });
   if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
   if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
+  document.querySelectorAll('[data-fun-vs]').forEach(b => {
+    b.addEventListener('click', () => {
+      playSfx('ui'); funDuelVersus = Number(b.dataset.funVs) === 1; syncFunHubUi();
+    });
+  });
   document.querySelectorAll('[data-fun-ai]').forEach(b => {
     b.addEventListener('click', () => {
       playSfx('ui'); aiDiff = clamp(Number(b.dataset.funAi) || 0, 0, 4); savePrefs(); syncFunHubUi();
@@ -27686,8 +28388,9 @@ function bindUI() {
     closeFunHubModal();
     if (aiDiff > 4) aiDiff = 2;
     stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
-    runScrollTransition({ seal:'炎', title:'炎龍對波', sub:'FIREBALL DUEL' }, () => {
-      mode = 'solo';
+    runScrollTransition({ seal:'炎', title:'炎龍對波', sub: funDuelVersus ? '2P FIREBALL DUEL' : 'FIREBALL DUEL' }, () => {
+      if (!savedNormalPick) savedNormalPick = { pickIdx, p2PickIdx, p1AltColor };
+      mode = funDuelVersus ? 'versus' : 'solo';
       funMode = 'fireballDuel';
       pickIdx = 0;
       p2PickIdx = 0;
@@ -27820,7 +28523,12 @@ function bindUI() {
     const ok = await sendGlobalChatMessage(txt);
     if (ok) inp.value = '';
   };
-  if ($('btn-gc-send')) $('btn-gc-send').addEventListener('click', () => { submitGlobalChat(); });
+  let _gcBlurTimer = null;
+  if ($('btn-gc-send')) {
+    // Prevent input blur from shifting quick-bar layout right before click fires on mobile landscape!
+    $('btn-gc-send').addEventListener('pointerdown', e => { e.preventDefault(); });
+    $('btn-gc-send').addEventListener('click', () => { submitGlobalChat(); });
+  }
   if ($('gc-inp')) $('gc-inp').addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13) && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault();
@@ -27829,6 +28537,47 @@ function bindUI() {
     }
   });
   if ($('btn-gc-login')) $('btn-gc-login').addEventListener('click', () => { playSfx('ui'); openAccountModal(); });
+  if ($('gc-inp')) {
+    $('gc-inp').addEventListener('focus', () => {
+      if (_gcBlurTimer) { clearTimeout(_gcBlurTimer); _gcBlurTimer = null; }
+      if ($('social-drawer')) $('social-drawer').classList.add('chat-typing');
+    });
+    $('gc-inp').addEventListener('blur', () => {
+      if (_gcBlurTimer) clearTimeout(_gcBlurTimer);
+      _gcBlurTimer = setTimeout(() => {
+        _gcBlurTimer = null;
+        if ($('social-drawer') && document.activeElement !== $('gc-inp')) $('social-drawer').classList.remove('chat-typing');
+      }, 150);
+    });
+  }
+  if ($('gc-jump-btn')) $('gc-jump-btn').addEventListener('click', () => {
+    playSfx('ui');
+    globalChatHasBelow = false;
+    $('gc-jump-btn').classList.remove('show');
+    const fb = $('fr-body');
+    if (fb) fb.scrollTop = fb.scrollHeight;
+  });
+  if ($('fr-body')) $('fr-body').addEventListener('scroll', () => {
+    if (activeDrawerTab !== 'chat') return;
+    const fb = $('fr-body'), jp = $('gc-jump-btn');
+    if (fb && jp && fb.scrollHeight - fb.scrollTop - fb.clientHeight < 45) {
+      globalChatHasBelow = false;
+      jp.classList.remove('show');
+    }
+  }, { passive: true });
+  document.querySelectorAll('[data-gc-quick]').forEach(btn => {
+    btn.addEventListener('click', () => { sendGlobalChatMessage(btn.dataset.gcQuick || ''); });
+  });
+  if ($('btn-gc-post-room')) $('btn-gc-post-room').addEventListener('click', () => {
+    if (netCode && currentScreen === 'net-room') {
+      sendGlobalChatMessage(`房號 ${netCode} 已開，歡迎切磋。`, netCode);
+    } else {
+      playSfx('ui');
+      closeFriendsModal();
+      mode = 'net'; goTo('lobby');
+      showToast('先點「創建四位數房間」，進入待機室後拉開社群即可一鍵貼房號！', 3400);
+    }
+  });
   if ($('btn-inv-accept')) $('btn-inv-accept').addEventListener('click', () => { playSfx('ui'); acceptBattleInvite(); });
   if ($('btn-inv-decline')) $('btn-inv-decline').addEventListener('click', () => { playSfx('ui'); dismissBattleInvite(true); });
 

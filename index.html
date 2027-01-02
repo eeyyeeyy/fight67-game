@@ -590,43 +590,121 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 }
 .pick-footer .cta{min-width:150px;min-height:44px;font-size:17px}
 
-/* ===== LOBBY ===== */
-.lobby-box{
-  margin:auto;width:min(460px,100%);
-  padding:clamp(16px,3vh,26px);
-  background:linear-gradient(180deg,rgba(32,20,25,.96),rgba(18,12,17,.96));
-  border:2px solid var(--gold);border-radius:6px;
-  display:flex;flex-direction:column;gap:12px;
-  box-shadow:0 12px 34px rgba(0,0,0,.75);
+/* ===== LOBBY (v9.21 Moonlit Lantern Matchmaking Hall) ===== */
+.lobby-shell{
+  margin:auto;width:min(840px,100%);
+  display:flex;flex-direction:column;gap:clamp(8px,1.6vh,13px);
 }
+.lobby-main-grid{
+  display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(10px,1.8vw,16px);
+  align-items:stretch;
+}
+.lobby-card{
+  position:relative;overflow:hidden;
+  padding:clamp(13px,2.3vh,20px) clamp(14px,2vw,20px);
+  border-radius:8px;
+  background:linear-gradient(175deg,rgba(36,20,27,.95) 0%,rgba(16,10,16,.97) 100%);
+  border:1.5px solid rgba(216,168,74,.55);
+  box-shadow:0 12px 32px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,240,200,.16);
+  display:flex;flex-direction:column;gap:10px;
+}
+.lobby-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2.5px;
+  background:linear-gradient(90deg,transparent,var(--gold-hi),transparent);
+  pointer-events:none;
+}
+.lobby-host-card{
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(235,88,42,.24) 0%,rgba(36,20,27,0) 64%),
+    linear-gradient(175deg,rgba(46,21,26,.96) 0%,rgba(16,10,16,.98) 100%);
+  border-color:rgba(242,196,102,.68);
+}
+.lobby-host-card::before{background:linear-gradient(90deg,transparent,#ff8652,#ffe69b,#ff8652,transparent)}
+.lobby-join-card{
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(52,196,182,.16) 0%,rgba(20,16,24,0) 62%),
+    linear-gradient(175deg,rgba(26,22,30,.96) 0%,rgba(14,10,16,.98) 100%);
+  border-color:rgba(90,217,202,.52);
+}
+.lobby-join-card::before{background:linear-gradient(90deg,transparent,#5ad9ca,#d8fff8,#5ad9ca,transparent)}
+.lb-card-head{display:flex;align-items:center;gap:10px}
+.lb-crest{
+  width:40px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:20px;font-weight:900;
+  background:radial-gradient(circle at 38% 32%,#ff8c3a,#a82018 72%,#460c0a);
+  color:#fff8e2;border:1.5px solid #ffe49c;
+  box-shadow:0 4px 14px rgba(232,72,54,.45),inset 0 1px 0 rgba(255,244,205,.4);
+}
+.lobby-join-card .lb-crest{
+  background:radial-gradient(circle at 38% 32%,#4ad8ca,#146e66 72%,#092b29);
+  border-color:#a6fff4;box-shadow:0 4px 14px rgba(56,210,196,.35);
+}
+.lb-head-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lb-head-txt strong{
+  font-family:var(--font-serif);font-size:clamp(16px,2.5vh,20px);font-weight:800;
+  color:#fff6e2;letter-spacing:.12em;
+}
+.lb-head-txt span{font-size:11.5px;color:var(--paper-dim);line-height:1.35}
+.lb-host-cta{
+  width:100%;min-height:48px;font-size:clamp(15px,2.3vh,17.5px);letter-spacing:.14em;
+  margin-top:2px;
+}
+.lb-host-tips{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;
+}
+.lb-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:700;color:#ebdcb9;
+  background:rgba(0,0,0,.34);border:1px solid rgba(216,168,74,.28);
+}
+.lobby-code-wrap{position:relative;display:flex;flex-direction:column;gap:4px}
 .lobby-code-input{
-  width:100%;min-height:52px;padding:8px 14px;
-  text-align:center;font-size:26px;font-weight:800;letter-spacing:.35em;
-  background:#110b10;border:2px solid rgba(216,168,74,.65);border-radius:5px;
-  color:var(--gold-hi);
+  width:100%;min-height:52px;padding:6px 14px;
+  text-align:center;font-family:var(--font-en),monospace;
+  font-size:clamp(24px,4vh,30px);font-weight:900;letter-spacing:.42em;padding-left:.42em;
+  background:linear-gradient(180deg,#0d080f,#170f18);
+  border:2px solid rgba(216,168,74,.62);border-radius:6px;
+  color:var(--gold-hi);text-shadow:0 0 14px rgba(242,210,136,.35);
+  box-shadow:inset 0 3px 12px rgba(0,0,0,.78);outline:none;
+  transition:border-color .16s ease,box-shadow .16s ease;
 }
-.lobby-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lobby-code-input:focus{
+  border-color:#ffe592;
+  box-shadow:inset 0 3px 12px rgba(0,0,0,.82),0 0 16px rgba(242,210,136,.34);
+}
+.lobby-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lobby-status{
-  padding:8px 12px;border-radius:4px;
-  background:rgba(0,0,0,.38);border-left:3px solid var(--gold);
-  font-size:13px;line-height:1.5;color:#f3e5c7;min-height:38px;
+  padding:7px 11px;border-radius:5px;margin-top:auto;
+  background:rgba(8,5,11,.55);border:1px solid rgba(216,168,74,.26);border-left:3px solid var(--gold-hi);
+  font-size:12px;line-height:1.45;color:#f3e5c7;min-height:34px;
+  display:flex;align-items:center;
 }
-.lobby-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--paper-dim)}
-.lobby-tools .btn-wood{min-height:30px;padding:4px 10px;font-size:11.5px}
+.lobby-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:6px 11px;border-radius:6px;
+  background:rgba(16,10,17,.74);border:1px solid rgba(216,168,74,.26);
+  font-size:11.5px;color:var(--paper-dim);
+}
+.lobby-tools .btn-wood{min-height:28px;padding:3px 10px;font-size:11px}
+.lobby-adv-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;
+}
 .manual-p2p{
-  border-top:1px solid rgba(216,168,74,.28);padding-top:10px;
-  display:flex;flex-direction:column;gap:8px;font-size:12px;color:#eadcc2;
+  padding:8px 11px;border-radius:6px;
+  background:rgba(18,11,18,.84);border:1px solid rgba(216,168,74,.30);
+  display:flex;flex-direction:column;gap:7px;font-size:11.5px;color:#eadcc2;
 }
 .manual-p2p summary{
   cursor:pointer;color:var(--gold-hi);font-weight:700;list-style:none;
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
+.manual-p2p[open]{border-color:rgba(242,210,136,.62);background:rgba(24,15,22,.94)}
 .manual-p2p textarea{
-  width:100%;min-height:62px;max-height:110px;padding:7px 9px;resize:vertical;
+  width:100%;min-height:56px;max-height:96px;padding:6px 8px;resize:vertical;
   background:#110b10;border:1px solid rgba(216,168,74,.5);border-radius:4px;
   color:#d9f5ee;font-family:monospace;font-size:11px;user-select:text;-webkit-user-select:text;
 }
-.manual-p2p .btn-wood{min-height:34px;font-size:12px;padding:5px 10px}
+.manual-p2p .btn-wood{min-height:32px;font-size:11.5px;padding:4px 8px}
 
 /* ===== HELP: Two-Level Menu Scroll Directory ===== */
 .help-stage{
@@ -1844,27 +1922,79 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 .nr-roster{
   width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;align-content:center;
 }
+@keyframes nrTileSheen{
+  0%{transform:translateX(-140%) skewX(-24deg)}
+  45%,100%{transform:translateX(240%) skewX(-24deg)}
+}
+@keyframes nrLockSlam{
+  0%{transform:scale(1.16);filter:brightness(1.55)}
+  45%{transform:scale(.95);filter:brightness(1.15)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+@keyframes nrLockPulseP1{
+  0%,100%{box-shadow:0 0 12px rgba(255,148,58,.68),0 0 0 1px #ffe592,inset 0 0 14px rgba(255,118,52,.36)}
+  50%{box-shadow:0 0 24px rgba(255,198,86,.95),0 0 0 2px #fff5cc,inset 0 0 20px rgba(255,148,68,.55)}
+}
+@keyframes nrLockPulseP2{
+  0%,100%{box-shadow:0 0 12px rgba(72,228,240,.65),0 0 0 1px #a6fff8,inset 0 0 14px rgba(56,210,198,.34)}
+  50%{box-shadow:0 0 24px rgba(108,248,255,.95),0 0 0 2px #e6ffff,inset 0 0 20px rgba(78,236,224,.54)}
+}
 .nr-tile{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:4px;border-radius:5px;min-height:66px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:4px;border-radius:6px;min-height:64px;
   background:linear-gradient(180deg,rgba(38,24,31,.94),rgba(17,11,16,.96));
   border:2px solid rgba(216,168,74,.36);
-  transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+  transition:transform .12s ease,border-color .14s ease,box-shadow .14s ease,background .14s ease;
 }
-.nr-tile:hover:not(:disabled){border-color:rgba(246,212,125,.8);transform:translateY(-2px)}
+.nr-tile::after{
+  content:"";position:absolute;inset:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,248,214,.46),transparent);
+}
+.nr-tile:hover:not(:disabled){border-color:rgba(246,212,125,.85);transform:translateY(-2px)}
 .nr-tile:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .nr-tile.sel-p1{border-color:#ffd86b;box-shadow:0 0 12px rgba(242,196,90,.42)}
 .nr-tile.sel-p2{border-color:#5ad9ca;box-shadow:0 0 12px rgba(90,217,202,.42)}
 .nr-tile.sel-p1.sel-p2{border-color:#ff9468;box-shadow:0 0 14px rgba(255,160,92,.55)}
-.nr-tile canvas{width:100%;height:46px;display:block;pointer-events:none}
+.nr-tile.locked-p1{
+  border-color:#ffe794!important;
+  background:linear-gradient(180deg,rgba(148,36,26,.95),rgba(48,14,18,.98));
+  animation:nrLockPulseP1 1.6s ease-in-out infinite;
+}
+.nr-tile.locked-p2{
+  border-color:#98fff4!important;
+  background:linear-gradient(180deg,rgba(20,108,108,.95),rgba(12,34,40,.98));
+  animation:nrLockPulseP2 1.6s ease-in-out infinite;
+}
+.nr-tile.locked-p1.locked-p2{
+  border-color:#fff2b8!important;
+  background:linear-gradient(135deg,rgba(148,36,26,.94) 0%,rgba(22,108,108,.94) 100%);
+  box-shadow:0 0 22px rgba(255,194,104,.85),0 0 18px rgba(90,235,224,.75);
+}
+.nr-tile.locked-p1::after,.nr-tile.locked-p2::after{
+  opacity:1;animation:nrTileSheen 2.1s ease-in-out infinite;
+}
+.nr-tile.just-locked{animation:nrLockSlam .32s cubic-bezier(.22,1,.36,1), nrLockPulseP1 1.6s ease-in-out .32s infinite}
+.nr-tile.locked-p2.just-locked{animation:nrLockSlam .32s cubic-bezier(.22,1,.36,1), nrLockPulseP2 1.6s ease-in-out .32s infinite}
+.nr-tile.dimmed-other{opacity:.52;filter:saturate(.65)}
+.nr-tile.dimmed-other:hover{opacity:.78}
+.nr-tile canvas{width:100%;height:44px;display:block;pointer-events:none}
 .nr-tile-q{
-  width:100%;height:46px;display:grid;place-items:center;
-  font-family:var(--font-serif);font-size:24px;font-weight:900;color:var(--gold-hi);
+  width:100%;height:44px;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:23px;font-weight:900;color:var(--gold-hi);
   text-shadow:0 2px 8px rgba(0,0,0,.85);
 }
 .nr-tile-name{font-family:var(--font-serif);font-size:11.5px;font-weight:700;color:#f6ead2;line-height:1.1}
+.nr-tile-tap-hint{
+  font-size:8.5px;font-weight:800;letter-spacing:.04em;line-height:1.15;
+  padding:0 4px;border-radius:999px;margin-top:1px;display:none;
+  background:rgba(255,220,120,.20);color:#ffe89c;border:1px solid rgba(255,220,120,.45);
+}
+.nr-tile.tap-to-lock .nr-tile-tap-hint{display:inline-block}
+.nr-tile.tap-to-unlock .nr-tile-tap-hint{
+  display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,244,205,.72);
+}
 .nr-tile-badges{
-  position:absolute;left:3px;right:3px;top:3px;display:flex;justify-content:space-between;pointer-events:none;
+  position:absolute;left:3px;right:3px;top:3px;display:flex;justify-content:space-between;pointer-events:none;z-index:2;
 }
 .nr-b-p1,.nr-b-p2{
   padding:0 4px;border-radius:2px;font-size:9px;font-weight:900;line-height:1.35;display:none;
@@ -1873,15 +2003,36 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
 .nr-b-p2{background:#12756e;color:#e6ffff;border:1px solid #8ef8ee}
 .nr-tile.sel-p1 .nr-b-p1{display:inline-block}
 .nr-tile.sel-p2 .nr-b-p2{display:inline-block}
+.nr-tile.locked-p1 .nr-b-p1{background:linear-gradient(180deg,#ff6a3c,#a81812);color:#fff;border-color:#fff5cc;box-shadow:0 0 8px rgba(255,112,62,.85)}
+.nr-tile.locked-p2 .nr-b-p2{background:linear-gradient(180deg,#4be8d8,#0e6e68);color:#061e1d;border-color:#e6ffff;box-shadow:0 0 8px rgba(75,232,216,.85)}
+body.perf-eco .nr-tile.locked-p1,body.perf-eco .nr-tile.locked-p2,body.perf-eco .nr-tile::after{animation:none}
+.nr-side.is-ready .nr-stage-box{
+  border-color:rgba(255,222,126,.82);
+  box-shadow:inset 0 0 28px rgba(255,120,52,.28);
+}
+.nr-side.is-guest.is-ready .nr-stage-box{
+  border-color:rgba(128,252,240,.82);
+  box-shadow:inset 0 0 28px rgba(72,228,240,.26);
+}
 
+.nr-center{overflow:hidden}
 .nr-center-foot{
-  width:100%;display:flex;flex-direction:column;gap:6px;flex:none;
+  width:100%;display:flex;flex-direction:column;gap:5px;flex:none;
 }
 .nr-center-foot .seg{justify-content:center;width:100%}
-.nr-btn-row{display:flex;flex-direction:column;gap:5px;width:100%}
-.nr-ready-btn{width:100%;min-height:38px;font-size:15px;letter-spacing:.12em}
-.nr-start-btn{width:100%;min-height:42px;font-size:16px;letter-spacing:.14em}
+.nr-btn-row{display:flex;flex-direction:column;gap:4px;width:100%}
+.nr-start-btn{width:100%;min-height:38px;font-size:15px;letter-spacing:.12em}
 .nr-start-btn:not(:disabled){animation:superPulse 1.25s ease-in-out infinite}
+.nr-guest-pill{
+  width:100%;min-height:34px;padding:4px 8px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:12px;font-weight:800;letter-spacing:.06em;
+  background:rgba(24,15,22,.85);border:1px solid rgba(216,168,74,.42);color:var(--gold-hi);
+}
+.nr-guest-pill.is-ready{
+  background:linear-gradient(90deg,rgba(20,96,92,.72),rgba(16,44,48,.88));
+  border-color:#8ef8ee;color:#d8fffb;box-shadow:0 0 12px rgba(90,217,202,.32);
+}
 
 /* Waiting Room Avatar Click-to-Chat & Speech Bubbles */
 .nr-side.is-me .nr-stage-box{cursor:pointer}
@@ -2296,6 +2447,136 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 .nr-rc-actions .cta{grid-column:1/-1}
 #play.rot #net-reconn-modal .modal-card{max-width:min(440px,84%);padding:11px 14px;gap:7px}
 
+
+/* ===== v9.21 Expandable Profile Frame Picker & Compact Records Rule Info Icon ===== */
+.pf-frame-acc{
+  border-radius:6px;overflow:hidden;
+  border:1px solid rgba(242,210,136,.44);
+  background:linear-gradient(135deg,rgba(44,20,28,.88),rgba(16,10,18,.94));
+}
+.pf-frame-tog{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;text-align:left;color:#fff4dc;
+  transition:background .14s ease;
+}
+.pf-frame-tog:hover{background:rgba(242,210,136,.10)}
+.pf-frame-tog-l{display:flex;align-items:center;gap:8px;min-width:0}
+.pf-frame-tog-l div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pf-frame-tog-l strong{font-size:12.5px;color:var(--gold-hi);letter-spacing:.04em}
+.pf-frame-tog-l small{font-size:10.5px;color:var(--paper-dim)}
+.pf-frame-chev{font-size:12px;color:var(--gold-hi);font-weight:900;flex:none;transition:transform .18s ease}
+.pf-frame-acc.open .pf-frame-chev{transform:rotate(180deg)}
+.pf-frame-body{
+  display:none;flex-direction:column;gap:8px;padding:8px 10px 10px;
+  border-top:1px solid rgba(242,210,136,.24);background:rgba(8,5,12,.42);
+}
+.pf-frame-acc.open .pf-frame-body{display:flex}
+.pf-frame-body .ach-ms-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:5px}
+.pf-frame-body .ach-ms-preview{padding:7px 9px;gap:10px}
+.pf-header .av-ring.pf-av-click{cursor:pointer;transition:transform .14s ease}
+.pf-header .av-ring.pf-av-click:hover{transform:scale(1.06)}
+
+.rec-rule-icon-btn{
+  display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;
+  font-size:13px;font-weight:900;line-height:1;
+  background:rgba(207,163,86,.16);border:1.5px solid rgba(242,210,136,.68);color:var(--gold-hi);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+  transition:background .14s ease,transform .12s ease,color .14s ease;
+}
+.rec-rule-icon-btn:hover,.rec-rule-icon-btn.active{
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a100c;transform:scale(1.08);
+}
+.rec-rule-pop{
+  display:none;width:min(980px,100%);margin:0 auto;flex:none;
+  padding:8px 12px;border-radius:6px;font-size:12px;line-height:1.55;color:#f3e5c7;
+  background:linear-gradient(90deg,rgba(128,30,24,.36),rgba(22,13,21,.95));
+  border:1px solid rgba(242,210,136,.52);border-left:3px solid var(--gold-hi);
+  align-items:flex-start;justify-content:space-between;gap:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.rec-rule-pop.open{display:flex}
+.rec-rule-pop b{color:#ffe28a}
+.rec-rule-close{
+  flex:none;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(242,210,136,.35);color:var(--gold-hi);font-size:11px;font-weight:800;
+}
+.rec-rule-close:hover{background:var(--vermilion);color:#fff}
+
+
+/* ===== v9.23 Combo Trials Dojo Floating HUD (演武場專屬連段挑戰) ===== */
+#trial-hud{
+  display:none;position:absolute;top:max(90px,15.5%);right:max(12px,var(--safe-r));z-index:34;
+  width:min(278px,42vw);max-width:300px;
+  border-radius:7px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(26,15,23,.90),rgba(13,8,15,.93));
+  border:1.5px solid rgba(242,210,136,.62);
+  box-shadow:0 8px 26px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,240,196,.16);
+  flex-direction:column;
+  transition:width .18s ease,opacity .16s ease;
+}
+#trial-hud.active{display:flex}
+#trial-hud.collapsed{width:auto}
+.tr-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 8px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(148,34,26,.55),rgba(28,15,24,.72));
+  border-bottom:1px solid rgba(242,210,136,.28);
+}
+#trial-hud.collapsed .tr-head{border-bottom:none}
+.tr-head-l{display:flex;align-items:center;gap:5px;min-width:0}
+.tr-head-l strong{font-family:var(--font-serif);font-size:12.5px;color:#fff6dc;letter-spacing:.06em;white-space:nowrap}
+.tr-prog-pill{
+  padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;
+  background:rgba(12,7,14,.72);border:1px solid rgba(242,210,136,.52);color:var(--gold-hi);
+  white-space:nowrap;
+}
+.tr-prog-pill.all-clear{background:rgba(35,156,142,.42);border-color:#8ef8ee;color:#d8fffb}
+.tr-chev{font-size:11px;color:var(--gold-hi);font-weight:900}
+.tr-body{display:flex;flex-direction:column;gap:6px;padding:7px 8px 8px}
+#trial-hud.collapsed .tr-body{display:none}
+.tr-nav-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tr-nav-btn{
+  width:24px;height:24px;border-radius:4px;flex:none;display:grid;place-items:center;
+  background:rgba(46,28,34,.92);border:1px solid rgba(216,168,74,.52);color:var(--gold-hi);font-size:10.5px;font-weight:900;
+}
+.tr-nav-btn:hover{background:var(--vermilion);color:#fff;border-color:#ffe494}
+.tr-title-wrap{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px}
+.tr-title-wrap b{font-family:var(--font-serif);font-size:12.5px;color:#fff4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-title-wrap small{font-size:9.5px;color:var(--paper-dim)}
+.tr-steps{display:flex;flex-direction:column;gap:3px}
+.tr-step{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;
+  background:rgba(0,0,0,.34);border:1px solid rgba(216,168,74,.20);color:#d8c8ae;
+  transition:background .12s ease,border-color .12s ease,transform .12s ease;
+}
+.tr-step.cur{
+  background:rgba(176,58,32,.36);border-color:#ffe28a;color:#fff8e2;
+  box-shadow:0 0 10px rgba(255,180,72,.28);
+}
+.tr-step.done{
+  background:rgba(28,124,112,.38);border-color:#78f2e4;color:#d6fff9;
+}
+.tr-step-k{
+  padding:0 5px;border-radius:3px;font-family:var(--font-en),monospace;font-size:10px;font-weight:800;
+  background:rgba(255,255,255,.10);border:1px solid rgba(242,210,136,.36);color:var(--gold-hi);white-space:nowrap;
+}
+.tr-step.done .tr-step-k{background:rgba(90,217,202,.24);border-color:#98fff4;color:#e6fffc}
+.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--paper-dim)}
+.tr-foot button{
+  padding:2px 7px;border-radius:3px;font-size:10px;font-weight:800;
+  background:rgba(44,26,33,.92);border:1px solid rgba(216,168,74,.46);color:var(--gold-hi);
+}
+.tr-foot button:hover{background:var(--jade);color:#fff;border-color:var(--jade-hi)}
+#trial-hud.just-clear{border-color:#7cf7c7;box-shadow:0 0 24px rgba(90,235,214,.62)}
+#play.rot #trial-hud{top:74px;right:max(14px,var(--safe-b));width:min(238px,36%)}
+#play.rot .tr-step{padding:2px 6px;font-size:10px}
+@media (max-height:540px){
+  #trial-hud{top:70px;width:min(232px,35vw)}
+  .tr-body{padding:5px 7px 6px;gap:4px}
+  .tr-step{padding:2px 6px;font-size:10px}
+}
+
 /* ===== v9.16 Right-Edge Pull-Out Social Drawer (好友 / 排行榜 / 影子分身) ===== */
 #social-backdrop{
   position:fixed;inset:0;z-index:240;background:rgba(6,3,9,.56);
@@ -2517,30 +2798,44 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   .home-av-meta strong{font-size:10.5px}
   .home-av-meta small{font-size:9px}
   .demo-btn{min-height:30px;padding:4px 2px;font-size:9.5px}
-  /* Compact Net Waiting Room on mobile landscape fullscreen */
-  #net-room{gap:5px}
-  .nr-topbar{padding-bottom:4px;gap:4px 8px}
-  .nr-topbar .btn-wood{min-height:30px;padding:3px 10px;font-size:12px}
-  .nr-settings-bar{padding:4px 8px;gap:4px 8px}
-  .nr-set-item{font-size:11px}
-  .nr-set-item select{min-height:24px;padding:2px 5px;font-size:11px}
-  .nr-arena{grid-template-columns:1fr minmax(215px,33%) 1fr;gap:6px}
-  .nr-side{padding:5px 7px;gap:4px}
-  .nr-stage-box{min-height:90px}
-  .nr-center{padding:5px 7px;gap:4px}
-  .nr-vs-crest{font-size:22px}
-  .nr-status-text{font-size:10.5px;min-height:20px}
+  /* Compact Beautified Lobby on mobile landscape fullscreen */
+  .lobby-shell{gap:6px}
+  .lobby-main-grid{gap:8px}
+  .lobby-card{padding:9px 11px;gap:6px}
+  .lb-crest{width:32px;height:32px;font-size:16px}
+  .lb-head-txt strong{font-size:15px}
+  .lb-head-txt span{font-size:10.5px}
+  .lb-host-cta{min-height:38px;font-size:14.5px}
+  .lobby-code-input{min-height:40px;font-size:21px;padding:4px 10px}
+  .lobby-status{padding:5px 8px;font-size:11px;min-height:28px}
+  .lobby-tools{padding:4px 9px;font-size:10.5px}
+  .manual-p2p{padding:6px 9px;font-size:11px}
+  /* Compact Net Waiting Room on mobile landscape fullscreen (zero chat overlap!) */
+  #net-room{gap:4px}
+  .nr-topbar{padding-bottom:3px;gap:4px 8px}
+  .nr-topbar .btn-wood{min-height:28px;padding:2px 10px;font-size:11.5px}
+  .nr-settings-bar{padding:3px 8px;gap:4px 8px}
+  .nr-set-item{font-size:10.5px}
+  .nr-set-item select{min-height:22px;padding:1px 5px;font-size:10.5px}
+  .nr-arena{grid-template-columns:1fr minmax(215px,34%) 1fr;gap:6px}
+  .nr-side{padding:4px 6px;gap:3px}
+  .nr-stage-box{min-height:76px}
+  .nr-center{padding:4px 6px;gap:3px}
+  .nr-vs-crest{font-size:19px}
+  .nr-status-text{font-size:10px;min-height:16px;line-height:1.2}
   .nr-roster{gap:4px}
-  .nr-tile{min-height:48px;padding:2px}
-  .nr-tile canvas,.nr-tile-q{height:32px}
-  .nr-tile-q{font-size:18px}
-  .nr-tile-name{font-size:10px}
-  .nr-center-foot .seg button{min-height:24px;padding:2px 8px;font-size:11px}
-  .nr-btn-row{flex-direction:row;gap:4px}
-  .nr-ready-btn,.nr-start-btn{min-height:32px;font-size:12.5px;padding:3px 6px;letter-spacing:.05em}
+  .nr-tile{min-height:42px;padding:2px}
+  .nr-tile canvas,.nr-tile-q{height:24px}
+  .nr-tile-q{font-size:16px}
+  .nr-tile-name{font-size:9.5px}
+  .nr-tile-tap-hint{font-size:7.5px}
+  .nr-center-foot{gap:3px}
+  .nr-center-foot .seg button{min-height:21px;padding:1px 7px;font-size:10.5px}
+  .nr-start-btn{min-height:28px;font-size:12px;padding:2px 6px;letter-spacing:.05em}
+  .nr-guest-pill{min-height:26px;font-size:10.5px;padding:2px 6px}
   .nr-chat-panel{padding:4px 7px;gap:3px}
-  .nr-chat-log{height:44px;font-size:11px}
-  .nr-chat-inp,.nr-chat-qbtn,.nr-chat-send{min-height:26px;font-size:11px;padding:2px 7px}
+  .nr-chat-log{height:38px;font-size:10.5px}
+  .nr-chat-inp,.nr-chat-qbtn,.nr-chat-send{min-height:25px;font-size:10.5px;padding:2px 7px}
   .nr-quick-grid{grid-template-columns:repeat(5,1fr);gap:4px}
   .nr-quick-grid button{min-height:26px;padding:3px 4px;font-size:11px}
 }
@@ -2559,6 +2854,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   .nr-arena{grid-template-columns:1fr 1fr;grid-template-rows:minmax(180px,auto) auto;gap:8px;flex:none}
   .nr-center{grid-column:1 / -1;grid-row:2}
   .nr-roster{grid-template-columns:repeat(5,1fr)}
+  .lobby-main-grid,.lobby-adv-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -2615,7 +2911,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.20</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.23</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -2724,45 +3020,79 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
       <button type="button" class="btn-wood" data-go="home">返回主選單</button>
     </div>
   </div>
-  <div class="lobby-box">
-    <p style="margin:0;font-size:13px;color:#eadcc2;text-align:center">建立四位數房號傳給對方即可連線（請用 <b>Chrome／Safari／Edge</b> 開啟；若雙邊 4G/5G NAT 受阻，建議連同一個 Wi-Fi 或開手機熱點，亦可於下方設定 TURN）。</p>
-    <button type="button" class="btn-wood cta" id="btn-create">創建房間</button>
-    <input id="room-code" class="lobby-code-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="四位數房號">
-    <div class="lobby-row">
-      <button type="button" class="btn-wood jade" id="btn-join">加入房間</button>
-      <button type="button" class="btn-wood" id="btn-copy">複製房號</button>
+  <div class="lobby-shell">
+    <div class="lobby-main-grid">
+      <!-- Left Card: Host / Create Room -->
+      <div class="lobby-card lobby-host-card">
+        <div class="lb-card-head">
+          <div class="lb-crest" aria-hidden="true">燈</div>
+          <div class="lb-head-txt">
+            <strong>開設擂台房間</strong>
+            <span>自動產生四位數房號，分享給對手即可開戰</span>
+          </div>
+        </div>
+        <button type="button" class="btn-wood cta lb-host-cta" id="btn-create">🏮 創建四位數房間</button>
+        <div class="lb-host-tips">
+          <span class="lb-chip">⚡ 雙邊跨裝置 P2P</span>
+          <span class="lb-chip">📶 4G 受阻可改連同 Wi-Fi／熱點</span>
+          <span class="lb-chip">🌐 建議 Chrome／Safari／Edge</span>
+        </div>
+      </div>
+
+      <!-- Right Card: Join by 4-Digit Code -->
+      <div class="lobby-card lobby-join-card">
+        <div class="lb-card-head">
+          <div class="lb-crest" aria-hidden="true">戰</div>
+          <div class="lb-head-txt">
+            <strong>加入對戰房間</strong>
+            <span>輸入對方提供的四位數房號立即進房</span>
+          </div>
+        </div>
+        <div class="lobby-code-wrap">
+          <input id="room-code" class="lobby-code-input" type="text" inputmode="numeric" enterkeyhint="go" maxlength="4" placeholder="0000" aria-label="四位數房號">
+        </div>
+        <div class="lobby-row">
+          <button type="button" class="btn-wood jade" id="btn-join">⚔ 加入房間</button>
+          <button type="button" class="btn-wood" id="btn-copy">📋 複製房號</button>
+        </div>
+        <div class="lobby-status" id="lobby-msg">準備連線通道中…</div>
+      </div>
     </div>
-    <div class="lobby-status" id="lobby-msg">準備連線通道中…</div>
+
     <div class="lobby-tools">
       <span id="lobby-proto-hint"></span>
-      <button type="button" class="btn-wood" id="btn-net-retry">重新偵測連線</button>
+      <button type="button" class="btn-wood" id="btn-net-retry">🔄 重新偵測連線</button>
     </div>
-    <details class="manual-p2p" id="manual-p2p-box">
-      <summary><span>備用：免伺服器 P2P 直連（房號連不上時使用）</span><span>▾</span></summary>
-      <div style="opacity:.88;line-height:1.45">不依賴任何外部 CDN 或信令伺服器：<b>① 房主</b>按「產生邀請碼」傳給對方 → <b>② 對手</b>貼入下方按「產生回覆碼」回傳 → <b>③ 房主</b>貼入回覆碼按「完成連線」。</div>
-      <textarea id="manual-code" placeholder="在此貼上對方傳來的邀請碼／回覆碼，或點擊下方按鈕產生…"></textarea>
-      <div class="lobby-row">
-        <button type="button" class="btn-wood" id="btn-man-offer">① 產生邀請碼（房主）</button>
-        <button type="button" class="btn-wood jade" id="btn-man-answer">② 貼入並產生回覆碼（對手）</button>
-      </div>
-      <div class="lobby-row">
-        <button type="button" class="btn-wood cta" id="btn-man-accept">③ 貼入回覆碼完成連線（房主）</button>
-        <button type="button" class="btn-wood" id="btn-man-copy">複製上方連線碼</button>
-      </div>
-    </details>
-    <details class="manual-p2p" id="turn-cfg-box">
-      <summary><span>進階：自訂 TURN 中繼伺服器（4G／嚴格防火牆穿透）</span><span>▾</span></summary>
-      <div style="opacity:.86;line-height:1.45">雙邊為對稱型 NAT 導致 P2P 穿透失敗時，可填入自建或第三方 TURN 伺服器（例如 Metered / OpenRelay），自動套用於房號與直連並儲存。</div>
-      <input id="turn-url" class="turn-inp" type="text" placeholder="TURN URL（例：turn:global.relay.metered.ca:80）">
-      <div class="lobby-row">
-        <input id="turn-user" class="turn-inp" type="text" placeholder="使用者名稱（Username）">
-        <input id="turn-pass" class="turn-inp" type="password" placeholder="憑證密碼（Credential）">
-      </div>
-      <div class="lobby-row">
-        <button type="button" class="btn-wood jade" id="btn-turn-save">儲存 TURN 設定</button>
-        <button type="button" class="btn-wood" id="btn-turn-clear">清除恢復預設</button>
-      </div>
-    </details>
+
+    <div class="lobby-adv-grid">
+      <details class="manual-p2p" id="manual-p2p-box">
+        <summary><span>🔗 備用：免伺服器 P2P 直連（房號連不上時使用）</span><span>▾</span></summary>
+        <div style="opacity:.88;line-height:1.45">不依賴外部伺服器：<b>① 房主</b>產生邀請碼 → <b>② 對手</b>貼入產生回覆碼 → <b>③ 房主</b>貼入完成連線。</div>
+        <textarea id="manual-code" placeholder="在此貼上對方傳來的邀請碼／回覆碼，或點擊下方按鈕產生…"></textarea>
+        <div class="lobby-row">
+          <button type="button" class="btn-wood" id="btn-man-offer">① 產生邀請碼</button>
+          <button type="button" class="btn-wood jade" id="btn-man-answer">② 產生回覆碼</button>
+        </div>
+        <div class="lobby-row">
+          <button type="button" class="btn-wood cta" id="btn-man-accept">③ 完成連線</button>
+          <button type="button" class="btn-wood" id="btn-man-copy">複製連線碼</button>
+        </div>
+      </details>
+
+      <details class="manual-p2p" id="turn-cfg-box">
+        <summary><span>🛡 進階：自訂 TURN 中繼伺服器（4G 防火牆穿透）</span><span>▾</span></summary>
+        <div style="opacity:.86;line-height:1.45">若雙邊對稱型 NAT 導致穿透失敗，可填入 Metered / OpenRelay TURN 憑證並自動套用。</div>
+        <input id="turn-url" class="turn-inp" type="text" placeholder="TURN URL（例：turn:global.relay.metered.ca:80）">
+        <div class="lobby-row">
+          <input id="turn-user" class="turn-inp" type="text" placeholder="Username">
+          <input id="turn-pass" class="turn-inp" type="password" placeholder="Credential">
+        </div>
+        <div class="lobby-row">
+          <button type="button" class="btn-wood jade" id="btn-turn-save">儲存 TURN</button>
+          <button type="button" class="btn-wood" id="btn-turn-clear">恢復預設</button>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -2789,6 +3119,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         <option value="0">月夜道場</option>
         <option value="1">雪夜竹林</option>
         <option value="2">楓橋雨夜</option>
+        <option value="3">黃昏櫻吹雪</option>
         <option value="-1">🎲 隨機</option>
       </select>
     </label>
@@ -2834,11 +3165,11 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
       </div>
     </div>
 
-    <!-- Center Column: VS + Character Portrait Tiles + Lock & Host Start CTA -->
+    <!-- Center Column: VS + Character Portrait Tiles (2-Tap Lock!) + Host Start CTA -->
     <div class="nr-center">
       <div class="nr-vs-head">
         <div class="nr-vs-crest">VS</div>
-        <div class="nr-status-text" id="nr-status-text">請選擇武者並點擊「鎖定武者」</div>
+        <div class="nr-status-text" id="nr-status-text">點選武者，再點一次即可鎖定</div>
       </div>
       <div class="nr-roster" id="nr-roster" aria-label="武者頭像選單"></div>
       <div class="nr-center-foot">
@@ -2848,8 +3179,8 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <button type="button" data-ctl="pad" aria-pressed="false">按鍵</button>
         </div>
         <div class="nr-btn-row">
-          <button type="button" class="btn-wood jade nr-ready-btn" id="btn-nr-ready">鎖定武者</button>
-          <button type="button" class="btn-wood cta nr-start-btn" id="btn-nr-start" disabled>開始戰鬥</button>
+          <button type="button" class="btn-wood cta nr-start-btn" id="btn-nr-start" disabled>等待雙方鎖定</button>
+          <div class="nr-guest-pill" id="nr-guest-pill" style="display:none">再點一次已選武者鎖定</div>
         </div>
       </div>
     </div>
@@ -2960,6 +3291,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <button type="button" data-stage="0" aria-pressed="true">月夜道場</button>
           <button type="button" data-stage="1" aria-pressed="false">雪夜竹林</button>
           <button type="button" data-stage="2" aria-pressed="false">楓橋雨夜</button>
+          <button type="button" data-stage="3" aria-pressed="false">黃昏櫻吹雪</button>
           <button type="button" data-stage="-1" aria-pressed="false">🎲 隨機</button>
         </div>
         <div class="seg" id="ai-diff-seg" role="group" aria-label="電腦難度" style="flex-wrap:wrap">
@@ -3248,11 +3580,16 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 <!-- ===== 4.5 RECORDS & ACHIEVEMENTS ===== -->
 <section id="records" class="screen panel-screen" aria-label="戰績與成就">
   <div class="top-bar">
-    <h2>戰績與成就 <span class="mode-pill" id="rec-badge-summary">已解鎖 0 / 0</span></h2>
+    <h2>戰績與成就 <span class="mode-pill" id="rec-badge-summary">已解鎖 0 / 0</span><button type="button" class="rec-rule-icon-btn" id="btn-rec-rule-info" aria-label="檢視成就採計規則" title="點擊展開成就與戰績採計規則">i</button></h2>
     <div class="top-actions">
       <button type="button" class="btn-wood jade" id="btn-rec-account">帳號／雲端</button>
       <button type="button" class="btn-wood" data-go="home">返回主選單</button>
     </div>
+  </div>
+
+  <div class="rec-rule-pop" id="rec-rule-pop" role="region" aria-label="成就與戰績採計規則">
+    <div><b>統計範圍說明</b>：<b>戰績總覽</b>與<b>個人名片</b>收錄<b>全範圍正式對戰數據</b>（含好友約戰、連線對戰、影子分身、新手～地獄全難度單機與單機雙人，僅不含演武場）。<br><b>成就採計規則</b>：共 <b>30 項全五階成就（150 枚稱號）</b>；戰鬥正面成就與宿敵矩陣維持採計<b>單機「困難／地獄」與「連線對戰」</b>；全模式紀錄與負面歷練全難度皆採計。</div>
+    <button type="button" class="rec-rule-close" id="btn-rec-rule-close" aria-label="收合說明">✕</button>
   </div>
 
   <div class="rec-tabs">
@@ -3291,6 +3628,31 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <span class="hud-chat-dot">💬</span>
   </button>
   <div class="battle-quick-menu" id="battle-quick-menu" aria-label="戰鬥快捷對話選單"></div>
+  <!-- Combo Trials Dojo HUD (Training Mode Only, v9.23) -->
+  <div id="trial-hud" aria-label="連段挑戰道場">
+    <div class="tr-head" id="tr-head" title="點擊收合或展開連段挑戰">
+      <div class="tr-head-l">
+        <strong>🎯 連段挑戰</strong>
+        <span class="tr-prog-pill" id="tr-prog-pill">0 / 5</span>
+      </div>
+      <span class="tr-chev" id="tr-chev">▾</span>
+    </div>
+    <div class="tr-body">
+      <div class="tr-nav-row">
+        <button type="button" class="tr-nav-btn" id="btn-tr-prev" aria-label="上一題">◀</button>
+        <div class="tr-title-wrap">
+          <b id="tr-name">課題 1 · 基礎四連</b>
+          <small id="tr-tip">連續命中勿中斷</small>
+        </div>
+        <button type="button" class="tr-nav-btn" id="btn-tr-next" aria-label="下一題">▶</button>
+      </div>
+      <div class="tr-steps" id="tr-steps"></div>
+      <div class="tr-foot">
+        <span id="tr-status">照順序命中招式</span>
+        <button type="button" id="btn-tr-reset">重擺站位</button>
+      </div>
+    </div>
+  </div>
   <button type="button" class="hud-btn skip-replay" id="btn-skip-replay" style="display:none">跳過重播 ▸</button>
 
   <!-- On-screen Touch Controls (v9.14 Fighting-Game Slide D-Pad + Ergonomic Arcade Pad) -->
@@ -3606,7 +3968,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.20 · 收錄 v1.0 ～ v9.20 共 44 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.23 · 收錄 v1.0 ～ v9.23 共 47 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -3648,9 +4010,39 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.20';
+const GAME_VERSION = 'v9.23';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.23',
+    title: '第四場景《黃昏櫻吹雪・天守閣》、20 關連段挑戰道場、異色全特效換色與專屬入場動作',
+    items: [
+      { tag: 'new', text: '全新第四場景《黃昏櫻吹雪・天守閣》登場！含金紅落日餘暉、多層天守閣剪影與金鯱、搖曳古櫻樹、石磚庭院落櫻反射與漫天櫻吹雪微粒，搭配專屬第 4 首和風日落編曲《落櫻天守》與場景連動邊緣光。' },
+      { tag: 'new', text: '演武場新增「🎯 連段挑戰道場（Combo Trials）」：為四位武者量身打造共 20 道由淺入深的實戰連段課題（基礎四連、蹲技破防、狀態引爆、陣眼鎖鏈、奧義收尾），具即時步驟打勾提示、收合浮窗與雲端通關保存！' },
+      { tag: 'new', text: '「異色造型」全面升級為全特效換色：切換異色時連同普攻刀光拳風、冷卻技能、飛行道具、地面陷阱石柱、奧義切入、常駐微粒與殘影一併變色（阿焰蒼藍幽火／小嵐櫻紫閃雷／鐵山翡翠佛光／墨影緋紅血冥），選角預覽與實戰皆即時呈現！' },
+      { tag: 'new', text: '開場對峙新增四武者「專屬入場動作」：阿焰轟拳燃火蓮、小嵐高空落刀站定、鐵山重踏碎地起佛環、墨影自幽冥八卦霧中浮現；同步補齊空中必殺被打斷時的狀態重置防呆。' }
+    ]
+  },
+  {
+    ver: 'v9.22',
+    title: '全範圍戰績總覽、四武者專屬步法與美術細節大強化、3 項動畫重播 Bug 修復',
+    items: [
+      { tag: 'new', text: '「戰績總覽」與個人名片全面升級為全範圍數據統計：收錄單機全五段難度（含新手／簡單／普通）、影子分身、連線對戰、好友約戰與單機雙人的全部勝敗、連勝、武者場次與戰鬥紀錄；「稱號與成就」及「宿敵矩陣」維持原嚴格採計規則不變。' },
+      { tag: 'new', text: '四武者專屬移動／衝刺姿態與常駐美術精雕：阿焰拳擊彈步與拳套餘燼、小嵐低姿居合疾走與刀鋒電弧、鐵山沉步震塵與紫金念珠佛光、墨影半空鬼步浮行與狐面翡翠流光；並新增低血量 (<25%) 急促喘息與鬥氣微燃。' },
+      { tag: 'opt', text: '新增受擊專屬咬牙痛楚表情、眼球微幅追蹤、三場景連動雙色環境邊緣光（道場暖燈／竹林月霜／楓橋雨映）與腳下材質微粒（木塵／雪粉／雨濺水花）。' },
+      { tag: 'fix', text: '修復動畫切換過渡時重複疊加落地壓縮與布料彈簧步進的 Bug、修復 KO 慢動作重播殘影退化為橢圓與遺失後座力的 Bug，並清淨殘影剪影發光溢色。' }
+    ]
+  },
+  {
+    ver: 'v9.21',
+    title: '名片展開式光環框預覽、和風開房大廳美化、待機室雙擊鎖定特效與成就規則微縮圖示',
+    items: [
+      { tag: 'opt', text: '將「限定頭像光環框試戴預覽與更換」從成就頁移至「個人名片」內，改為可點擊展開／收合的抽屜面板，釋放成就頁完整畫面空間。' },
+      { tag: 'opt', text: '將戰績與成就頁原本佔用一整排的「採計規則」說明，精簡為標題列旁的「ⓘ」小圖示，點擊即可展開／收合詳細規則，閱讀成就一覽無遺。' },
+      { tag: 'new', text: '全面美化「連線對戰」開房大廳：升級雙欄漆金和風對戰館排版（左側燈籠開房卡＋右側房號加入卡＋底部收合進階連線工具），支援橫屏一屏完整呈現不裁切，輸入房號按鍵盤完成鍵即可直接入房。' },
+      { tag: 'new', text: '重製「對戰待機室」鎖定操作並修復橫屏按鈕重疊聊天框問題：移除獨立「鎖定武者」鍵，改為點選角色「再點一次即可鎖定」（再點同角可解鎖），並為鎖定後的角色框加上流光掃描、印章彈跳與雙色烈焰／蒼翠光環特效！' }
+    ]
+  },
   {
     ver: 'v9.20',
     title: '成就「即將達成」排序與光環框即時預覽、連線斷線 15 秒重連倒數與深層連線 Bug 修復',
@@ -4302,6 +4694,19 @@ const BGM_TRACKS = [
     drum:  [2,0,0,0, 1,0,1,0, 2,0,0,1, 0,0,1,0, 2,0,1,0, 1,0,1,0, 2,0,0,1, 1,0,0,0],
     rim:   [0,1,0,0, 0,1,0,1, 0,1,0,0, 0,1,1,0],
     rain:  true
+  },
+  // Stage 3: 黃昏櫻吹雪・天守閣《落櫻天守》 (Heroic Yo-Scale D major/pentatonic — Sunset Koto, Taiko & Noble Shakuhachi!)
+  {
+    bpm: 124, lowBpm: 142, menuBpm: 90, leadWave: 'triangle',
+    lead:  [293.66, 329.63, 440.00, 0, 493.88, 587.33, 440.00, 0, 329.63, 440.00, 493.88, 587.33, 659.25, 0, 587.33, 0,
+            587.33, 659.25, 783.99, 0, 659.25, 587.33, 493.88, 440.00, 493.88, 440.00, 329.63, 440.00, 293.66, 0, 0, 0],
+    arp:   [587.33, 659.25, 880.00, 659.25, 587.33, 493.88, 440.00, 587.33],
+    bass:  [73.42, 0, 0, 73.42, 82.41, 0, 0, 0, 98.00, 0, 0, 98.00, 110.00, 0, 82.41, 0,
+            98.00, 0, 0, 98.00, 110.00, 0, 98.00, 0, 82.41, 0, 73.42, 0, 73.42, 0, 55.00, 0],
+    flute: { 0: 587.33, 8: 659.25, 16: 880.00, 24: 587.33 },
+    drum:  [2,0,0,1, 0,0,1,0, 2,0,0,1, 1,0,2,0, 2,0,0,1, 0,1,1,0, 2,0,1,0, 2,0,1,0],
+    rim:   [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,0,1],
+    chimes:[1174.66, 0, 0, 0, 1318.51, 0, 0, 0, 1760.00, 0, 0, 0, 1318.51, 0, 0, 0]
   }
 ];
 const BGM_VICTORY_NOTES = [293.66, 329.63, 440.00, 587.33, 659.25, 587.33, 440.00, 329.63];
@@ -4847,10 +5252,10 @@ function loadPrefs() {
         opacity: clamp(Number(p.touchLayout.opacity) || 0.92, 0.35, 1.0)
       };
     }
-    if (p.stagePref === -1 || p.stagePref === 0 || p.stagePref === 1 || p.stagePref === 2) {
+    if (p.stagePref === -1 || p.stagePref === 0 || p.stagePref === 1 || p.stagePref === 2 || p.stagePref === 3) {
       stagePref = p.stagePref;
-      stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 3);
-    } else if (p.stageIdx === 0 || p.stageIdx === 1 || p.stageIdx === 2) {
+      stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
+    } else if (p.stageIdx === 0 || p.stageIdx === 1 || p.stageIdx === 2 || p.stageIdx === 3) {
       stageIdx = p.stageIdx; stagePref = p.stageIdx;
     }
     if (typeof p.p1RandomMode === 'boolean') p1RandomMode = p.p1RandomMode;
@@ -4947,6 +5352,177 @@ let trainComboDmg = 0;
 let trainComboScale = 1.0;
 let trainLastMove = '—';
 let trainLastMoveId = 0;
+/* ===== v9.23 Combo Trials Dojo Engine (20 Structured Trials: 5 per Fighter!) ===== */
+const COMBO_TRIALS = {
+  0: [
+    { id:'0_1', name:'基礎四連', tip:'連續按 J 打出完整四連擊', steps:[
+      { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[13], lbl:'旋肘', k:'J' }, { m:[14], lbl:'重擊', k:'J' }
+    ]},
+    { id:'0_2', name:'下段炎渦', tip:'按住下蹲打出二連再接蹲技', steps:[
+      { m:[21], lbl:'蹲拳', k:'S+J' }, { m:[22], lbl:'蹲踢', k:'S+J' }, { m:[81], lbl:'炎渦雙掃', k:'S+K' }
+    ]},
+    { id:'0_3', name:'灼燒引爆', tip:'疾閃上灼燒後接疾閃絕技引爆！', setup:true, steps:[
+      { m:[61], lbl:'餘燼突拳', k:'I+J' }, { m:[71], lbl:'炎輪爆裂蹴', k:'I+K' }
+    ]},
+    { id:'0_4', name:'昇炎連打', tip:'普攻兩段後以火蓮昇炎挑空', steps:[
+      { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[41], lbl:'火蓮昇炎', k:'K' }
+    ]},
+    { id:'0_5', name:'赤炎奧義', tip:'疾閃突進銜接普攻再以炎龍收尾', setup:true, steps:[
+      { m:[61], lbl:'餘燼突拳', k:'I+J' }, { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[51], lbl:'炎龍火球', k:'O' }
+    ]}
+  ],
+  1: [
+    { id:'1_1', name:'居合四連', tip:'連續按 J 打出流暢四連斬', steps:[
+      { m:[11], lbl:'拳／拔斬', k:'J' }, { m:[12], lbl:'腿／橫掃', k:'J' }, { m:[13], lbl:'旋肘／昇斬', k:'J' }, { m:[14], lbl:'重擊／斷月', k:'J' }
+    ]},
+    { id:'1_2', name:'貼地封足', tip:'蹲攻起手銜接蒼刃地走減速', steps:[
+      { m:[21], lbl:'蹲拳', k:'S+J' }, { m:[22], lbl:'蹲踢', k:'S+J' }, { m:[82], lbl:'蒼刃地走', k:'S+K' }
+    ]},
+    { id:'1_3', name:'幻影絕隙', tip:'先以疾風點刃減速再瞬閃繞背斬！', setup:true, steps:[
+      { m:[62], lbl:'疾風點刃', k:'I+J' }, { m:[72], lbl:'疾雷幻影斬', k:'I+K' }
+    ]},
+    { id:'1_4', name:'迴刃連斬', tip:'丟出迴刃控場後上前補三連斬', setup:true, steps:[
+      { m:[42], lbl:'蒼風迴刃', k:'K' }, { m:[11], lbl:'拔斬', k:'J' }, { m:[12], lbl:'橫掃', k:'J' }, { m:[13], lbl:'昇斬', k:'J' }
+    ]},
+    { id:'1_5', name:'蒼雷奧義', tip:'疾風點刃起手接普攻與蒼雷瞬身斬', setup:true, steps:[
+      { m:[62], lbl:'疾風點刃', k:'I+J' }, { m:[11], lbl:'拔斬', k:'J' }, { m:[52], lbl:'蒼雷瞬身斬', k:'O' }
+    ]}
+  ],
+  2: [
+    { id:'2_1', name:'僧拳四連', tip:'連續按 J 打出剛猛四連擊', steps:[
+      { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[13], lbl:'旋肩擺臂', k:'J' }, { m:[14], lbl:'雙槌破岳', k:'J' }
+    ]},
+    { id:'2_2', name:'金剛破陣', tip:'普攻兩段後以金剛撞鐘霸體撞飛', steps:[
+      { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[43], lbl:'金剛撞鐘', k:'K' }
+    ]},
+    { id:'2_3', name:'震勁崩盾', tip:'肘衝鎖防後立刻接羅漢奔雷掌！', setup:true, steps:[
+      { m:[63], lbl:'震勁肘衝', k:'I+J' }, { m:[73], lbl:'羅漢奔雷掌', k:'I+K' }
+    ]},
+    { id:'2_4', name:'破岳追空', tip:'石柱挑空對手後跳起飛踢追擊', setup:true, steps:[
+      { m:[83], lbl:'破岳石柱', k:'S+K' }, { m:[31, 93], lbl:'空中飛踢／空技', k:'W+J / K' }
+    ]},
+    { id:'2_5', name:'霸王震地', tip:'普攻起手銜接霸王震地終結！', steps:[
+      { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[53], lbl:'霸王震地', k:'O' }
+    ]}
+  ],
+  3: [
+    { id:'3_1', name:'鬼爪四連', tip:'連續按 J 打出幽冥四連擊', steps:[
+      { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'倒掛月踢', k:'J' }, { m:[13], lbl:'振袖影掌', k:'J' }, { m:[14], lbl:'雙爪撕裂', k:'J' }
+    ]},
+    { id:'3_2', name:'鎖鏈拉斬', tip:'幽冥鎖鏈把敵拉至身前接三連擊', setup:true, steps:[
+      { m:[44], lbl:'幽冥鎖鏈', k:'K' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }
+    ]},
+    { id:'3_3', name:'蝕魂攝魄', tip:'中段陰爪上蝕魂後接指令投吸血！', setup:true, steps:[
+      { m:[64], lbl:'影襲陰爪', k:'I+J' }, { m:[74], lbl:'幽魂攝魄', k:'I+K' }
+    ]},
+    { id:'3_4', name:'陣眼誘殺', tip:'埋設幽冥陣眼後用鎖鏈把敵拉進去！', setup:true, steps:[
+      { m:[44], lbl:'幽冥鎖鏈拉拽', k:'K' }, { m:[84], lbl:'觸發幽冥陣眼', k:'先 S+K' }
+    ]},
+    { id:'3_5', name:'幽冥奧義', tip:'幽冥魔爪抓拉定身後打出完整四連！', setup:true, steps:[
+      { m:[54], lbl:'幽冥魔爪', k:'O' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }, { m:[14], lbl:'雙爪撕裂', k:'J' }
+    ]}
+  ]
+};
+
+let activeTrialIdx = 0;
+let trialStep = 0;
+let trialLastStepAt = 0;
+let trialCollapsed = false;
+
+function getCurrentTrialList() {
+  return COMBO_TRIALS[clamp(p1.charIdx | 0, 0, 3)] || COMBO_TRIALS[0];
+}
+function getCurrentTrial() {
+  const list = getCurrentTrialList();
+  return list[clamp(activeTrialIdx, 0, list.length - 1)];
+}
+function renderTrialHud() {
+  const hud = $('trial-hud');
+  if (!hud) return;
+  const show = currentScreen === 'play' && mode === 'train';
+  hud.classList.toggle('active', show);
+  if (!show) return;
+  hud.classList.toggle('collapsed', !!trialCollapsed);
+  if ($('tr-chev')) $('tr-chev').textContent = trialCollapsed ? '▸' : '▾';
+
+  const list = getCurrentTrialList();
+  const tr = getCurrentTrial();
+  const doneMap = career.trialsDone || {};
+  const clearedCnt = list.filter(x => !!doneMap[x.id]).length;
+  const pill = $('tr-prog-pill');
+  if (pill) {
+    pill.textContent = `${clearedCnt} / ${list.length}`;
+    pill.classList.toggle('all-clear', clearedCnt >= list.length);
+  }
+  const isDone = !!doneMap[tr.id];
+  if ($('tr-name')) $('tr-name').textContent = `課題 ${activeTrialIdx + 1}/${list.length} · ${tr.name}${isDone ? ' ✓' : ''}`;
+  if ($('tr-tip')) $('tr-tip').textContent = tr.tip;
+  const stepsEl = $('tr-steps');
+  if (stepsEl) {
+    stepsEl.innerHTML = tr.steps.map((st, idx) => {
+      const cls = idx < trialStep ? ' done' : idx === trialStep ? ' cur' : '';
+      const mark = idx < trialStep ? '✓ ' : idx === trialStep ? '▸ ' : '· ';
+      return `<div class="tr-step${cls}"><span>${mark}${st.lbl}</span><span class="tr-step-k">${st.k}</span></div>`;
+    }).join('');
+  }
+  if ($('tr-status')) {
+    $('tr-status').textContent = trialStep >= tr.steps.length ? '★ 試煉達成！' : `進度 ${trialStep} / ${tr.steps.length}`;
+  }
+}
+function resetTrialProgress(reposition = false) {
+  trialStep = 0;
+  trialLastStepAt = 0;
+  if (reposition && mode === 'train') {
+    p1.x = WORLD_W / 2 - 140; p1.y = FLOOR; p1.vx = 0; p1.vy = 0; p1.facing = 1;
+    p2.x = WORLD_W / 2 + 120; p2.y = FLOOR; p2.vx = 0; p2.vy = 0; p2.facing = -1;
+    p1.mp = 100; p1.skillCd = 0; p1.dashCd = 0;
+    p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; p2.state = 'idle'; p2.stun = 0;
+    projectiles = []; groundHazards = [];
+    trainComboCount = 0; trainComboDmg = 0;
+  }
+  renderTrialHud();
+}
+function onComboTrialHit(mId) {
+  if (mode !== 'train' || currentScreen !== 'play') return;
+  const tr = getCurrentTrial();
+  if (!tr) return;
+  const now = performance.now();
+  if (trialStep > 0 && now - trialLastStepAt > 4800) {
+    trialStep = 0;
+  }
+  const want = tr.steps[trialStep];
+  if (want && want.m.includes(mId)) {
+    trialStep += 1;
+    trialLastStepAt = now;
+    if (trialStep >= tr.steps.length) {
+      if (!career.trialsDone || typeof career.trialsDone !== 'object') career.trialsDone = {};
+      const firstClear = !career.trialsDone[tr.id];
+      career.trialsDone[tr.id] = 1;
+      saveCareer();
+      playSfx('parry', W / 2);
+      playSfx('gong', W / 2);
+      addPopup(p1.x, p1.y - 165, `★ 試煉達成：${tr.name}！`, '#7cf7c7', 1.32);
+      showToast(firstClear ? `🎯 首次通過「${CHARS[p1.charIdx].name} · ${tr.name}」！` : `★ 試煉「${tr.name}」再次達成！`, 2600);
+      const hud = $('trial-hud');
+      if (hud) { hud.classList.add('just-clear'); setTimeout(() => hud.classList.remove('just-clear'), 1100); }
+      renderTrialHud();
+      setTimeout(() => {
+        if (mode === 'train' && currentScreen === 'play' && trialStep >= tr.steps.length) {
+          trialStep = 0;
+          renderTrialHud();
+        }
+      }, 1150);
+    } else {
+      playSfx('ui', p1.x);
+      renderTrialHud();
+    }
+  } else if (trialStep > 0 && tr.steps[0].m.includes(mId)) {
+    trialStep = 1;
+    trialLastStepAt = now;
+    renderTrialHud();
+  }
+}
+
 let matchStats = [
   { maxCombo:0, curCombo:0, parries:0, guardBreaks:0, totalDmg:0, fourCombos:0, wallBounces:0, throws:0, controlFrames:0, tauntBoostFrames:0 },
   { maxCombo:0, curCombo:0, parries:0, guardBreaks:0, totalDmg:0, fourCombos:0, wallBounces:0, throws:0, controlFrames:0, tauntBoostFrames:0 }
@@ -4976,48 +5552,95 @@ const ACH_REWARD_FRAMES = [
 function defaultCareer() {
   return {
     launches: 0,
-    matches: 0, allMatches: 0, onlineMatches: 0, ghostWins: 0,
+    matches: 0, allMatches: 0, onlineMatches: 0,
+    onlineWins: 0, onlineLosses: 0,
+    friendWins: 0, friendLosses: 0,
+    ghostWins: 0, ghostLosses: 0,
+    versusWins: 0, versusLosses: 0,
     wins: 0, losses: 0,
     winStreak: 0, bestStreak: 0,
+    allWins: 0, allLosses: 0,
+    allWinStreak: 0, allBestStreak: 0,
     diffWins: [0, 0, 0, 0, 0],
     diffLosses: [0, 0, 0, 0, 0],
     charPlays: [0, 0, 0, 0],
     charWins: [0, 0, 0, 0],
+    allCharPlays: [0, 0, 0, 0],
+    allCharWins: [0, 0, 0, 0],
     vsWins: [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
-    totalParries: 0,
-    totalGuardBreaks: 0,
+    totalParries: 0, allTotalParries: 0,
+    totalGuardBreaks: 0, allTotalGuardBreaks: 0,
     totalGuardCancels: 0,
-    totalFourCombos: 0,
-    totalWallBounces: 0,
-    totalThrows: 0,
+    totalFourCombos: 0, allTotalFourCombos: 0,
+    totalWallBounces: 0, allTotalWallBounces: 0,
+    totalThrows: 0, allTotalThrows: 0,
     totalThrowTechs: 0,
     totalAirSupers: 0,
     totalSupers: 0,
-    totalDmgDealt: 0,
+    totalDmgDealt: 0, allTotalDmgDealt: 0,
     totalStatuses: 0,
     totalSynergies: 0,
-    bestComboHit: 0,
-    totalControlSec: 0,
-    perfectRounds: 0,
-    comebackWins: 0,
+    bestComboHit: 0, allBestComboHit: 0,
+    totalControlSec: 0, allTotalControlSec: 0,
+    perfectRounds: 0, allPerfectRounds: 0,
+    comebackWins: 0, allComebackWins: 0,
     tauntWins: 0,
     forbiddenUsed: 0,
     timesLaunched: 0,
     timesParried: 0,
-    bestMatchFourCombos: 0,
-    bestMatchControlSec: 0,
-    bestMatchParries: 0,
-    bestMatchGuardBreaks: 0,
-    bestMatchThrows: 0,
-    bestMatchWallBounces: 0,
+    bestMatchFourCombos: 0, allBestMatchFourCombos: 0,
+    bestMatchControlSec: 0, allBestMatchControlSec: 0,
+    bestMatchParries: 0, allBestMatchParries: 0,
+    bestMatchGuardBreaks: 0, allBestMatchGuardBreaks: 0,
+    bestMatchThrows: 0, allBestMatchThrows: 0,
+    bestMatchWallBounces: 0, allBestMatchWallBounces: 0,
     equippedTitle: '無名浪人',
     equippedTier: 0,
     equippedFrame: 'default',
     unlockedFrames: 0,
     unlocked: {},
+    trialsDone: {},
     resetAt: 0,
     updatedAt: 0
   };
+}
+
+function hydrateAllScopeBackfill(base) {
+  if (!Array.isArray(base.allCharPlays) || base.allCharPlays.length !== 4) base.allCharPlays = [0,0,0,0];
+  if (!Array.isArray(base.allCharWins) || base.allCharWins.length !== 4) base.allCharWins = [0,0,0,0];
+  for (let i = 0; i < 4; i++) {
+    base.allCharPlays[i] = Math.max(Number(base.allCharPlays[i]) || 0, Number(base.charPlays[i]) || 0);
+    base.allCharWins[i] = Math.max(Number(base.allCharWins[i]) || 0, Number(base.charWins[i]) || 0);
+  }
+  const lowSoloW = (Number(base.diffWins[0]) || 0) + (Number(base.diffWins[1]) || 0) + (Number(base.diffWins[2]) || 0);
+  const estAllWins = (Number(base.wins) || 0) + lowSoloW + (Number(base.ghostWins) || 0) + (Number(base.versusWins) || 0);
+  base.allWins = Math.max(Number(base.allWins) || 0, estAllWins);
+  base.allLosses = Math.max(Number(base.allLosses) || 0, Number(base.losses) || 0);
+  base.allMatches = Math.max(Number(base.allMatches) || 0, Number(base.matches) || 0, base.allWins + base.allLosses);
+  base.allBestStreak = Math.max(Number(base.allBestStreak) || 0, Number(base.bestStreak) || 0);
+  if (!base.allWinStreak && base.winStreak > 0 && base.allMatches === base.matches) base.allWinStreak = base.winStreak;
+  const pairs = [
+    ['allTotalParries', 'totalParries'],
+    ['allTotalGuardBreaks', 'totalGuardBreaks'],
+    ['allTotalFourCombos', 'totalFourCombos'],
+    ['allTotalWallBounces', 'totalWallBounces'],
+    ['allTotalThrows', 'totalThrows'],
+    ['allTotalDmgDealt', 'totalDmgDealt'],
+    ['allBestComboHit', 'bestComboHit'],
+    ['allTotalControlSec', 'totalControlSec'],
+    ['allPerfectRounds', 'perfectRounds'],
+    ['allComebackWins', 'comebackWins'],
+    ['allBestMatchFourCombos', 'bestMatchFourCombos'],
+    ['allBestMatchControlSec', 'bestMatchControlSec'],
+    ['allBestMatchParries', 'bestMatchParries'],
+    ['allBestMatchGuardBreaks', 'bestMatchGuardBreaks'],
+    ['allBestMatchThrows', 'bestMatchThrows'],
+    ['allBestMatchWallBounces', 'bestMatchWallBounces']
+  ];
+  for (const [ak, ek] of pairs) {
+    base[ak] = Math.max(Number(base[ak]) || 0, Number(base[ek]) || 0);
+  }
+  return base;
 }
 
 let career = defaultCareer();
@@ -5039,10 +5662,11 @@ function loadCareer() {
         if (!Array.isArray(base.vsWins[i]) || base.vsWins[i].length !== 4) base.vsWins[i] = [0,0,0,0];
       }
       if (!base.unlocked || typeof base.unlocked !== 'object') base.unlocked = {};
+      if (!base.trialsDone || typeof base.trialsDone !== 'object') base.trialsDone = {};
       if (!ACH_REWARD_FRAMES.some(fr => fr.id === base.equippedFrame)) base.equippedFrame = 'default';
     }
   } catch (e) {}
-  career = base;
+  career = hydrateAllScopeBackfill(base);
 }
 let _liveAchFlushTimer = null;
 function flushLiveCareerEval() {
@@ -5544,56 +6168,87 @@ function recordLiveEvent(kind, amt = 1) {
     scheduleLiveCareerEval();
     return;
   }
-  // 正面成就：僅採計單機困難以上（困難／地獄）與連線對戰！
-  if (!isPositiveAchEligible()) return;
+  // 戰績總覽（全範圍數據：含好友、影子、困難以下單機、雙人）全面收入！
   if (kind === 'parry') {
-    career.totalParries += amt;
-    if (matchStats[0].parries > career.bestMatchParries) career.bestMatchParries = matchStats[0].parries;
+    career.allTotalParries = (career.allTotalParries || 0) + amt;
+    if (matchStats[0].parries > (career.allBestMatchParries || 0)) career.allBestMatchParries = matchStats[0].parries;
   } else if (kind === 'guardBreak') {
-    career.totalGuardBreaks += amt;
-    if (matchStats[0].guardBreaks > career.bestMatchGuardBreaks) career.bestMatchGuardBreaks = matchStats[0].guardBreaks;
+    career.allTotalGuardBreaks = (career.allTotalGuardBreaks || 0) + amt;
+    if (matchStats[0].guardBreaks > (career.allBestMatchGuardBreaks || 0)) career.allBestMatchGuardBreaks = matchStats[0].guardBreaks;
   } else if (kind === 'fourCombo') {
-    career.totalFourCombos += amt;
-    if ((matchStats[0].fourCombos || 0) > career.bestMatchFourCombos) career.bestMatchFourCombos = matchStats[0].fourCombos;
+    career.allTotalFourCombos = (career.allTotalFourCombos || 0) + amt;
+    if ((matchStats[0].fourCombos || 0) > (career.allBestMatchFourCombos || 0)) career.allBestMatchFourCombos = matchStats[0].fourCombos;
   } else if (kind === 'wallBounce') {
-    career.totalWallBounces += amt;
-    if ((matchStats[0].wallBounces || 0) > career.bestMatchWallBounces) career.bestMatchWallBounces = matchStats[0].wallBounces;
+    career.allTotalWallBounces = (career.allTotalWallBounces || 0) + amt;
+    if ((matchStats[0].wallBounces || 0) > (career.allBestMatchWallBounces || 0)) career.allBestMatchWallBounces = matchStats[0].wallBounces;
   } else if (kind === 'throw') {
-    career.totalThrows += amt;
-    if ((matchStats[0].throws || 0) > career.bestMatchThrows) career.bestMatchThrows = matchStats[0].throws;
-  } else if (kind === 'throwTech') {
-    career.totalThrowTechs += amt;
-  } else if (kind === 'airSuper') {
-    career.totalAirSupers += amt;
-    career.totalSupers += amt;
-  } else if (kind === 'super') {
-    career.totalSupers += amt;
-  } else if (kind === 'forbidden') {
-    career.forbiddenUsed += amt;
-  } else if (kind === 'guardCancel') {
-    career.totalGuardCancels = (career.totalGuardCancels || 0) + amt;
-  } else if (kind === 'status') {
-    career.totalStatuses = (career.totalStatuses || 0) + amt;
-  } else if (kind === 'synergy') {
-    career.totalSynergies = (career.totalSynergies || 0) + amt;
+    career.allTotalThrows = (career.allTotalThrows || 0) + amt;
+    if ((matchStats[0].throws || 0) > (career.allBestMatchThrows || 0)) career.allBestMatchThrows = matchStats[0].throws;
   } else if (kind === 'dmg') {
-    career.totalDmgDealt = (career.totalDmgDealt || 0) + amt;
+    career.allTotalDmgDealt = (career.allTotalDmgDealt || 0) + amt;
   } else if (kind === 'comboHit') {
-    if (amt > (career.bestComboHit || 0)) career.bestComboHit = amt;
+    if (amt > (career.allBestComboHit || 0)) career.allBestComboHit = amt;
+  }
+  // 正面成就：維持僅採計單機困難以上（困難／地獄）與連線對戰！
+  if (isPositiveAchEligible()) {
+    if (kind === 'parry') {
+      career.totalParries += amt;
+      if (matchStats[0].parries > career.bestMatchParries) career.bestMatchParries = matchStats[0].parries;
+    } else if (kind === 'guardBreak') {
+      career.totalGuardBreaks += amt;
+      if (matchStats[0].guardBreaks > career.bestMatchGuardBreaks) career.bestMatchGuardBreaks = matchStats[0].guardBreaks;
+    } else if (kind === 'fourCombo') {
+      career.totalFourCombos += amt;
+      if ((matchStats[0].fourCombos || 0) > career.bestMatchFourCombos) career.bestMatchFourCombos = matchStats[0].fourCombos;
+    } else if (kind === 'wallBounce') {
+      career.totalWallBounces += amt;
+      if ((matchStats[0].wallBounces || 0) > career.bestMatchWallBounces) career.bestMatchWallBounces = matchStats[0].wallBounces;
+    } else if (kind === 'throw') {
+      career.totalThrows += amt;
+      if ((matchStats[0].throws || 0) > career.bestMatchThrows) career.bestMatchThrows = matchStats[0].throws;
+    } else if (kind === 'throwTech') {
+      career.totalThrowTechs += amt;
+    } else if (kind === 'airSuper') {
+      career.totalAirSupers += amt;
+      career.totalSupers += amt;
+    } else if (kind === 'super') {
+      career.totalSupers += amt;
+    } else if (kind === 'forbidden') {
+      career.forbiddenUsed += amt;
+    } else if (kind === 'guardCancel') {
+      career.totalGuardCancels = (career.totalGuardCancels || 0) + amt;
+    } else if (kind === 'status') {
+      career.totalStatuses = (career.totalStatuses || 0) + amt;
+    } else if (kind === 'synergy') {
+      career.totalSynergies = (career.totalSynergies || 0) + amt;
+    } else if (kind === 'dmg') {
+      career.totalDmgDealt = (career.totalDmgDealt || 0) + amt;
+    } else if (kind === 'comboHit') {
+      if (amt > (career.bestComboHit || 0)) career.bestComboHit = amt;
+    }
   }
   scheduleLiveCareerEval();
 }
 
 function recordRoundOutcome(p1WonRound) {
   if (_liveAchFlushTimer) { clearTimeout(_liveAchFlushTimer); _liveAchFlushTimer = null; }
-  if (mode === 'train' || !isPositiveAchEligible()) return;
-  if (p1WonRound) {
-    if (p1.hp >= p1.maxHp) career.perfectRounds += 1;
-    if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.15) career.comebackWins += 1;
-    if ((matchStats[0].tauntBoostFrames || 0) > 0) career.tauntWins += 1;
-  }
+  if (mode === 'train') return;
   const ctrlSec = Math.round(((matchStats[0].controlFrames || 0) / 60) * 10) / 10;
-  if (ctrlSec > career.bestMatchControlSec) career.bestMatchControlSec = ctrlSec;
+  // 戰績總覽全範圍單局統計
+  if (p1WonRound) {
+    if (p1.hp >= p1.maxHp) career.allPerfectRounds = (career.allPerfectRounds || 0) + 1;
+    if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.15) career.allComebackWins = (career.allComebackWins || 0) + 1;
+  }
+  if (ctrlSec > (career.allBestMatchControlSec || 0)) career.allBestMatchControlSec = ctrlSec;
+  // 正面成就採計（困難+／連線）
+  if (isPositiveAchEligible()) {
+    if (p1WonRound) {
+      if (p1.hp >= p1.maxHp) career.perfectRounds += 1;
+      if (p1.hp > 0 && p1.hp <= p1.maxHp * 0.15) career.comebackWins += 1;
+      if ((matchStats[0].tauntBoostFrames || 0) > 0) career.tauntWins += 1;
+    }
+    if (ctrlSec > career.bestMatchControlSec) career.bestMatchControlSec = ctrlSec;
+  }
   saveCareer();
   evaluateAchievements(false);
 }
@@ -5604,6 +6259,7 @@ function recordMatchOutcome(p1Won) {
   const myC = clamp(p1.charIdx | 0, 0, 3);
   const foeC = clamp(p2.charIdx | 0, 0, 3);
   const eligiblePos = isPositiveAchEligible();
+  const isFriendNet = mode === 'net' && !!netFoeUid && typeof socialFriends !== 'undefined' && socialFriends.has(netFoeUid);
 
   ghostProfile.matchesLearned = (ghostProfile.matchesLearned || 0) + 1;
   ghostProfile.charCounts[myC] = (ghostProfile.charCounts[myC] || 0) + 5;
@@ -5612,18 +6268,50 @@ function recordMatchOutcome(p1Won) {
 
   if (typeof recordRecentOnlineOpponent === 'function') recordRecentOnlineOpponent(p1Won);
 
-  // 全模式生涯計數（總對戰場次、連線場次、影子分身勝場）
+  // ===== 戰績總覽全範圍數據（含好友、影子、全難度單機、連線與雙人） =====
+  const ctrlSec = Math.round(((matchStats[0].controlFrames || 0) / 60) * 10) / 10;
   career.allMatches = (career.allMatches || 0) + 1;
-  if (mode === 'net') career.onlineMatches = (career.onlineMatches || 0) + 1;
-  if (p1Won === true && mode === 'solo' && aiDiff === 5) career.ghostWins = (career.ghostWins || 0) + 1;
+  if (!Array.isArray(career.allCharPlays) || career.allCharPlays.length !== 4) career.allCharPlays = [0,0,0,0];
+  if (!Array.isArray(career.allCharWins) || career.allCharWins.length !== 4) career.allCharWins = [0,0,0,0];
+  career.allCharPlays[myC] = (career.allCharPlays[myC] || 0) + 1;
+  career.allTotalControlSec = Math.round(((career.allTotalControlSec || 0) + ctrlSec) * 10) / 10;
+  if (ctrlSec > (career.allBestMatchControlSec || 0)) career.allBestMatchControlSec = ctrlSec;
+  if ((matchStats[0].fourCombos || 0) > (career.allBestMatchFourCombos || 0)) career.allBestMatchFourCombos = matchStats[0].fourCombos;
+  if (matchStats[0].parries > (career.allBestMatchParries || 0)) career.allBestMatchParries = matchStats[0].parries;
+  if (matchStats[0].guardBreaks > (career.allBestMatchGuardBreaks || 0)) career.allBestMatchGuardBreaks = matchStats[0].guardBreaks;
+  if ((matchStats[0].throws || 0) > (career.allBestMatchThrows || 0)) career.allBestMatchThrows = matchStats[0].throws;
+  if ((matchStats[0].wallBounces || 0) > (career.allBestMatchWallBounces || 0)) career.allBestMatchWallBounces = matchStats[0].wallBounces;
 
-  // 敗場（負面歷練 + 五段難度敗場統計）：無論難度或模式皆採計並歸零連勝！
-  if (p1Won === false) {
+  if (mode === 'net') career.onlineMatches = (career.onlineMatches || 0) + 1;
+
+  if (p1Won === true) {
+    career.allWins = (career.allWins || 0) + 1;
+    career.allWinStreak = (career.allWinStreak || 0) + 1;
+    if (career.allWinStreak > (career.allBestStreak || 0)) career.allBestStreak = career.allWinStreak;
+    career.allCharWins[myC] = (career.allCharWins[myC] || 0) + 1;
+    if (mode === 'solo' && aiDiff >= 0 && aiDiff < 5) career.diffWins[aiDiff] = (career.diffWins[aiDiff] || 0) + 1;
+    else if (mode === 'solo' && aiDiff === 5) career.ghostWins = (career.ghostWins || 0) + 1;
+    else if (mode === 'net') {
+      career.onlineWins = (career.onlineWins || 0) + 1;
+      if (isFriendNet) career.friendWins = (career.friendWins || 0) + 1;
+    } else if (mode === 'versus') {
+      career.versusWins = (career.versusWins || 0) + 1;
+    }
+  } else if (p1Won === false) {
+    career.allLosses = (career.allLosses || 0) + 1;
+    career.allWinStreak = 0;
     career.losses += 1;
     career.winStreak = 0;
     if (mode === 'solo' && aiDiff >= 0 && aiDiff < 5) {
       if (!Array.isArray(career.diffLosses) || career.diffLosses.length !== 5) career.diffLosses = [0,0,0,0,0];
       career.diffLosses[aiDiff] = (career.diffLosses[aiDiff] || 0) + 1;
+    } else if (mode === 'solo' && aiDiff === 5) {
+      career.ghostLosses = (career.ghostLosses || 0) + 1;
+    } else if (mode === 'net') {
+      career.onlineLosses = (career.onlineLosses || 0) + 1;
+      if (isFriendNet) career.friendLosses = (career.friendLosses || 0) + 1;
+    } else if (mode === 'versus') {
+      career.versusLosses = (career.versusLosses || 0) + 1;
     }
     if (eligiblePos) {
       career.matches += 1;
@@ -5635,12 +6323,7 @@ function recordMatchOutcome(p1Won) {
     return;
   }
 
-  // 單機五段難度勝場完整記錄（新手～地獄均記錄於難度勝/敗統計，不影響正面成就採計門檻）
-  if (p1Won === true && mode === 'solo' && aiDiff >= 0 && aiDiff < 5) {
-    career.diffWins[aiDiff] = (career.diffWins[aiDiff] || 0) + 1;
-  }
-
-  // 正面戰績與勝場成就：僅採計單機困難以上（困難／地獄）與連線對戰！
+  // ===== 正面成就採計：維持僅採計單機困難以上（困難／地獄）與連線對戰 =====
   if (!eligiblePos) {
     saveCareer(true);
     if (typeof scheduleCloudSync === 'function') scheduleCloudSync(true);
@@ -5649,7 +6332,6 @@ function recordMatchOutcome(p1Won) {
   }
   career.matches += 1;
   career.charPlays[myC] = (career.charPlays[myC] || 0) + 1;
-  const ctrlSec = Math.round(((matchStats[0].controlFrames || 0) / 60) * 10) / 10;
   career.totalControlSec = Math.round(((career.totalControlSec || 0) + ctrlSec) * 10) / 10;
   if (ctrlSec > career.bestMatchControlSec) career.bestMatchControlSec = ctrlSec;
   if ((matchStats[0].fourCombos || 0) > career.bestMatchFourCombos) career.bestMatchFourCombos = matchStats[0].fourCombos;
@@ -5705,8 +6387,9 @@ function normalizeCareerObj(raw) {
     }
   }
   if (!base.unlocked || typeof base.unlocked !== 'object') base.unlocked = {};
+  if (!base.trialsDone || typeof base.trialsDone !== 'object') base.trialsDone = {};
   if (!ACH_REWARD_FRAMES.some(fr => fr.id === base.equippedFrame)) base.equippedFrame = 'default';
-  return base;
+  return hydrateAllScopeBackfill(base);
 }
 function serializeCareerForCloud(raw) {
   const norm = normalizeCareerObj(raw);
@@ -5730,16 +6413,24 @@ function mergeCareerData(localRaw, remoteRaw) {
   }
   const out = defaultCareer();
   const maxKeys = [
-    'launches','matches','allMatches','onlineMatches','ghostWins','wins','losses','bestStreak',
-    'totalParries','totalGuardBreaks','totalGuardCancels','totalFourCombos','totalWallBounces',
-    'totalThrows','totalThrowTechs','totalAirSupers','totalSupers','totalDmgDealt',
-    'totalStatuses','totalSynergies','bestComboHit','totalControlSec',
-    'perfectRounds','comebackWins','tauntWins','forbiddenUsed','timesLaunched','timesParried',
-    'bestMatchFourCombos','bestMatchControlSec','bestMatchParries','bestMatchGuardBreaks',
-    'bestMatchThrows','bestMatchWallBounces','unlockedFrames','resetAt','updatedAt'
+    'launches','matches','allMatches','onlineMatches','onlineWins','onlineLosses',
+    'friendWins','friendLosses','ghostWins','ghostLosses','versusWins','versusLosses',
+    'wins','losses','bestStreak','allWins','allLosses','allBestStreak',
+    'totalParries','allTotalParries','totalGuardBreaks','allTotalGuardBreaks','totalGuardCancels',
+    'totalFourCombos','allTotalFourCombos','totalWallBounces','allTotalWallBounces',
+    'totalThrows','allTotalThrows','totalThrowTechs','totalAirSupers','totalSupers',
+    'totalDmgDealt','allTotalDmgDealt','totalStatuses','totalSynergies',
+    'bestComboHit','allBestComboHit','totalControlSec','allTotalControlSec',
+    'perfectRounds','allPerfectRounds','comebackWins','allComebackWins','tauntWins',
+    'forbiddenUsed','timesLaunched','timesParried',
+    'bestMatchFourCombos','allBestMatchFourCombos','bestMatchControlSec','allBestMatchControlSec',
+    'bestMatchParries','allBestMatchParries','bestMatchGuardBreaks','allBestMatchGuardBreaks',
+    'bestMatchThrows','allBestMatchThrows','bestMatchWallBounces','allBestMatchWallBounces',
+    'unlockedFrames','resetAt','updatedAt'
   ];
   for (const k of maxKeys) out[k] = Math.max(Number(a[k]) || 0, Number(b[k]) || 0);
   out.winStreak = (b.updatedAt || 0) >= (a.updatedAt || 0) ? (Number(b.winStreak) || 0) : (Number(a.winStreak) || 0);
+  out.allWinStreak = (b.updatedAt || 0) >= (a.updatedAt || 0) ? (Number(b.allWinStreak) || 0) : (Number(a.allWinStreak) || 0);
   for (let i = 0; i < 5; i++) {
     out.diffWins[i] = Math.max(Number(a.diffWins[i]) || 0, Number(b.diffWins[i]) || 0);
     out.diffLosses[i] = Math.max(Number(a.diffLosses[i]) || 0, Number(b.diffLosses[i]) || 0);
@@ -5747,6 +6438,8 @@ function mergeCareerData(localRaw, remoteRaw) {
   for (let i = 0; i < 4; i++) {
     out.charPlays[i] = Math.max(Number(a.charPlays[i]) || 0, Number(b.charPlays[i]) || 0);
     out.charWins[i] = Math.max(Number(a.charWins[i]) || 0, Number(b.charWins[i]) || 0);
+    out.allCharPlays[i] = Math.max(Number(a.allCharPlays[i]) || 0, Number(b.allCharPlays[i]) || 0);
+    out.allCharWins[i] = Math.max(Number(a.allCharWins[i]) || 0, Number(b.allCharWins[i]) || 0);
     for (let j = 0; j < 4; j++) {
       out.vsWins[i][j] = Math.max(Number(a.vsWins[i][j]) || 0, Number(b.vsWins[i][j]) || 0);
     }
@@ -5758,6 +6451,7 @@ function mergeCareerData(localRaw, remoteRaw) {
     const m = Math.max(va, vb);
     if (m >= 0) out.unlocked[k] = m;
   });
+  out.trialsDone = { ...(a.trialsDone || {}), ...(b.trialsDone || {}) };
   const useRemoteTitle = b.equippedTitle && b.equippedTitle !== '無名浪人' && ((b.updatedAt || 0) >= (a.updatedAt || 0) || a.equippedTitle === '無名浪人');
   out.equippedTitle = useRemoteTitle ? b.equippedTitle : (a.equippedTitle || '無名浪人');
   out.equippedTier = useRemoteTitle ? (b.equippedTier || 0) : (a.equippedTier || 0);
@@ -6082,56 +6776,74 @@ function renderRecordsScreen() {
 
   const ov = $('rec-pane-overview');
   if (ov) {
-    const wr = career.matches > 0 ? Math.round((career.wins / career.matches) * 100) : 0;
-    const favIdx = career.charWins.reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0);
-    const favChar = (career.charWins[favIdx] || 0) > 0 ? `${CHARS[favIdx].name}（${career.charWins[favIdx]}勝）` : '尚未紀錄';
-    const maxCharW = Math.max(1, ...career.charWins);
+    const aWins = career.allWins || 0;
+    const aLosses = career.allLosses || 0;
+    const aMatches = Math.max(career.allMatches || 0, aWins + aLosses);
+    const wr = aMatches > 0 ? Math.round((aWins / aMatches) * 100) : 0;
+    const aCharWins = (Array.isArray(career.allCharWins) && career.allCharWins.length === 4) ? career.allCharWins : career.charWins;
+    const aCharPlays = (Array.isArray(career.allCharPlays) && career.allCharPlays.length === 4) ? career.allCharPlays : career.charPlays;
+    const favIdx = aCharPlays.reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0);
+    const favChar = (aCharPlays[favIdx] || 0) > 0 ? `${CHARS[favIdx].name}（${aCharWins[favIdx] || 0}勝/${aCharPlays[favIdx] || 0}場）` : '尚未紀錄';
+    const maxCharTot = Math.max(1, ...aCharPlays.map((p, idx) => Math.max(p || 0, aCharWins[idx] || 0)));
     const diffNames = ['新手', '簡單', '普通', '困難', '地獄'];
     const dLosses = (Array.isArray(career.diffLosses) && career.diffLosses.length === 5) ? career.diffLosses : [0,0,0,0,0];
-    const maxDiffTot = Math.max(1, ...diffNames.map((_, idx) => (career.diffWins[idx] || 0) + (dLosses[idx] || 0)));
+    const modeRows = [
+      ...diffNames.map((dn, i) => ({
+        lbl: `${dn}電腦`, w: career.diffWins[i] || 0, l: dLosses[i] || 0,
+        col: i >= 3 ? '#ff7048' : i === 2 ? '#f2c95d' : '#5ad9ca'
+      })),
+      { lbl: '影子分身', w: career.ghostWins || 0, l: career.ghostLosses || 0, col: '#be8aff' },
+      { lbl: '連線對戰', w: career.onlineWins || 0, l: career.onlineLosses || 0, col: '#4de4f0' },
+      { lbl: '好友約戰', w: career.friendWins || 0, l: career.friendLosses || 0, col: '#6ef5c4' },
+      { lbl: '單機雙人', w: career.versusWins || 0, l: career.versusLosses || 0, col: '#ffa65c' }
+    ];
+    const maxModeTot = Math.max(1, ...modeRows.map(r => r.w + r.l));
     ov.innerHTML = `
-      <div class="rec-rule-banner"><b>採計規則</b>：正面成就與勝場戰績僅採計<b>單機「困難／地獄」</b>與<b>「連線對戰」</b>（困難以下與雙人不採計）；負面歷練（<b>敗場／被擊飛／被確反</b>）<b>全難度皆採計</b>。</div>
       <div class="rec-summary-grid">
         <div class="rec-kpi"><small>目前配戴稱號</small><strong style="font-size:17px">${career.equippedTitle}</strong><span>點「稱號與成就」切換</span></div>
-        <div class="rec-kpi"><small>總勝場 / 場次</small><strong>${career.wins} / ${career.matches}</strong><span>勝率 ${wr}%</span></div>
-        <div class="rec-kpi"><small>連勝紀錄</small><strong>${career.bestStreak}</strong><span>目前連勝 ${career.winStreak}</span></div>
+        <div class="rec-kpi"><small>全範圍勝場 / 場次</small><strong>${aWins} / ${aMatches}</strong><span>勝率 ${wr}% · 含好友／影子／全難度</span></div>
+        <div class="rec-kpi"><small>最高連勝紀錄</small><strong>${career.allBestStreak || 0}</strong><span>目前連勝 ${career.allWinStreak || 0}</span></div>
         <div class="rec-kpi"><small>開啟遊戲次數</small><strong>${career.launches}</strong><span>最常用：${favChar}</span></div>
-        <div class="rec-kpi"><small>單場最高四連段</small><strong>${career.bestMatchFourCombos}</strong><span>累積 ${career.totalFourCombos} 次</span></div>
-        <div class="rec-kpi"><small>單場最長控場</small><strong>${Number(career.bestMatchControlSec || 0).toFixed(1)}s</strong><span>累積 ${Math.round(career.totalControlSec || 0)} 秒</span></div>
-        <div class="rec-kpi"><small>單場最多彈反</small><strong>${career.bestMatchParries}</strong><span>累積 ${career.totalParries} 次</span></div>
-        <div class="rec-kpi"><small>無傷完勝 / 破盾</small><strong>${career.perfectRounds} / ${career.totalGuardBreaks}</strong><span>過肩摔 ${career.totalThrows} · 撞牆 ${career.totalWallBounces}</span></div>
-        <div class="rec-kpi"><small>敗場 / 被擊飛 / 被確反</small><strong style="font-size:19px">${career.losses || 0} / ${career.timesLaunched || 0} / ${career.timesParried || 0}</strong><span>越挫越勇・歷練紀錄</span></div>
+        <div class="rec-kpi"><small>單場最高四連段</small><strong>${career.allBestMatchFourCombos || 0}</strong><span>累積 ${career.allTotalFourCombos || 0} 次 · 最高 ${career.allBestComboHit || 0} 連</span></div>
+        <div class="rec-kpi"><small>單場最長控場</small><strong>${Number(career.allBestMatchControlSec || 0).toFixed(1)}s</strong><span>累積 ${Math.round(career.allTotalControlSec || 0)} 秒</span></div>
+        <div class="rec-kpi"><small>單場最多彈反</small><strong>${career.allBestMatchParries || 0}</strong><span>累積 ${career.allTotalParries || 0} 次</span></div>
+        <div class="rec-kpi"><small>無傷完勝 / 破盾</small><strong>${career.allPerfectRounds || 0} / ${career.allTotalGuardBreaks || 0}</strong><span>過肩摔 ${career.allTotalThrows || 0} · 撞牆 ${career.allTotalWallBounces || 0}</span></div>
+        <div class="rec-kpi"><small>敗場 / 被擊飛 / 被確反</small><strong style="font-size:19px">${aLosses} / ${career.timesLaunched || 0} / ${career.timesParried || 0}</strong><span>全範圍歷練 · 累計傷害 ${career.allTotalDmgDealt || 0}</span></div>
       </div>
       <div class="rec-two-col">
         <div class="rec-panel">
-          <h3>武者勝場紀錄 <small>勝場 / 出賽</small></h3>
+          <h3>武者全範圍戰績 <small>勝場 / 出賽（全模式）</small></h3>
           <div class="rec-bar-list">
-            ${CHARS.map((c, i) => `
+            ${CHARS.map((c, i) => {
+              const cw = aCharWins[i] || 0, cp = Math.max(cw, aCharPlays[i] || 0);
+              const wPct = Math.round((cw / maxCharTot) * 100);
+              const lPct = Math.round((Math.max(0, cp - cw) / maxCharTot) * 100);
+              return `
               <div class="rec-bar-row">
                 <span style="color:${c.color};font-weight:800">${c.name}</span>
-                <div class="rec-bar-track"><i style="width:${Math.round((career.charWins[i] || 0) / maxCharW * 100)}%;background:${c.color}"></i></div>
-                <span class="rec-bar-val">${career.charWins[i] || 0}勝 / ${career.charPlays[i] || 0}場</span>
-              </div>
-            `).join('')}
+                <div class="rec-bar-track" title="${c.name}：${cw}勝 / ${cp}場">
+                  ${wPct > 0 ? `<i style="width:${wPct}%;background:${c.color}"></i>` : ''}
+                  ${lPct > 0 ? `<i class="loss-seg" style="width:${lPct}%"></i>` : ''}
+                </div>
+                <span class="rec-bar-val">${cw}勝 / ${cp}場</span>
+              </div>`;
+            }).join('')}
           </div>
         </div>
         <div class="rec-panel">
-          <h3>單機難度征服 <small>五段難度 勝 / 敗</small></h3>
+          <h3>全模式對戰紀錄 <small>勝 / 敗（含好友與影子）</small></h3>
           <div class="rec-bar-list">
-            ${diffNames.map((dn, i) => {
-              const dw = career.diffWins[i] || 0;
-              const dl = dLosses[i] || 0;
-              const wPct = Math.round((dw / maxDiffTot) * 100);
-              const lPct = Math.round((dl / maxDiffTot) * 100);
-              const wCol = i >= 3 ? '#ff7048' : i === 2 ? '#f2c95d' : '#5ad9ca';
+            ${modeRows.map(r => {
+              const wPct = Math.round((r.w / maxModeTot) * 100);
+              const lPct = Math.round((r.l / maxModeTot) * 100);
               return `
               <div class="rec-bar-row">
-                <span style="color:#efe2ca;font-weight:700">${dn}電腦</span>
-                <div class="rec-bar-track" title="${dn}電腦：${dw}勝 / ${dl}敗">
-                  ${wPct > 0 ? `<i style="width:${wPct}%;background:${wCol}"></i>` : ''}
+                <span style="color:#efe2ca;font-weight:700">${r.lbl}</span>
+                <div class="rec-bar-track" title="${r.lbl}：${r.w}勝 / ${r.l}敗">
+                  ${wPct > 0 ? `<i style="width:${wPct}%;background:${r.col}"></i>` : ''}
                   ${lPct > 0 ? `<i class="loss-seg" style="width:${lPct}%"></i>` : ''}
                 </div>
-                <span class="rec-bar-val">${dw}勝 / ${dl}敗</span>
+                <span class="rec-bar-val">${r.w}勝 / ${r.l}敗</span>
               </div>`;
             }).join('')}
           </div>
@@ -6142,30 +6854,6 @@ function renderRecordsScreen() {
 
   const ap = $('rec-pane-achievements');
   if (ap) {
-    const pvFid = (achPreviewFrame && ACH_REWARD_FRAMES.some(x => x.id === achPreviewFrame)) ? achPreviewFrame : (career.equippedFrame || 'default');
-    const pvObj = ACH_REWARD_FRAMES.find(x => x.id === pvFid) || ACH_REWARD_FRAMES[0];
-    const pvGot = cnt.got >= pvObj.req;
-    const pvEq = pvGot && (career.equippedFrame || 'default') === pvObj.id;
-    const myPvProf = typeof buildMyPublicProfileObj === 'function'
-      ? { ...buildMyPublicProfileObj(), equippedFrame: pvObj.id }
-      : { name: playerName || '無名浪人', titleTier: career.equippedTier || 0, equippedFrame: pvObj.id, avatarType: 'auto', stats: { favChar: 0 } };
-    const pvAvHtml = typeof renderAvatarHtml === 'function' ? renderAvatarHtml(myPvProf, 'lg', 'online') : '';
-
-    const msHtml = ACH_REWARD_FRAMES.map(fr => {
-      const got = cnt.got >= fr.req;
-      const eq = got && (career.equippedFrame || 'default') === fr.id;
-      const isPv = pvObj.id === fr.id;
-      const frCls = fr.id === 'default' ? 'tier-2' : `fr-${fr.id}`;
-      return `
-        <button type="button" class="ach-ms-card${got ? ' got' : ''}${eq ? ' equipped' : ''}${isPv ? ' previewing' : ''}" data-pv-frame="${fr.id}" title="點擊預覽「${fr.name}」特效（${got ? '已解鎖可配戴' : fr.desc}）">
-          <span class="av-ring ${frCls}" style="width:28px;height:28px;font-size:12px">${fr.icon}</span>
-          <span class="ach-ms-meta">
-            <b>${eq ? '★ ' : ''}${fr.name}</b>
-            <small>${got ? (eq ? '已配戴' : '點此配戴') : `🔒 需 ${fr.req} 印章`}</small>
-          </span>
-        </button>`;
-    }).join('');
-
     const computed = ACHIEVEMENTS.map(a => {
       const val = a.val();
       let bestIdx = -1;
@@ -6185,7 +6873,7 @@ function renderRecordsScreen() {
       <div class="ach-soon-box">
         <div class="ach-soon-head">
           <span>🔥 即將解鎖・最近目標 Top ${soonTop3.length}</span>
-          <span style="font-weight:600;font-size:11px;color:#eadbc0">點上方「🔥 即將達成」可依完成度排序全部成就</span>
+          <span style="font-weight:600;font-size:11px;color:#eadbc0">限定光環框已移至「個人名片」展開更換</span>
         </div>
         <div class="ach-soon-list">
           ${soonTop3.map(it => `
@@ -6235,27 +6923,7 @@ function renderRecordsScreen() {
         </div>
       `;
     }).join('');
-    ap.innerHTML = `
-      <div class="ach-milestone-box">
-        <div class="ach-ms-head">
-          <strong>🏆 成就里程碑獎勵 · 限定頭像光環框（點任一款即時預覽）</strong>
-          <span>已蒐集 <b>${cnt.got} / ${cnt.total}</b> 枚印章</span>
-        </div>
-        <div class="ach-ms-preview">
-          ${pvAvHtml}
-          <div class="ach-ms-pv-info">
-            <strong>試戴預覽：${pvObj.name}${pvEq ? '（配戴中）' : ''}</strong>
-            <span>${pvGot ? '已達成解鎖條件！點擊右側按鈕立即配戴並同步給好友看見。' : `${pvObj.desc}（還差 ${Math.max(0, pvObj.req - cnt.got)} 枚印章解鎖）`}</span>
-          </div>
-          ${pvGot
-            ? `<button type="button" class="btn-wood ${pvEq ? '' : 'cta'}" id="btn-ms-equip-pv" style="width:auto;min-height:34px;padding:4px 12px;font-size:12px" ${pvEq ? 'disabled' : ''}>${pvEq ? '✓ 已配戴' : '立即配戴'}</button>`
-            : `<span class="ach-scope-tag" style="padding:3px 8px;font-size:11px">🔒 未解鎖</span>`}
-        </div>
-        <div class="ach-ms-grid">${msHtml}</div>
-      </div>
-      ${soonHtml}
-      <div class="rec-rule-banner"><b>採計規則</b>：共 <b>30 項全五階成就（150 枚稱號）</b>；戰鬥正面成就採計<b>單機「困難／地獄」與「連線」</b>；<b>全模式紀錄</b>（身經百戰／斬影求道／連線俠客／擂台常客）與<b>負面歷練</b>全難度皆採計。</div>
-      <div class="ach-grid">${cardsHtml || '<div class="rec-panel" style="grid-column:1/-1;text-align:center">目前此分類尚無項目，去擂台大顯身手吧！</div>'}</div>`;
+    ap.innerHTML = `${soonHtml}<div class="ach-grid">${cardsHtml || '<div class="rec-panel" style="grid-column:1/-1;text-align:center">目前此分類尚無項目，去擂台大顯身手吧！</div>'}</div>`;
     ap.querySelectorAll('[data-eq-title]').forEach(btn => {
       const t = btn.dataset.eqTitle;
       if (!t) return;
@@ -6270,33 +6938,6 @@ function renderRecordsScreen() {
         showToast(`已配戴稱號「${t}」！`, 2200);
       });
     });
-    const equipFrameById = (fid) => {
-      const fo = ACH_REWARD_FRAMES.find(x => x.id === fid);
-      if (!fo || cnt.got < fo.req) return;
-      career.equippedFrame = fid;
-      achPreviewFrame = fid;
-      saveCareer();
-      syncHomeAvatarUi();
-      if (typeof publishPublicProfile === 'function') publishPublicProfile(true);
-      renderRecordsScreen();
-      showToast(`已裝備限定頭像框「${fo.name}」！`, 2200);
-    };
-    ap.querySelectorAll('[data-pv-frame]').forEach(btn => {
-      const fid = btn.dataset.pvFrame;
-      if (!fid) return;
-      btn.addEventListener('click', () => {
-        playSfx('ui');
-        const fo = ACH_REWARD_FRAMES.find(x => x.id === fid);
-        const isUnlocked = fo && cnt.got >= fo.req;
-        achPreviewFrame = fid;
-        if (isUnlocked && (career.equippedFrame || 'default') !== fid) {
-          equipFrameById(fid);
-        } else {
-          renderRecordsScreen();
-        }
-      });
-    });
-    if ($('btn-ms-equip-pv')) $('btn-ms-equip-pv').addEventListener('click', () => { playSfx('ui'); equipFrameById(pvObj.id); });
   }
 
   const mp = $('rec-pane-matrix');
@@ -6644,8 +7285,11 @@ function resolvePresenceInfo(uid) {
 
 function buildMyPublicProfileObj() {
   const cnt = getAchUnlockedCounts();
-  const wr = career.matches > 0 ? Math.round((career.wins / career.matches) * 100) : 0;
-  const favIdx = career.charWins.reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0);
+  const aWins = career.allWins || career.wins || 0;
+  const aMatches = Math.max(career.allMatches || 0, aWins + (career.allLosses || career.losses || 0));
+  const wr = aMatches > 0 ? Math.round((aWins / aMatches) * 100) : 0;
+  const aCharPlays = (Array.isArray(career.allCharPlays) && career.allCharPlays.length === 4) ? career.allCharPlays : career.charPlays;
+  const favIdx = aCharPlays.reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0);
   const st = getEffectiveMyPresenceState();
   const gNorm = normalizeGhost(ghostProfile);
   const gStyle = getGhostStyleSummary(gNorm);
@@ -6661,10 +7305,10 @@ function buildMyPublicProfileObj() {
     bio: (socialProfile.bio || '').slice(0, 20),
     hideWinRate: !!socialProfile.hideWinRate,
     stats: {
-      wins: career.wins || 0,
-      matches: career.matches || 0,
+      wins: aWins,
+      matches: aMatches,
       winRate: wr,
-      bestStreak: career.bestStreak || 0,
+      bestStreak: career.allBestStreak || career.bestStreak || 0,
       favChar: favIdx,
       achGot: cnt.got,
       achTotal: cnt.total
@@ -7282,8 +7926,11 @@ function recordRecentOnlineOpponent(p1Won) {
 
 // ---- Render Profile Card Modal (#profile-modal) ----
 let _pfPokeOpen = false;
+let _pfFramePickerOpen = false;
 async function openProfileModal(uidOrSelf = 'self') {
   _pfPokeOpen = false;
+  _pfFramePickerOpen = false;
+  achPreviewFrame = career.equippedFrame || 'default';
   const isSelf = !uidOrSelf || uidOrSelf === 'self' || (cloudUser && uidOrSelf === cloudUser.uid);
   activeProfileUid = isSelf ? (cloudUser ? cloudUser.uid : 'self') : uidOrSelf;
   if ($('profile-modal')) $('profile-modal').classList.add('active');
@@ -7331,9 +7978,58 @@ function renderProfileModal() {
       ['char0', '阿焰'], ['char1', '小嵐'], ['char2', '鐵山'], ['char3', '墨影']
     ];
     const stOpts = [['online', '🟢 在線'], ['dnd', '🔕 勿擾'], ['invisible', '👻 隱身']];
-    const myAchCnt = getAchUnlockedCounts().got;
-    const unlockedFrameOpts = ACH_REWARD_FRAMES.filter(fr => myAchCnt >= fr.req);
+    const myAchObj = getAchUnlockedCounts();
+    const myAchCnt = myAchObj.got;
+    const eqFrId = career.equippedFrame || 'default';
+    const eqFrObj = ACH_REWARD_FRAMES.find(x => x.id === eqFrId) || ACH_REWARD_FRAMES[0];
+    const unlockedFrCount = ACH_REWARD_FRAMES.filter(fr => myAchCnt >= fr.req).length;
+    const pvFid = (achPreviewFrame && ACH_REWARD_FRAMES.some(x => x.id === achPreviewFrame)) ? achPreviewFrame : eqFrId;
+    const pvObj = ACH_REWARD_FRAMES.find(x => x.id === pvFid) || ACH_REWARD_FRAMES[0];
+    const pvGot = myAchCnt >= pvObj.req;
+    const pvEq = pvGot && eqFrId === pvObj.id;
+    const myPvProf = { ...prof, equippedFrame: pvObj.id };
+    const pvAvHtml = renderAvatarHtml(myPvProf, 'lg', pres.state);
+    const eqFrCls = eqFrObj.id === 'default' ? `tier-${clamp(prof.titleTier || 0, 0, 4)}` : `fr-${eqFrObj.id}`;
+    const msCardsHtml = ACH_REWARD_FRAMES.map(fr => {
+      const got = myAchCnt >= fr.req;
+      const eq = got && eqFrId === fr.id;
+      const isPv = pvObj.id === fr.id;
+      const frCls = fr.id === 'default' ? 'tier-2' : `fr-${fr.id}`;
+      return `
+        <button type="button" class="ach-ms-card${got ? ' got' : ''}${eq ? ' equipped' : ''}${isPv ? ' previewing' : ''}" data-pf-pvfr="${fr.id}" title="點擊預覽「${fr.name}」（${got ? '已解鎖可配戴' : fr.desc}）">
+          <span class="av-ring ${frCls}" style="width:26px;height:26px;font-size:11px">${fr.icon}</span>
+          <span class="ach-ms-meta">
+            <b>${eq ? '★ ' : ''}${fr.name}</b>
+            <small>${got ? (eq ? '已配戴' : '點此配戴') : `🔒 需 ${fr.req} 印章`}</small>
+          </span>
+        </button>`;
+    }).join('');
     extraHtml = `
+      <div class="pf-frame-acc${_pfFramePickerOpen ? ' open' : ''}" id="pf-frame-acc">
+        <button type="button" class="pf-frame-tog" id="btn-pf-frame-tog" aria-expanded="${_pfFramePickerOpen ? 'true' : 'false'}">
+          <span class="pf-frame-tog-l">
+            <span class="av-ring ${eqFrCls}" style="width:28px;height:28px;font-size:12px">${eqFrObj.icon}</span>
+            <div>
+              <strong>✨ 頭像光環框 · ${eqFrObj.name}</strong>
+              <small>已解鎖 ${unlockedFrCount}/${ACH_REWARD_FRAMES.length} 款 · 已蒐集 ${myAchCnt}/${myAchObj.total} 枚印章（點擊展開預覽更換）</small>
+            </div>
+          </span>
+          <span class="pf-frame-chev">▾</span>
+        </button>
+        <div class="pf-frame-body">
+          <div class="ach-ms-preview">
+            ${pvAvHtml}
+            <div class="ach-ms-pv-info">
+              <strong>試戴：${pvObj.name}${pvEq ? '（配戴中）' : ''}</strong>
+              <span>${pvGot ? '已解鎖！點擊右側按鈕或下方卡片立即配戴並同步給好友。' : `${pvObj.desc}（還差 ${Math.max(0, pvObj.req - myAchCnt)} 枚印章）`}</span>
+            </div>
+            ${pvGot
+              ? `<button type="button" class="btn-wood ${pvEq ? '' : 'cta'}" id="btn-pf-equip-fr" style="width:auto;min-height:32px;padding:3px 10px;font-size:11.5px" ${pvEq ? 'disabled' : ''}>${pvEq ? '✓ 已配戴' : '配戴'}</button>`
+              : `<span class="ach-scope-tag" style="padding:2px 7px;font-size:10.5px">🔒 未解鎖</span>`}
+          </div>
+          <div class="ach-ms-grid">${msCardsHtml}</div>
+        </div>
+      </div>
       <form id="pf-edit-form" class="pf-edit-box" autocomplete="off">
         <span class="pause-sec-lbl">個人名片設定</span>
         <div class="pf-edit-row"><span style="flex:none;width:54px">名號</span><input type="text" id="pf-inp-name" class="pf-edit-inp" maxlength="10" enterkeyhint="done" value="${escHtml(playerName || '')}" placeholder="輸入武者名號（按鍵盤完成鍵即儲存）"></div>
@@ -7341,9 +8037,6 @@ function renderProfileModal() {
         <div class="pf-enter-hint">💡 橫屏打字時按鍵盤右下角 <b>回車／完成鍵 (↵)</b> 即可直接儲存並收起鍵盤</div>
         <div class="pf-edit-row" style="align-items:flex-start"><span style="flex:none;width:54px;padding-top:4px">頭像</span>
           <div class="pf-av-choices">${avOpts.map(([k, l]) => `<button type="button" class="pf-av-opt${socialProfile.avatarType === k ? ' on' : ''}" data-pf-av="${k}">${l}</button>`).join('')}</div>
-        </div>
-        <div class="pf-edit-row" style="align-items:flex-start"><span style="flex:none;width:54px;padding-top:4px">光環框</span>
-          <div class="pf-av-choices">${unlockedFrameOpts.map(fr => `<button type="button" class="pf-av-opt${(career.equippedFrame || 'default') === fr.id ? ' on' : ''}" data-pf-fr="${fr.id}">${fr.name}</button>`).join('')}</div>
         </div>
         <div class="pf-edit-row" style="align-items:flex-start"><span style="flex:none;width:54px;padding-top:4px">狀態</span>
           <div class="pf-av-choices">${stOpts.map(([k, l]) => `<button type="button" class="pf-av-opt${socialProfile.manualStatus === k ? ' on' : ''}" data-pf-st="${k}">${l}</button>`).join('')}</div>
@@ -7443,9 +8136,38 @@ function renderProfileModal() {
     if ($('btn-pf-hidewr')) $('btn-pf-hidewr').addEventListener('click', () => {
       playSfx('ui'); socialProfile.hideWinRate = !socialProfile.hideWinRate; saveSocialLocal(); renderProfileModal(); publishPublicProfile(true);
     });
-    body.querySelectorAll('[data-pf-fr]').forEach(b => b.addEventListener('click', () => {
-      playSfx('ui'); career.equippedFrame = b.dataset.pfFr; saveCareer(); syncHomeAvatarUi(); renderProfileModal(); publishPublicProfile(true);
+    if ($('btn-pf-frame-tog')) $('btn-pf-frame-tog').addEventListener('click', () => {
+      playSfx('ui');
+      _pfFramePickerOpen = !_pfFramePickerOpen;
+      renderProfileModal();
+    });
+    const equipPfFrame = (fid) => {
+      const fo = ACH_REWARD_FRAMES.find(x => x.id === fid);
+      if (!fo || getAchUnlockedCounts().got < fo.req) return;
+      career.equippedFrame = fid;
+      achPreviewFrame = fid;
+      saveCareer();
+      syncHomeAvatarUi();
+      publishPublicProfile(true);
+      renderProfileModal();
+      showToast(`已裝備限定頭像框「${fo.name}」！`, 2200);
+    };
+    body.querySelectorAll('[data-pf-pvfr]').forEach(b => b.addEventListener('click', () => {
+      playSfx('ui');
+      const fid = b.dataset.pfPvfr;
+      const fo = ACH_REWARD_FRAMES.find(x => x.id === fid);
+      const isGot = fo && getAchUnlockedCounts().got >= fo.req;
+      achPreviewFrame = fid;
+      if (isGot && (career.equippedFrame || 'default') !== fid) {
+        equipPfFrame(fid);
+      } else {
+        renderProfileModal();
+      }
     }));
+    if ($('btn-pf-equip-fr')) $('btn-pf-equip-fr').addEventListener('click', () => {
+      playSfx('ui');
+      equipPfFrame(achPreviewFrame || career.equippedFrame || 'default');
+    });
     let _pfSavedGuard = 0;
     const commitProfileEdits = () => {
       const now = Date.now();
@@ -8183,12 +8905,54 @@ function getWashiPattern(ctx) {
 }
 
 /* ===== 7. Exquisite Ukiyo-e / Sumi-e Cel-Ink VFX & Popup System ===== */
+
+// v9.23 Full Alt-Color VFX Recoloring System (阿焰蒼藍幽火 / 小嵐櫻紫閃雷 / 鐵山翡翠佛光 / 墨影緋紅血冥)
+const ALT_CHAR_VFX = [
+  { color: '#4ea8ff', glow: '#1a68e8', accent: '#cbeeff', hue: 195 },  // 阿焰異色：蒼藍幽火
+  { color: '#f078d8', glow: '#b832a8', accent: '#ffd8f8', hue: 115 },  // 小嵐異色：櫻紫閃雷
+  { color: '#4ce8b4', glow: '#17a878', accent: '#d8fff0', hue: -105 }, // 鐵山異色：翡翠佛光
+  { color: '#ff5c72', glow: '#c81c38', accent: '#ffd8e0', hue: -155 }  // 墨影異色：緋紅血冥
+];
+function isP2EffectiveAlt(f1 = p1, f2 = p2) {
+  const p1A = !!p1AltColor;
+  if (mode === 'versus' || mode === 'net') {
+    return (f1 && f2 && f1.charIdx === f2.charIdx && p1A === p2AltColor) ? !p1A : !!p2AltColor;
+  }
+  return (f1 && f2 && f1.charIdx === f2.charIdx) ? !p1A : false;
+}
+function isFighterAlt(f) {
+  if (!f) return false;
+  if (typeof f._altColor === 'boolean') return f._altColor;
+  if (f === p1 || f._isP1) return !!p1AltColor;
+  if (f === p2 || f._isP1 === false) return isP2EffectiveAlt(p1, p2);
+  if (typeof pvFighter !== 'undefined' && f === pvFighter) return !!p1AltColor;
+  return false;
+}
+function getCharPalette(cIdx, isAlt) {
+  const i = clamp(cIdx | 0, 0, CHARS.length - 1);
+  if (isAlt && ALT_CHAR_VFX[i]) return ALT_CHAR_VFX[i];
+  const ch = CHARS[i];
+  return { color: ch.color, glow: ch.glow, accent: ch.accent, hue: 0 };
+}
+let _vfxActiveHue = 0;
+function withFighterVfxHue(f, fn) {
+  const prev = _vfxActiveHue;
+  const alt = isFighterAlt(f);
+  _vfxActiveHue = alt ? (ALT_CHAR_VFX[clamp(f.charIdx | 0, 0, 3)].hue || 0) : 0;
+  try { return fn(); } finally { _vfxActiveHue = prev; }
+}
+function applyHueFilter(ctx, hue) {
+  if (!hue || isEco()) return;
+  try { ctx.filter = `hue-rotate(${hue}deg) saturate(1.16)`; } catch (e) {}
+}
+
 function addVfx(obj) {
   const vfxCap = isEco() ? 90 : 220;
   if (obj.type !== 'banner' && vfx.length >= vfxCap) {
     const idx = vfx.findIndex(v => v.type !== 'banner');
     if (idx >= 0) vfx.splice(idx, 1);
   }
+  if (_vfxActiveHue && obj.hue === undefined && obj.type !== 'dust') obj.hue = _vfxActiveHue;
   vfx.push(obj);
 }
 function addPopup(x, y, text, color = '#ffe58f', scale = 1, vx = 0, vy = -0.9, grav = 0, life = 36) {
@@ -8256,12 +9020,15 @@ function addPillar(x, y, w, h, color, life = 28) {
 }
 function addDust(x, y, facing, count = 6) {
   const n = isEco() ? Math.max(1, Math.round(count * 0.45)) : Math.max(2, Math.round(count * 0.75));
+  const st = stageIdx;
   for (let i = 0; i < n; i++) {
+    const isRain = st === 2;
     addVfx({
-      type: 'dust', x: x + (Math.random() - 0.5) * 18, y: y - 4 - Math.random() * 10,
-      vx: -facing * (1.2 + Math.random() * 2.2) + (Math.random() - 0.5) * 1.3,
-      vy: -0.5 - Math.random() * 1.3,
-      r: 5.5 + Math.random() * 7, life: 16 + Math.floor(Math.random() * 8), maxLife: 24
+      type: 'dust', st, x: x + (Math.random() - 0.5) * 18, y: y - 4 - Math.random() * (isRain ? 6 : 10),
+      vx: -facing * (1.2 + Math.random() * 2.3) + (Math.random() - 0.5) * 1.4,
+      vy: isRain ? (-1.6 - Math.random() * 2.4) : (-0.5 - Math.random() * 1.3),
+      r: isRain ? (2.6 + Math.random() * 3.0) : (5.5 + Math.random() * 7),
+      life: (isRain ? 13 : 16) + Math.floor(Math.random() * 8), maxLife: 24
     });
   }
 }
@@ -9609,7 +10376,8 @@ function spawnMoveStartVfx(f, mId) {
     playSfx('super', f.x);
     superDim = Math.max(superDim, 42);
     camPunch = Math.max(camPunch, 0.08);
-    superCut = { t: 0, dur: 26, charIdx: 0, name: isAir ? '天降炎龍' : '炎龍火球', title: isAir ? '空奧義・俯衝龍焰' : '奧義・破魔龍彈', color: '#ff5b1f', accent: '#ffe082', x: f.x, y: f.y - 92, facing: d };
+    const _p51 = getCharPalette(0, isFighterAlt(f));
+    superCut = { t: 0, dur: 26, charIdx: 0, alt: isFighterAlt(f), name: isAir ? '天降炎龍' : '炎龍火球', title: isAir ? '空奧義・俯衝龍焰' : '奧義・破魔龍彈', color: _p51.color, accent: _p51.accent, x: f.x, y: f.y - 92, facing: d };
     addRing(f.x + d * 42, f.y - 92, '#ff8d33', 158, 20, 22, 5, 0.96, 'lotus');
     addRing(f.x + d * (isAir ? 20 : 42), isAir ? f.y - 8 : FLOOR, '#ffd86b', 24, isAir ? 148 : 192, 24, 4, 0.26, 'lotus');
     addSlash(f.x + d * 64, f.y - 92, d, '#ff6a1c', 124, isAir ? -0.95 : -1.38, isAir ? 1.65 : 1.38, 32, 20, 'fire');
@@ -9621,7 +10389,8 @@ function spawnMoveStartVfx(f, mId) {
     playSfx('super', f.x);
     superDim = Math.max(superDim, 46);
     camPunch = Math.max(camPunch, 0.09);
-    superCut = { t: 0, dur: 28, charIdx: 1, name: isAir ? '蒼穹瞬身斬' : '蒼雷瞬身斬', title: isAir ? '空奧義・落雷居合' : '奧義・天翔居合', color: '#2deaff', accent: '#d8ffff', x: f.x, y: f.y - 92, facing: d };
+    const _p52 = getCharPalette(1, isFighterAlt(f));
+    superCut = { t: 0, dur: 28, charIdx: 1, alt: isFighterAlt(f), name: isAir ? '蒼穹瞬身斬' : '蒼雷瞬身斬', title: isAir ? '空奧義・落雷居合' : '奧義・天翔居合', color: _p52.color, accent: _p52.accent, x: f.x, y: f.y - 92, facing: d };
     addRing(f.x + d * 48, f.y - 92, '#4df0ff', 20, 208, 28, 5, 0.94, 'wind');
     addRing(f.x + d * 102, FLOOR, '#9cfaff', 24, 240, 28, 4, 0.24, 'wind');
     addLightning(f.x - d * 54, -20, f.x + d * 170, Math.min(FLOOR - 48, f.y - 20), '#3beaff', 26, 10, 32, 5.4, 'wind');
@@ -9638,7 +10407,8 @@ function spawnMoveStartVfx(f, mId) {
     playSfx('super', f.x);
     superDim = Math.max(superDim, 50);
     camPunch = Math.max(camPunch, 0.10);
-    superCut = { t: 0, dur: 30, charIdx: 2, name: isAir ? '天降霸王震地' : '霸王震地', title: isAir ? '空奧義・隕岳墜擊' : '奧義・不動撼岳', color: '#a85bff', accent: '#ffe07d', x: f.x, y: f.y - 92, facing: d };
+    const _p53 = getCharPalette(2, isFighterAlt(f));
+    superCut = { t: 0, dur: 30, charIdx: 2, alt: isFighterAlt(f), name: isAir ? '天降霸王震地' : '霸王震地', title: isAir ? '空奧義・隕岳墜擊' : '奧義・不動撼岳', color: _p53.color, accent: _p53.accent, x: f.x, y: f.y - 92, facing: d };
     addRing(f.x, f.y - 96, '#c78cff', 164, 24, 26, 5, 1.0, 'bell');
     if (isAir) {
       addRing(f.x, f.y - 14, '#ffd452', 18, 138, 20, 4, 0.28, 'bell');
@@ -9728,7 +10498,8 @@ function spawnMoveStartVfx(f, mId) {
     playSfx('super', f.x);
     superDim = Math.max(superDim, 40);
     camPunch = Math.max(camPunch, 0.07);
-    superCut = { t: 0, dur: 26, charIdx: 3, name: isAir ? '懸空幽冥魔爪' : '幽冥魔爪', title: isAir ? '空奧義・天垂攝魂' : '奧義・攝魂魔掌', color: '#146b54', accent: '#a8ffe2', x: f.x, y: f.y - 96, facing: d };
+    const _p54 = getCharPalette(3, isFighterAlt(f));
+    superCut = { t: 0, dur: 26, charIdx: 3, alt: isFighterAlt(f), name: isAir ? '懸空幽冥魔爪' : '幽冥魔爪', title: isAir ? '空奧義・天垂攝魂' : '奧義・攝魂魔掌', color: _p54.glow, accent: _p54.accent, x: f.x, y: f.y - 96, facing: d };
     addRing(f.x + d * 36, f.y - 98, '#52e3a8', 124, 18, 16, 4, 0.92, 'jade');
     addRing(f.x, isAir ? f.y - 6 : FLOOR, '#52e3a8', 18, isAir ? 132 : 154, 24, 4, 0.25, 'jade');
     if (isAir) addRing(f.x, FLOOR, '#52e3a8', 12, 118, 22, 3, 0.24, 'jade');
@@ -9896,6 +10667,7 @@ function updateAndDrawVfx(ctx, tick, layer = 'all', list = vfx) {
     const p = 1 - t;
 
     ctx.save();
+    if (v.hue && v.type !== 'banner' && v.type !== 'dust') applyHueFilter(ctx, v.hue);
     if (v.type === 'slash') {
       drawTaperedArc(ctx, v.x, v.y, v.facing, v.radius, v.ang0, v.ang1, v.lw, v.style || 'gold', v.color, t, p);
     } else if (v.type === 'ring') {
@@ -9917,15 +10689,46 @@ function updateAndDrawVfx(ctx, tick, layer = 'all', list = vfx) {
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.ellipse(len * 0.12, 0, Math.max(1, len * 0.25), Math.max(0.5, w * 0.4), 0, 0, Math.PI * 2); ctx.fill();
     } else if (v.type === 'dust') {
-      if (tick) { v.x += v.vx; v.y += v.vy; v.r += 0.35; }
-      ctx.globalAlpha = t * 0.36;
-      ctx.fillStyle = '#e7d5bc';
-      ctx.strokeStyle = 'rgba(65,45,35,0.32)';
-      ctx.lineWidth = 1.0;
-      ctx.beginPath();
-      ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
-      ctx.fill();
-      if (!isEco()) ctx.stroke();
+      const dst = v.st !== undefined ? v.st : stageIdx;
+      if (dst === 3) {
+        // 黃昏櫻吹雪：捲起飛舞櫻花瓣與暖金庭院微塵
+        if (tick) { v.x += v.vx * 1.05; v.y += v.vy - 0.05; v.r += 0.14; }
+        ctx.globalAlpha = t * 0.72;
+        ctx.translate(v.x, v.y);
+        ctx.rotate(p * 4.2 + v.x * 0.05);
+        ctx.fillStyle = (Math.round(v.r) % 2 === 0) ? '#ffb6ce' : '#ffe3ec';
+        ctx.beginPath(); ctx.ellipse(0, 0, Math.max(2.6, v.r * 0.72), Math.max(1.4, v.r * 0.36), 0, 0, Math.PI * 2); ctx.fill();
+      } else if (dst === 2) {
+        // 楓橋雨夜：細緻雨漬濺水珠
+        if (tick) { v.x += v.vx; v.y += v.vy; v.vy += 0.22; }
+        ctx.globalAlpha = t * 0.62;
+        ctx.fillStyle = '#ccebff';
+        ctx.beginPath();
+        ctx.ellipse(v.x, v.y, v.r * 1.25, v.r * 0.72, Math.atan2(v.vy, v.vx), 0, Math.PI * 2);
+        ctx.fill();
+      } else if (dst === 1) {
+        // 雪夜竹林：輕盈冰藍飛雪粉塵
+        if (tick) { v.x += v.vx; v.y += v.vy; v.vy += 0.04; v.r += 0.28; }
+        ctx.globalAlpha = t * 0.44;
+        ctx.fillStyle = '#e8f7ff';
+        ctx.strokeStyle = 'rgba(130,200,240,0.36)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (!isEco()) ctx.stroke();
+      } else {
+        // 月夜道場：暖色木壇揚塵
+        if (tick) { v.x += v.vx; v.y += v.vy; v.r += 0.35; }
+        ctx.globalAlpha = t * 0.36;
+        ctx.fillStyle = '#e7d5bc';
+        ctx.strokeStyle = 'rgba(65,45,35,0.32)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (!isEco()) ctx.stroke();
+      }
     } else if (v.type === 'pillar') {
       drawLotusFlamePillar(ctx, v.x, v.y, v.w, v.h, t, p);
     } else if (v.type === 'fireWheel') {
@@ -10462,15 +11265,16 @@ function drawPleatedHakama(ctx, hip, knee, foot, wHip, wKnee, col, shade, rim, t
   ctx.restore();
 }
 
-function drawFighterHand(ctx, pos, size, handType, cIdx, col, ang = 0, isBack = false, glowing = false) {
+function drawFighterHand(ctx, pos, size, handType, cIdx, col, ang = 0, isBack = false, glowing = false, isAlt = false) {
   ctx.save();
   ctx.translate(pos[0], pos[1]);
   ctx.rotate(ang);
   if (glowing) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const gr = ctx.createRadialGradient(0, 0, 2, 0, 0, size * 2.6);
-    gr.addColorStop(0, CHARS[cIdx].accent);
-    gr.addColorStop(0.45, CHARS[cIdx].glow + 'bb');
+    const _hp = getCharPalette(cIdx, isAlt);
+    gr.addColorStop(0, _hp.accent);
+    gr.addColorStop(0.45, _hp.glow + 'bb');
     gr.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gr;
     ctx.beginPath(); ctx.arc(0, 0, size * 2.6, 0, Math.PI * 2); ctx.fill();
@@ -10583,6 +11387,19 @@ function drawFighterFoot(ctx, pos, ang, cIdx, col, isBack = false) {
 }
 
 // Articulated full-body keyframe skeleton engine with unique living stances, real walk gait & kinetic chains!
+
+// v9.23 Character-Specific Pre-Match Entrance Choreography Helper
+function getIntroAnimInfo(f) {
+  if (!matchIntro || !f) return null;
+  const t = matchIntro.t;
+  const isLeft = f === matchIntro.leftF;
+  const startT = isLeft ? 4 : 98;
+  const dur = 68;
+  if (t < startT) return { phase: 'pre', p: 0, charIdx: f.charIdx };
+  if (t >= startT + dur) return null;
+  return { phase: 'act', p: clamp((t - startT) / dur, 0, 1), charIdx: f.charIdx };
+}
+
 function _computeRawPose(f, tSec) {
   const isC = f.charIdx;
   const st = f.state;
@@ -10657,6 +11474,44 @@ function _computeRawPose(f, tSec) {
     return base;
   }
 
+  // v9.23 Character-Specific Pre-Match Entrance Animations during matchIntro spotlight!
+  const _inInfo = getIntroAnimInfo(f);
+  if (_inInfo && st === 'idle') {
+    const ip = _inInfo.p;
+    if (isC === 0) {
+      return _sampleKF(base, ip, [
+        { p: 0.00, expr:'fierce', hip:[0,-72], sh:[-8,-126], head:[-4,-150], lFoot:[-24,-8], rFoot:[26,-6], bElb:[-26,-110], bHand:[-36,-96], fElb:[20,-152], fHand:[14,-192], tilt:-0.12, sx:0.94, sy:1.06 },
+        { p: 0.28, ease:_eOutExpo, expr:'fierce', hip:[-4,-32], sh:[16,-68], head:[24,-88], lFoot:[-38,0], rFoot:[38,0], bElb:[-28,-66], bHand:[-44,-52], fElb:[24,-28], fHand:[34,-2], tilt:0.32, sx:1.18, sy:0.84 },
+        { p: 0.62, ease:_eOutCubic, expr:'fierce', hip:[-2,-44], sh:[12,-88], head:[18,-110], lFoot:[-34,0], rFoot:[34,0], bElb:[-22,-76], bHand:[-32,-64], fElb:[24,-44], fHand:[34,-24], tilt:0.20 },
+        { p: 0.84, ease:_eOutBack, expr:'fierce', hip:[0,-68], sh:[6,-124], head:[10,-148], lFoot:[-28,0], rFoot:[30,0], bElb:[-16,-96], bHand:[16,-106], fElb:[22,-112], fHand:[50,-132], tilt:-0.04 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else if (isC === 1) {
+      return _sampleKF(base, ip, [
+        { p: 0.00, expr:'fierce', hip:[0,-82], sh:[10,-136], head:[14,-160], lFoot:[-24,-18], rFoot:[26,-6], bElb:[-18,-112], bHand:[-34,-96], fElb:[28,-114], fHand:[52,-128], swordAng:-2.45, sheathed:false, tilt:0.14, sx:0.90, sy:1.12 },
+        { p: 0.30, ease:_eOutExpo, expr:'fierce', hip:[-6,-34], sh:[18,-72], head:[26,-94], lFoot:[-40,0], rFoot:[34,0], bElb:[-12,-56], bHand:[16,-48], fElb:[26,-56], fHand:[46,-46], swordAng:-2.82, sheathed:true, tilt:0.24, sx:1.14, sy:0.86 },
+        { p: 0.62, ease:_eOutCubic, expr:'neutral', hip:[-4,-58], sh:[8,-112], head:[14,-136], lFoot:[-32,0], rFoot:[32,0], bElb:[-14,-92], bHand:[6,-76], fElb:[18,-96], fHand:[16,-78], swordAng:-2.85, sheathed:true, drawPeek:0.85, tilt:0.06 },
+        { p: 0.82, ease:_eOutExpo, expr:'fierce', hip:[2,-69], sh:[6,-125], head:[10,-149], lFoot:[-30,0], rFoot:[31,0], bElb:[-12,-98], bHand:[14,-94], fElb:[26,-100], fHand:[54,-104], swordAng:-0.30, sheathed:false, tilt:0.02 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else if (isC === 2) {
+      return _sampleKF(base, ip, [
+        { p: 0.00, expr:'fierce', hip:[-6,-66], sh:[-8,-126], head:[-4,-152], lFoot:[-24,0], rFoot:[26,-78], rFootAng:0.25, bElb:[-32,-110], bHand:[-48,-126], fElb:[26,-116], fHand:[42,-136], bHandType:'open', fHandType:'open', tilt:-0.12 },
+        { p: 0.24, ease:_eInCubic, expr:'fierce', hip:[-8,-68], sh:[-10,-128], head:[-6,-154], lFoot:[-24,0], rFoot:[32,-88], rFootAng:0.20, bElb:[-36,-114], bHand:[-54,-134], fElb:[30,-120], fHand:[48,-144], bHandType:'open', fHandType:'open', tilt:-0.16 },
+        { p: 0.36, ease:_eOutExpo, expr:'fierce', hip:[2,-44], sh:[14,-98], head:[18,-122], lFoot:[-44,0], rFoot:[46,0], bElb:[-30,-84], bHand:[-44,-74], fElb:[36,-86], fHand:[56,-80], tilt:0.16, sx:1.18, sy:0.86 },
+        { p: 0.72, ease:_eOutBack, expr:'fierce', hip:[0,-60], sh:[4,-120], head:[8,-146], lFoot:[-38,0], rFoot:[38,0], bElb:[-24,-96], bHand:[10,-106], fElb:[24,-96], fHand:[14,-106], bHandType:'open', fHandType:'fist', tilt:0.02 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    } else {
+      return _sampleKF(base, ip, [
+        { p: 0.00, expr:'neutral', hip:[-4,-74], sh:[0,-130], head:[4,-154], lFoot:[-18,-14], rFoot:[18,-18], lFootAng:0.42, rFootAng:0.45, bElb:[-34,-112], bHand:[-58,-122], fElb:[34,-112], fHand:[58,-122], bHandType:'open', fHandType:'open', tilt:-0.06 },
+        { p: 0.45, ease:_eOutCubic, expr:'neutral', hip:[-4,-70], sh:[2,-126], head:[6,-150], lFoot:[-24,-6], rFoot:[24,-8], lFootAng:0.25, rFootAng:0.28, bElb:[-28,-102], bHand:[-44,-90], fElb:[26,-116], fHand:[14,-148], bHandType:'open', fHandType:'open', tilt:-0.04 },
+        { p: 0.78, ease:_eOutBack, expr:'neutral', hip:[-4,-66], sh:[6,-120], head:[12,-144], lFoot:[-32,0], rFoot:[31,0], bElb:[-20,-94], bHand:[-12,-84], fElb:[22,-94], fHand:[48,-104], bHandType:'open', fHandType:'open', tilt:0.06 },
+        { p: 1.00, ease:_eInOutQuad }
+      ]);
+    }
+  }
+
   // Distinct signature living idle stances per fighter!
   if (isC === 1) { // 小嵐 poised Kenjutsu chudan-no-kamae (serene, balanced, razor-ready)
     base.hip = [-2 + br2 * 1.4, -69 + br * 2.0];
@@ -10687,30 +11542,84 @@ function _computeRawPose(f, tSec) {
     base.torsoYaw = 0.48 + br2 * 0.1; base.spineBend = 8; base.tilt = 0.08;
   }
 
+  // Low-HP (<25%) heavy determined breathing pulse on idle
+  if (st === 'idle' && f && f.hp > 0 && f.maxHp > 0 && f.hp <= f.maxHp * 0.25) {
+    const pant = Math.sin(tSec * 7.8 + (f.slot || 0));
+    base.hip = [base.hip[0], base.hip[1] + 2.5 + pant * 2.2];
+    base.sh = [base.sh[0] + 2.5, base.sh[1] + 3.5 + pant * 3.4];
+    base.head = [base.head[0] + 3.0, base.head[1] + 3.8 + pant * 3.0];
+    base.tilt = (base.tilt || 0) + 0.045;
+  }
+
   if (st === 'walk') {
-    // True 4-phase martial gait: hip rise/drop on passing/contact + counter-rotating torsoYaw + dynamic ankle roll!
+    // v9.22 Bespoke Per-Fighter Signature Martial Gaits!
     const dir = (f.vx * f.facing >= 0) ? 1 : -1;
     const s = ws * dir;
     const c = wc;
     const liftL = Math.max(0, c), liftR = Math.max(0, -c);
-    const hipDrop = Math.abs(ws) * 5.2;
-    const stride = isC === 1 ? 31 : isC === 2 ? 24 : 28;
-    base.hip = [s * 2.5, (isC === 2 ? -63 : -66) + hipDrop];
-    base.sh = [10 * dir + s * 2.0, (isC === 2 ? -121 : -120) + hipDrop * 0.9];
-    base.head = [14 * dir, (isC === 2 ? -145 : -144) + hipDrop * 0.75];
-    base.lFoot = [-14 + s * stride, -liftL * 17];
-    base.rFoot = [15 - s * stride, -liftR * 17];
-    base.lFootAng = liftL > 0.08 ? (-0.34 * liftL * dir) : (s < -0.35 ? 0.16 * dir : 0);
-    base.rFootAng = liftR > 0.08 ? (-0.34 * liftR * dir) : (s > 0.35 ? 0.16 * dir : 0);
-    base.bElb = [-12 - s * 14, -92 + hipDrop * 0.5];
-    base.bHand = [14 - s * 18, -98 + Math.abs(s) * 4];
-    base.fElb = [15 + s * 14, -92 + hipDrop * 0.5];
-    base.fHand = [40 + s * 16, -104 + Math.abs(s) * 3];
-    base.tilt = 0.075 * dir;
-    base.torsoYaw = 0.24 + s * 0.36;
-    base.spineBend = 6 * dir;
-    base.swordAng = -0.45 + s * 0.12;
-    return base;
+    if (isC === 3) {
+      // 墨影：低空半浮遊鬼步滑行（腳尖離地微懸、雙爪前探、幽冥披風擺動）
+      const hov = 6.5 + Math.sin(tSec * 7.4) * 3.2;
+      base.hip = [4 * dir, -66 - hov];
+      base.sh = [15 * dir, -120 - hov];
+      base.head = [21 * dir, -143 - hov];
+      base.lFoot = [-24 + s * 10, -hov - 4 + Math.sin(walkPh) * 3];
+      base.rFoot = [20 - s * 10, -hov - 7 - Math.sin(walkPh) * 3];
+      base.lFootAng = 0.42; base.rFootAng = 0.46;
+      base.bElb = [-20 - s * 6, -94 - hov]; base.bHand = [-34 - s * 8, -80 - hov + c * 5];
+      base.fElb = [26 + s * 6, -96 - hov]; base.fHand = [54 + s * 8, -104 - hov - c * 4];
+      base.bHandType = 'open'; base.fHandType = 'open';
+      base.tilt = 0.14 * dir; base.torsoYaw = 0.46 + s * 0.16; base.spineBend = 10 * dir;
+      return base;
+    } else if (isC === 1) {
+      // 小嵐：低重心居合劍客疾步（刀尖向後掠起，隨時拔刀）
+      const hipDrop = Math.abs(ws) * 4.4;
+      const stride = 33;
+      base.hip = [s * 2.5, -62 + hipDrop];
+      base.sh = [14 * dir + s * 2.0, -116 + hipDrop * 0.85];
+      base.head = [20 * dir, -140 + hipDrop * 0.72];
+      base.lFoot = [-14 + s * stride, -liftL * 19];
+      base.rFoot = [15 - s * stride, -liftR * 19];
+      base.lFootAng = liftL > 0.08 ? (-0.38 * liftL * dir) : (s < -0.35 ? 0.18 * dir : 0);
+      base.rFootAng = liftR > 0.08 ? (-0.38 * liftR * dir) : (s > 0.35 ? 0.18 * dir : 0);
+      base.bElb = [-4 - s * 10, -90 + hipDrop * 0.5]; base.bHand = [20 - s * 12, -96 + Math.abs(s) * 3];
+      base.fElb = [8 + s * 8, -88 + hipDrop * 0.5]; base.fHand = [28 + s * 8, -84 + Math.abs(s) * 3];
+      base.tilt = 0.12 * dir; base.torsoYaw = 0.36 + s * 0.28; base.spineBend = 8 * dir;
+      base.swordAng = dir > 0 ? (-2.68 + s * 0.10) : (-0.42 + s * 0.12);
+      return base;
+    } else if (isC === 2) {
+      // 鐵山：沉穩踏地金剛大步（寬馬步肩幅搖擺、氣勢沉重）
+      const hipDrop = Math.abs(ws) * 6.8;
+      const stride = 25;
+      base.hip = [s * 3.0, -60 + hipDrop];
+      base.sh = [8 * dir + s * 3.5, -118 + hipDrop * 0.95];
+      base.head = [12 * dir + s * 2.0, -143 + hipDrop * 0.85];
+      base.lFoot = [-18 + s * stride, -liftL * 14];
+      base.rFoot = [18 - s * stride, -liftR * 14];
+      base.lFootAng = liftL > 0.08 ? (-0.24 * liftL * dir) : 0;
+      base.rFootAng = liftR > 0.08 ? (-0.24 * liftR * dir) : 0;
+      base.bElb = [-20 - s * 15, -90 + hipDrop * 0.6]; base.bHand = [10 - s * 20, -94 + Math.abs(s) * 5];
+      base.fElb = [22 + s * 15, -90 + hipDrop * 0.6]; base.fHand = [48 + s * 18, -104 + Math.abs(s) * 4];
+      base.bHandType = 'open';
+      base.tilt = 0.06 * dir; base.torsoYaw = 0.20 + s * 0.42; base.spineBend = 5 * dir;
+      base.sx = 1.02 + Math.abs(ws) * 0.025;
+      return base;
+    } else {
+      // 阿焰：俐落拳擊彈跳滑步（高護衛拳架＋彈性步頻）
+      const hipDrop = Math.abs(ws) * 5.6;
+      const stride = 29;
+      base.hip = [s * 2.8, -66 + hipDrop];
+      base.sh = [11 * dir + s * 2.2, -120 + hipDrop * 0.9];
+      base.head = [15 * dir, -144 + hipDrop * 0.75];
+      base.lFoot = [-14 + s * stride, -liftL * 18];
+      base.rFoot = [16 - s * stride, -liftR * 18];
+      base.lFootAng = liftL > 0.08 ? (-0.34 * liftL * dir) : (s < -0.35 ? 0.16 * dir : 0);
+      base.rFootAng = liftR > 0.08 ? (-0.34 * liftR * dir) : (s > 0.35 ? 0.16 * dir : 0);
+      base.bElb = [-12 - s * 12, -94 + hipDrop * 0.5]; base.bHand = [18 - s * 14, -104 + Math.abs(s) * 4];
+      base.fElb = [16 + s * 12, -92 + hipDrop * 0.5]; base.fHand = [44 + s * 14, -112 + Math.abs(s) * 3];
+      base.tilt = 0.085 * dir; base.torsoYaw = 0.28 + s * 0.34; base.spineBend = 6 * dir;
+      return base;
+    }
   }
 
   if (st === 'crouch') {
@@ -10769,13 +11678,44 @@ function _computeRawPose(f, tSec) {
   }
 
   if (st === 'dash') {
-    base.expr = 'fierce'; base.tilt = 0.30; base.torsoTurn = 0.86; base.torsoYaw = 0.65; base.spineBend = 12;
-    base.hip = [-10, -56]; base.sh = [24, -101]; base.head = [36, -122];
-    base.lFoot = [-54, -10]; base.lFootAng = -0.48;
-    base.rFoot = [32, 0]; base.rFootAng = 0.18;
-    base.bElb = [-12, -86]; base.bHand = [-40, -78];
-    base.fElb = [30, -84]; base.fHand = [54, -90];
-    base.swordAng = -2.65; base.sx = 1.07; base.sy = 0.94;
+    base.expr = 'fierce'; base.torsoTurn = 0.86; base.torsoYaw = 0.65; base.spineBend = 12;
+    if (isC === 1) {
+      // 小嵐：超低姿瞬身疾掠（蒼刃平拖身後、雷光蓄勢）
+      base.tilt = 0.42;
+      base.hip = [-14, -48]; base.sh = [28, -88]; base.head = [42, -106];
+      base.lFoot = [-62, -14]; base.lFootAng = -0.58;
+      base.rFoot = [36, -2]; base.rFootAng = 0.22;
+      base.bElb = [14, -76]; base.bHand = [40, -84]; base.bHandType = 'open';
+      base.fElb = [-12, -74]; base.fHand = [-32, -68]; base.fHandType = 'grip';
+      base.swordAng = -2.96; base.sx = 1.11; base.sy = 0.90;
+    } else if (isC === 2) {
+      // 鐵山：金剛沉肩重撞衝刺（雙拳護胸、巨軀前壓）
+      base.tilt = 0.26;
+      base.hip = [-8, -52]; base.sh = [26, -98]; base.head = [30, -118];
+      base.lFoot = [-50, -6]; base.lFootAng = -0.36;
+      base.rFoot = [36, 0]; base.rFootAng = 0.14;
+      base.bElb = [-14, -84]; base.bHand = [18, -88];
+      base.fElb = [36, -86]; base.fHand = [48, -96];
+      base.sx = 1.10; base.sy = 0.92;
+    } else if (isC === 3) {
+      // 墨影：凌空掠影鬼步疾閃（雙腳懸離地面、寬袖後揚）
+      base.tilt = 0.34;
+      base.hip = [-12, -64]; base.sh = [26, -108]; base.head = [40, -128];
+      base.lFoot = [-56, -20]; base.lFootAng = 0.52;
+      base.rFoot = [-14, -14]; base.rFootAng = 0.45;
+      base.bElb = [-18, -94]; base.bHand = [-52, -88]; base.bHandType = 'open';
+      base.fElb = [12, -96]; base.fHand = [-14, -84]; base.fHandType = 'open';
+      base.sx = 1.09; base.sy = 0.92;
+    } else {
+      // 阿焰：烈焰拳師高速貼地突進
+      base.tilt = 0.32;
+      base.hip = [-10, -56]; base.sh = [24, -101]; base.head = [36, -122];
+      base.lFoot = [-54, -10]; base.lFootAng = -0.48;
+      base.rFoot = [32, 0]; base.rFootAng = 0.18;
+      base.bElb = [-12, -86]; base.bHand = [-40, -78];
+      base.fElb = [32, -84]; base.fHand = [58, -92];
+      base.sx = 1.08; base.sy = 0.93;
+    }
     return base;
   }
 
@@ -11671,37 +12611,39 @@ function _computeRawPose(f, tSec) {
 }
 
 // Biomechanical Post-Processor: Analytical 2-Bone IK, 3D Shoulder/Hip Twist, Spine Curvature & Cloth Spring Physics!
-function refinePoseKinematics(f, pose, tSec) {
+function refinePoseKinematics(f, pose, tSec, isBlendPass = false) {
   const isC = f ? (f.charIdx | 0) : 0;
   const spec = RIG_SPECS[isC] || RIG_SPECS[0];
   const st = f ? f.state : 'idle';
   const mId = f ? (f.moveId || 0) : 0;
 
-  // 1. Inertial Spring Physics for Cloth, Hair, Sleeves, Beads & Chains
-  let sp = (f && typeof f === 'object') ? _kinSpringMap.get(f) : null;
-  if (!sp && f && typeof f === 'object') {
-    sp = { prevX: f.x || 0, prevY: f.y || FLOOR, lagX: 0, lagY: 0, lastT: tSec };
-    _kinSpringMap.set(f, sp);
-  }
-  let clothLag = pose.lagVx || 0, clothLift = 0;
-  if (sp) {
-    const dt = clamp(tSec - sp.lastT, 0, 0.06);
-    sp.lastT = tSec;
-    if (dt > 0.001) {
-      const fx = f.x || 0, fy = f.y || FLOOR;
-      const dx = clamp((fx - sp.prevX) * (f.facing || 1), -28, 28);
-      const dy = clamp(fy - sp.prevY, -24, 24);
-      sp.prevX = fx; sp.prevY = fy;
-      const targetLagX = clamp((pose.lagVx || 0) * 0.7 + dx * 0.72 + (pose.sh[0] - pose.hip[0]) * 0.16, -18, 18);
-      const targetLagY = clamp(dy * 0.65, -14, 14);
-      sp.lagX = lerp(sp.lagX, targetLagX, 0.24);
-      sp.lagY = lerp(sp.lagY, targetLagY, 0.26);
+  // 1. Inertial Spring Physics for Cloth, Hair, Sleeves, Beads & Chains (stepped strictly once per frame!)
+  if (!isBlendPass) {
+    let sp = (f && typeof f === 'object') ? _kinSpringMap.get(f) : null;
+    if (!sp && f && typeof f === 'object') {
+      sp = { prevX: f.x || 0, prevY: f.y || FLOOR, lagX: 0, lagY: 0, lastT: tSec };
+      _kinSpringMap.set(f, sp);
     }
-    clothLag = sp.lagX;
-    clothLift = sp.lagY;
+    let clothLag = pose.lagVx || 0, clothLift = 0;
+    if (sp) {
+      const dt = clamp(tSec - sp.lastT, 0, 0.06);
+      sp.lastT = tSec;
+      if (dt > 0.001) {
+        const fx = f.x || 0, fy = f.y || FLOOR;
+        const dx = clamp((fx - sp.prevX) * (f.facing || 1), -28, 28);
+        const dy = clamp(fy - sp.prevY, -24, 24);
+        sp.prevX = fx; sp.prevY = fy;
+        const targetLagX = clamp((pose.lagVx || 0) * 0.7 + dx * 0.72 + (pose.sh[0] - pose.hip[0]) * 0.16, -18, 18);
+        const targetLagY = clamp(dy * 0.65, -14, 14);
+        sp.lagX = lerp(sp.lagX, targetLagX, 0.24);
+        sp.lagY = lerp(sp.lagY, targetLagY, 0.26);
+      }
+      clothLag = sp.lagX;
+      clothLift = sp.lagY;
+    }
+    pose.clothLag = clothLag;
+    pose.clothLift = clothLift;
   }
-  pose.clothLag = clothLag;
-  pose.clothLift = clothLift;
 
   // 2. Infer dynamic 3D torsoYaw from hand extension when not explicitly set by a keyframe!
   let yaw = pose.torsoYaw || 0;
@@ -11712,8 +12654,8 @@ function refinePoseKinematics(f, pose, tSec) {
     pose.torsoYaw = yaw;
   }
 
-  // 2.5 True Anatomical Landing Squash (compresses hips & knees organically via IK on touchdown!)
-  if (f && (f.landSquash || 0) > 0 && st !== 'knocked' && st !== 'ko' && st !== 'ukemi' && st !== 'jump') {
+  // 2.5 True Anatomical Landing Squash (compresses hips & knees organically via IK on touchdown — never doubled on blend pass!)
+  if (!isBlendPass && f && (f.landSquash || 0) > 0 && st !== 'knocked' && st !== 'ko' && st !== 'ukemi' && st !== 'jump') {
     const sq = Math.sin(clamp(f.landSquash / 8, 0, 1) * Math.PI);
     const drop = sq * 12.5;
     pose.hip = [pose.hip[0] - sq * 2.5, pose.hip[1] + drop];
@@ -11803,7 +12745,7 @@ function computeRigPose(f, tSec) {
   }
   let out = entry.blend >= 0.99 ? target : _lerpPoseFields(entry.prev, target, _eOutCubic(entry.blend));
   // Re-run light IK constraint after cross-state blending so mid-transition knees/elbows NEVER shrink!
-  if (entry.blend < 0.99) out = refinePoseKinematics(f, out, tSec);
+  if (entry.blend < 0.99) out = refinePoseKinematics(f, out, tSec, true);
   entry.curr = _clonePose(out);
   return out;
 }
@@ -11893,7 +12835,7 @@ function drawFlowCloak(ctx, shPt, hipPt, wBack, lenDown, tSec, lag, lift, mainCo
   ctx.restore();
 }
 
-function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = false) {
+function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = false, isSilhouette = false, isAlt = false) {
   if (sheathed) return;
   ctx.save();
   ctx.translate(hand[0], hand[1]); ctx.rotate(ang);
@@ -11932,13 +12874,20 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
     x === 11 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
   }
   ctx.stroke();
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = powerBoost ? '#baffff' : '#6cfaff';
-  ctx.lineWidth = powerBoost ? 4.2 : 2.3;
-  ctx.beginPath(); ctx.moveTo(14, -2);
-  for (let k = 1; k <= 7; k++) ctx.lineTo(14 + k * 15, -2 - k * 2.1 + Math.sin(tSec * 34 + k * 1.7) * (powerBoost ? 7.2 : 4.8));
-  ctx.stroke();
-  ctx.restore();
+  if (!isSilhouette) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = isAlt ? (powerBoost ? '#ffe0ff' : '#f078d8') : (powerBoost ? '#baffff' : '#6cfaff');
+    ctx.lineWidth = powerBoost ? 4.2 : 2.3;
+    ctx.beginPath(); ctx.moveTo(14, -2);
+    for (let k = 1; k <= 7; k++) ctx.lineTo(14 + k * 15, -2 - k * 2.1 + Math.sin(tSec * 34 + k * 1.7) * (powerBoost ? 7.2 : 4.8));
+    ctx.stroke();
+    // Crisp traveling blade specular glint along the hamon
+    const glintU = (tSec * 1.35) % 1;
+    const gx = 16 + glintU * 96, gy = lerp(-2, -14, glintU);
+    ctx.fillStyle = 'rgba(235,255,255,0.85)';
+    ctx.beginPath(); ctx.ellipse(gx, gy, 11, 2.2, -0.14, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   ctx.restore();
 }
 
@@ -12088,11 +13037,12 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
   } else {
     ctx.fillStyle = cIdx === 3 ? '#0c1c1a' : '#ffffff';
     ctx.beginPath(); ctx.moveTo(ex - 4, ey - 1.5); ctx.lineTo(ex + 5.6, ey - 2.3); ctx.lineTo(ex + 4.6, ey + 2.8); ctx.lineTo(ex - 3, ey + 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    const eyeLook = Math.sin(tSec * 1.4 + cIdx) * 0.45;
     ctx.fillStyle = cIdx === 0 ? '#e68c1c' : cIdx === 1 ? '#18bfd8' : cIdx === 3 ? '#52f7bc' : '#a968ff';
-    ctx.beginPath(); ctx.arc(ex + 1.5, ey + 0.5, 2.3, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#120a0e'; ctx.fillRect(ex + 1.0, ey - 0.5, 1.6, 2.0);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + 0.1, ey - 1.5, 1.3, 1.3);
-    ctx.fillRect(ex + 2.6, ey + 1.2, 0.9, 0.9);
+    ctx.beginPath(); ctx.arc(ex + 1.5 + eyeLook, ey + 0.5, 2.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#120a0e'; ctx.fillRect(ex + 1.0 + eyeLook, ey - 0.5, 1.6, 2.0);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + 0.1 + eyeLook * 0.5, ey - 1.5, 1.3, 1.3);
+    ctx.fillRect(ex + 2.6 + eyeLook * 0.5, ey + 1.2, 0.9, 0.9);
     ctx.fillStyle = '#1a1214';
     ctx.beginPath();
     ctx.moveTo(ex - 6.2, ey - (expr === 'fierce' ? 6.8 : 5.2));
@@ -12102,11 +13052,24 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
     ctx.closePath(); ctx.fill();
   }
 
-  // Mouth / battle shout / proud victory smirk
+  // Mouth / dedicated gritted-teeth pain wince / fierce battle shout / proud victory smirk
   if (expr === 'victory') {
     ctx.strokeStyle = INK; ctx.lineWidth = 2.0;
     ctx.beginPath(); ctx.moveTo(ex - 3.0, 8.6); ctx.quadraticCurveTo(ex + 2.0, 12.2, ex + 6.4, 7.6); ctx.stroke();
-  } else if (expr === 'fierce' || expr === 'hit') {
+  } else if (expr === 'hit') {
+    // Dedicated gritted-teeth wince mouth + cheek strain line
+    ctx.fillStyle = '#fff5e4'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(ex - 3.8, 8.4); ctx.quadraticCurveTo(ex + 1.4, 6.8, ex + 5.8, 8.2);
+    ctx.lineTo(ex + 5.2, 11.8); ctx.quadraticCurveTo(ex + 1.0, 10.6, ex - 3.4, 11.8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(40,18,20,0.65)'; ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    ctx.moveTo(ex - 2.4, 10.0); ctx.lineTo(ex + 4.4, 9.8);
+    ctx.moveTo(ex - 0.5, 8.0); ctx.lineTo(ex - 0.5, 11.4);
+    ctx.moveTo(ex + 2.2, 7.8); ctx.lineTo(ex + 2.2, 11.3);
+    ctx.stroke();
+  } else if (expr === 'fierce') {
     ctx.fillStyle = '#5e1418';
     ctx.beginPath(); ctx.moveTo(ex - 3.6, 8); ctx.lineTo(ex + 6.2, 7.0); ctx.lineTo(ex + 5.6, 12.8); ctx.lineTo(ex - 3, 12.4); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff6e8'; ctx.fillRect(ex - 2.6, 8.2, 7.8, 2.1);
@@ -12191,7 +13154,20 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     : { main: tintOverlay?'#472f75':'#184742', dark: tintOverlay?'#271945':'#0b2422', hi: tintOverlay?'#b89cff':'#52e3a8', pant:'#131c1e', pantDark:'#091012', skin:'#e4ddd4', skinDark:'#a69d96', wrap:'#e7f7f0', belt:'#52e3a8', boot:'#152121', gaunt:'#1d3632', trim:'#7cf7c7' };
 
   const activePower = f.state === 'attack' && (f.moveId >= 41 || f.moveId === 14 || f.moveId === 24);
-  const coolRim = 'rgba(130,175,245,0.28)';
+  const coolRim = stageIdx === 1
+    ? 'rgba(165,232,255,0.34)'
+    : stageIdx === 2
+    ? 'rgba(148,176,255,0.32)'
+    : stageIdx === 3
+    ? 'rgba(255,148,186,0.34)'
+    : 'rgba(130,175,245,0.26)';
+  const warmKeyRim = stageIdx === 1
+    ? 'rgba(198,242,255,0.24)'
+    : stageIdx === 2
+    ? 'rgba(255,148,122,0.22)'
+    : stageIdx === 3
+    ? 'rgba(255,204,120,0.28)'
+    : 'rgba(255,212,148,0.24)';
   const bHandAng = Math.atan2(bHand[1] - bElb[1], bHand[0] - bElb[0]);
   const fHandAng = isC === 1 ? swordAng : Math.atan2(fHand[1] - fElb[1], fHand[0] - fElb[0]);
 
@@ -12308,7 +13284,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     const bBr = _lerpPt(bElb, bHand, 0.38);
     drawTaperedLimb(ctx, bBr, _lerpPt(bBr, bHand, 0.5), bHand, spec.armR[1]*0.94, spec.armR[1]*0.90, spec.armR[2]*0.96, isC===2?'#32283d':'#6e1410', '#180f14', null, 0);
   }
-  drawFighterHand(ctx, bHand, isC===2?10.8:8.4, pose.bHandType || 'fist', isC, col, bHandAng, true, activePower && (f.moveId === 51 || f.moveId === 53 || f.moveId === 74));
+  drawFighterHand(ctx, bHand, isC===2?10.8:8.4, pose.bHandType || 'fist', isC, col, bHandAng, true, !silhouetteColor && activePower && (f.moveId === 51 || f.moveId === 53 || f.moveId === 74), tintOverlay);
 
   // =========================================================================
   // LAYER 4: Sculpted Anatomical Curved Torso & Rich Signature Costumes!
@@ -12328,7 +13304,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     const kg = ctx.createLinearGradient(sh[0] - sw, sh[1], sh[0] + sw, sh[1]);
     kg.addColorStop(0, 'rgba(10,6,18,0.28)');
     kg.addColorStop(0.55, 'rgba(255,255,255,0)');
-    kg.addColorStop(1, 'rgba(255,222,165,0.18)');
+    kg.addColorStop(1, warmKeyRim);
     ctx.fillStyle = kg;
     ctx.fillRect(sh[0] - sw - 12, sh[1] - 14, sw * 2 + 24, hip[1] - sh[1] + 32);
   }
@@ -12402,7 +13378,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     ctx.beginPath(); ctx.moveTo(sh[0]-1, sh[1]-5); ctx.lineTo(hip[0]+11, hip[1]-2); ctx.stroke();
   }
   if (!silhouetteColor && !eco) {
-    ctx.strokeStyle = 'rgba(255,235,195,0.28)'; ctx.lineWidth = 1.4;
+    ctx.strokeStyle = warmKeyRim; ctx.lineWidth = 1.7;
     ctx.beginPath(); ctx.moveTo(sh[0] + sw * 0.76, sh[1] + 2); ctx.quadraticCurveTo(waist[0] + ww * 0.85, waist[1], hip[0] + hw * 0.80, hip[1] - 4); ctx.stroke();
   }
   ctx.restore();
@@ -12554,7 +13530,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   }
 
   if (isC === 1 && !pose.sheathed) {
-    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower);
+    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower, !!silhouetteColor, tintOverlay);
   }
   const brTop = _lerpPt(fElb, fHand, 0.34);
   drawTaperedLimb(ctx, brTop, _lerpPt(brTop, fHand, 0.5), fHand, isC===2?11.0:7.4, isC===2?10.4:7.1, isC===2?9.8:6.6, col.gaunt, '#1f161b', 'rgba(255,220,165,0.34)', 0);
@@ -12565,13 +13541,51 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     rRect(ctx, -3, -(isC===2?11:8), 6, isC===2?22:16, 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
-  drawFighterHand(ctx, fHand, isC===2?12.4:10.0, pose.fHandType || 'fist', isC, col, fHandAng, false, activePower);
+  drawFighterHand(ctx, fHand, isC===2?12.4:10.0, pose.fHandType || 'fist', isC, col, fHandAng, false, !silhouetteColor && activePower, tintOverlay);
+
+  // =========================================================================
+  // LAYER 7.5: Signature Ambient Character Flair (Embers / Beads Glow / Kitsune Wisp)
+  // =========================================================================
+  if (!eco && !silhouetteColor && f.state !== 'ko') {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    if (isC === 0) {
+      // 阿焰：前拳套微弱漂浮赤炎餘燼火星
+      const ePh = (tSec * 2.4) % 1;
+      const ex = fHand[0] + Math.sin(tSec * 9.2) * 8 - lagVx * 0.4;
+      const ey = fHand[1] - 4 - ePh * 22;
+      const _efp = getCharPalette(0, tintOverlay);
+      ctx.globalAlpha = Math.sin(ePh * Math.PI) * ((f.mp >= 50 || activePower) ? 0.85 : 0.46);
+      ctx.fillStyle = _efp.color;
+      ctx.beginPath(); ctx.arc(ex, ey, 3.0 - ePh * 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = _efp.accent;
+      ctx.beginPath(); ctx.arc(ex, ey, 1.3, 0, Math.PI * 2); ctx.fill();
+    } else if (isC === 2) {
+      // 鐵山：胸前金剛念珠流轉淡紫金佛光
+      const bp = 0.22 + 0.16 * Math.sin(tSec * 5.2);
+      const bgR = ctx.createRadialGradient(waist[0] + 2, waist[1] - 8, 4, waist[0] + 2, waist[1] - 8, 34);
+      bgR.addColorStop(0, tintOverlay ? `rgba(76,232,180,${bp})` : `rgba(218,166,255,${bp})`);
+      bgR.addColorStop(0.55, tintOverlay ? `rgba(180,255,230,${bp * 0.55})` : `rgba(255,212,110,${bp * 0.55})`);
+      bgR.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = bgR;
+      ctx.beginPath(); ctx.arc(waist[0] + 2, waist[1] - 8, 34, 0, Math.PI * 2); ctx.fill();
+    } else if (isC === 3) {
+      // 墨影：半面狐面具翡翠眼縫飄出細長幽冥靈絲
+      const mx = head[0] + 10, my = head[1] - 11;
+      ctx.strokeStyle = tintOverlay ? 'rgba(255,92,114,0.62)' : 'rgba(82,227,168,0.52)'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(mx, my);
+      ctx.quadraticCurveTo(mx - 10 - lagVx * 0.6, my - 5 + Math.sin(tSec * 8.5) * 4, mx - 24 - lagVx * 1.1, my - 10 + Math.cos(tSec * 7.2) * 5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
   // =========================================================================
   // LAYER 8: Calligraphic Tapered Brush-Stroke Weapon / Limb Motion Smears (v9.11)
   // =========================================================================
   if (pose.smear && !silhouetteColor) {
-    const sm = pose.smear;
+    const sm = tintOverlay ? { ...pose.smear, col: getCharPalette(isC, true).color } : pose.smear;
     const drawBrushArc = (cx, cy, rad, a0, a1, wMax, col, inkBacked) => {
       const steps = eco ? 10 : 18;
       const outPts = [], inPts = [];
@@ -12648,7 +13662,7 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
 }
 
 function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePose = null) {
-  const ch = CHARS[f.charIdx];
+  const ch = getCharPalette(f.charIdx, tintOverlay);
   const sc = f.charIdx === 2 ? 1.12 : f.charIdx === 1 ? 0.99 : 1.04;
   const pose = overridePose || computeRigPose(f, tSec);
   const isP1Side = (f === p1 || !!f._isP1);
@@ -12693,11 +13707,25 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
     ctx.restore();
   }
 
+  // Low-HP (<25%) fighting-spirit resolve aura (v9.22)
+  if (f.state !== 'ko' && f.hp > 0 && f.maxHp > 0 && f.hp <= f.maxHp * 0.25 && !isEco()) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const lp = 0.5 + 0.5 * Math.sin(tSec * 11.5);
+    const lg = ctx.createRadialGradient(f.x, f.y - 84, 14, f.x, f.y - 84, 82);
+    lg.addColorStop(0, ch.glow + '24');
+    lg.addColorStop(0.65, ch.color + '14');
+    lg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.ellipse(f.x, f.y - 84, 56 + lp * 6, 86, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
   // Dash-attack ready glint
   if (f.dashAtkWindow > 0 && f.state !== 'ko' && f.state !== 'hit' && f.state !== 'knocked') {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = CHARS[f.charIdx].accent;
+    ctx.strokeStyle = ch.accent;
     ctx.globalAlpha = 0.38 + Math.sin(tSec * 28) * 0.22;
     ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 2, 52 + (DASH_ATK_WINDOW - f.dashAtkWindow) * 0.7, 10, 0, 0, Math.PI * 2); ctx.stroke();
@@ -12780,7 +13808,7 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
       const wx = f.x + f.facing * (54 + Math.cos(tSec * 12) * 14);
       const wy = f.y - 128 + Math.sin(tSec * 12) * 10;
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = '#52e3a8'; ctx.beginPath(); ctx.arc(wx, wy, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ch.color; ctx.beginPath(); ctx.arc(wx, wy, 9, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(wx, wy, 4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
@@ -12809,6 +13837,26 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 2, 52 + (cheatStep - 5) * 6, 12 + (cheatStep - 5) * 2, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
+  }
+
+  // v9.23 Entrance vertical offset (小嵐 aerial drop / 墨影 shadow-portal rise) & portal opacity
+  let introYOff = 0, introAlpha = 1;
+  const _inDr = getIntroAnimInfo(f);
+  if (_inDr && f.state === 'idle') {
+    if (f.charIdx === 1) {
+      introYOff = _inDr.phase === 'pre' ? -220 : (_inDr.p < 0.30 ? lerp(-220, 0, _eInCubic(_inDr.p / 0.30)) : 0);
+      if (_inDr.phase === 'pre') introAlpha = 0;
+    } else if (f.charIdx === 3) {
+      introYOff = _inDr.phase === 'pre' ? 46 : (_inDr.p < 0.45 ? lerp(46, 0, _eOutCubic(_inDr.p / 0.45)) : 0);
+      introAlpha = _inDr.phase === 'pre' ? 0.08 : clamp(_inDr.p / 0.38, 0.12, 1);
+      if (!isEco() && _inDr.p < 0.65) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = (1 - _inDr.p / 0.65) * 0.85;
+        drawOrnateRing(ctx, f.x, FLOOR + 2, 74 + _inDr.p * 34, 0.26, 'jade', ch.color, 1 - _inDr.p, simTime * 1.2);
+        ctx.restore();
+      }
+    }
   }
 
   // Render full sculpted vector body (+ directional hitstop axis vibration, attacker recoil & tinted flash!)
@@ -12846,11 +13894,12 @@ function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePos
     ctx.restore();
   } else {
     ctx.save();
-    ctx.translate(f.x + ox, f.y + oy);
+    ctx.translate(f.x + ox, f.y + oy + introYOff);
     ctx.scale(f.facing * sc, sc);
     if (f.state === 'ukemi') { ctx.translate(0, -48); ctx.rotate(pose.tilt); ctx.translate(0, 48); }
     else ctx.rotate(pose.tilt);
-    if (f.invuln > 0 && f.state !== 'dash' && f.state !== 'ukemi' && Math.floor(frameCount / 3) % 2 === 0) ctx.globalAlpha = 0.65;
+    if (introAlpha < 0.99) ctx.globalAlpha = introAlpha;
+    else if (f.invuln > 0 && f.state !== 'dash' && f.state !== 'ukemi' && Math.floor(frameCount / 3) % 2 === 0) ctx.globalAlpha = 0.65;
     drawVectorBody(ctx, f, pose, tSec, tintOverlay);
     ctx.restore();
   }
@@ -13570,9 +14619,251 @@ function drawMapleBridgeScene(ctx, tSec, includeBraziers, floorY, sceneW) {
   }
 }
 
+
+function drawSakuraCastleScene(ctx, tSec, includeBraziers = true, floorY = FLOOR, sceneW = W) {
+  const eco = isEco();
+  const skyTop = -360;
+
+  // 1. Rich golden-crimson twilight sunset sky (dramatic visual contrast vs 3 night stages!)
+  const sky = ctx.createLinearGradient(0, skyTop, 0, floorY);
+  sky.addColorStop(0, '#1a0c28');
+  sky.addColorStop(0.28, '#4e1d42');
+  sky.addColorStop(0.56, '#a83444');
+  sky.addColorStop(0.80, '#ea733e');
+  sky.addColorStop(1, '#ffd074');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-160, skyTop, sceneW + 320, floorY - skyTop + 4);
+
+  // 2. Giant Radiant Sunset Sun + Warm Sunbeams & Rose-Gold Drifting Clouds
+  const sunX = sceneW * 0.50, sunY = floorY - 228;
+  const sunHalo = ctx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 310);
+  sunHalo.addColorStop(0, 'rgba(255,248,205,0.92)');
+  sunHalo.addColorStop(0.24, 'rgba(255,196,102,0.52)');
+  sunHalo.addColorStop(0.58, 'rgba(235,88,68,0.20)');
+  sunHalo.addColorStop(1, 'rgba(180,40,60,0)');
+  ctx.fillStyle = sunHalo;
+  ctx.beginPath(); ctx.arc(sunX, sunY, 310, 0, Math.PI * 2); ctx.fill();
+
+  const sunDisc = ctx.createLinearGradient(sunX, sunY - 76, sunX, sunY + 76);
+  sunDisc.addColorStop(0, '#fffce0');
+  sunDisc.addColorStop(0.55, '#ffd46e');
+  sunDisc.addColorStop(1, '#ff7d3b');
+  ctx.fillStyle = sunDisc;
+  ctx.beginPath(); ctx.arc(sunX, sunY, 74, 0, Math.PI * 2); ctx.fill();
+
+  if (!eco) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let k = -2; k <= 2; k++) {
+      const ang = k * 0.24 + Math.sin(tSec * 0.35 + k) * 0.02;
+      ctx.save(); ctx.translate(sunX, sunY); ctx.rotate(ang);
+      const bg = ctx.createLinearGradient(0, 0, 0, 380);
+      bg.addColorStop(0, 'rgba(255,228,145,0.11)');
+      bg.addColorStop(1, 'rgba(255,140,80,0)');
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(26, 0); ctx.lineTo(74, 380); ctx.lineTo(-74, 380); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  for (let i = 0; i < (eco ? 3 : 6); i++) {
+    const cx = ((i * 340 + tSec * (6 + (i % 3) * 3)) % (sceneW + 420)) - 210;
+    const cy = floorY - 265 - (i % 3) * 44;
+    const cw = 135 + (i % 3) * 48;
+    ctx.fillStyle = i % 2 ? 'rgba(255,170,136,0.22)' : 'rgba(96,28,58,0.28)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, cw, 16 + (i % 2) * 8, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 3. Distant Purple-Plum Mountain Range
+  ctx.fillStyle = '#33152c';
+  ctx.beginPath();
+  ctx.moveTo(-160, floorY);
+  for (let x = -160; x <= sceneW + 200; x += 95) {
+    const ridge = Math.sin(x * 0.0052) * 62 + Math.cos(x * 0.013) * 28;
+    ctx.lineTo(x, floorY - 120 - ridge);
+  }
+  ctx.lineTo(sceneW + 200, floorY);
+  ctx.closePath(); ctx.fill();
+
+  // 4. Grand Multi-Tiered Tenshukaku Castle Keep Silhouette (天守閣) centered behind the arena!
+  const drawTenshu = (cx, baseY, sc) => {
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(sc, sc);
+    ctx.fillStyle = '#24121e';
+    ctx.beginPath();
+    ctx.moveTo(-132, 0); ctx.lineTo(-104, -56); ctx.lineTo(104, -56); ctx.lineTo(132, 0); ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,184,118,0.24)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    const tiers = [
+      { y: -56,  w: 186, h: 42, rw: 234, rh: 24 },
+      { y: -108, w: 138, h: 36, rw: 184, rh: 22 },
+      { y: -154, w: 94,  h: 34, rw: 136, rh: 24 }
+    ];
+    for (const tr of tiers) {
+      ctx.fillStyle = '#3b1c2d';
+      ctx.fillRect(-tr.w * 0.5, tr.y - tr.h, tr.w, tr.h);
+      ctx.fillStyle = 'rgba(255,212,118,0.72)';
+      const wCnt = tr.w > 150 ? 5 : tr.w > 110 ? 4 : 3;
+      for (let wi = 0; wi < wCnt; wi++) {
+        const wx = lerp(-tr.w * 0.34, tr.w * 0.34, wCnt === 1 ? 0.5 : wi / (wCnt - 1));
+        ctx.fillRect(wx - 5, tr.y - tr.h * 0.65, 10, 12);
+      }
+      ctx.fillStyle = '#180c17';
+      ctx.beginPath();
+      ctx.moveTo(-tr.rw * 0.5, tr.y - tr.h + 4);
+      ctx.quadraticCurveTo(-tr.w * 0.45, tr.y - tr.h - 4, -tr.w * 0.38, tr.y - tr.h - tr.rh);
+      ctx.lineTo(tr.w * 0.38, tr.y - tr.h - tr.rh);
+      ctx.quadraticCurveTo(tr.w * 0.45, tr.y - tr.h - 4, tr.rw * 0.5, tr.y - tr.h + 4);
+      ctx.quadraticCurveTo(0, tr.y - tr.h + 12, -tr.rw * 0.5, tr.y - tr.h + 4);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,192,120,0.42)'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+    ctx.fillStyle = '#ffd86b';
+    for (const sx of [-32, 32]) {
+      ctx.beginPath();
+      ctx.moveTo(sx, -212); ctx.quadraticCurveTo(sx + Math.sign(sx) * 10, -228, sx + Math.sign(sx) * 4, -234);
+      ctx.lineTo(sx - Math.sign(sx) * 4, -220); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  };
+  drawTenshu(sceneW * 0.50, floorY - 38, sceneW > 1100 ? 1.08 : 0.92);
+
+  // 5. Ancient Twisted Blossoming Sakura Trees flanking left & right of the terrace!
+  const drawSakuraTree = (tx, dir, scale) => {
+    ctx.save();
+    ctx.translate(tx, floorY - 12);
+    ctx.scale(dir * scale, scale);
+    const sway = Math.sin(tSec * 1.45 + tx * 0.01) * 5;
+    ctx.strokeStyle = '#1f0e16'; ctx.lineCap = 'round';
+    ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(14, -95, 42 + sway * 0.3, -185); ctx.stroke();
+    ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(22, -120); ctx.quadraticCurveTo(96, -152, 168 + sway, -182); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(36, -165); ctx.quadraticCurveTo(-24, -205, -76 + sway * 0.6, -232); ctx.stroke();
+    const puffs = [
+      [54 + sway * 0.5, -210, 74, '#b84266'], [138 + sway, -196, 66, '#d95d82'],
+      [196 + sway * 1.1, -172, 52, '#f287a8'], [-44 + sway * 0.5, -225, 62, '#c84b72'],
+      [88 + sway * 0.7, -236, 60, '#ffadc4'], [160 + sway, -214, 48, '#ffd4e0']
+    ];
+    for (const [px, py, pr, col] of puffs) {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.ellipse(px, py, pr, pr * 0.64, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  };
+  drawSakuraTree(sceneW * 0.08, 1, 1.04);
+  drawSakuraTree(sceneW * 0.92, -1, 1.04);
+  if (sceneW > 1150) {
+    drawSakuraTree(sceneW * 0.25, 1, 0.72);
+    drawSakuraTree(sceneW * 0.75, -1, 0.72);
+  }
+
+  // 6. Carved Castle Stone Balustrade & Vermilion Pillars along back terrace edge
+  const railY = floorY - 40;
+  ctx.fillStyle = '#2b1521';
+  ctx.fillRect(-160, railY, sceneW + 320, 44);
+  ctx.fillStyle = '#8f2428';
+  ctx.fillRect(-160, railY - 5, sceneW + 320, 8);
+  ctx.fillStyle = '#f2c76e';
+  ctx.fillRect(-160, railY - 6, sceneW + 320, 2);
+  for (let px = 40; px <= sceneW - 40; px += 150) {
+    ctx.fillStyle = '#3d1c28';
+    ctx.fillRect(px - 8, railY - 18, 16, 60);
+    ctx.fillStyle = '#f2c76e';
+    ctx.beginPath(); ctx.arc(px, railY - 19, 8.5, Math.PI, 0); ctx.fill();
+    ctx.fillRect(px - 10, railY - 20, 20, 4);
+  }
+
+  if (includeBraziers) {
+    const lPts = sceneW > 1150 ? [sceneW * 0.19, sceneW * 0.81] : [sceneW * 0.14, sceneW * 0.86];
+    for (const lx of lPts) {
+      ctx.save();
+      ctx.translate(lx, floorY - 6);
+      ctx.fillStyle = '#2e1d26';
+      ctx.fillRect(-14, -76, 28, 76);
+      ctx.beginPath(); ctx.moveTo(-26, -74); ctx.lineTo(0, -96); ctx.lineTo(26, -74); ctx.closePath(); ctx.fill();
+      const gl = 0.72 + Math.sin(tSec * 6.5 + lx) * 0.18;
+      ctx.fillStyle = `rgba(255,216,120,${gl})`;
+      ctx.fillRect(-8, -68, 16, 22);
+      if (!eco) {
+        ctx.globalCompositeOperation = 'lighter';
+        const lg = ctx.createRadialGradient(0, -56, 4, 0, -56, 62);
+        lg.addColorStop(0, 'rgba(255,204,108,0.44)'); lg.addColorStop(1, 'rgba(255,120,60,0)');
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, -56, 62, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // 7. Sunset-Lit Castle Stone Courtyard Terrace Floor + Fallen Sakura Petals
+  const flG = ctx.createLinearGradient(0, floorY, 0, H + 120);
+  flG.addColorStop(0, '#5a323b');
+  flG.addColorStop(0.28, '#3a1f29');
+  flG.addColorStop(1, '#180c14');
+  ctx.fillStyle = flG;
+  ctx.fillRect(-160, floorY, sceneW + 320, H - floorY + 180);
+
+  if (!eco) {
+    const refG = ctx.createRadialGradient(sceneW * 0.5, floorY + 12, 24, sceneW * 0.5, floorY + 28, sceneW * 0.42);
+    refG.addColorStop(0, 'rgba(255,198,112,0.28)');
+    refG.addColorStop(0.55, 'rgba(255,130,108,0.12)');
+    refG.addColorStop(1, 'rgba(255,120,90,0)');
+    ctx.fillStyle = refG;
+    ctx.fillRect(-160, floorY, sceneW + 320, H - floorY + 60);
+  }
+  ctx.strokeStyle = 'rgba(24,10,18,0.52)'; ctx.lineWidth = 2;
+  for (let row = 0; row < 4; row++) {
+    const ry = floorY + row * 24;
+    ctx.beginPath(); ctx.moveTo(-160, ry); ctx.lineTo(sceneW + 160, ry); ctx.stroke();
+  }
+  for (let sx = -120; sx <= sceneW + 160; sx += 110) {
+    const persp = (sx - sceneW * 0.5) * 0.16;
+    ctx.beginPath(); ctx.moveTo(sx, floorY); ctx.lineTo(sx + persp, floorY + 110); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255,212,148,0.55)';
+  ctx.fillRect(-160, floorY, sceneW + 320, 2.5);
+
+  const fPetCnt = eco ? 16 : 38;
+  for (let i = 0; i < fPetCnt; i++) {
+    const px = ((i * 137.5) % (sceneW - 80)) + 40;
+    const py = floorY + 6 + ((i * 29) % 52);
+    ctx.save(); ctx.translate(px, py); ctx.rotate((i * 1.1) % Math.PI);
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(255,222,232,0.68)' : 'rgba(246,150,180,0.56)';
+    ctx.beginPath(); ctx.ellipse(0, 0, 4.5, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // 8. Continuous Swirling Sakura Blizzard (櫻吹雪!)
+  const pCount = Math.round((eco ? 18 : 54) * (sceneW / W));
+  for (let i = 0; i < pCount; i++) {
+    const spdX = 48 + (i % 5) * 14;
+    const spdY = 26 + (i % 4) * 10;
+    const px = ((i * 163.7 + tSec * spdX) % (sceneW + 220)) - 110;
+    const py = (((i * 97.3 + tSec * spdY) % (floorY + 260)) - 200) + Math.sin(tSec * 2.8 + i) * 14;
+    const spin = tSec * (2.6 + (i % 3) * 0.9) + i;
+    const sz = 4.2 + (i % 3) * 1.8;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(spin);
+    ctx.scale(1, 0.55 + Math.abs(Math.cos(spin * 0.8)) * 0.45);
+    ctx.globalAlpha = 0.65 + (i % 3) * 0.11;
+    ctx.fillStyle = i % 3 === 0 ? '#ffe4ec' : i % 2 === 0 ? '#ffa6c2' : '#f57aa4';
+    ctx.beginPath();
+    ctx.moveTo(0, -sz);
+    ctx.quadraticCurveTo(sz * 0.9, -sz * 0.2, 0, sz);
+    ctx.quadraticCurveTo(-sz * 0.9, -sz * 0.2, 0, -sz);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 function drawDojoScene(ctx, tSec, includeBraziers = true, floorY = FLOOR, sceneW = W) {
   if (stageIdx === 1) { drawBambooSnowScene(ctx, tSec, includeBraziers, floorY, sceneW); return; }
   if (stageIdx === 2) { drawMapleBridgeScene(ctx, tSec, includeBraziers, floorY, sceneW); return; }
+  if (stageIdx === 3) { drawSakuraCastleScene(ctx, tSec, includeBraziers, floorY, sceneW); return; }
   const eco = isEco();
   const skyTop = -360;
 
@@ -16630,6 +17921,7 @@ function drawVictoryAuraWorld(ctx) {
   const w = victoryCut.winner, cid = victoryCut.charIdx, t = victoryCut.t;
   const fadeIn = _eOutCubic(clamp(t / 28, 0, 1));
   ctx.save();
+  if (isFighterAlt(w)) applyHueFilter(ctx, ALT_CHAR_VFX[clamp(cid, 0, 3)].hue || 0);
   ctx.globalAlpha = fadeIn * 0.85;
   if (cid === 0) {
     // 阿焰: Rising golden-crimson solar halo behind triumphant fist
@@ -17095,7 +18387,7 @@ function startMove(f, mId) {
     }
   }
   playMoveSfx(f, mId);
-  spawnMoveStartVfx(f, mId);
+  withFighterVfxHue(f, () => spawnMoveStartVfx(f, mId));
   if (f === p1) { trainLastMove = m.name; trainLastMoveId = mId; if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
 }
 
@@ -17130,7 +18422,7 @@ function triggerGuardCancel(f, opp, fromNet = false) {
   if (opp && Math.abs(opp.x - f.x) <= GUARD_CANCEL_RANGE && opp.invuln <= 0 && opp.state !== 'ko' && opp.state !== 'knocked') {
     if (mode !== 'net' || !netOnline || opp === p1) {
       const pushDir = Math.sign(opp.x - f.x) || f.facing || 1;
-      opp.state = 'hit'; opp.stun = 24; opp.moveId = 0; opp.moveFrame = 0;
+      opp.state = 'hit'; opp.stun = 24; opp.moveId = 0; opp.moveFrame = 0; opp.airSuper = false;
       opp.hitConnected = false; opp.comboStep = 0; opp.juggleHits = 0; opp.dizzyFrames = 0;
       opp.vx = pushDir * 15.0; opp.vy = -4.5;
       if (opp.y >= FLOOR) opp.y = FLOOR - 2;
@@ -17560,7 +18852,7 @@ function stepFighter(f, opp, inp, canAct) {
       addLightning(oldX, f.y - 102, f.x, f.y - 90, '#7dfaff', 15, 7, 16, 2.8, 'wind');
       addSparks(oldX, f.y - 94, 5, '#c8ffff', 7.5, 0.04, 2.8);
     }
-    if (f.moveFrame === Math.max(1, m.h0 - 1) || (f.moveId === 81 && f.moveFrame === 20)) spawnMoveActiveVfx(f, f.moveId);
+    if (f.moveFrame === Math.max(1, m.h0 - 1) || (f.moveId === 81 && f.moveFrame === 20)) withFighterVfxHue(f, () => spawnMoveActiveVfx(f, f.moveId));
     if (f.charIdx === 1 && f.moveId === 52 && f.moveFrame === 29) {
       playSfx('cheat_shing', f.x);
       addRing(f.x + f.facing * 6, f.y - 74, '#7dfaff', 10, 74, 16, 3, 1, 'wind');
@@ -17798,6 +19090,10 @@ function stepFighter(f, opp, inp, canAct) {
       f.vx = mx * ch.spd * spdMul;
       f.x = clamp(f.x + f.vx, LEFT_W, RIGHT_W);
       f.state = mx !== 0 ? 'walk' : 'idle';
+      if (mx !== 0 && !isEco()) {
+        const stepGap = f.charIdx === 2 ? 13 : (stageIdx === 2 ? 14 : 18);
+        if (frameCount % stepGap === 0 && f.charIdx !== 3) addDust(f.x - Math.sign(mx) * 14, FLOOR, Math.sign(mx), f.charIdx === 2 ? 3 : 2);
+      }
     }
   } else {
     const mx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
@@ -17996,7 +19292,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     att.invuln = Math.max(att.invuln, 18);
     def.state = 'hit';
     def.stun = 24;
-    def.moveId = 0; def.moveFrame = 0; def.hitConnected = false; def.comboStep = 0; def.dashAtkWindow = 0;
+    def.moveId = 0; def.moveFrame = 0; def.airSuper = false; def.hitConnected = false; def.comboStep = 0; def.dashAtkWindow = 0;
     def.thrownDur = 12;
     def.thrownTimer = 12;
     def.thrownBy = att;
@@ -18078,32 +19374,35 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     trainComboCount = def.state === 'hit' ? trainComboCount + 1 : 1;
     trainComboDmg = trainComboCount === 1 ? dmg : trainComboDmg + dmg;
     trainComboScale = comboScale;
+    onComboTrialHit(mId);
   }
 
   const hitDirV = (m.both && !fromProj) ? (Math.sign(def.x - att.x) || att.facing || 1) : (fromProj ? (att.d || 1) : att.facing);
   if (m.heavy || m.superMove) playSfx('heavy', hx);
   else playSfx('hit', hx);
-  addDirSparks(hx, hy, hitDirV, m.heavy || m.superMove ? 20 : 10, counter ? '#ff6f5c' : CHARS[att.charIdx].accent, m.heavy || m.superMove ? 13 : 9, 0.72, m.heavy ? 5.0 : 3.8);
-  addSparks(hx, hy, m.heavy ? 10 : 5, '#fff6d6', 7, 0.2, 3.2);
-  addRing(hx, hy, counter ? '#ff684f' : '#fff0b8', 10, m.heavy ? 98 : 60, 16, m.heavy ? 11 : 6, 1);
-  // Character-signature elemental hit accents (distinct visual feedback per fighter!)
-  if (att && att.charIdx === 0) {
-    addVfx({ type:'ember', x:hx, y:hy, vx:hitDirV * 4.5, vy:-3.2, r:7.5, color:'#ff8528', swirl:0.35, life:16, maxLife:16 });
-  } else if (att && att.charIdx === 1) {
-    addLightning(hx - hitDirV * 24, hy - 22, hx + hitDirV * 36, hy + 20, '#8ef8ff', 10, 4, 10, 2.4, 'wind');
-  } else if (att && att.charIdx === 2 && (m.heavy || m.skill || m.superMove || mId === 13 || mId === 14)) {
-    addRing(hx, hy, '#ffd452', 14, 78, 14, 3, 1, 'bell');
-  } else if (att && att.charIdx === 3) {
-    addInkSplatter(hx, hy, hitDirV, '#52e3a8', 6, 8.8);
-  }
-  if (m.heavy || m.superMove || counter || tauntPunish) {
-    const ic = (tauntPunish || counter) ? '#ff5c5c' : CHARS[att.charIdx].accent;
-    addImpactStar(hx, hy, ic, m.superMove ? 68 : (tauntPunish ? 62 : 50), 12);
-    addHitShockCone(hx, hy, hitDirV, ic, m.superMove ? 165 : 128, m.superMove ? 52 : 40, 14);
-    addInkSplatter(hx, hy, hitDirV, ic, m.superMove ? 12 : 8, m.superMove ? 12.5 : 10);
-    if (m.superMove || m.heavy || tauntPunish) triggerImpactFrame(m.superMove ? 2 : 1, ic);
-    camPunch = Math.max(camPunch, m.superMove ? 0.088 : (tauntPunish ? 0.068 : 0.052));
-  }
+  const _attPal = getCharPalette(att.charIdx, isFighterAlt(att));
+  withFighterVfxHue(att, () => {
+    addDirSparks(hx, hy, hitDirV, m.heavy || m.superMove ? 20 : 10, counter ? '#ff6f5c' : _attPal.accent, m.heavy || m.superMove ? 13 : 9, 0.72, m.heavy ? 5.0 : 3.8);
+    addSparks(hx, hy, m.heavy ? 10 : 5, '#fff6d6', 7, 0.2, 3.2);
+    addRing(hx, hy, counter ? '#ff684f' : '#fff0b8', 10, m.heavy ? 98 : 60, 16, m.heavy ? 11 : 6, 1);
+    if (att && att.charIdx === 0) {
+      addVfx({ type:'ember', x:hx, y:hy, vx:hitDirV * 4.5, vy:-3.2, r:7.5, color:'#ff8528', swirl:0.35, life:16, maxLife:16 });
+    } else if (att && att.charIdx === 1) {
+      addLightning(hx - hitDirV * 24, hy - 22, hx + hitDirV * 36, hy + 20, '#8ef8ff', 10, 4, 10, 2.4, 'wind');
+    } else if (att && att.charIdx === 2 && (m.heavy || m.skill || m.superMove || mId === 13 || mId === 14)) {
+      addRing(hx, hy, '#ffd452', 14, 78, 14, 3, 1, 'bell');
+    } else if (att && att.charIdx === 3) {
+      addInkSplatter(hx, hy, hitDirV, '#52e3a8', 6, 8.8);
+    }
+    if (m.heavy || m.superMove || counter || tauntPunish) {
+      const ic = (tauntPunish || counter) ? '#ff5c5c' : _attPal.accent;
+      addImpactStar(hx, hy, ic, m.superMove ? 68 : (tauntPunish ? 62 : 50), 12);
+      addHitShockCone(hx, hy, hitDirV, ic, m.superMove ? 165 : 128, m.superMove ? 52 : 40, 14);
+      addInkSplatter(hx, hy, hitDirV, ic, m.superMove ? 12 : 8, m.superMove ? 12.5 : 10);
+      if (m.superMove || m.heavy || tauntPunish) triggerImpactFrame(m.superMove ? 2 : 1, ic);
+      camPunch = Math.max(camPunch, m.superMove ? 0.088 : (tauntPunish ? 0.068 : 0.052));
+    }
+  });
 
   if (tauntPunish) {
     addPopup(hx, hy - 66, '挑釁破綻 ×1.5！', '#ff4a5a', 1.24);
@@ -18197,7 +19496,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   // Progressive low juggle -> 4th hit LAUNCH!
   const hitDir = (m.both && !fromProj) ? (Math.sign(def.x - att.x) || att.facing || 1) : (fromProj ? (att.d || 1) : att.facing);
   def.juggleHits = (def.state === 'hit') ? def.juggleHits + 1 : 1;
-  def.moveId = 0;
+  def.moveId = 0; def.airSuper = false;
 
   if (m.launch || def.juggleHits >= 4) {
     def.state = 'knocked'; def.stun = 34; def.bounced = false;
@@ -18983,6 +20282,10 @@ function updateGroundHazards(tick) {
 function drawGroundHazards(ctx, layer, list = groundHazards, tNow = simTime) {
   const eco = isEco();
   for (const hz of list) {
+    const _hzOwner = hz.owner === p1.slot ? p1 : p2;
+    const _hzHue = _hzOwner && isFighterAlt(_hzOwner) ? (ALT_CHAR_VFX[clamp(_hzOwner.charIdx | 0, 0, 3)].hue || 0) : 0;
+    ctx.save();
+    if (_hzHue) applyHueFilter(ctx, _hzHue);
     if (hz.type === 'trap') {
       if (layer === 'telegraph' && !hz.erupted) {
         const armed = hz.t >= hz.arm;
@@ -19227,6 +20530,7 @@ function drawGroundHazards(ctx, layer, list = groundHazards, tNow = simTime) {
       }
       ctx.restore();
     }
+    ctx.restore();
   }
 }
 
@@ -19453,6 +20757,10 @@ function drawTalismanProj(ctx, x, y, vx, vy, tSec, scale = 1) {
 
 function drawProjectiles(ctx, tSec, list = projectiles) {
   for (const p of list) {
+    const _prOwner = p.owner === p1.slot ? p1 : p2;
+    const _prHue = _prOwner && isFighterAlt(_prOwner) ? (ALT_CHAR_VFX[clamp(_prOwner.charIdx | 0, 0, 3)].hue || 0) : 0;
+    ctx.save();
+    if (_prHue) applyHueFilter(ctx, _prHue);
     if (p.type === 'fireball') {
       const pitch = p.vy ? Math.atan2(p.vy, Math.abs(p.vx || 1)) : 0;
       drawFireDragonProj(ctx, p.x, p.y, p.d, tSec, 1.0, pitch);
@@ -19468,6 +20776,7 @@ function drawProjectiles(ctx, tSec, list = projectiles) {
       const pitch = p.vy ? Math.atan2(p.vy, Math.abs(p.vx || 1)) : 0;
       drawShadowHandProj(ctx, p.x, p.y, p.x0, p.y0, p.d, tSec, p.phase || 'extend', 1.0, pitch);
     }
+    ctx.restore();
   }
 }
 
@@ -19877,11 +21186,11 @@ function cloneFighterForReplay(f, isP1) {
       slot: f.slot, charIdx: f.charIdx, x: f.x, y: f.y, vx: f.vx, vy: f.vy, facing: f.facing,
       hp: f.hp, maxHp: f.maxHp, hpTrail: f.hpTrail, mp: f.mp, guard: f.guard, guardBroken: f.guardBroken, guardHits: f.guardHits || 0,
       state: f.state, moveId: f.moveId, moveFrame: f.moveFrame, crouchFlag: f.crouchFlag,
-      hitFlash: f.hitFlash, hitFlashCol: f.hitFlashCol || '#fff4d2', hitZone: f.hitZone || 'mid', hitDirX: f.hitDirX || 0, blockRecoil: f.blockRecoil || 0, landSquash: f.landSquash || 0, invuln: f.invuln, armor: f.armor, parryFlash: f.parryFlash,
+      hitFlash: f.hitFlash, hitFlashCol: f.hitFlashCol || '#fff4d2', hitZone: f.hitZone || 'mid', hitDirX: f.hitDirX || 0, blockRecoil: f.blockRecoil || 0, landSquash: f.landSquash || 0, atkRecoil: f.atkRecoil || 0, atkRecoilDir: f.atkRecoilDir || 0, invuln: f.invuln, armor: f.armor, parryFlash: f.parryFlash,
       burnFrames: f.burnFrames, slowFrames: f.slowFrames, guardLock: f.guardLock, curseFrames: f.curseFrames, dizzyFrames: f.dizzyFrames || 0,
       dashAtkWindow: f.dashAtkWindow, stun: f.stun,
       ukemiFrames: f.ukemiFrames, ukemiDir: f.ukemiDir, tauntFrames: f.tauntFrames,
-      afterimages: isEco() ? [] : f.afterimages.map(a => ({ x:a.x, y:a.y, facing:a.facing, tilt:a.tilt, ukemi:a.ukemi, alpha:a.alpha })),
+      afterimages: isEco() ? [] : f.afterimages.map(a => ({ x:a.x, y:a.y, facing:a.facing, tilt:a.tilt, ukemi:a.ukemi, alpha:a.alpha, pose: a.pose ? _clonePose(a.pose) : null })),
       _isP1: isP1
     },
     pose
@@ -20042,7 +21351,7 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
     wins = [0, 0]; roundNum = 1; resetMatchStats();
     if (rollRandom && mode !== 'net') {
       if (p1RandomMode) pickIdx = Math.floor(Math.random() * CHARS.length);
-      if (stagePref === -1) stageIdx = Math.floor(Math.random() * 3);
+      if (stagePref === -1) stageIdx = Math.floor(Math.random() * 4);
       else stageIdx = stagePref;
     }
   }
@@ -20063,6 +21372,7 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   roundPhase = mode === 'train' ? 'fight' : 'intro';
   matchOver = false; paused = false; resumeCdMs = 0; resumeCdLastSec = 0; resumeGoMs = 0;
   trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0; trainLastMove = '—'; trainLastMoveId = 0;
+  trialStep = 0; trialLastStepAt = 0; renderTrialHud();
   $('over-modal').classList.remove('active'); $('btn-again').disabled = false;
   $('pause-modal').classList.remove('active');
   if (mode !== 'train') {
@@ -20271,13 +21581,42 @@ function stepCombat() {
     if (matchIntro) {
       matchIntro.t += 1;
       const mt = matchIntro.t;
-      if (mt === 10 && !matchIntro.sfxA) {
+      const fireIntroBurst = (ff) => {
+        const pal = getCharPalette(ff.charIdx, isFighterAlt(ff));
+        withFighterVfxHue(ff, () => {
+          if (ff.charIdx === 0) {
+            playSfx('fire', ff.x); playSfx('heavy', ff.x);
+            triggerShake(7, 9, 0, 0.8);
+            addGroundCrack(ff.x + ff.facing * 24, 62, 'fire', 220);
+            addRing(ff.x + ff.facing * 24, FLOOR, pal.color, 18, 128, 22, 4, 0.26, 'lotus');
+            addSparks(ff.x + ff.facing * 24, FLOOR - 18, 12, pal.accent, 8.5, -0.18, 3.6);
+            addDust(ff.x + ff.facing * 18, FLOOR, ff.facing, 7);
+          } else if (ff.charIdx === 1) {
+            playSfx('dash', ff.x); playSfx('cheat_shing', ff.x);
+            triggerShake(5, 6, 0, 0.7);
+            addRing(ff.x, FLOOR, pal.color, 16, 124, 20, 3, 0.25, 'wind');
+            addSparks(ff.x, FLOOR - 26, 10, pal.accent, 9.0, 0.04, 3.4);
+            addDust(ff.x, FLOOR, -ff.facing, 7);
+          } else if (ff.charIdx === 2) {
+            playSfx('quake', ff.x); playSfx('bell', ff.x);
+            triggerShake(10, 12, 0, 1.0);
+            addGroundCrack(ff.x + ff.facing * 16, 78, 'quake', 240);
+            addRing(ff.x, FLOOR, pal.accent, 22, 162, 24, 4, 0.24, 'bell');
+            addDust(ff.x, FLOOR, 1, 9);
+          } else {
+            playSfx('slash', ff.x);
+            addRing(ff.x, FLOOR, pal.color, 18, 136, 24, 3, 0.26, 'jade');
+            addSparks(ff.x, FLOOR - 78, 12, pal.accent, 7.2, -0.12, 3.4);
+          }
+        });
+      };
+      if (mt === 24 && !matchIntro.sfxA) {
         matchIntro.sfxA = true;
-        playSfx(matchIntro.leftF.charIdx === 1 ? 'slash' : matchIntro.leftF.charIdx === 2 ? 'bell' : 'taunt', matchIntro.leftF.x);
+        fireIntroBurst(matchIntro.leftF);
       }
-      if (mt === 104 && !matchIntro.sfxB) {
+      if (mt === 118 && !matchIntro.sfxB) {
         matchIntro.sfxB = true;
-        playSfx(matchIntro.rightF.charIdx === 1 ? 'slash' : matchIntro.rightF.charIdx === 2 ? 'bell' : 'taunt', matchIntro.rightF.x);
+        fireIntroBurst(matchIntro.rightF);
       }
       if (mt === 188 && !matchIntro.sfxRound) {
         matchIntro.sfxRound = true;
@@ -20426,11 +21765,15 @@ function stepCombat() {
       if (p2.state === 'ko') p2.state = 'idle';
       if (p2.stun <= 0 && p2.hitFlash <= 0 && trainComboCount > 0 && p1.state !== 'attack') {
         trainComboCount = 0; trainComboDmg = 0;
+        const _ct1 = getCurrentTrial();
+        if (trialStep > 0 && _ct1 && !_ct1.setup && trialStep < _ct1.steps.length) { trialStep = 0; renderTrialHud(); }
       }
     } else if (p2.state === 'idle' || p2.state === 'crouch' || p2.state === 'block') {
       if (trainAutoHeal) p2.hp = Math.min(p2.maxHp, p2.hp + p2.maxHp * 0.012);
       if (p2.stun <= 0 && p2.hitFlash <= 0 && trainComboCount > 0 && p1.state !== 'attack') {
         trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0;
+        const _ct2 = getCurrentTrial();
+        if (trialStep > 0 && _ct2 && !_ct2.setup && trialStep < _ct2.steps.length) { trialStep = 0; renderTrialHud(); }
       }
     }
     if (trainAutoMp) p1.mp = Math.min(100, p1.mp + 0.25);
@@ -22187,13 +23530,15 @@ function renderPickPreview(tSec) {
   drawVectorBody(pvCtx, pvFighter, pvPose, tSec, !!p1AltColor);
   pvCtx.restore();
 
-  // Draw refined preview VFX overlay (reuses arena cel-ink art primitives!)
+  // Draw refined preview VFX overlay (reuses arena cel-ink art primitives + alt-color recoloring!)
+  const _pvHue = p1AltColor ? (ALT_CHAR_VFX[clamp(pickIdx | 0, 0, 3)].hue || 0) : 0;
   for (let i = pvFx.length - 1; i >= 0; i--) {
     const v = pvFx[i]; v.life -= 1;
     if (v.life <= 0) { pvFx.splice(i, 1); continue; }
     const t = v.life / v.maxLife;
     const p = 1 - t;
     pvCtx.save();
+    if (_pvHue) applyHueFilter(pvCtx, _pvHue);
     if (v.type === 'slash') {
       drawTaperedArc(pvCtx, v.x, v.y, 1, v.r, -1.15, 1.05, 22, v.style || 'gold', v.color, t, p);
     } else if (v.type === 'ring') {
@@ -22565,13 +23910,40 @@ function buildNetRoomRoster() {
       <div class="nr-tile-badges"><span class="nr-b-p1">P1</span><span class="nr-b-p2">P2</span></div>
       ${it.isRand ? '<div class="nr-tile-q">?</div>' : `<canvas id="nr-tile-cv-${it.idx}" width="90" height="60"></canvas>`}
       <span class="nr-tile-name">${it.name}</span>
+      <span class="nr-tile-tap-hint">再點鎖定</span>
     `;
     btn.addEventListener('click', () => {
-      if (netMyReady || netLaunching) {
-        showToast('已鎖定準備，請先點「取消準備」再更換武者！', 1800);
+      if (netLaunching) return;
+      ensureAudio();
+      const myKey = netMyRand ? -1 : pickIdx;
+      if (netMyReady) {
+        if (it.idx === myKey) {
+          // Clicking the locked tile again unlocks so player can switch!
+          netMyReady = false;
+          playSfx('ui', W / 2);
+          syncNetRoomUi(true);
+          if (netOnline) sendNetMsg(packLocalState());
+        } else {
+          playSfx('ui', W / 2);
+          const curNm = netMyRand ? '隨機' : (CHARS[pickIdx] ? CHARS[pickIdx].name : '目前武者');
+          showToast(`已鎖定「${curNm}」！再點一次該格即可解鎖換角`, 1900);
+        }
         return;
       }
-      playSfx('ui');
+      if (it.idx === myKey) {
+        // 2nd click on the already-selected fighter -> LOCK IN with VFX & SFX!
+        netMyReady = true;
+        playSfx('parry', W / 2);
+        buzz(35);
+        btn.classList.remove('just-locked');
+        void btn.offsetWidth;
+        btn.classList.add('just-locked');
+        syncNetRoomUi(true);
+        if (netOnline) sendNetMsg(packLocalState());
+        return;
+      }
+      // 1st click on a new fighter -> Select it
+      playSfx('ui', W / 2);
       if (it.isRand) {
         netMyRand = true;
       } else {
@@ -22579,7 +23951,7 @@ function buildNetRoomRoster() {
         pickIdx = it.idx;
       }
       savePrefs();
-      syncNetRoomUi();
+      syncNetRoomUi(true);
       if (netOnline) sendNetMsg(packLocalState());
     });
     wrap.appendChild(btn);
@@ -22821,46 +24193,59 @@ function syncNetRoomUi(force = false) {
     a2.disabled = netMyReady || netLaunching;
   }
 
-  // Roster tiles P1/P2 selection highlights
+  // Roster tiles P1/P2 selection + lock-in glowing VFX & tap hints (v9.21!)
   const hostTileKey = hostRand ? -1 : hostChar;
   const guestTileKey = guestRand ? -1 : guestChar;
+  const myTileKey = netMyRand ? -1 : pickIdx;
   document.querySelectorAll('#nr-roster .nr-tile').forEach(el => {
     const k = Number(el.dataset.nrChar);
-    el.classList.toggle('sel-p1', k === hostTileKey);
-    el.classList.toggle('sel-p2', !!netPeerConnected && k === guestTileKey);
-    el.disabled = netMyReady || netLaunching;
+    const isP1Sel = k === hostTileKey;
+    const isP2Sel = !!netPeerConnected && k === guestTileKey;
+    const isP1Lock = isP1Sel && !!hostReady;
+    const isP2Lock = isP2Sel && !!guestReady;
+    const isMine = k === myTileKey;
+    el.classList.toggle('sel-p1', isP1Sel);
+    el.classList.toggle('sel-p2', isP2Sel);
+    el.classList.toggle('locked-p1', isP1Lock);
+    el.classList.toggle('locked-p2', isP2Lock);
+    el.classList.toggle('tap-to-lock', isMine && !netMyReady && !netLaunching);
+    el.classList.toggle('tap-to-unlock', isMine && !!netMyReady && !netLaunching);
+    el.classList.toggle('dimmed-other', !!netMyReady && !isMine && !isP1Lock && !isP2Lock);
+    el.disabled = !!netLaunching;
+    const b1 = el.querySelector('.nr-b-p1'), b2 = el.querySelector('.nr-b-p2');
+    if (b1) b1.textContent = isP1Lock ? '🔒P1' : 'P1';
+    if (b2) b2.textContent = isP2Lock ? '🔒P2' : 'P2';
+    const th = el.querySelector('.nr-tile-tap-hint');
+    if (th) th.textContent = netMyReady ? '✓ 已鎖(再點解鎖)' : '再點鎖定';
   });
 
-  // Lock button + Host-only "開始戰鬥" button
+  // Host-only "開始戰鬥" button & Guest compact lock status bar (no separate lock button!)
   const bothReady = !!(netPeerConnected && netFoeScreen === 'net-room' && netMyReady && netFoeReady);
-  const rBtn = $('btn-nr-ready');
-  if (rBtn) {
-    rBtn.disabled = !!netLaunching;
-    if (netLaunching) {
-      rBtn.textContent = '即將開戰…';
-    } else if (netMyReady) {
-      rBtn.textContent = '取消鎖定';
-      rBtn.classList.remove('jade');
-    } else {
-      rBtn.textContent = '鎖定武者';
-      rBtn.classList.add('jade');
-    }
-  }
   const sBtn = $('btn-nr-start');
   if (sBtn) {
     sBtn.style.display = netHost ? '' : 'none';
     sBtn.disabled = !bothReady || !!netLaunching;
-    sBtn.textContent = netLaunching ? '進入擂台中…' : bothReady ? '開始戰鬥！' : '等待雙方鎖定';
+    sBtn.textContent = netLaunching ? '進入擂台中…' : bothReady ? '⚔ 開始戰鬥！' : '等待雙方鎖定';
+  }
+  const gPill = $('nr-guest-pill');
+  if (gPill) {
+    gPill.style.display = !netHost ? 'flex' : 'none';
+    gPill.classList.toggle('is-ready', !!netMyReady);
+    gPill.textContent = netLaunching
+      ? '即將進入擂台…'
+      : bothReady ? '✓ 雙方已鎖定・等待房主開戰'
+      : netMyReady ? '✓ 已鎖定（再點同角可解鎖）'
+      : '點兩次武者頭像即可鎖定';
   }
   const stEl = $('nr-status-text');
   if (stEl) {
     if (netLaunching) stEl.textContent = '房主已確認開戰！即將進入擂台…';
-    else if (!netPeerConnected) stEl.textContent = netMyReady ? `你已鎖定！等待對手輸入房號 ${netCode} 加入…` : '可先選角並按「鎖定武者」，等待對手加入';
+    else if (!netPeerConnected) stEl.textContent = netMyReady ? `已鎖定！再點同角可解鎖・等待房號 ${netCode}` : '點選武者，再點一次即可鎖定';
     else if (netFoeScreen === 'play') stEl.textContent = '對手尚在上一場結算中，稍候即會回到待機室…';
-    else if (bothReady) stEl.textContent = netHost ? '雙方皆已鎖定！請按下「開始戰鬥！」開戰' : '雙方皆已鎖定！等待房主按下「開始戰鬥」…';
-    else if (netMyReady && !netFoeReady) stEl.textContent = '你已鎖定武者！等待對手選角鎖定…';
-    else if (!netMyReady && netFoeReady) stEl.textContent = '對手已鎖定！請選好武者後按「鎖定武者」';
-    else stEl.textContent = '雙方皆已入房，請各自選角並按「鎖定武者」';
+    else if (bothReady) stEl.textContent = netHost ? '雙方皆已鎖定！請按「⚔ 開始戰鬥！」' : '雙方皆已鎖定！等待房主開戰…';
+    else if (netMyReady && !netFoeReady) stEl.textContent = '你已鎖定！等待對手雙擊選角鎖定…';
+    else if (!netMyReady && netFoeReady) stEl.textContent = '對手已鎖定！請雙擊武者頭像鎖定';
+    else stEl.textContent = '請點選武者，再點一次即可鎖定';
   }
 }
 
@@ -22874,7 +24259,7 @@ function tryHostLaunchNetMatch() {
   const ha = p1AltColor ? 1 : 0;
   let ga = netFoeAlt ? 1 : 0;
   if (hc === gc && ha === ga) ga = ha ? 0 : 1;
-  const st = netRoomSettings.stagePref >= 0 ? netRoomSettings.stagePref : Math.floor(Math.random() * 3);
+  const st = netRoomSettings.stagePref >= 0 ? netRoomSettings.stagePref : Math.floor(Math.random() * 4);
   const wt = clamp(Number(netRoomSettings.winTarget) || 2, 1, 3);
   const rs = Number(netRoomSettings.roundSec);
   const cleanRs = (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
@@ -22904,7 +24289,7 @@ function beginNetRoomLaunch(payload) {
     p1AltColor = !!payload.ga;
     p2AltColor = !!payload.ha;
   }
-  stageIdx = clamp(Number(payload.st) || 0, 0, 2);
+  stageIdx = clamp(Number(payload.st) || 0, 0, 3);
   netRoomSettings.winTarget = clamp(Number(payload.wt) || 2, 1, 3);
   const rs = Number(payload.rs);
   netRoomSettings.roundSec = (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
@@ -23742,7 +25127,7 @@ function applyRemoteState(q) {
   netFoeAlt = !!q.al;
   if (!netHost && q.rsCfg && typeof q.rsCfg === 'object') {
     const sp = Number(q.rsCfg.sp);
-    if (sp === -1 || sp === 0 || sp === 1 || sp === 2) netRoomSettings.stagePref = sp;
+    if (sp === -1 || sp === 0 || sp === 1 || sp === 2 || sp === 3) netRoomSettings.stagePref = sp;
     const wt = Number(q.rsCfg.wt);
     if (wt === 1 || wt === 2 || wt === 3) netRoomSettings.winTarget = wt;
     const rs = Number(q.rsCfg.rs);
@@ -24034,7 +25419,9 @@ function goTo(screenId) {
     if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
   }
   if (screenId === 'pick') { syncPickUi(); updatePickNetBadge(); if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
+  if (screenId !== 'play' && $('trial-hud')) $('trial-hud').classList.remove('active');
   if (screenId === 'play') {
+    activeTrialIdx = 0; trialStep = 0; renderTrialHud();
     netMatchSynced = false;
     netMatchEverSynced = false;
     netSynced = false;
@@ -24727,6 +26114,25 @@ function bindUI() {
       if (ok === true) { enterNetRoom(); }
     } finally { btn.disabled = false; }
   });
+  if ($('room-code')) $('room-code').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13) && !e.isComposing) {
+      e.preventDefault();
+      e.target.blur();
+      if ($('btn-join') && !$('btn-join').disabled) $('btn-join').click();
+    }
+  });
+  if ($('btn-rec-rule-info')) $('btn-rec-rule-info').addEventListener('click', () => {
+    playSfx('ui');
+    const pop = $('rec-rule-pop'), b = $('btn-rec-rule-info');
+    if (!pop) return;
+    const isOpen = pop.classList.toggle('open');
+    if (b) b.classList.toggle('active', isOpen);
+  });
+  if ($('btn-rec-rule-close')) $('btn-rec-rule-close').addEventListener('click', () => {
+    playSfx('ui');
+    if ($('rec-rule-pop')) $('rec-rule-pop').classList.remove('open');
+    if ($('btn-rec-rule-info')) $('btn-rec-rule-info').classList.remove('active');
+  });
 
   // Online Waiting Room (#net-room) Controls
   if ($('btn-nr-copy')) $('btn-nr-copy').addEventListener('click', () => { playSfx('ui'); copyCode(netCode); });
@@ -24739,7 +26145,7 @@ function bindUI() {
     playSfx('ui');
     netRoomSettings.stagePref = Number(e.target.value);
     stagePref = netRoomSettings.stagePref;
-    stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 3);
+    stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
     savePrefs();
     syncNetRoomUi();
     if (netOnline) sendNetMsg(packLocalState());
@@ -24771,19 +26177,11 @@ function bindUI() {
       if (netOnline) sendNetMsg(packLocalState());
     });
   });
-  if ($('btn-nr-ready')) $('btn-nr-ready').addEventListener('click', () => {
-    if (netLaunching) return;
-    ensureAudio();
-    netMyReady = !netMyReady;
-    playSfx(netMyReady ? 'parry' : 'ui', W / 2);
-    syncNetRoomUi(true);
-    if (netOnline) sendNetMsg(packLocalState());
-  });
   if ($('btn-nr-start')) $('btn-nr-start').addEventListener('click', () => {
     if (!netHost || netLaunching) return;
     ensureAudio();
     if (!netPeerConnected || netFoeScreen !== 'net-room' || !netMyReady || !netFoeReady) {
-      showToast('請等待雙方都選好角色並按「鎖定武者」後再開戰！', 2000);
+      showToast('請等待雙方都雙擊角色鎖定後再開戰！', 2000);
       return;
     }
     tryHostLaunchNetMatch();
@@ -24933,7 +26331,7 @@ function bindUI() {
     b.addEventListener('click', () => {
       playSfx('ui');
       stagePref = Number(b.dataset.stage);
-      stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 3);
+      stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
       savePrefs(); syncPickUi();
       if (window.__syncAllOptionUi) window.__syncAllOptionUi();
     });
@@ -25027,7 +26425,7 @@ function bindUI() {
     setToggleBtn('btn-dmg-toggle', showDamageNumbers, '開', '關');
     setToggleBtn('btn-sfx-toggle', sfxOn, '開', '關');
     setToggleBtn('btn-bgm-toggle', bgmOn, '開', '關');
-    setToggleBtn('btn-stage-toggle', stageIdx > 0, stageIdx === 1 ? '雪夜竹林' : '楓橋雨夜', '月夜道場');
+    setToggleBtn('btn-stage-toggle', stageIdx > 0, stageIdx === 1 ? '雪夜竹林' : stageIdx === 2 ? '楓橋雨夜' : '黃昏櫻吹雪', '月夜道場');
     setToggleBtn('btn-ctl-toggle', ctlMode === 'pad', '按鍵', '搖桿');
     setToggleBtn('btn-turn-toggle', turnOnWalk, '隨移動', '鎖對手');
     setToggleBtn('btn-zoom-toggle', dynamicZoom, '1.75~1', '固定1×');
@@ -25090,10 +26488,27 @@ function bindUI() {
   $('btn-train-heal').addEventListener('click', () => { trainAutoHeal = !trainAutoHeal; syncAllOptionUi(); playSfx('ui'); });
   $('btn-train-mp').addEventListener('click', () => { trainAutoMp = !trainAutoMp; syncAllOptionUi(); playSfx('ui'); });
   $('btn-train-reset').addEventListener('click', () => { playSfx('ui'); closePause(false); resetRound(false, false); });
+  if ($('tr-head')) $('tr-head').addEventListener('click', () => { playSfx('ui'); trialCollapsed = !trialCollapsed; renderTrialHud(); });
+  if ($('btn-tr-prev')) $('btn-tr-prev').addEventListener('click', e => {
+    e.stopPropagation(); playSfx('ui');
+    const len = getCurrentTrialList().length;
+    activeTrialIdx = (activeTrialIdx - 1 + len) % len;
+    resetTrialProgress(true);
+  });
+  if ($('btn-tr-next')) $('btn-tr-next').addEventListener('click', e => {
+    e.stopPropagation(); playSfx('ui');
+    const len = getCurrentTrialList().length;
+    activeTrialIdx = (activeTrialIdx + 1) % len;
+    resetTrialProgress(true);
+  });
+  if ($('btn-tr-reset')) $('btn-tr-reset').addEventListener('click', e => {
+    e.stopPropagation(); playSfx('ui');
+    resetTrialProgress(true);
+  });
   $('btn-dmg-toggle').addEventListener('click', () => { showDamageNumbers = !showDamageNumbers; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-sfx-toggle').addEventListener('click', () => { sfxOn = !sfxOn; savePrefs(); syncAllOptionUi(); if (sfxOn) playSfx('ui'); });
   $('btn-bgm-toggle').addEventListener('click', () => { bgmOn = !bgmOn; if (bgmOn) ensureAudioCtx(); savePrefs(); syncAllOptionUi(); playSfx('ui'); });
-  $('btn-stage-toggle').addEventListener('click', () => { stageIdx = (stageIdx + 1) % 3; stagePref = stageIdx; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
+  $('btn-stage-toggle').addEventListener('click', () => { stageIdx = (stageIdx + 1) % 4; stagePref = stageIdx; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-key-reset').addEventListener('click', () => { p1Keys = { ...DEFAULT_P1_KEYS }; rebindTarget = null; savePrefs(); syncKeybindUi(); playSfx('ui'); });
   $('btn-ctl-toggle').addEventListener('click', () => { ctlMode = ctlMode === 'stick' ? 'pad' : 'stick'; applyCtlModeUi(); savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-turn-toggle').addEventListener('click', () => { turnOnWalk = !turnOnWalk; savePrefs(); syncAllOptionUi(); playSfx('ui'); });

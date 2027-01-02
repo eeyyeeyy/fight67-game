@@ -2707,32 +2707,55 @@ body.perf-eco .nr-tile.locked-p1,body.perf-eco .nr-tile.locked-p2,body.perf-eco 
 .lb-rank.r2{color:#dce8f5}
 .lb-rank.r3{color:#e3a26f}
 .lb-val{font-family:var(--font-serif);font-size:15px;font-weight:800;color:#ffe694;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lb-scope-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:4px;margin-bottom:5px;align-items:center}
-.lb-scope-bar button{
-  padding:5px 7px;min-height:29px;border-radius:4px;font-size:11.5px;font-weight:800;
-  color:var(--paper-dim);background:rgba(16,10,18,.88);border:1px solid rgba(216,168,74,.32);
+/* v11.3.72 Sleek Ultra-Compact Leaderboard Filter Strip (Zero Clutter, Maximum List Space!) */
+.lb-filter-box{
+  display:flex;flex-direction:column;gap:4px;margin-bottom:4px;flex:none;
 }
-.lb-scope-bar button.active{
-  background:linear-gradient(180deg,var(--vermilion-hi),#8d1812);color:#fff8e0;border-color:var(--gold-hi);
+.lb-toolbar{
+  display:flex;align-items:center;gap:4px;
 }
-.lb-cat-bar{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
-.lb-cat-bar button{
-  padding:4px 6px;min-height:27px;border-radius:4px;font-size:11px;font-weight:800;
-  color:var(--paper-dim);background:rgba(255,255,255,.04);border:1px solid rgba(216,168,74,.22);
+.lb-mini-seg{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:4px;
+  background:rgba(12,7,14,.88);border:1px solid rgba(216,168,74,.28);
 }
-.lb-cat-bar button.active{
-  background:rgba(207,163,86,.26);border-color:var(--gold-hi);color:#fff4d2;
+.lb-mini-seg button{
+  padding:2px 4px;min-height:21px;border-radius:3px;font-size:10.5px;font-weight:800;line-height:1.15;
+  color:var(--paper-dim);white-space:nowrap;transition:background .12s ease,color .12s ease;
+}
+.lb-mini-seg button.active{
+  background:rgba(182,42,30,.86);color:#fff6dc;box-shadow:inset 0 1px 0 rgba(255,232,175,.28);
+}
+.lb-mini-seg.is-cat button.active{
+  background:rgba(207,163,86,.30);color:#ffe9a8;
+}
+.lb-ref-btn{
+  flex:none;width:25px;height:25px;padding:0;border-radius:4px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:var(--gold-hi);
+  background:rgba(20,12,18,.88);border:1px solid rgba(216,168,74,.34);
+  transition:border-color .12s ease,background .12s ease;
+}
+.lb-ref-btn:hover{border-color:var(--gold-hi);background:rgba(56,28,32,.92)}
+.lb-metric-bar{
+  display:grid;gap:3px;
+}
+.lb-metric-bar button{
+  padding:2px 3px;min-height:21px;border-radius:3px;font-size:10px;font-weight:700;line-height:1.15;
+  color:var(--paper-dim);background:rgba(255,255,255,.04);border:1px solid rgba(216,168,74,.20);
+  white-space:nowrap;transition:background .12s ease,border-color .12s ease,color .12s ease;
+}
+.lb-metric-bar button.active{
+  background:rgba(207,163,86,.24);border-color:var(--gold-hi);color:#fff4d2;
 }
 .rec-fun-subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:9.5px;color:#d6c6ab}
 .rec-fun-subgrid div{padding:2px 5px;border-radius:3px;background:rgba(35,156,142,.12);border:1px solid rgba(90,217,202,.28);display:flex;justify-content:space-between;gap:4px}
 .rec-fun-subgrid b{color:#b0fff5;font-variant-numeric:tabular-nums}
 .lb-my-strip{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:6px 9px;border-radius:5px;margin-bottom:5px;font-size:11.5px;
-  background:linear-gradient(90deg,rgba(26,74,68,.55),rgba(20,13,22,.88));
-  border:1px solid rgba(90,217,202,.52);color:#e6fffb;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;
+  padding:4px 8px;border-radius:4px;margin-bottom:4px;font-size:10.5px;line-height:1.25;
+  background:linear-gradient(90deg,rgba(24,66,62,.52),rgba(18,12,20,.88));
+  border:1px solid rgba(90,217,202,.44);color:#e6fffb;
 }
-.lb-my-strip b{color:#ffe694;font-family:var(--font-serif);font-size:13px}
+.lb-my-strip b{color:#ffe694;font-family:var(--font-serif);font-size:12px}
 .lb-sp-tags{display:inline-flex;align-items:center;gap:4px;margin-left:4px;vertical-align:middle}
 .lb-char-pill{
   display:inline-block;padding:0 5px;border-radius:3px;font-size:9.5px;font-weight:800;line-height:1.5;
@@ -3176,6 +3199,109 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   display:flex;align-items:center;gap:10px;margin:8px 0 4px;
   font-size:10px;color:rgba(197,179,150,.56);letter-spacing:.12em;
 }
+/* System Welcome Announcement Card in Global Chat (v11.3.72) */
+.gc-sys-card{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin:8px auto 4px;padding:5px 10px;max-width:96%;border-radius:4px;text-align:center;
+  background:linear-gradient(90deg,rgba(18,11,16,.40),rgba(68,26,24,.78) 22%,rgba(68,26,24,.78) 78%,rgba(18,11,16,.40));
+  border-top:1px solid rgba(242,210,136,.44);border-bottom:1px solid rgba(242,210,136,.32);
+  font-size:11.5px;line-height:1.45;color:#f6e7c8;
+}
+.gc-sys-card.is-login{
+  background:linear-gradient(90deg,rgba(18,11,16,.38),rgba(20,50,52,.74) 22%,rgba(20,50,52,.74) 78%,rgba(18,11,16,.38));
+  border-top-color:rgba(90,217,202,.42);border-bottom-color:rgba(90,217,202,.28);
+}
+.gc-sys-card.is-login .gc-sys-tag{
+  background:linear-gradient(180deg,#1d8a7e,#114a46);border-color:#98f6eb;color:#ebfffc;
+}
+.gc-sys-tag{
+  display:inline-block;padding:0 5px;border-radius:2px;flex:none;
+  font-family:var(--font-serif);font-size:9.5px;font-weight:800;letter-spacing:.08em;
+  background:linear-gradient(180deg,#c83226,#801610);border:1px solid #ffe49c;color:#fff8e2;
+}
+.gc-sys-name{
+  font-family:var(--font-serif);font-weight:800;color:#ffe694;cursor:pointer;
+  text-decoration:underline;text-decoration-color:rgba(255,230,148,.48);text-underline-offset:2px;
+}
+.gc-sys-name:hover{color:#fff9dc;text-decoration-color:#fff9dc}
+.gc-sys-id{font-family:var(--font-en),monospace;font-size:10.5px;color:#a8efe6;font-weight:700}
+.gc-sys-time{font-size:9.5px;color:rgba(197,179,150,.56);font-variant-numeric:tabular-nums}
+
+/* v11.3.72 Japanese Scroll-Unfurl & Shoji-Slide Transitions (Solo Mode / Fun Hub / Help Volumes) */
+@keyframes modalBgIn{from{opacity:0}to{opacity:1}}
+@keyframes modalBgOut{from{opacity:1}to{opacity:0}}
+@keyframes modalScrollUnfurl{
+  0%{opacity:0;transform:scale(.93,.86) translateY(10px)}
+  65%{opacity:1;transform:scale(1.008,1.01) translateY(-1px)}
+  100%{opacity:1;transform:scale(1,1) translateY(0)}
+}
+@keyframes modalScrollFold{
+  0%{opacity:1;transform:scale(1,1) translateY(0)}
+  100%{opacity:0;transform:scale(.94,.86) translateY(8px)}
+}
+@keyframes modalSlideInFwd{
+  0%{opacity:0;transform:translateX(38px) scale(.97)}
+  100%{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes modalSlideInBack{
+  0%{opacity:0;transform:translateX(-38px) scale(.97)}
+  100%{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes modalSlideOutFwd{
+  0%{opacity:1;transform:translateX(0) scale(1)}
+  100%{opacity:0;transform:translateX(-34px) scale(.97)}
+}
+@keyframes modalSlideOutBack{
+  0%{opacity:1;transform:translateX(0) scale(1)}
+  100%{opacity:0;transform:translateX(34px) scale(.97)}
+}
+@keyframes viewSlideFwdIn{
+  0%{opacity:0;transform:translateX(26px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes viewSlideBackIn{
+  0%{opacity:0;transform:translateX(-26px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes helpInkSweep{
+  0%{opacity:0;transform:scaleX(0)}
+  38%{opacity:.92;transform:scaleX(1)}
+  100%{opacity:0;transform:scaleX(1.06)}
+}
+#solo-mode-modal.active,#fun-hub-modal.active{
+  animation:modalBgIn .20s ease-out both;
+}
+#solo-mode-modal.active .modal-card,#fun-hub-modal.active .modal-card{
+  animation:modalScrollUnfurl .24s cubic-bezier(.22,1,.36,1) both;
+}
+#solo-mode-modal.tr-in-fwd .modal-card,#fun-hub-modal.tr-in-fwd .modal-card{
+  animation:modalSlideInFwd .23s cubic-bezier(.22,1,.36,1) both;
+}
+#solo-mode-modal.tr-in-back .modal-card,#fun-hub-modal.tr-in-back .modal-card{
+  animation:modalSlideInBack .23s cubic-bezier(.22,1,.36,1) both;
+}
+#solo-mode-modal.is-closing,#fun-hub-modal.is-closing{
+  pointer-events:none;animation:modalBgOut .18s ease-in both;
+}
+#solo-mode-modal.is-closing .modal-card,#fun-hub-modal.is-closing .modal-card{
+  animation:modalScrollFold .18s cubic-bezier(.4,0,1,1) both;
+}
+#solo-mode-modal.is-closing.tr-out-fwd .modal-card,#fun-hub-modal.is-closing.tr-out-fwd .modal-card{
+  animation:modalSlideOutFwd .17s ease-in both;
+}
+#solo-mode-modal.is-closing.tr-out-back .modal-card,#fun-hub-modal.is-closing.tr-out-back .modal-card{
+  animation:modalSlideOutBack .17s ease-in both;
+}
+.fun-view.tr-fwd{animation:viewSlideFwdIn .22s cubic-bezier(.22,1,.36,1) both}
+.fun-view.tr-back{animation:viewSlideBackIn .22s cubic-bezier(.22,1,.36,1) both}
+.help-stage{position:relative}
+.help-menu-view.tr-fwd,.help-detail-view.tr-fwd{animation:viewSlideFwdIn .24s cubic-bezier(.22,1,.36,1) both}
+.help-menu-view.tr-back,.help-detail-view.tr-back{animation:viewSlideBackIn .24s cubic-bezier(.22,1,.36,1) both}
+.help-wipe-bar{
+  position:sticky;top:0;left:0;right:0;height:2px;margin-bottom:-2px;z-index:8;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(242,210,136,.92) 32%,#fff9e6 50%,rgba(242,210,136,.92) 68%,transparent);
+}
+.help-wipe-bar.flash{animation:helpInkSweep .28s cubic-bezier(.16,1,.3,1) both}
 .gc-date-sep::before,.gc-date-sep::after{
   content:"";flex:1;height:1px;background:rgba(216,168,74,.14);
 }
@@ -3295,6 +3421,19 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 .gc-jump-btn:hover{border-color:#ffe8a4;color:#fff}
 .gc-jump-btn.show{display:inline-flex;align-items:center;gap:4px}
 @media (max-height:540px){
+  #social-drawer{padding:max(6px,var(--safe-t)) max(10px,var(--safe-r)) max(6px,var(--safe-b)) 10px}
+  #social-drawer .sd-head{padding-bottom:4px}
+  #social-drawer .sd-head-l h3{font-size:15.5px;letter-spacing:.10em}
+  #social-drawer .sd-head-l span{font-size:10px}
+  #social-drawer .sd-close-btn{width:25px;height:25px;font-size:12px}
+  #social-drawer .sd-main-tabs{margin:4px 0 4px;padding:2px;gap:2px}
+  #social-drawer .sd-main-tabs button{min-height:25px;padding:2px;font-size:10.5px}
+  #social-drawer .sd-sub-tabs{margin-bottom:4px;gap:2px}
+  #social-drawer .sd-sub-tabs button{min-height:22px;padding:2px;font-size:10px}
+  #social-drawer .sd-scroll{gap:5px}
+  #social-drawer .lb-row{padding:5px 7px!important;gap:6px!important}
+  #social-drawer .lb-row .av-ring.md{width:31px;height:31px;font-size:13.5px}
+  #social-drawer .lb-val{font-size:13.5px}
   #social-drawer.chat-typing .sd-head{padding-bottom:3px}
   #social-drawer.chat-typing .sd-head-l h3{font-size:14px}
   #social-drawer.chat-typing .sd-head-l span{display:none}
@@ -3562,7 +3701,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.2.71</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.3.73</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3989,6 +4128,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 
   <div class="help-stage" id="help-stage">
+    <div class="help-wipe-bar" id="help-wipe-bar" aria-hidden="true"></div>
     <!-- Level 1: 3-Category Menu -->
     <div class="help-menu-view" id="help-menu">
       <div class="help-menu-lead">
@@ -4997,7 +5137,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v11.2.71 · 收錄 v1.0 ～ v11.2.71 共 71 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v11.3.73 · 收錄 v1.0 ～ v11.3.73 共 73 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -5039,12 +5179,33 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v11.2.71';
+const GAME_VERSION = 'v11.3.73';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const WELCOME_SEEN_KEY = 'lantern-fighters-welcome-v1';
 const CLOUD_OWNER_KEY = 'lantern-fighters-cloud-owner';
+const WELCOMED_UIDS_KEY = 'lantern-fighters-welcomed-uids';
+const GLOBAL_CHAT_EPOCH = 2;
+const GLOBAL_CHAT_RESET_KEY = 'lantern-fighters-chat-reset-e2';
+const LOGIN_ANNOUNCED_SESS_KEY = 'lantern-fighters-login-ann-e2';
 let _fsHintShownThisSession = false;
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v11.3.73',
+    title: '全服聊天室一次性重製清場（Epoch 2）與舊玩家／已註冊帳號登入系統公告',
+    items: [
+      { tag: 'opt', text: '執行全服聊天室一次性重製（Epoch 2）：自動清除所有舊版測試留言並以全新世代開啟乾淨茶屋，僅針對舊世代訊息進行一次性清理，絕不誤刪重製後的新留言。' },
+      { tag: 'new', text: '擴充全服聊天室登入系統公告至「舊玩家／已註冊帳號」：新人首次註冊登入顯示「🏮 歡迎新武者 〇〇〇 初入燈籠擂台！」，已註冊老玩家登入則顯示「🏮 武者 〇〇〇 踏入燈籠擂台！」（皆附 6 碼 ID 並可點擊展開名片，單次瀏覽自動防重、登出再登入會重新播報）。' }
+    ]
+  },
+  {
+    ver: 'v11.3.72',
+    title: '新人註冊／首次登入全服聊天室系統歡迎公告、精簡迷你排行榜篩選列，以及單機／娛樂／玩法介紹全進出和風轉場特效',
+    items: [
+      { tag: 'new', text: '新增全服聊天室「新人初入擂台」系統公告：當有新武者首次註冊或初次登入 Google 帳號完成建檔後，系統將自動在全服聊天室發送一則專屬墨金迎新公告（含 6 位數武者 ID，點擊新人名號可直接展開名片加好友），並嚴格防重不洗版。' },
+      { tag: 'opt', text: '大幅縮小並重整右側社群「排行榜」篩選列：將原本佔據三整排的「好友／全服、戰績／速通、重整」收斂為單排迷你漆金工具列＋精簡子項目條，並壓縮手機橫屏側欄標題與列距，不再雜亂或遮擋榜單重要排名資訊。' },
+      { tag: 'new', text: '為「單機對戰選單」、「娛樂模式遊廊（目錄 ⇄ 玩法設定頁）」與「玩法介紹（武譜目錄 ⇄ 卷壹／貳／參 ⇄ 上下卷切換）」全面實裝進出雙向和風轉場特效：含漆金卷軸展開／收合、障子滑門方向推頁與金線筆鋒掃光，開戰則無縫銜接全螢幕大捲軸！' }
+    ]
+  },
   {
     ver: 'v11.2.71',
     title: '《燈籠結界》古銅煤油馬燈重塑、地板西方法陣＋場景反色調光域，以及訪客登入「累加繼承合併」升級',
@@ -8229,6 +8390,8 @@ let cloudSyncTimer = null;
 let cloudSyncBusy = false;
 let cloudLastSyncAt = 0;
 let cloudLastErr = '';
+let _pendingChatEntryUid = '';
+let _pendingChatEntryKind = ''; // 'new' | 'existing'
 
 function hasFirebaseCfg() {
   return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId);
@@ -8479,6 +8642,8 @@ async function pullAndMergeCloudSave(showDoneToast = false) {
     const ref = fbDb.collection('users').doc(cloudUser.uid);
     const snap = await ref.get();
     if (snap && snap.exists) {
+      _pendingChatEntryUid = cloudUser.uid;
+      _pendingChatEntryKind = 'existing';
       const data = snap.data() || {};
       if (data.career) {
         career = mergeCareerData(career, data.career, guestHadData);
@@ -8504,6 +8669,9 @@ async function pullAndMergeCloudSave(showDoneToast = false) {
       if (currentScreen === 'pick' && typeof syncPickUi === 'function') syncPickUi();
       if (currentScreen === 'net-room' && typeof syncNetRoomUi === 'function') syncNetRoomUi();
     } else {
+      // Brand-new registered / first-time signed-in Google account!
+      _pendingChatEntryUid = cloudUser.uid;
+      _pendingChatEntryKind = 'new';
       if (guestHadData) inheritedMode = 'new';
       if (!playerName && cloudUser.displayName) {
         playerName = sanitizePlayerName(cloudUser.displayName);
@@ -8619,6 +8787,7 @@ async function signOutGoogle() {
     await fbAuth.signOut();
     cloudUser = null;
     cloudLastSyncAt = 0;
+    try { sessionStorage.removeItem(LOGIN_ANNOUNCED_SESS_KEY); } catch (e) {}
     showToast('已登出 Google 帳號（目前為本機訪客模式）', 2400);
   } catch (e) {
     showToast('登出發生錯誤，請再試一次。', 2200);
@@ -9671,6 +9840,18 @@ async function startSocialRuntime() {
   _gcRtdbBlocked = false;
   stopGlobalChatListener();
   startGlobalChatListener();
+  const _entryUid = (_pendingChatEntryUid && cloudUser && _pendingChatEntryUid === cloudUser.uid) ? _pendingChatEntryUid : '';
+  const _entryKind = _pendingChatEntryKind || 'existing';
+  _pendingChatEntryUid = '';
+  _pendingChatEntryKind = '';
+  (async () => {
+    try {
+      if (typeof runOneTimeGlobalChatReset === 'function') await runOneTimeGlobalChatReset();
+      if (_entryUid && cloudUser && cloudUser.uid === _entryUid && typeof announcePlayerEntryInGlobalChat === 'function') {
+        await announcePlayerEntryInGlobalChat(_entryKind);
+      }
+    } catch (e) {}
+  })();
 
   // 2) Friends List real-time listener
   try {
@@ -10571,7 +10752,7 @@ function stopGlobalChatListener() {
 
 function applyGlobalChatSnapshot(rawList) {
   const sorted = rawList
-    .filter(m => m && typeof m.text === 'string' && m.text.trim())
+    .filter(m => m && typeof m.text === 'string' && m.text.trim() && (Number(m.chatEpoch) || 1) >= GLOBAL_CHAT_EPOCH)
     .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id).localeCompare(String(b.id)))
     .slice(-GLOBAL_CHAT_MAX);
 
@@ -10731,6 +10912,161 @@ async function joinGlobalChatRoom(roomCode, hostName = '') {
   }
 }
 
+let _gcResetAttempted = false;
+async function runOneTimeGlobalChatReset() {
+  if (_gcResetAttempted || !cloudUser) return;
+  let already = false;
+  try { already = localStorage.getItem(GLOBAL_CHAT_RESET_KEY) === '1'; } catch (e) {}
+  if (already) { _gcResetAttempted = true; return; }
+  _gcResetAttempted = true;
+  let cleanedAnyBackend = false;
+  try {
+    if (fbRtdb && !_gcRtdbBlocked) {
+      try {
+        const snap = await withTimeout(fbRtdb.ref('globalChat/messages').once('value'), 3500, 'TIMEOUT');
+        const val = snap.val();
+        if (val && typeof val === 'object') {
+          const updates = {};
+          let oldCnt = 0;
+          Object.keys(val).forEach(k => {
+            const d = val[k];
+            if (!d || (Number(d.chatEpoch) || 1) < GLOBAL_CHAT_EPOCH) {
+              updates[k] = null;
+              oldCnt += 1;
+            }
+          });
+          if (oldCnt > 0) {
+            await withTimeout(fbRtdb.ref('globalChat/messages').update(updates), 4000, 'TIMEOUT');
+          }
+        }
+        cleanedAnyBackend = true;
+      } catch (e1) {}
+    }
+    if (fbDb) {
+      try {
+        const snap = await withTimeout(fbDb.collection('globalChat').limit(200).get(), 4500, 'TIMEOUT');
+        if (snap && snap.size > 0) {
+          const oldDocs = snap.docs.filter(doc => {
+            const d = doc.data() || {};
+            return (Number(d.chatEpoch) || 1) < GLOBAL_CHAT_EPOCH;
+          });
+          if (oldDocs.length > 0) {
+            await Promise.all(oldDocs.map(d => d.ref.delete().catch(() => {})));
+          }
+        }
+        cleanedAnyBackend = true;
+      } catch (e2) {}
+    }
+  } catch (e) {}
+  if (cleanedAnyBackend) {
+    try { localStorage.setItem(GLOBAL_CHAT_RESET_KEY, '1'); } catch (e) {}
+  }
+}
+
+async function sendGlobalSystemAnnouncement(text, extra = {}) {
+  if (!cloudUser) return false;
+  const cleanTxt = String(text || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 140);
+  if (!cleanTxt) return false;
+  try {
+    if (!fbDb && !fbRtdb) await ensureFirebaseReady();
+    if (!_gcUnsub) startGlobalChatListener();
+    const now = Date.now();
+    const payload = {
+      isSys: true,
+      sysKind: String(extra.sysKind || 'info'),
+      chatEpoch: GLOBAL_CHAT_EPOCH,
+      uid: cloudUser.uid,
+      targetUid: String(extra.targetUid || cloudUser.uid),
+      targetName: sanitizePlayerName(extra.targetName || '') || '無名武者',
+      shortId: String(extra.shortId || ''),
+      name: '系統公告',
+      text: cleanTxt,
+      ts: now
+    };
+    if (globalChatBackend === 'rtdb' && fbRtdb && !_gcRtdbBlocked) {
+      try {
+        const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
+          ? window.firebase.database.ServerValue.TIMESTAMP : now;
+        const pRef = fbRtdb.ref('globalChat/messages').push();
+        await withTimeout(pRef.set({ ...payload, ts: svTs }), 3500, 'TIMEOUT');
+        pruneGlobalChatOldMessages();
+        return true;
+      } catch (e1) {
+        _gcRtdbBlocked = true;
+      }
+    }
+    if (fbDb) {
+      if (globalChatBackend !== 'firestore') startGlobalChatFirestoreFallback();
+      await withTimeout(fbDb.collection('globalChat').add(payload), 4500, 'TIMEOUT');
+      pruneGlobalChatOldMessages();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function announcePlayerEntryInGlobalChat(entryKind = 'existing') {
+  if (!cloudUser || !fbDb) return false;
+  const uid = cloudUser.uid;
+  let isNew = entryKind === 'new';
+
+  if (isNew) {
+    let seenList = [];
+    try {
+      const raw = localStorage.getItem(WELCOMED_UIDS_KEY);
+      if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) seenList = parsed; }
+    } catch (e) {}
+    if (seenList.includes(uid)) {
+      isNew = false;
+    } else {
+      try {
+        const uRef = fbDb.collection('users').doc(uid);
+        const uSnap = await uRef.get();
+        if (uSnap && uSnap.exists && uSnap.data() && uSnap.data().welcomeAnnounced) {
+          seenList.push(uid);
+          try { localStorage.setItem(WELCOMED_UIDS_KEY, JSON.stringify(seenList.slice(-16))); } catch (e) {}
+          isNew = false;
+        } else {
+          await uRef.set({ welcomeAnnounced: true, joinedAt: Date.now() }, { merge: true });
+          seenList.push(uid);
+          try { localStorage.setItem(WELCOMED_UIDS_KEY, JSON.stringify(seenList.slice(-16))); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+  }
+
+  // Per-tab session dedupe so F5 refreshes don't spam; logout clears this key so re-login announces immediately!
+  let sessDone = '';
+  try { sessDone = sessionStorage.getItem(LOGIN_ANNOUNCED_SESS_KEY) || ''; } catch (e) {}
+  if (!isNew && sessDone === uid) return false;
+  try { sessionStorage.setItem(LOGIN_ANNOUNCED_SESS_KEY, uid); } catch (e) {}
+
+  const me = buildMyPublicProfileObj();
+  const dispName = sanitizePlayerName(me.name || playerName || cloudUser.displayName) || '無名浪人';
+  const sid = socialProfile.shortId || '';
+  if (isNew) {
+    const msgTxt = sid
+      ? `歡迎新武者「${dispName}」（ID ${sid}）初入燈籠擂台！`
+      : `歡迎新武者「${dispName}」初入燈籠擂台！`;
+    return await sendGlobalSystemAnnouncement(msgTxt, {
+      sysKind: 'welcome',
+      targetUid: uid,
+      targetName: dispName,
+      shortId: sid
+    });
+  } else {
+    const msgTxt = sid
+      ? `武者「${dispName}」（ID ${sid}）踏入燈籠擂台！`
+      : `武者「${dispName}」踏入燈籠擂台！`;
+    return await sendGlobalSystemAnnouncement(msgTxt, {
+      sysKind: 'login',
+      targetUid: uid,
+      targetName: dispName,
+      shortId: sid
+    });
+  }
+}
+
 async function sendGlobalChatMessage(rawText, roomCode = '') {
   const txt = String(rawText || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120);
   const cleanRoom = /^\d{4}$/.test(String(roomCode || '')) ? String(roomCode) : '';
@@ -10754,6 +11090,7 @@ async function sendGlobalChatMessage(rawText, roomCode = '') {
     if (!_gcUnsub) startGlobalChatListener();
     const me = buildMyPublicProfileObj();
     const payload = {
+      chatEpoch: GLOBAL_CHAT_EPOCH,
       uid: cloudUser.uid,
       name: me.name || '無名浪人',
       avatarType: me.avatarType || 'auto',
@@ -10857,6 +11194,29 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
         if (lbl) chunks.push(`<div class="gc-date-sep"><span>${escHtml(lbl)}</span></div>`);
         prevDateKey = dateKey;
         prevUid = '';
+      }
+      if (m.isSys) {
+        prevUid = '';
+        prevTs = ts;
+        const tUid = m.targetUid || m.uid || '';
+        const tName = m.targetName || '';
+        const tId = m.shortId || '';
+        const isLoginSys = m.sysKind === 'login';
+        const sysTag = isLoginSys ? '登入' : '系統';
+        const nameEl = `<span class="gc-sys-name"${tUid ? ` data-gc-uid="${escHtml(tUid)}" title="點擊查看名片或加好友"` : ''}>${escHtml(tName)}</span>`;
+        const idEl = tId ? `<span class="gc-sys-id">ID ${escHtml(tId)}</span>` : '';
+        const sysBody = (m.sysKind === 'welcome' && tName)
+          ? `<span>🏮 歡迎新武者</span>${nameEl}${idEl}<span>初入燈籠擂台！</span>`
+          : (isLoginSys && tName)
+          ? `<span>🏮 武者</span>${nameEl}${idEl}<span>踏入燈籠擂台！</span>`
+          : `<span>${escHtml(m.text || '')}</span>`;
+        chunks.push(`
+          <div class="gc-sys-card${isLoginSys ? ' is-login' : ''}">
+            <span class="gc-sys-tag">${sysTag}</span>
+            ${sysBody}
+            <span class="gc-sys-time">${formatGlobalChatClock(ts)}</span>
+          </div>`);
+        continue;
       }
       const isMine = !!(myUid && m.uid === myUid);
       const isCont = !newDay && !!(m.uid && m.uid === prevUid && Math.abs(ts - prevTs) < 180000);
@@ -11299,29 +11659,33 @@ function renderFriendsModal() {
     const myDisp = isSpeed ? (myVal > 0 ? `⚡ ${fmtSpeedVal(myVal)}` : '未上榜') : `${myVal} ${unit}`;
 
     body.innerHTML = `
-      <div class="lb-scope-bar">
-        <button type="button" class="${activeLbScope === 'friends' ? 'active' : ''}" data-lb-scope="friends">👥 好友排行</button>
-        <button type="button" class="${activeLbScope === 'global' ? 'active' : ''}" data-lb-scope="global">🌐 全服排行</button>
-        <button type="button" id="btn-lb-refresh" title="重新整理排行" style="min-width:34px;padding:4px 7px">${globalLbLoading ? '…' : '🔄'}</button>
-      </div>
-      <div class="lb-cat-bar">
-        <button type="button" class="${!isSpeed ? 'active' : ''}" data-lb-cat="career">🏆 戰績榜</button>
-        <button type="button" class="${isSpeed ? 'active' : ''}" data-lb-cat="speedrun">⚡ 速通榜</button>
-      </div>
-      ${isSpeed ? `
-        <div class="sd-sub-tabs" style="grid-template-columns:repeat(4,1fr);margin-bottom:4px">
-          <button type="button" class="${activeLbMetric === 'nw0' ? 'active' : ''}" data-lb-m="nw0">奶蛙普通</button>
-          <button type="button" class="${activeLbMetric === 'nw1' ? 'active' : ''}" data-lb-m="nw1">奶蛙狂熱</button>
-          <button type="button" class="${activeLbMetric === 'nw2' ? 'active' : ''}" data-lb-m="nw2">奶蛙地獄</button>
-          <button type="button" class="${activeLbMetric === 'fb' ? 'active' : ''}" data-lb-m="fb">炎龍對波</button>
+      <div class="lb-filter-box">
+        <div class="lb-toolbar">
+          <div class="lb-mini-seg" role="group" aria-label="排行範圍">
+            <button type="button" class="${activeLbScope === 'friends' ? 'active' : ''}" data-lb-scope="friends">好友</button>
+            <button type="button" class="${activeLbScope === 'global' ? 'active' : ''}" data-lb-scope="global">全服</button>
+          </div>
+          <div class="lb-mini-seg is-cat" role="group" aria-label="榜單類型">
+            <button type="button" class="${!isSpeed ? 'active' : ''}" data-lb-cat="career">戰績</button>
+            <button type="button" class="${isSpeed ? 'active' : ''}" data-lb-cat="speedrun">速通</button>
+          </div>
+          <button type="button" class="lb-ref-btn" id="btn-lb-refresh" title="重新整理排行">${globalLbLoading ? '…' : '↻'}</button>
         </div>
-      ` : `
-        <div class="sd-sub-tabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:4px">
-          <button type="button" class="${activeLbMetric === 'wins' ? 'active' : ''}" data-lb-m="wins">總勝場</button>
-          <button type="button" class="${activeLbMetric === 'bestStreak' ? 'active' : ''}" data-lb-m="bestStreak">最高連勝</button>
-          <button type="button" class="${activeLbMetric === 'achCount' ? 'active' : ''}" data-lb-m="achCount">成就數</button>
-        </div>
-      `}
+        ${isSpeed ? `
+          <div class="lb-metric-bar" style="grid-template-columns:repeat(4,1fr)">
+            <button type="button" class="${activeLbMetric === 'nw0' ? 'active' : ''}" data-lb-m="nw0">奶蛙·普通</button>
+            <button type="button" class="${activeLbMetric === 'nw1' ? 'active' : ''}" data-lb-m="nw1">奶蛙·狂熱</button>
+            <button type="button" class="${activeLbMetric === 'nw2' ? 'active' : ''}" data-lb-m="nw2">奶蛙·地獄</button>
+            <button type="button" class="${activeLbMetric === 'fb' ? 'active' : ''}" data-lb-m="fb">炎龍對波</button>
+          </div>
+        ` : `
+          <div class="lb-metric-bar" style="grid-template-columns:repeat(3,1fr)">
+            <button type="button" class="${activeLbMetric === 'wins' ? 'active' : ''}" data-lb-m="wins">總勝場</button>
+            <button type="button" class="${activeLbMetric === 'bestStreak' ? 'active' : ''}" data-lb-m="bestStreak">最高連勝</button>
+            <button type="button" class="${activeLbMetric === 'achCount' ? 'active' : ''}" data-lb-m="achCount">成就數</button>
+          </div>
+        `}
+      </div>
       <div class="lb-my-strip">
         <span>你的排名：<b>${myRankIdx >= 0 ? `第 ${myRankIdx + 1} 名` : '尚未上榜'}</b> <small style="opacity:.78">／ 共 ${entries.length} 位</small></span>
         <b>${myDisp}</b>
@@ -33295,21 +33659,65 @@ function bindUI() {
     });
   };
   window.__syncFunHubUi = syncFunHubUi;
-  const openSoloModeModal = () => {
-    if ($('fun-hub-modal')) $('fun-hub-modal').classList.remove('active');
-    if ($('solo-mode-modal')) $('solo-mode-modal').classList.add('active');
+  const _modalCloseTimers = new WeakMap();
+  const _animModalOpen = (el, dir = '') => {
+    if (!el) return;
+    const prevT = _modalCloseTimers.get(el);
+    if (prevT) { clearTimeout(prevT); _modalCloseTimers.delete(el); }
+    el.classList.remove('is-closing', 'tr-out-fwd', 'tr-out-back', 'tr-in-fwd', 'tr-in-back');
+    if (dir === 'fwd') el.classList.add('tr-in-fwd');
+    else if (dir === 'back') el.classList.add('tr-in-back');
+    el.classList.add('active');
   };
-  const closeSoloModeModal = () => {
-    if ($('solo-mode-modal')) $('solo-mode-modal').classList.remove('active');
+  const _animModalClose = (el, dir = '', immediate = false) => {
+    if (!el || !el.classList.contains('active')) return;
+    const prevT = _modalCloseTimers.get(el);
+    if (prevT) { clearTimeout(prevT); _modalCloseTimers.delete(el); }
+    if (immediate) {
+      el.classList.remove('active', 'is-closing', 'tr-out-fwd', 'tr-out-back', 'tr-in-fwd', 'tr-in-back');
+      return;
+    }
+    el.classList.remove('tr-in-fwd', 'tr-in-back', 'tr-out-fwd', 'tr-out-back');
+    if (dir === 'fwd') el.classList.add('tr-out-fwd');
+    else if (dir === 'back') el.classList.add('tr-out-back');
+    el.classList.add('is-closing');
+    const tid = setTimeout(() => {
+      _modalCloseTimers.delete(el);
+      el.classList.remove('active', 'is-closing', 'tr-out-fwd', 'tr-out-back', 'tr-in-fwd', 'tr-in-back');
+    }, 185);
+    _modalCloseTimers.set(el, tid);
+  };
+  const openSoloModeModal = (dir = '') => {
+    const fEl = $('fun-hub-modal');
+    if (fEl && fEl.classList.contains('active')) _animModalClose(fEl, dir === 'back' ? 'back' : '', false);
+    _animModalOpen($('solo-mode-modal'), dir);
+    playSfx('scroll', W / 2);
+  };
+  const closeSoloModeModal = (immediate = false, dir = '') => {
+    _animModalClose($('solo-mode-modal'), dir, immediate);
   };
   let activeFunHubView = 'menu'; // 'menu' | 'fireball' | 'naiwa' | 'domain'
-  const setFunHubView = (view = 'menu') => {
+  const setFunHubView = (view = 'menu', animDir = '') => {
+    const prevView = activeFunHubView;
     activeFunHubView = view;
     const isMenu = view === 'menu';
-    if ($('fun-menu-view')) $('fun-menu-view').classList.toggle('hidden', !isMenu);
-    if ($('fun-detail-fireball')) $('fun-detail-fireball').classList.toggle('hidden', view !== 'fireball');
-    if ($('fun-detail-naiwa')) $('fun-detail-naiwa').classList.toggle('hidden', view !== 'naiwa');
-    if ($('fun-detail-domain')) $('fun-detail-domain').classList.toggle('hidden', view !== 'domain');
+    const viewMap = {
+      menu: $('fun-menu-view'),
+      fireball: $('fun-detail-fireball'),
+      naiwa: $('fun-detail-naiwa'),
+      domain: $('fun-detail-domain')
+    };
+    Object.entries(viewMap).forEach(([k, el]) => {
+      if (!el) return;
+      el.classList.remove('tr-fwd', 'tr-back');
+      el.classList.toggle('hidden', k !== view);
+    });
+    const targetEl = viewMap[view];
+    const effDir = animDir || (prevView !== view ? (isMenu ? 'back' : 'fwd') : '');
+    if (targetEl && effDir) {
+      void targetEl.offsetWidth;
+      targetEl.classList.add(effDir === 'back' ? 'tr-back' : 'tr-fwd');
+    }
     if ($('fun-hub-kicker')) $('fun-hub-kicker').textContent = isMenu ? 'ARCADE PARTY · 娛樂遊廊' : view === 'naiwa' ? 'GIANT BOSS RAID · 奶蛙大討伐' : view === 'domain' ? 'LANTERN DOMAIN · 燈籠結界' : 'FIREBALL DUEL · 炎龍對波';
     if ($('fun-hub-title')) $('fun-hub-title').textContent = isMenu ? '娛樂模式' : view === 'naiwa' ? '奶蛙大討伐' : view === 'domain' ? '燈籠結界' : '炎龍對波';
     if ($('fun-hub-sub')) $('fun-hub-sub').textContent = isMenu ? '請先選擇一款娛樂玩法，點入後查看規則與開戰設定' : view === 'naiwa' ? '3D 巨型迷因奶蛙三階段討伐戰 · 選擇武者與難度開戰' : view === 'domain' ? '三盞神燈每 10 秒輪亮 · 搶佔離子光域累積 50 秒即制霸！' : '一擊必殺火球對決 · 調整設定後即可開戰';
@@ -33339,14 +33747,16 @@ function bindUI() {
       }
     }
   };
-  const openFunHubModal = (initialView = 'menu') => {
-    closeSoloModeModal();
+  const openFunHubModal = (initialView = 'menu', dir = '') => {
+    const sEl = $('solo-mode-modal');
+    if (sEl && sEl.classList.contains('active')) _animModalClose(sEl, dir === 'fwd' ? 'fwd' : '', false);
     syncFunNaiwaAvatars();
-    setFunHubView(initialView);
-    if ($('fun-hub-modal')) $('fun-hub-modal').classList.add('active');
+    setFunHubView(initialView, '');
+    _animModalOpen($('fun-hub-modal'), dir);
+    playSfx('scroll', W / 2);
   };
-  const closeFunHubModal = () => {
-    if ($('fun-hub-modal')) $('fun-hub-modal').classList.remove('active');
+  const closeFunHubModal = (immediate = false, dir = '') => {
+    _animModalClose($('fun-hub-modal'), dir, immediate);
   };
 
   // Home 2-Click Armed Selection + Scroll Curtain Entry!
@@ -33389,13 +33799,12 @@ function bindUI() {
   });
   if ($('btn-solo-normal')) $('btn-solo-normal').addEventListener('click', () => {
     if (scrollTransBusy) return;
-    closeSoloModeModal();
     funMode = null;
-    runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { mode = 'solo'; goTo('pick'); });
+    runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { closeSoloModeModal(true); mode = 'solo'; goTo('pick'); });
   });
   if ($('btn-solo-fun')) $('btn-solo-fun').addEventListener('click', () => {
     playSfx('ui');
-    openFunHubModal();
+    openFunHubModal('menu', 'fwd');
   });
   if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
   if ($('btn-solo-modal-x')) $('btn-solo-modal-x').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
@@ -33415,9 +33824,9 @@ function bindUI() {
   if ($('btn-start-lantern-domain')) $('btn-start-lantern-domain').addEventListener('click', () => {
     if (scrollTransBusy) return;
     ensureAudio();
-    closeFunHubModal();
     stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
     runScrollTransition({ seal:'界', title:'燈籠結界', sub:'LANTERN DOMAIN' }, () => {
+      closeFunHubModal(true);
       if (!savedNormalPick) savedNormalPick = { pickIdx, p2PickIdx, p1AltColor };
       mode = domainVersus ? 'versus' : 'solo';
       funMode = 'lanternDomain';
@@ -33450,9 +33859,9 @@ function bindUI() {
   if ($('btn-start-naiwa-boss')) $('btn-start-naiwa-boss').addEventListener('click', () => {
     if (scrollTransBusy) return;
     ensureAudio();
-    closeFunHubModal();
     stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
     runScrollTransition({ seal:'蛙', title:'奶蛙大討伐', sub:'GIANT NAIWA BOSS RAID' }, () => {
+      closeFunHubModal(true);
       if (!savedNormalPick) savedNormalPick = { pickIdx, p2PickIdx, p1AltColor };
       mode = 'solo';
       funMode = 'naiwaBoss';
@@ -33470,8 +33879,8 @@ function bindUI() {
   });
   if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => {
     playSfx('ui');
-    if (activeFunHubView !== 'menu') { setFunHubView('menu'); return; }
-    closeFunHubModal(); openSoloModeModal();
+    if (activeFunHubView !== 'menu') { setFunHubView('menu', 'back'); return; }
+    openSoloModeModal('back');
   });
   if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
   if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
@@ -33497,10 +33906,10 @@ function bindUI() {
   if ($('btn-start-fireball-duel')) $('btn-start-fireball-duel').addEventListener('click', () => {
     if (scrollTransBusy) return;
     ensureAudio();
-    closeFunHubModal();
     if (aiDiff > 4) aiDiff = 2;
     stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
     runScrollTransition({ seal:'炎', title:'炎龍對波', sub: funDuelVersus ? '2P FIREBALL DUEL' : 'FIREBALL DUEL' }, () => {
+      closeFunHubModal(true);
       if (!savedNormalPick) savedNormalPick = { pickIdx, p2PickIdx, p1AltColor };
       mode = funDuelVersus ? 'versus' : 'solo';
       funMode = 'fireballDuel';
@@ -33912,7 +34321,22 @@ function bindUI() {
     fighters:  { title: '武者招式與連動', pill: '卷參 · FIGHTERS' }
   };
   let activeHelpCat = null;
-  const showHelpMenu = () => {
+  const _triggerHelpTransition = (targetEl, dir = 'fwd', withSfx = true) => {
+    const wipe = $('help-wipe-bar');
+    if (wipe) {
+      wipe.classList.remove('flash');
+      void wipe.offsetWidth;
+      wipe.classList.add('flash');
+    }
+    if (targetEl) {
+      targetEl.classList.remove('tr-fwd', 'tr-back');
+      void targetEl.offsetWidth;
+      targetEl.classList.add(dir === 'back' ? 'tr-back' : 'tr-fwd');
+    }
+    if (withSfx) playSfx('scroll', W / 2);
+  };
+  const showHelpMenu = (animate = false) => {
+    const wasDetail = !!activeHelpCat;
     activeHelpCat = null;
     $('help-menu').classList.remove('hidden');
     $('help-detail').classList.add('hidden');
@@ -33920,9 +34344,10 @@ function bindUI() {
     $('help-title-txt').textContent = '玩法介紹';
     $('help-pill').textContent = '武譜目錄';
     if ($('help-stage')) $('help-stage').scrollTop = 0;
+    if (animate || wasDetail) _triggerHelpTransition($('help-menu'), 'back', animate);
   };
-  const showHelpDetail = (cat) => {
-    if (!HELP_META[cat]) { showHelpMenu(); return; }
+  const showHelpDetail = (cat, dir = 'fwd') => {
+    if (!HELP_META[cat]) { showHelpMenu(true); return; }
     activeHelpCat = cat;
     $('help-menu').classList.add('hidden');
     $('help-detail').classList.remove('hidden');
@@ -33931,24 +34356,23 @@ function bindUI() {
     $('help-pill').textContent = HELP_META[cat].pill;
     document.querySelectorAll('.help-pane').forEach(p => p.classList.toggle('active', p.dataset.helpPane === cat));
     if ($('help-stage')) $('help-stage').scrollTop = 0;
+    _triggerHelpTransition($('help-detail'), dir, true);
   };
-  window.__showHelpMenu = showHelpMenu;
+  window.__showHelpMenu = () => showHelpMenu(false);
   document.querySelectorAll('[data-help-cat]').forEach(btn => {
-    btn.addEventListener('click', () => { playSfx('ui'); showHelpDetail(btn.dataset.helpCat); });
+    btn.addEventListener('click', () => { showHelpDetail(btn.dataset.helpCat, 'fwd'); });
   });
-  $('btn-help-back-menu').addEventListener('click', () => { playSfx('ui'); showHelpMenu(); });
-  $('btn-help-foot-menu').addEventListener('click', () => { playSfx('ui'); showHelpMenu(); });
+  $('btn-help-back-menu').addEventListener('click', () => { showHelpMenu(true); });
+  $('btn-help-foot-menu').addEventListener('click', () => { showHelpMenu(true); });
   $('btn-help-prev').addEventListener('click', () => {
-    playSfx('ui');
     const idx = Math.max(0, HELP_CATS.indexOf(activeHelpCat));
-    showHelpDetail(HELP_CATS[(idx + HELP_CATS.length - 1) % HELP_CATS.length]);
+    showHelpDetail(HELP_CATS[(idx + HELP_CATS.length - 1) % HELP_CATS.length], 'back');
   });
   $('btn-help-next').addEventListener('click', () => {
-    playSfx('ui');
     const idx = Math.max(0, HELP_CATS.indexOf(activeHelpCat));
-    showHelpDetail(HELP_CATS[(idx + 1) % HELP_CATS.length]);
+    showHelpDetail(HELP_CATS[(idx + 1) % HELP_CATS.length], 'fwd');
   });
-  showHelpMenu();
+  showHelpMenu(false);
 
   // Generic [data-go] navigation (uses scroll curtain when returning to Home!)
   document.querySelectorAll('[data-go]').forEach(b => {
@@ -34386,7 +34810,7 @@ function bindUI() {
     resetRound(false, false);
   });
   $('btn-exit-train').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
-  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'); } else goTo('pick'); });
+  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) { paused = false; resumeCdMs = 0; enterNetRoom(); } else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { paused = false; resumeCdMs = 0; goTo('home'); openFunHubModal(v); }); } else { paused = false; resumeCdMs = 0; goTo('pick'); } });
   $('btn-pause-home').addEventListener('click', () => { goHomeWithScroll(() => { paused = false; resumeCdMs = 0; }); });
   $('train-ai-mode').addEventListener('change', e => { trainAiMode = e.target.value; if (trainAiMode === 'cpu' || trainAiMode === 'ghost') { p1.hp = p1.maxHp; p1.hpTrail = p1.maxHp; p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; } });
   $('train-opp-char').addEventListener('change', e => { p2PickIdx = Number(e.target.value); playSfx('ui'); resetRound(false, false); });
@@ -34479,7 +34903,7 @@ function bindUI() {
     }
     resetRound(false);
   });
-  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'); } else goTo('pick'); });
+  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { goTo('home'); openFunHubModal(v); }); } else goTo('pick'); });
   $('btn-over-home').addEventListener('click', () => { goHomeWithScroll(); });
   if ($('btn-rc-retry')) $('btn-rc-retry').addEventListener('click', () => {
     playSfx('ui');
@@ -34910,15 +35334,15 @@ function bindUI() {
       }
       return;
     }
-    if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active')) {
+    if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active') && !$('fun-hub-modal').classList.contains('is-closing')) {
       if (e.code === 'Escape') {
         e.preventDefault(); playSfx('ui');
-        if (activeFunHubView !== 'menu') { setFunHubView('menu'); return; }
-        closeFunHubModal(); openSoloModeModal();
+        if (activeFunHubView !== 'menu') { setFunHubView('menu', 'back'); return; }
+        openSoloModeModal('back');
       }
       return;
     }
-    if ($('solo-mode-modal') && $('solo-mode-modal').classList.contains('active')) {
+    if ($('solo-mode-modal') && $('solo-mode-modal').classList.contains('active') && !$('solo-mode-modal').classList.contains('is-closing')) {
       if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeSoloModeModal(); }
       return;
     }
@@ -34942,7 +35366,7 @@ function bindUI() {
       if (scrollTransBusy) return;
       if (e.code === 'Escape') {
         e.preventDefault();
-        if (activeHelpCat) { playSfx('ui'); showHelpMenu(); }
+        if (activeHelpCat) { showHelpMenu(true); }
         else goHomeWithScroll();
       } else if (!activeHelpCat && (e.code === 'Digit1' || e.code === 'Numpad1')) { playSfx('ui'); showHelpDetail('controls'); e.preventDefault(); }
       else if (!activeHelpCat && (e.code === 'Digit2' || e.code === 'Numpad2')) { playSfx('ui'); showHelpDetail('mechanics'); e.preventDefault(); }

@@ -543,6 +543,84 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   background:linear-gradient(180deg,var(--gold-hi),var(--gold));
   color:#1a100c;box-shadow:0 1px 4px rgba(0,0,0,.45);
 }
+.seg button.is-locked{opacity:.72;color:#b8a68e}
+.nr-alt-btn.is-locked{opacity:.78;color:#cdbca0;border-color:rgba(216,168,74,.38)}
+.act-btn.duel-disabled{
+  opacity:.24!important;filter:grayscale(.85);pointer-events:none;
+  box-shadow:none!important;border-color:rgba(160,140,120,.30)!important;
+}
+.act-btn.is-super.giant-ready{
+  background:linear-gradient(180deg,#ffce54,#c92818);border-color:#fff9d6;
+  box-shadow:0 4px 0 #4a0a06,0 0 24px rgba(255,212,92,.98);
+}
+
+/* Solo Mode Choice Modal & Entertainment Hub Modal (v9.30) */
+#solo-mode-modal,#fun-hub-modal{position:fixed;inset:0;z-index:262}
+#solo-mode-modal .modal-card{max-width:min(520px,94vw)}
+#fun-hub-modal .modal-card{max-width:min(620px,95vw);max-height:90dvh}
+.solo-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0}
+.solo-pick-card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  padding:14px 14px 13px;border-radius:7px;text-align:left;
+  background:linear-gradient(170deg,rgba(44,22,28,.95),rgba(17,10,16,.97));
+  border:1.5px solid rgba(216,168,74,.52);
+  box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,196,.16);
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.solo-pick-card:hover{
+  transform:translateY(-3px);border-color:var(--gold-hi);
+  box-shadow:0 12px 26px rgba(0,0,0,.70),0 0 20px rgba(242,210,136,.24);
+}
+.solo-pick-card.is-fun{
+  background:linear-gradient(170deg,rgba(78,26,24,.95),rgba(22,10,18,.98));
+  border-color:rgba(255,156,78,.68);
+}
+.solo-pick-card.is-fun:hover{border-color:#ffe494;box-shadow:0 12px 26px rgba(0,0,0,.72),0 0 24px rgba(255,120,52,.34)}
+.sp-icon{
+  width:38px;height:38px;border-radius:6px;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:20px;font-weight:900;
+  background:linear-gradient(145deg,#d93024,#7c140e);color:#fff6e2;
+  border:1.5px solid #ffe49c;
+}
+.solo-pick-card.is-fun .sp-icon{background:linear-gradient(145deg,#ff8c32,#b82218)}
+.solo-pick-card strong{font-family:var(--font-serif);font-size:18px;color:#fff7e2;letter-spacing:.12em}
+.solo-pick-card p{margin:0;font-size:12px;line-height:1.55;color:#dfd0b4;text-align:left}
+.sp-badge{
+  margin-top:auto;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;
+  background:rgba(207,163,86,.18);border:1px solid rgba(242,210,136,.48);color:var(--gold-hi);
+}
+.solo-pick-card.is-fun .sp-badge{background:rgba(255,120,52,.22);border-color:#ffbe6b;color:#ffe69b}
+
+.fun-card{
+  display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:7px;text-align:left;
+  background:radial-gradient(ellipse at 85% 15%,rgba(255,108,38,.22),transparent 58%),linear-gradient(175deg,rgba(46,20,24,.96),rgba(16,10,16,.98));
+  border:1.5px solid rgba(255,168,82,.72);
+  box-shadow:0 8px 24px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,238,192,.18);
+}
+.fun-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fun-card-head strong{font-family:var(--font-serif);font-size:18px;color:#fff6dc;letter-spacing:.10em}
+.fun-tag-row{display:flex;flex-wrap:wrap;gap:5px}
+.fun-tag{
+  padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;
+  background:rgba(0,0,0,.38);border:1px solid rgba(255,196,104,.46);color:#ffe4a0;
+}
+.fun-rules{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;
+  padding:7px 9px;border-radius:5px;background:rgba(0,0,0,.30);border:1px solid rgba(242,210,136,.22);
+  font-size:11.5px;line-height:1.45;color:#eadbc0;
+}
+.fun-rules b{color:#ffd278}
+.fun-cfg-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}
+.fun-soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fun-soon-item{
+  padding:7px 8px;border-radius:5px;text-align:left;
+  background:rgba(20,13,20,.65);border:1px dashed rgba(207,163,86,.28);
+  color:#a89985;font-size:11px;line-height:1.35;
+}
+.fun-soon-item b{display:block;color:#d6c5a8;font-family:var(--font-serif);font-size:12.5px;margin-bottom:2px}
+@media (max-width:560px){
+  .solo-pick-grid,.fun-rules,.fun-soon-grid{grid-template-columns:1fr}
+}
 .char-list{
   flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,0.85vw,8px);
 }
@@ -2503,88 +2581,101 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 .rec-rule-close:hover{background:var(--vermilion);color:#fff}
 
 
-/* ===== v9.23 Combo Trials Dojo Floating HUD (演武場專屬連段挑戰) ===== */
+/* ===== v9.30 Zero-Overlap Top-Center Horizontal Combo Trials Ribbon ===== */
 #trial-hud{
-  display:none;position:absolute;top:max(90px,15.5%);right:max(12px,var(--safe-r));z-index:34;
-  width:min(278px,42vw);max-width:300px;
+  display:none;position:absolute;top:calc(15% + 28px);left:54%;right:auto;transform:translateX(-50%);
+  z-index:22;width:min(480px,58%);max-width:500px;
   border-radius:7px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(26,15,23,.90),rgba(13,8,15,.93));
-  border:1.5px solid rgba(242,210,136,.62);
-  box-shadow:0 8px 26px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,240,196,.16);
+  background:linear-gradient(180deg,rgba(24,14,22,.86),rgba(12,7,14,.90));
+  border:1.5px solid rgba(242,210,136,.58);
+  box-shadow:0 6px 20px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,240,196,.15);
   flex-direction:column;
-  transition:width .18s ease,opacity .16s ease;
+  transition:width .16s ease,opacity .16s ease;
 }
 #trial-hud.active{display:flex}
-#trial-hud.collapsed{width:auto}
+#trial-hud.collapsed{width:auto;min-width:146px}
 .tr-head{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:5px 8px;cursor:pointer;
-  background:linear-gradient(90deg,rgba(148,34,26,.55),rgba(28,15,24,.72));
-  border-bottom:1px solid rgba(242,210,136,.28);
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  padding:4px 7px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(148,34,26,.54),rgba(26,14,23,.74));
+  border-bottom:1px solid rgba(242,210,136,.26);
 }
 #trial-hud.collapsed .tr-head{border-bottom:none}
-.tr-head-l{display:flex;align-items:center;gap:5px;min-width:0}
-.tr-head-l strong{font-family:var(--font-serif);font-size:12.5px;color:#fff6dc;letter-spacing:.06em;white-space:nowrap}
+.tr-head-l{display:flex;align-items:center;gap:4px;min-width:0;flex:1}
+.tr-head-l strong{font-family:var(--font-serif);font-size:11.5px;color:#fff6dc;letter-spacing:.04em;white-space:nowrap}
+.tr-name-inline{
+  font-family:var(--font-serif);font-size:11.5px;font-weight:700;color:#ffeab8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+#trial-hud.collapsed .tr-name-inline,#trial-hud.collapsed .tr-head-ctl{display:none}
 .tr-prog-pill{
-  padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;
-  background:rgba(12,7,14,.72);border:1px solid rgba(242,210,136,.52);color:var(--gold-hi);
+  padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:800;flex:none;
+  background:rgba(12,7,14,.74);border:1px solid rgba(242,210,136,.52);color:var(--gold-hi);
   white-space:nowrap;
 }
-.tr-prog-pill.all-clear{background:rgba(35,156,142,.42);border-color:#8ef8ee;color:#d8fffb}
-.tr-chev{font-size:11px;color:var(--gold-hi);font-weight:900}
-.tr-body{display:flex;flex-direction:column;gap:6px;padding:7px 8px 8px}
-#trial-hud.collapsed .tr-body{display:none}
-.tr-nav-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tr-prog-pill.all-clear{background:rgba(35,156,142,.44);border-color:#8ef8ee;color:#d8fffb}
+.tr-head-ctl{display:flex;align-items:center;gap:3px;flex:none}
 .tr-nav-btn{
-  width:24px;height:24px;border-radius:4px;flex:none;display:grid;place-items:center;
-  background:rgba(46,28,34,.92);border:1px solid rgba(216,168,74,.52);color:var(--gold-hi);font-size:10.5px;font-weight:900;
+  width:21px;height:21px;border-radius:4px;flex:none;display:grid;place-items:center;
+  background:rgba(46,28,34,.92);border:1px solid rgba(216,168,74,.52);color:var(--gold-hi);font-size:9.5px;font-weight:900;
 }
 .tr-nav-btn:hover{background:var(--vermilion);color:#fff;border-color:#ffe494}
-.tr-title-wrap{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px}
-.tr-title-wrap b{font-family:var(--font-serif);font-size:12.5px;color:#fff4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-title-wrap small{font-size:9.5px;color:var(--paper-dim)}
-.tr-steps{display:flex;flex-direction:column;gap:3px}
+.tr-mini-btn{
+  padding:1px 6px;height:21px;border-radius:4px;font-size:9.5px;font-weight:800;white-space:nowrap;
+  background:rgba(44,26,33,.92);border:1px solid rgba(216,168,74,.48);color:var(--gold-hi);
+}
+.tr-mini-btn:hover{background:var(--jade);color:#fff;border-color:var(--jade-hi)}
+.tr-chev{font-size:11px;color:var(--gold-hi);font-weight:900;padding:0 2px;flex:none}
+.tr-body{display:flex;flex-direction:column;gap:4px;padding:5px 7px 6px}
+#trial-hud.collapsed .tr-body{display:none}
+.tr-steps{
+  display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:3px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tr-steps::-webkit-scrollbar{display:none}
+.tr-arrow{font-size:10px;color:rgba(242,210,136,.52);font-weight:900;flex:none}
 .tr-step{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;
-  background:rgba(0,0,0,.34);border:1px solid rgba(216,168,74,.20);color:#d8c8ae;
-  transition:background .12s ease,border-color .12s ease,transform .12s ease;
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:700;white-space:nowrap;
+  background:rgba(0,0,0,.38);border:1px solid rgba(216,168,74,.22);color:#d8c8ae;
+  transition:background .12s ease,border-color .12s ease;
 }
 .tr-step.cur{
-  background:rgba(176,58,32,.36);border-color:#ffe28a;color:#fff8e2;
-  box-shadow:0 0 10px rgba(255,180,72,.28);
+  background:rgba(176,58,32,.42);border-color:#ffe28a;color:#fff8e2;
+  box-shadow:0 0 8px rgba(255,180,72,.30);
 }
 .tr-step.done{
-  background:rgba(28,124,112,.38);border-color:#78f2e4;color:#d6fff9;
+  background:rgba(28,124,112,.42);border-color:#78f2e4;color:#d6fff9;
 }
 .tr-step-k{
-  padding:0 5px;border-radius:3px;font-family:var(--font-en),monospace;font-size:10px;font-weight:800;
+  padding:0 4px;border-radius:3px;font-family:var(--font-en),monospace;font-size:9.5px;font-weight:800;
   background:rgba(255,255,255,.10);border:1px solid rgba(242,210,136,.36);color:var(--gold-hi);white-space:nowrap;
 }
 .tr-step.done .tr-step-k{background:rgba(90,217,202,.24);border-color:#98fff4;color:#e6fffc}
-.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--paper-dim)}
-.tr-foot button{
-  padding:2px 7px;border-radius:3px;font-size:10px;font-weight:800;
-  background:rgba(44,26,33,.92);border:1px solid rgba(216,168,74,.46);color:var(--gold-hi);
+.tr-sub-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:9.5px;color:var(--paper-dim);line-height:1.2;
 }
-.tr-foot button:hover{background:var(--jade);color:#fff;border-color:var(--jade-hi)}
-#trial-hud.just-clear{border-color:#7cf7c7;box-shadow:0 0 26px rgba(90,235,214,.72)}
-#trial-hud.is-cleared{border-color:#68f0d8;box-shadow:0 8px 26px rgba(0,0,0,.76),0 0 16px rgba(72,228,200,.26)}
+.tr-sub-row small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-cleared-tag{
+  display:none;flex:none;padding:0 6px;border-radius:999px;font-size:9.5px;font-weight:900;
+  background:rgba(28,144,128,.45);border:1px solid #8ef8ee;color:#e6fffb;white-space:nowrap;
+}
+#trial-hud.is-cleared .tr-cleared-tag{display:inline-block}
+#trial-hud.just-clear{border-color:#7cf7c7;box-shadow:0 0 24px rgba(90,235,214,.72)}
+#trial-hud.is-cleared{border-color:#68f0d8;box-shadow:0 6px 20px rgba(0,0,0,.72),0 0 14px rgba(72,228,200,.24)}
 #trial-hud.is-cleared .tr-head{background:linear-gradient(90deg,rgba(22,116,104,.74),rgba(18,32,34,.82))}
-.tr-cleared-banner{
-  display:none;align-items:center;justify-content:center;gap:6px;
-  padding:4px 8px;border-radius:4px;font-size:11px;font-weight:900;letter-spacing:.08em;
-  background:linear-gradient(90deg,rgba(28,144,128,.48),rgba(216,168,74,.28));
-  border:1px solid #8ef8ee;color:#e6fffb;
-}
-#trial-hud.is-cleared .tr-cleared-banner{display:flex}
-.tr-foot-btns{display:flex;align-items:center;gap:4px}
-#play.rot #trial-hud{top:74px;right:max(14px,var(--safe-b));width:min(238px,36%)}
-#play.rot .tr-step{padding:2px 6px;font-size:10px}
+#play.rot #trial-hud{top:calc(15% + 26px);left:54%;width:min(410px,54%)}
+#play.rot .tr-head{padding:3px 6px}
+#play.rot .tr-body{padding:4px 6px}
+#play.rot .tr-sub-row{display:none}
+#play.rot .tr-step{padding:1.5px 5px;font-size:9.5px}
 @media (max-height:540px){
-  #trial-hud{top:70px;width:min(232px,35vw)}
-  .tr-body{padding:5px 7px 6px;gap:4px}
-  .tr-step{padding:2px 6px;font-size:10px}
+  #trial-hud{top:calc(15% + 25px);left:54%;width:min(410px,54%)}
+  .tr-head{padding:3px 6px}
+  .tr-body{padding:4px 6px;gap:3px}
+  .tr-sub-row{display:none}
+  .tr-step{padding:1.5px 5px;font-size:9.5px}
 }
 
 /* ===== v9.16 Right-Edge Pull-Out Social Drawer (好友 / 排行榜 / 影子分身) ===== */
@@ -2921,7 +3012,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.29</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.30</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3598,7 +3689,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 
   <div class="rec-rule-pop" id="rec-rule-pop" role="region" aria-label="成就與戰績採計規則">
-    <div><b>統計範圍說明</b>：<b>戰績總覽</b>與<b>個人名片</b>收錄<b>全範圍正式對戰數據</b>（含好友約戰、連線對戰、影子分身、新手～地獄全難度單機與單機雙人，僅不含演武場）。<br><b>成就採計規則</b>：共 <b>30 項全五階成就（150 枚稱號）</b>；戰鬥正面成就與宿敵矩陣維持採計<b>單機「困難／地獄」與「連線對戰」</b>；全模式紀錄與負面歷練全難度皆採計。</div>
+    <div><b>統計範圍說明</b>：<b>戰績總覽</b>與<b>個人名片</b>收錄<b>全範圍正式對戰數據</b>（含好友約戰、連線對戰、影子分身、新手～地獄全難度單機與單機雙人，僅不含演武場）。<br><b>成就採計規則</b>：共 <b>31 項成就（151 枚稱號）</b>；戰鬥正面成就與宿敵矩陣維持採計<b>單機「困難／地獄」與「連線對戰」</b>；全模式紀錄與負面歷練全難度皆採計。</div>
     <button type="button" class="rec-rule-close" id="btn-rec-rule-close" aria-label="收合說明">✕</button>
   </div>
 
@@ -3638,32 +3729,28 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <span class="hud-chat-dot">💬</span>
   </button>
   <div class="battle-quick-menu" id="battle-quick-menu" aria-label="戰鬥快捷對話選單"></div>
-  <!-- Combo Trials Dojo HUD (Training Mode Only, v9.23) -->
+  <!-- Combo Trials Dojo HUD (Training Mode Only, v9.30 Zero-Overlap Horizontal Ribbon) -->
   <div id="trial-hud" aria-label="連段挑戰道場">
     <div class="tr-head" id="tr-head" title="點擊收合或展開連段挑戰">
       <div class="tr-head-l">
-        <strong>🎯 連段挑戰</strong>
-        <span class="tr-prog-pill" id="tr-prog-pill">0 / 5</span>
+        <strong>🎯</strong>
+        <span class="tr-prog-pill" id="tr-prog-pill">0/5</span>
+        <span class="tr-name-inline" id="tr-name">課題 1/5 · 基礎四連</span>
+      </div>
+      <div class="tr-head-ctl">
+        <button type="button" class="tr-nav-btn" id="btn-tr-prev" aria-label="上一題">◀</button>
+        <button type="button" class="tr-nav-btn" id="btn-tr-next" aria-label="下一題">▶</button>
+        <button type="button" class="tr-mini-btn" id="btn-tr-reset">重擺</button>
+        <button type="button" class="tr-mini-btn" id="btn-tr-go-next" style="display:none">下一題▸</button>
       </div>
       <span class="tr-chev" id="tr-chev">▾</span>
     </div>
     <div class="tr-body">
-      <div class="tr-nav-row">
-        <button type="button" class="tr-nav-btn" id="btn-tr-prev" aria-label="上一題">◀</button>
-        <div class="tr-title-wrap">
-          <b id="tr-name">課題 1 · 基礎四連</b>
-          <small id="tr-tip">連續命中勿中斷</small>
-        </div>
-        <button type="button" class="tr-nav-btn" id="btn-tr-next" aria-label="下一題">▶</button>
-      </div>
-      <div class="tr-cleared-banner" id="tr-cleared-banner">★ 本題試煉已達成！</div>
       <div class="tr-steps" id="tr-steps"></div>
-      <div class="tr-foot">
-        <span id="tr-status">照順序命中招式</span>
-        <div class="tr-foot-btns">
-          <button type="button" id="btn-tr-reset">重擺站位</button>
-          <button type="button" id="btn-tr-go-next" style="display:none">下一題 ▸</button>
-        </div>
+      <div class="tr-sub-row">
+        <small id="tr-tip">貼身連按 J 打出完整四連擊</small>
+        <span class="tr-cleared-tag" id="tr-cleared-banner">★ 已通關</span>
+        <span id="tr-status">0/4</span>
       </div>
     </div>
   </div>
@@ -3705,12 +3792,12 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         </div>
       </div>
       <div class="btn-grid">
-        <button type="button" class="act-btn" data-act="throw">投<small>U</small></button>
+        <button type="button" class="act-btn" id="btn-throw" data-act="throw"><span id="txt-throw">投</span><small id="lbl-throw">U</small></button>
         <button type="button" class="act-btn is-block" data-act="block">擋<small>L</small></button>
         <button type="button" class="act-btn is-dash" id="btn-dash" data-act="dash">衝刺<small id="lbl-dash">I</small><span class="cd-mask" id="dash-cd"></span></button>
         <button type="button" class="act-btn is-skill" id="btn-skill" data-act="skill">技能<small id="lbl-skill">K</small><span class="cd-mask" id="skill-cd"></span></button>
         <button type="button" class="act-btn is-normal" id="btn-normal" data-act="normal">普攻<small id="lbl-normal">J</small></button>
-        <button type="button" class="act-btn is-super" id="btn-super" data-act="super">必殺<small id="lbl-super">O</small></button>
+        <button type="button" class="act-btn is-super" id="btn-super" data-act="super"><span id="txt-super">必殺</span><small id="lbl-super">O</small></button>
       </div>
     </div>
   </div>
@@ -3977,12 +4064,99 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 </div>
 
+<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v9.30) ===== -->
+<div class="modal" id="solo-mode-modal" aria-label="單機模式選擇">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>單機對戰</h3>
+      <p>選擇正統武者對決，或進入創意規則的娛樂模式</p>
+    </div>
+    <div class="solo-pick-grid">
+      <button type="button" class="solo-pick-card" id="btn-solo-normal">
+        <span class="sp-icon" aria-hidden="true">武</span>
+        <strong>一般對戰</strong>
+        <p>三戰兩勝正統格鬥，自選四位武者、五段電腦難度或影子分身與四大場景。</p>
+        <span class="sp-badge">⚔ 完整招式 · 計入成就</span>
+      </button>
+      <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
+        <span class="sp-icon" aria-hidden="true">炎</span>
+        <strong>娛樂模式</strong>
+        <p>特殊規則創意對決！首發開放阿焰專屬《炎龍對波》，一擊必殺、彈反加速反彈波與業火縮圈。</p>
+        <span class="sp-badge">🔥 首發：炎龍對波</span>
+      </button>
+    </div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-solo-modal-close">返回主選單</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Entertainment Mode Hub Modal (娛樂遊廊, v9.30) ===== -->
+<div class="modal" id="fun-hub-modal" aria-label="娛樂模式選擇">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🎪 娛樂模式</h3>
+      <p>趣味特殊規則競技場 · 之後將持續擴充更多玩法</p>
+    </div>
+    <div class="modal-scroll">
+      <div class="fun-card">
+        <div class="fun-card-head">
+          <strong>🔥 炎龍對波（阿焰專屬）</strong>
+          <span class="mode-pill">一擊必殺 · 防龜規則</span>
+        </div>
+        <div class="fun-tag-row">
+          <span class="fun-tag">僅用 炎龍 O / 防禦 L / 投擲 U</span>
+          <span class="fun-tag">2 發自動補彈</span>
+          <span class="fun-tag">3 格脆盾不回盾</span>
+          <span class="fun-tag">彈反加速反彈波</span>
+          <span class="fun-tag">S+O 慢速巨波</span>
+          <span class="fun-tag">15s 業火縮圈</span>
+        </div>
+        <div class="fun-rules">
+          <div><b>被炎龍直擊</b>：立即一擊必殺（1 Hit KO）</div>
+          <div><b>精準彈反 L</b>：金紅加速反彈波＋回 1 盾 1 彈</div>
+          <div><b>過肩摔 U</b>：不致死，震碎敵 2 盾＋自回 1 盾</div>
+          <div><b>下蹲＋O</b>：慢速巨炎龍，可吞噬一般平波</div>
+        </div>
+        <div class="fun-cfg-row">
+          <div class="seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
+            <span class="seg-lbl">難度</span>
+            <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
+            <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
+            <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
+            <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
+            <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
+          </div>
+          <div class="seg" role="group" aria-label="娛樂模式場景" style="flex-wrap:wrap">
+            <span class="seg-lbl">場景</span>
+            <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+            <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+            <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+            <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+            <button type="button" data-fun-stage="-1" aria-pressed="false">🎲</button>
+          </div>
+        </div>
+        <button type="button" class="btn-wood cta" id="btn-start-fireball-duel" style="min-height:42px;font-size:15.5px;letter-spacing:.12em">🔥 開始「炎龍對波」對決！</button>
+      </div>
+
+      <div class="fun-soon-grid" aria-label="籌備中娛樂模式">
+        <div class="fun-soon-item"><b>⚡ 居合・一閃決鬥</b>小嵐專屬 1 HP 拔刀瞬殺（後續更新）</div>
+        <div class="fun-soon-item"><b>🏐 炎龍乒乓球</b>單顆巨波不斷彈反飆速（後續更新）</div>
+        <div class="fun-soon-item"><b>🌪️ 狂亂擂台</b>每 8 秒全場隨機天災（後續更新）</div>
+      </div>
+    </div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-fun-hub-back">← 返回單機選單</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== Global Changelog Modal (歷代版本更新日誌) ===== -->
 <div class="modal" id="changelog-modal" aria-label="更新日誌">
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.29 · 收錄 v1.0 ～ v9.29 共 53 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.30 · 收錄 v1.0 ～ v9.30 共 54 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4024,9 +4198,19 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.29';
+const GAME_VERSION = 'v9.30';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.30',
+    title: '單機娛樂模式《炎龍對波》、演武連段試煉解鎖異色獎勵、四聖制霸成就與連段介面零遮擋重製',
+    items: [
+      { tag: 'new', text: '新增單機模式二選一選單（⚔ 一般對戰 ／ 🎪 娛樂模式）與首發娛樂玩法《🔥 炎龍對波》（阿焰專屬）：禁用普攻與技能，僅以炎龍、防禦與過肩摔對決，中波即一擊必殺！內建 5 大防龜平衡機制：① 2 發自動補彈 ② 3 格脆盾不自動回復 ③ 精準彈反可「加速反彈金紅炎龍」並回 1 盾 1 彈 ④ 過肩摔改為「奪盾破防摔（震碎 2 盾＋自回 1 盾）」⑤ 蹲＋必殺施放「慢速巨炎龍」吞噬平波，且每 15 秒兩側業火牆縮圈強制決戰！' },
+      { tag: 'new', text: '「異色造型」正式改為演武場連段挑戰通關獎勵：完成單一武者全部 5 道連段挑戰即解鎖該武者專屬精緻異色皮膚；未解鎖時在選角頁或連線待機室點擊「異色 🔒」將跳出明確通知與當前試煉進度（X/5）。' },
+      { tag: 'new', text: '新增傳奇成就《演武制霸》（稱號「四聖皆通」）：於演武場完成全部 4 位武者各 5 道連段挑戰即解鎖（共 31 項成就、151 枚稱號），同步支援雲端存檔。' },
+      { tag: 'opt', text: '全面重製演武場「連段挑戰浮窗（#trial-hud）」排版：改為上方中央極致纖薄橫條並置於觸控按鍵層級之下，電腦與手機直橫屏皆絕不擋到任何操作按鍵！' }
+    ]
+  },
   {
     ver: 'v9.29',
     title: '緊急修復 v9.28 載入語法錯誤（drawGroundHazards）與畫布堆疊防漏',
@@ -5224,6 +5408,16 @@ function playMoveSfx(f, mId) {
 /* ===== 5. Global Game State ===== */
 let currentScreen = 'home';
 let mode = 'solo'; // 'solo' | 'versus' | 'train' | 'net'
+let funMode = null; // null | 'fireballDuel'
+const isFireballDuel = () => mode === 'solo' && funMode === 'fireballDuel';
+let duelWallInset = 0;       // Shrinking flame wall inset from LEFT_W / RIGHT_W (0..460)
+let duelWallTargetInset = 0;
+let duelWallStage = 0;
+let duelElapsedSec = 0;
+function getArenaBounds() {
+  const ins = isFireballDuel() ? Math.round(duelWallInset) : 0;
+  return { L: LEFT_W + ins, R: RIGHT_W - ins };
+}
 let pickIdx = 0;
 let p1RandomMode = false;
 let p2PickIdx = -1; // -1 = random; 0..3 specific
@@ -5280,6 +5474,7 @@ function getP1Tag() {
   return mode === 'net' ? '你' : 'P1';
 }
 function isGhostMatch() {
+  if (isFireballDuel()) return false;
   return (mode === 'solo' && aiDiff === 5) || (mode === 'train' && trainAiMode === 'ghost');
 }
 function getActiveGhost() {
@@ -5504,6 +5699,36 @@ let trialLastHitMoveId = 0;
 let trialReplayMode = false; // false: previously cleared trials stay visibly cleared until user clicks 再練一次
 let trialCollapsed = false;
 
+const ALT_SKIN_NAMES = ['蒼藍幽火・冰焰武神', '夜櫻緋月・鬼武者', '翠玉羅漢・古佛金剛', '血月鬼狐・緋冥陰陽師'];
+function getCharTrialProgress(cIdx) {
+  const i = clamp(cIdx | 0, 0, CHARS.length - 1);
+  const list = COMBO_TRIALS[i] || [];
+  const doneMap = (career && career.trialsDone) || {};
+  let done = 0;
+  for (const tr of list) if (doneMap[tr.id]) done += 1;
+  return { done, total: list.length };
+}
+function isAltSkinUnlocked(cIdx) {
+  const p = getCharTrialProgress(cIdx);
+  return p.total > 0 && p.done >= p.total;
+}
+function getCompletedTrialCharsCount() {
+  let cnt = 0;
+  for (let i = 0; i < CHARS.length; i++) if (isAltSkinUnlocked(i)) cnt += 1;
+  return cnt;
+}
+function showAltLockedToast(cIdx, isRand = false) {
+  playSfx('block', W / 2);
+  if (isRand) {
+    const doneC = getCompletedTrialCharsCount();
+    showToast(`🔒 隨機武者使用異色需先於「演武場」完成全部 4 位武者連段挑戰（目前 ${doneC}/4 位）！`, 3400);
+    return;
+  }
+  const i = clamp(cIdx | 0, 0, CHARS.length - 1);
+  const prog = getCharTrialProgress(i);
+  showToast(`🔒 需於「演武場」完成「${CHARS[i].name}」全部 ${prog.total} 道連段挑戰（目前 ${prog.done}/${prog.total}），才能解鎖異色造型！`, 3400);
+}
+
 function getCurrentTrialList() {
   return COMBO_TRIALS[clamp(p1.charIdx | 0, 0, 3)] || COMBO_TRIALS[0];
 }
@@ -5533,7 +5758,7 @@ function renderTrialHud() {
   const clearedCnt = list.filter(x => !!doneMap[x.id]).length;
   const pill = $('tr-prog-pill');
   if (pill) {
-    pill.textContent = `${clearedCnt} / ${list.length}`;
+    pill.textContent = clearedCnt >= list.length ? `✦ ${clearedCnt}/${list.length}` : `${clearedCnt}/${list.length}`;
     pill.classList.toggle('all-clear', clearedCnt >= list.length);
   }
   const isDone = !!doneMap[tr.id];
@@ -5541,23 +5766,23 @@ function renderTrialHud() {
   hud.classList.toggle('is-cleared', clearedView);
   const effStep = clearedView ? tr.steps.length : trialStep;
   if ($('tr-name')) $('tr-name').textContent = `課題 ${activeTrialIdx + 1}/${list.length} · ${tr.name}${isDone ? ' ✓' : ''}`;
-  if ($('tr-tip')) $('tr-tip').textContent = tr.tip;
+  if ($('tr-tip')) $('tr-tip').textContent = clearedCnt >= list.length ? `${tr.tip}（已解鎖異色！）` : tr.tip;
   if ($('tr-cleared-banner')) {
-    $('tr-cleared-banner').textContent = trialStep >= tr.steps.length ? '★ 本題試煉已完成！' : '★ 已通關此課題（點下方可再練）';
+    $('tr-cleared-banner').textContent = trialStep >= tr.steps.length ? '★ 試煉達成' : '★ 已通關';
   }
   const stepsEl = $('tr-steps');
   if (stepsEl) {
     stepsEl.innerHTML = tr.steps.map((st, idx) => {
       const cls = idx < effStep ? ' done' : idx === effStep ? ' cur' : '';
-      const mark = idx < effStep ? '✓ ' : idx === effStep ? '▸ ' : '· ';
+      const mark = idx < effStep ? '✓' : idx === effStep ? '▸' : '';
       return `<div class="tr-step${cls}"><span>${mark}${st.lbl}</span><span class="tr-step-k">${st.k}</span></div>`;
-    }).join('');
+    }).join('<span class="tr-arrow" aria-hidden="true">›</span>');
   }
   if ($('tr-status')) {
-    $('tr-status').textContent = clearedView ? '★ 已完成' : `進度 ${trialStep} / ${tr.steps.length}`;
+    $('tr-status').textContent = clearedView ? '' : `${trialStep}/${tr.steps.length}`;
   }
   if ($('btn-tr-reset')) {
-    $('btn-tr-reset').textContent = clearedView ? '再練一次' : '重擺站位';
+    $('btn-tr-reset').textContent = clearedView ? '再練' : '重擺';
   }
   if ($('btn-tr-go-next')) {
     $('btn-tr-go-next').style.display = clearedView ? '' : 'none';
@@ -5611,14 +5836,25 @@ function onComboTrialHit(mId) {
     trialLastHitMoveId = mId;
     if (trialStep >= tr.steps.length) {
       if (!career.trialsDone || typeof career.trialsDone !== 'object') career.trialsDone = {};
+      const wasAltUnlocked = isAltSkinUnlocked(p1.charIdx);
       const firstClear = !career.trialsDone[tr.id];
       career.trialsDone[tr.id] = 1;
       trialReplayMode = false;
+      const nowAltUnlocked = isAltSkinUnlocked(p1.charIdx);
       saveCareer();
+      evaluateAchievements(false);
       playSfx('parry', W / 2);
       playSfx('gong', W / 2);
-      addPopup(p1.x, p1.y - 165, `★ 試煉達成：${tr.name}！`, '#7cf7c7', 1.32);
-      showToast(firstClear ? `🎯 首次通過「${CHARS[p1.charIdx].name} · ${tr.name}」！` : `★ 試煉「${tr.name}」再次達成！`, 2600);
+      if (!wasAltUnlocked && nowAltUnlocked) {
+        playSfx('victory_fanfare', W / 2);
+        const skinNm = ALT_SKIN_NAMES[p1.charIdx] || '異色造型';
+        addPopup(p1.x, p1.y - 196, `✦ 異色造型解鎖！`, '#ffe68c', 1.38);
+        addPopup(p1.x, p1.y - 154, `★ 試煉全通：${CHARS[p1.charIdx].name}！`, '#7cf7c7', 1.26);
+        showToast(`🎨 恭喜解鎖「${CHARS[p1.charIdx].name}」異色造型《${skinNm}》！選角頁即可切換！`, 4400);
+      } else {
+        addPopup(p1.x, p1.y - 165, `★ 試煉達成：${tr.name}！`, '#7cf7c7', 1.32);
+        showToast(firstClear ? `🎯 首次通過「${CHARS[p1.charIdx].name} · ${tr.name}」！` : `★ 試煉「${tr.name}」再次達成！`, 2600);
+      }
       const hud = $('trial-hud');
       if (hud) { hud.classList.add('just-clear'); setTimeout(() => hud.classList.remove('just-clear'), 1200); }
       renderTrialHud();
@@ -6188,6 +6424,14 @@ const ACHIEVEMENTS = [
       { req:60,  title:'以身餵招', tier:3 },
       { req:120, title:'彈反陪練王', tier:4 }
     ]
+  },
+  {
+    id:'trial_master', name:'演武制霸', icon:'演', cat:'career', scope:'meta',
+    desc:'於「演武場」完成全部 4 位武者的 5 道連段挑戰（單角全通解鎖該角異色造型，四位皆通獲傳奇稱號）',
+    val:() => getCompletedTrialCharsCount(), unit:'位',
+    tiers:[
+      { req:4, title:'四聖皆通', tier:4 }
+    ]
   }
 ];
 
@@ -6270,7 +6514,7 @@ function evaluateAchievements(silent = false) {
 }
 
 function recordLiveEvent(kind, amt = 1) {
-  if (mode === 'train') return;
+  if (mode === 'train' || funMode) return;
   // 負面歷練成就：全難度／全對戰模式皆採計！
   if (kind === 'launched') {
     career.timesLaunched = (career.timesLaunched || 0) + amt;
@@ -6346,7 +6590,7 @@ function recordLiveEvent(kind, amt = 1) {
 
 function recordRoundOutcome(p1WonRound) {
   if (_liveAchFlushTimer) { clearTimeout(_liveAchFlushTimer); _liveAchFlushTimer = null; }
-  if (mode === 'train') return;
+  if (mode === 'train' || funMode) return;
   const ctrlSec = Math.round(((matchStats[0].controlFrames || 0) / 60) * 10) / 10;
   // 戰績總覽全範圍單局統計
   if (p1WonRound) {
@@ -6369,7 +6613,7 @@ function recordRoundOutcome(p1WonRound) {
 
 function recordMatchOutcome(p1Won) {
   if (_liveAchFlushTimer) { clearTimeout(_liveAchFlushTimer); _liveAchFlushTimer = null; }
-  if (mode === 'train') return;
+  if (mode === 'train' || funMode) return;
   const myC = clamp(p1.charIdx | 0, 0, 3);
   const foeC = clamp(p2.charIdx | 0, 0, 3);
   const eligiblePos = isPositiveAchEligible();
@@ -6665,6 +6909,8 @@ async function pullAndMergeCloudSave(showDoneToast = false) {
       evaluateAchievements(true);
       if (typeof syncHomeAvatarUi === 'function') syncHomeAvatarUi();
       if (currentScreen === 'records') renderRecordsScreen();
+      if (currentScreen === 'pick' && typeof syncPickUi === 'function') syncPickUi();
+      if (currentScreen === 'net-room' && typeof syncNetRoomUi === 'function') syncNetRoomUi();
     } else if (!playerName && cloudUser.displayName) {
       playerName = sanitizePlayerName(cloudUser.displayName);
       savePrefs(true);
@@ -8838,7 +9084,7 @@ function makeFighter(slot, charIdx, x, facing) {
     mp: 35,
     guard: 100, guardBroken: 0, guardHits: 0, guardHitTimer: 0, guardRegenDelay: 0, guardCancelCd: 0, dizzyFrames: 0,
     state: 'idle', // idle, walk, crouch, jump, dash, block, attack, hit, knocked, wakeup, ko
-    moveId: 0, moveFrame: 0, moveSeq: 0, airSuper: false, throwLanded: false, thrownTimer: 0, thrownDur: 12, thrownBy: null, thrownDmg: 0, thrownMeta: null, hitConnected: false, hitPhase: -1, lastHzX: 0, lastHzSeq: 0, lastHzKind: 'pillar', shadowClone: null,
+    moveId: 0, moveFrame: 0, moveSeq: 0, airSuper: false, giantFire: false, wallSingeCd: 0, throwLanded: false, thrownTimer: 0, thrownDur: 12, thrownBy: null, thrownDmg: 0, thrownMeta: null, hitConnected: false, hitPhase: -1, lastHzX: 0, lastHzSeq: 0, lastHzKind: 'pillar', shadowClone: null,
     comboStep: 0, comboWindow: 0,
     skillCd: 0, dashCd: 0, dashFrames: 0, dashVx: 0, dashVy: 0, dashAtkWindow: 0,
     ukemiFrames: 0, ukemiDir: 0, tauntFrames: 0,
@@ -8848,7 +9094,7 @@ function makeFighter(slot, charIdx, x, facing) {
     burnFrames: 0, burnTick: 0, slowFrames: 0, guardLock: 0, curseFrames: 0,
     chatBubble: null,
     afterimages: [],
-    aiThink: 0, aiAct: {}, aiDashAtk: false, aiDashSkill: false, aiComboLow: false, aiParryCd: 0, aiGuardSeq: -1, aiGuardWant: false, aiParryRoll: false, aiAllowParry: false, aiJumpKick: false, aiProjSeq: 0, aiHzId: -1, aiHzAct: null, aiHzDelay: 10, aiUkemiSeq: -1
+    aiThink: 0, aiAct: {}, aiDashAtk: false, aiDashSkill: false, aiComboLow: false, aiParryCd: 0, aiGuardSeq: -1, aiGuardWant: false, aiParryRoll: false, aiAllowParry: false, aiJumpKick: false, aiProjSeq: 0, aiDuelProjRef: null, aiHzId: -1, aiHzAct: null, aiHzDelay: 10, aiUkemiSeq: -1
   };
 }
 
@@ -10640,13 +10886,17 @@ function spawnMoveStartVfx(f, mId) {
     addDust(f.x + d * 24, FLOOR, d, 7);
     addFlashBanner('金剛撞鐘！', '#d8b4ff');
   } else if (mId === 51) {
-    // 阿焰奧義《炎龍火球》／空中《天降炎龍》
     const isAir = !!f.airSuper;
-    playSfx('super', f.x);
-    superDim = Math.max(superDim, 42);
-    camPunch = Math.max(camPunch, 0.08);
-    const _p51 = getCharPalette(0, isFighterAlt(f));
-    superCut = { t: 0, dur: 26, charIdx: 0, alt: isFighterAlt(f), name: isAir ? '天降炎龍' : '炎龍火球', title: isAir ? '空奧義・俯衝龍焰' : '奧義・破魔龍彈', color: _p51.color, accent: _p51.accent, x: f.x, y: f.y - 92, facing: d };
+    const isGiant = !!f.giantFire;
+    playSfx(isFireballDuel() ? 'fire' : 'super', f.x);
+    if (!isFireballDuel()) {
+      superDim = Math.max(superDim, 42);
+      camPunch = Math.max(camPunch, 0.08);
+      const _p51 = getCharPalette(0, isFighterAlt(f));
+      superCut = { t: 0, dur: 26, charIdx: 0, alt: isFighterAlt(f), name: isAir ? '天降炎龍' : '炎龍火球', title: isAir ? '空奧義・俯衝龍焰' : '奧義・破魔龍彈', color: _p51.color, accent: _p51.accent, x: f.x, y: f.y - 92, facing: d };
+    } else if (isGiant) {
+      addPopup(f.x, f.y - 148, '巨焰龍彈！', '#ffbe52', 1.12);
+    }
     addRing(f.x + d * 42, f.y - 92, '#ff8d33', 158, 20, 22, 5, 0.96, 'lotus');
     addRing(f.x + d * (isAir ? 20 : 42), isAir ? f.y - 8 : FLOOR, '#ffd86b', 24, isAir ? 148 : 192, 24, 4, 0.26, 'lotus');
     addSlash(f.x + d * 64, f.y - 92, d, '#ff6a1c', 124, isAir ? -0.95 : -1.38, isAir ? 1.65 : 1.38, 32, 20, 'fire');
@@ -15944,6 +16194,24 @@ function drawHud(ctx) {
   ctx.fillText(tStr, 0, 2);
   ctx.restore();
 
+  // Fireball Duel Mode Live Rule & Ammo/Wall Strip (v9.30)
+  if (isFireballDuel()) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,9,14,0.82)';
+    ctx.strokeStyle = 'rgba(255,168,78,0.68)'; ctx.lineWidth = 1.4;
+    rRect(ctx, cx - 178, 84, 356, 26, 6); ctx.fill(); ctx.stroke();
+    const p1Ammo = Math.floor((p1.mp + 0.01) / 50);
+    const p2Ammo = Math.floor((p2.mp + 0.01) / 50);
+    const p1Sh = Math.ceil(p1.guard / 34);
+    const p2Sh = Math.ceil(p2.guard / 34);
+    const nextWallSec = duelWallStage < 4 ? Math.max(0, Math.ceil((duelWallStage + 1) * 15 - duelElapsedSec)) : 0;
+    const wallTxt = duelWallStage >= 4 ? '🔥 業火最大縮圈' : `🔥 縮圈 ${nextWallSec}s`;
+    ctx.font = '800 11px "PingFang TC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffe294';
+    ctx.fillText(`彈${'●'.repeat(p1Ammo)}${'○'.repeat(2 - p1Ammo)} 盾${'◆'.repeat(p1Sh)}${'◇'.repeat(Math.max(0, 3 - p1Sh))}   ${wallTxt}   盾${'◆'.repeat(p2Sh)}${'◇'.repeat(Math.max(0, 3 - p2Sh))} 彈${'●'.repeat(p2Ammo)}${'○'.repeat(2 - p2Ammo)}`, cx, 97);
+    ctx.restore();
+  }
+
   // Training live readout card + Visual Startup/Active/Recovery Frame Data Bar!
   if (mode === 'train') {
     ctx.save();
@@ -18817,7 +19085,7 @@ function pushBuf(act) {
   if (paused || resumeCdMs > 0 || (mode === 'net' && netOnline && netFoePaused)) return;
   inputBuf.push({ act, f: frameCount });
   // Track cheat code sequence for player 1 discrete presses
-  if (roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play') {
+  if (roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play' && !isFireballDuel()) {
     if (frameCount - cheatLastFrame > 110) cheatStep = 0;
     if (act === CHEAT_SEQ[cheatStep]) {
       cheatStep += 1;
@@ -18835,7 +19103,7 @@ function pushBuf(act) {
 function pushBufFor(buf, act, isP1) {
   if (paused || resumeCdMs > 0 || (mode === 'net' && netOnline && netFoePaused)) return;
   buf.push({ act, f: frameCount });
-  if (isP1 && roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play') {
+  if (isP1 && roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play' && !isFireballDuel()) {
     if (frameCount - cheatLastFrame > 110) cheatStep = 0;
     if (act === CHEAT_SEQ[cheatStep]) {
       cheatStep += 1;
@@ -18900,6 +19168,7 @@ function startMove(f, mId) {
   f.moveFrame = 0;
   f.moveSeq += 1;
   f.airSuper = !!(m.superMove && f.y < FLOOR - 6);
+  f.giantFire = !!(isFireballDuel() && mId === 51 && !f.airSuper && f.crouchFlag);
   f.throwLanded = false;
   f.hitConnected = false;
   f.hitPhase = -1;
@@ -19028,13 +19297,18 @@ function stepFighter(f, opp, inp, canAct) {
     f.burnFrames = 0; f.burnTick = 0; f.slowFrames = 0; f.guardLock = 0; f.curseFrames = 0; f.dashAtkWindow = 0; f.dizzyFrames = 0; f.guardHits = 0; f.guardHitTimer = 0;
   }
   f.hpTrail = lerp(f.hpTrail, f.hp, 0.08);
+  if (f.wallSingeCd > 0) f.wallSingeCd -= 1;
   if (f.guardBroken > 0) {
     f.guardBroken -= 1;
-    if (f.guardBroken === 0) { f.guard = 100; f.guardHits = 0; f.guardHitTimer = 0; }
-  } else if (f.state !== 'block' && f.guardLock <= 0 && (f.guardRegenDelay || 0) <= 0) {
+    if (f.guardBroken === 0) { f.guard = isFireballDuel() ? 68 : 100; f.guardHits = 0; f.guardHitTimer = 0; }
+  } else if (!isFireballDuel() && f.state !== 'block' && f.guardLock <= 0 && (f.guardRegenDelay || 0) <= 0) {
     f.guard = Math.min(100, f.guard + 0.15);
   }
-  gainMp(f, 0.055);
+  if (isFireballDuel()) {
+    f.mp = Math.min(100, f.mp + (50 / 51));
+  } else {
+    gainMp(f, 0.055);
+  }
   if (f.comboWindow > 0) { f.comboWindow -= 1; if (f.comboWindow === 0) f.comboStep = 0; }
   for (let i = f.afterimages.length - 1; i >= 0; i--) {
     f.afterimages[i].alpha -= 0.14;
@@ -19092,11 +19366,19 @@ function stepFighter(f, opp, inp, canAct) {
       const tdmg = f.thrownDmg || 0;
       const tMeta = f.thrownMeta;
       f.thrownBy = null; f.thrownDmg = 0; f.thrownMeta = null;
-      if (!isTrainNoHp() && tdmg > 0) f.hp = Math.max(0, f.hp - tdmg);
+      const duelThrow = isFireballDuel();
+      if (!isTrainNoHp() && !duelThrow && tdmg > 0) f.hp = Math.max(0, f.hp - tdmg);
       const sx = f.x, sy = Math.min(FLOOR - 28, f.y - 40);
       playSfx('heavy', sx);
       playSfx('quake', sx);
-      addDamagePopup(sx, sy - 22, tdmg, 'heavy');
+      if (duelThrow) {
+        f.guard = Math.max(0, f.guard - 68);
+        if (attF) attF.guard = Math.min(100, attF.guard + 34);
+        addPopup(sx, sy - 58, f.guard <= 0 ? '奪盾破防摔！' : '奪盾重摔！-2盾', '#ffd86b', 1.24);
+        if (f.guard <= 0) { f.guardBroken = 180; playSfx('crush', sx); }
+      } else {
+        addDamagePopup(sx, sy - 22, tdmg, 'heavy');
+      }
       addGroundCrack(sx, 78, 'slam', 240);
       addRing(sx, FLOOR, '#ffd475', 22, 152, 22, 4, 0.26, 'shock');
       addHitShockCone(sx, sy, dDir, '#ffe596', 142, 44, 14);
@@ -19164,10 +19446,11 @@ function stepFighter(f, opp, inp, canAct) {
         if (f === p1) { trainLastMove = isFwd ? '前受身翻滾' : '後受身翻滾'; if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
         return;
       }
-      // Wall Bounce: ONLY triggers when thrown or launched flying into the wall (normal grounded corner pressure never bounces!)
-      if (f.x <= LEFT_W || f.x >= RIGHT_W) {
-        const hitWallSign = f.x <= LEFT_W ? -1 : 1;
-        f.x = clamp(f.x, LEFT_W, RIGHT_W);
+      // Wall Bounce: triggers off arena walls (or shrinking flame walls in Fireball Duel!)
+      const _wb = getArenaBounds();
+      if (f.x <= _wb.L || f.x >= _wb.R) {
+        const hitWallSign = f.x <= _wb.L ? -1 : 1;
+        f.x = clamp(f.x, _wb.L, _wb.R);
         if (f.canWallBounce && !f.wallBounced && Math.abs(f.vx) >= 5.5) {
           f.vx = -hitWallSign * 6.8;
           f.vy = -10.8;
@@ -19422,20 +19705,27 @@ function stepFighter(f, opp, inp, canAct) {
       const px = clamp(f.x + f.facing * 52, 42, WORLD_W - 42);
       if (m.proj === 'fireball') {
         const isAirFb = !!f.airSuper;
-        const py = isAirFb ? clamp(f.y - 82, 56, FLOOR - 68) : (FLOOR - 96);
-        const fvx = f.facing * (isAirFb ? 12.2 : 12.6);
+        const isGiantFb = !!(isFireballDuel() && f.giantFire && !isAirFb);
+        const py = isAirFb ? clamp(f.y - 82, 56, FLOOR - 68) : (isGiantFb ? FLOOR - 102 : FLOOR - 96);
+        const fvx = f.facing * (isGiantFb ? 6.4 : isAirFb ? 12.2 : 12.6);
         const fvy = isAirFb ? 6.2 : 0;
         playSfx('fire', px);
         playSfx('heavy', px);
         withFighterVfxHue(f, () => {
-          addRing(px - f.facing * 12, py, '#ff8d33', 24, 148, 22, 4, 0.92, 'lotus');
-          addRing(px, py, '#ffe082', 18, 120, 18, 3, 0.55, 'shock');
-          addSlash(px - f.facing * 6, py, f.facing, '#ff7b29', 96, -1.05, 1.05, 22, 16, 'fire');
+          addRing(px - f.facing * 12, py, '#ff8d33', 24, isGiantFb ? 186 : 148, 22, 4, 0.92, 'lotus');
+          addRing(px, py, '#ffe082', 18, isGiantFb ? 150 : 120, 18, 3, 0.55, 'shock');
+          addSlash(px - f.facing * 6, py, f.facing, '#ff7b29', isGiantFb ? 116 : 96, -1.05, 1.05, 22, 16, 'fire');
         });
-        triggerShake(7, 10);
-        camPunch = Math.max(camPunch, 0.055);
+        triggerShake(isGiantFb ? 9 : 7, isGiantFb ? 12 : 10);
+        camPunch = Math.max(camPunch, isGiantFb ? 0.068 : 0.055);
         if (isAirFb) { f.vy = -5.8; f.vx = -f.facing * 4.4; }
-        projectiles.push({ type:'fireball', owner:f.slot, x:px, y:py, vx:fvx, vy:fvy, d:f.facing, dmg:m.dmg, gDmg:m.gDmg, pierce:true, status:'burn', isAirSuper:isAirFb, life:145 });
+        projectiles.push({
+          type:'fireball', owner:f.slot, x:px, y:py, vx:fvx, vy:fvy, d:f.facing,
+          dmg:m.dmg, gDmg: isFireballDuel() ? (isGiantFb ? 51 : 34) : m.gDmg,
+          pierce:true, status:'burn', isAirSuper:isAirFb,
+          isGiant: isGiantFb, reflected: 0,
+          life: isGiantFb ? 240 : 145
+        });
       } else if (m.proj === 'boomer') {
         projectiles.push(makeBoomerang(f.slot, px, FLOOR - 92, f.facing, m.dmg, m.gDmg));
       } else if (m.proj === 'lowWave') {
@@ -19522,6 +19812,8 @@ function stepFighter(f, opp, inp, canAct) {
       f.state = f.y < FLOOR ? 'jump' : 'idle';
       f.moveId = 0;
       f.airSuper = false;
+      f.giantFire = false;
+      f.crouchFlag = false;
     }
     // Tailored mid-air gravity for smooth aerial super & air-skill flow!
     if ((f.airSuper && f.moveId === 53 && f.y < FLOOR) || (f.moveId === 91 && f.moveFrame >= m.h0 && f.moveFrame <= m.h1 && f.y < FLOOR)) {
@@ -19599,8 +19891,8 @@ function stepFighter(f, opp, inp, canAct) {
     return;
   }
 
-  // Guard Cancel (防禦反震): While blocking with >= 25 MP, press Skill (K) while holding Block (L)!
-  if (inp.block && f.state === 'block' && grounded && f.guardBroken <= 0 && inp.act === 'skill' && f.mp >= GUARD_CANCEL_COST && (f.guardCancelCd || 0) <= 0) {
+  const _inDuel = isFireballDuel();
+  if (!_inDuel && inp.block && f.state === 'block' && grounded && f.guardBroken <= 0 && inp.act === 'skill' && f.mp >= GUARD_CANCEL_COST && (f.guardCancelCd || 0) <= 0) {
     triggerGuardCancel(f, opp, false);
     return;
   }
@@ -19611,8 +19903,11 @@ function stepFighter(f, opp, inp, canAct) {
   if (inp.act && turnOnWalk && atkDir !== 0 && (inp.act === 'super' || inp.act === 'skill' || inp.act === 'throw' || inp.act === 'normal')) {
     f.facing = atkDir > 0 ? 1 : -1;
   }
-  if (inp.act === 'super' && f.mp >= 50) { startMove(f, ch.superId); return; }
-  if (inp.act === 'skill' && f.skillCd <= 0) {
+  if (inp.act === 'super' && f.mp >= 50) {
+    if (_inDuel) f.crouchFlag = !!(grounded && inp.down);
+    startMove(f, ch.superId); return;
+  }
+  if (!_inDuel && inp.act === 'skill' && f.skillCd <= 0) {
     if (!grounded) {
       f.dashAtkWindow = 0;
       startMove(f, AIR_SKILL_MAP[f.charIdx]);
@@ -19632,7 +19927,7 @@ function stepFighter(f, opp, inp, canAct) {
     return;
   }
   if (inp.act === 'throw' && grounded) { startMove(f, 40); return; }
-  if (inp.act === 'normal') {
+  if (!_inDuel && inp.act === 'normal') {
     if (!grounded) { startMove(f, 31); return; }
     if (f.dashAtkWindow > 0) {
       f.dashAtkWindow = 0;
@@ -19693,8 +19988,9 @@ function resolvePushboxes() {
   if (adx < minD) {
     const dir = dx >= 0 ? 1 : -1;
     const push = (minD - adx) / 2;
-    p1.x = clamp(p1.x - dir * push, LEFT_W, RIGHT_W);
-    p2.x = clamp(p2.x + dir * push, LEFT_W, RIGHT_W);
+    const bnd = getArenaBounds();
+    p1.x = clamp(p1.x - dir * push, bnd.L, bnd.R);
+    p2.x = clamp(p2.x + dir * push, bnd.L, bnd.R);
   }
 }
 
@@ -19717,8 +20013,9 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     playSfx('parry', hitX);
     addRing(hitX, def.y - 90, '#72f7ff', 14, 110, 18, 10, 1);
     addPopup(hitX, def.y - 140, '拆投！', '#7ef7ff', 1.15);
-    att.x = clamp(att.x - att.facing * 52, LEFT_W, RIGHT_W);
-    def.x = clamp(def.x + att.facing * 52, LEFT_W, RIGHT_W);
+    const _tb = getArenaBounds();
+    att.x = clamp(att.x - att.facing * 52, _tb.L, _tb.R);
+    def.x = clamp(def.x + att.facing * 52, _tb.L, _tb.R);
     att.state = def.state = 'idle'; att.moveId = def.moveId = 0; att.throwLanded = false; def.throwLanded = false;
     hitstop = 8;
     if (def === p1 && mode !== 'train') recordLiveEvent('throwTech', 1);
@@ -19748,7 +20045,18 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       if (def === p1 && mode !== 'train') recordLiveEvent('parry', 1);
       if (attIsP1 && mode !== 'train') recordLiveEvent('gotParried', 1);
       playSfx('parry', hx);
-      def.parryFlash = 14; gainMp(def, 15);
+      def.parryFlash = 14;
+      if (isFireballDuel() && fromProj && mId === 51) {
+        def.guard = Math.min(100, def.guard + 34);
+        def.mp = Math.min(100, def.mp + 50);
+        def.hitFlash = 6; def.hitFlashCol = 'rgba(255,238,148,0.95)';
+        addSparks(hx, hy, 14, '#fff1a8', 11.5, 0.08, 4.2);
+        addInkSplatter(hx, hy, def.facing, '#ffe678', 10, 10.5);
+        addRing(hx, hy, '#ffe780', 22, 134, 20, 4, 1, 'parry');
+        hitstop = 9; triggerShake(7, 9, def.facing, 0); triggerImpactFrame(2, '#ffe780'); camPunch = Math.max(camPunch, 0.055); buzz(45);
+        return 'reflected';
+      }
+      gainMp(def, 15);
       const didStagger = !fromProj && att && att.state === 'attack' && att.armor <= 0 && !m.superMove;
       if (didStagger) {
         att.state = 'hit'; att.stun = Math.max(att.stun || 0, 14); att.moveId = 0; att.moveFrame = 0;
@@ -19768,7 +20076,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     def.guardHits = Math.min(GUARD_MAX_HITS, (def.guardHits || 0) + 1);
     def.guardHitTimer = GUARD_FATIGUE_WIN;
     def.guardRegenDelay = GUARD_REGEN_DELAY;
-    const fatigueMul = GUARD_FATIGUE_MUL[Math.min(GUARD_FATIGUE_MUL.length - 1, def.guardHits - 1)] || 1.0;
+    const fatigueMul = isFireballDuel() ? 1.0 : (GUARD_FATIGUE_MUL[Math.min(GUARD_FATIGUE_MUL.length - 1, def.guardHits - 1)] || 1.0);
     const extraGDmg = (m.bonusDisrupt && def.guardLock > 0) ? 16 : 0;
     const totalGDmg = Math.round(((m.gDmg || 10) + extraGDmg) * fatigueMul);
     def.guard = Math.max(0, def.guard - totalGDmg);
@@ -19776,18 +20084,19 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       addPopup(hx, hy - 48, '震崩！', '#e0aaff', 1.15);
       if (attIsP1 && mode !== 'train') recordLiveEvent('synergy', 1);
     }
-    const chipDmg = m.superMove ? 3 : 1;
-    if (!isTrainNoHp()) def.hp = Math.max(1, def.hp - chipDmg);
+    const chipDmg = isFireballDuel() ? 0 : (m.superMove ? 3 : 1);
+    if (!isTrainNoHp() && chipDmg > 0) def.hp = Math.max(1, def.hp - chipDmg);
     matchStats[attIdx].totalDmg += chipDmg;
-    addDamagePopup(hx, hy - 22, chipDmg, 'chip');
+    if (chipDmg > 0) addDamagePopup(hx, hy - 22, chipDmg, 'chip');
     // Corner Pushback: if defender is pinned to wall, remaining pushback transfers back to melee attacker!
     const pushDir = (m.both && !fromProj) ? (Math.sign(def.x - att.x) || att.facing || 1) : (fromProj ? (att.d || 1) : (att.facing || 1));
     const pushAmt = m.shadowGrab ? 10 : (m.heavy || m.superMove ? 18 : 14);
+    const _bb = getArenaBounds();
     const prevDefX = def.x;
-    def.x = clamp(def.x + pushDir * pushAmt, LEFT_W, RIGHT_W);
+    def.x = clamp(def.x + pushDir * pushAmt, _bb.L, _bb.R);
     const actualMoved = Math.abs(def.x - prevDefX);
     if (!fromProj && actualMoved < pushAmt - 0.5 && att && att.x !== undefined) {
-      att.x = clamp(att.x - pushDir * (pushAmt - actualMoved), LEFT_W, RIGHT_W);
+      att.x = clamp(att.x - pushDir * (pushAmt - actualMoved), _bb.L, _bb.R);
     }
     def.blockRecoil = m.heavy || m.superMove || m.shadowGrab ? 10 : 6;
     def.hitFlash = 4; def.hitFlashCol = m.shadowGrab ? 'rgba(130,255,212,0.75)' : 'rgba(138,236,255,0.72)';
@@ -19800,7 +20109,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       addDirSparks(def.x, FLOOR - 6, -pushDir, 6, '#ffe5a8', 7.5, 0.45, 2.8);
       triggerShake(4.5, 6, pushDir, 0);
     }
-    const overloadBreak = def.guardHits >= GUARD_MAX_HITS;
+    const overloadBreak = !isFireballDuel() && def.guardHits >= GUARD_MAX_HITS;
     if (def.guard <= 0 || overloadBreak) {
       matchStats[attIdx].guardBreaks += 1;
       if (attIsP1 && mode !== 'train') recordLiveEvent('guardBreak', 1);
@@ -19858,28 +20167,29 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   if (isAirCatch) def.airCaught = true;
   const dmgMul = tauntPunish ? TAUNT_DMG_MUL : (counter ? 1.3 : 1);
   const baseDmg = (m.dmg + synBonus) * atkMul * CHARS[def.charIdx].defMul * dmgMul * comboScale;
-  const dmg = Math.max(1, Math.round(def.armor > 0 ? baseDmg * 0.65 : baseDmg));
+  const dmg = (isFireballDuel() && fromProj && mId === 51) ? def.maxHp : Math.max(1, Math.round(def.armor > 0 ? baseDmg * 0.65 : baseDmg));
   // Seoi-Nage Shoulder Throw (mId === 40): clinch -> hoist onto back -> whip overhead -> slam & launch!
   if (mId === 40 && !fromProj && def.armor <= 0) {
-    matchStats[attIdx].totalDmg += dmg;
+    const _duelThr = isFireballDuel();
+    const thrDmg = _duelThr ? 0 : dmg;
+    matchStats[attIdx].totalDmg += thrDmg;
     matchStats[attIdx].throws = (matchStats[attIdx].throws || 0) + 1;
     matchStats[attIdx].curCombo = 1;
     if (matchStats[attIdx].curCombo > matchStats[attIdx].maxCombo) matchStats[attIdx].maxCombo = 1;
     if (attIsP1 && mode !== 'train') {
       recordLiveEvent('throw', 1);
-      recordLiveEvent('dmg', dmg);
+      if (thrDmg > 0) recordLiveEvent('dmg', thrDmg);
     }
     if (attIsP1 && mode === 'train') {
       trainComboCount = 1;
-      trainComboDmg = dmg;
+      trainComboDmg = thrDmg;
       trainComboScale = comboScale;
       onComboTrialHit(40);
     }
     if (mode === 'net' && netOnline && def === p1) {
-      sendNetMsg({ type:'hit', peer:netPeerId, k:'throw', hx:Math.round(hx), hy:Math.round(hy), d:dmg, mp:8, thr:1, mn:'過肩摔' });
+      sendNetMsg({ type:'hit', peer:netPeerId, k:'throw', hx:Math.round(hx), hy:Math.round(hy), d:thrDmg, mp:8, thr:1, mn:'過肩摔' });
     }
-    gainMp(realAtt, 8);
-    gainMp(def, 6);
+    if (!_duelThr) { gainMp(realAtt, 8); gainMp(def, 6); }
     att.throwLanded = true;
     att.moveFrame = 11;
     att.invuln = Math.max(att.invuln, 18);
@@ -19889,14 +20199,14 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     def.thrownDur = 12;
     def.thrownTimer = 12;
     def.thrownBy = att;
-    def.thrownDmg = dmg;
+    def.thrownDmg = thrDmg;
     def.invuln = Math.max(def.invuln, 12);
     def.thrownMeta = (mode !== 'train' && !cheatCut) ? {
       winnerName: CHARS[att.charIdx].name,
       winnerColor: CHARS[att.charIdx].accent,
       loserName: CHARS[def.charIdx].name,
-      moveName: '過肩摔',
-      dmg, tags: ['過肩背負摔', '不可防投技']
+      moveName: _duelThr ? '奪盾過肩摔' : '過肩摔',
+      dmg: thrDmg, tags: _duelThr ? ['奪盾破防摔', '-2敵盾 +1自盾'] : ['過肩背負摔', '不可防投技']
     } : null;
     playSfx('hit', hx);
     addRing(hx, hy, '#ffe68c', 12, 74, 14, 4, 1, 'shock');
@@ -20295,6 +20605,14 @@ function updateProjectiles(tick) {
         const owner = p.owner === p1.slot ? p1 : p2;
         p.x0 = owner.x + owner.facing * 26;
       }
+      if (isFireballDuel() && p.type === 'fireball' && duelWallInset > 4) {
+        const _pb = getArenaBounds();
+        if (p.x < _pb.L - 44 || p.x > _pb.R + 44) {
+          addSparks(clamp(p.x, _pb.L - 18, _pb.R + 18), p.y, 6, '#ff983c', 6, 0.08, 3.0);
+          projectiles.splice(i, 1);
+          continue;
+        }
+      }
     }
 
     // Trail sparks
@@ -20315,16 +20633,34 @@ function updateProjectiles(tick) {
       const cw = isBig ? 70 : 44, ch = isBig ? 62 : 46;
       if (Math.abs(q.x - p.x) < cw && Math.abs(q.y - p.y) < ch) {
         const cx = (p.x + q.x) / 2, cy = (p.y + q.y) / 2;
-        if ((pBig && qBig) || (!pBig && !qBig)) {
+        const pPow = p.type === 'fireball' ? (1 + (p.isGiant ? 1 : 0) + (p.reflected ? (1 + p.reflected) : 0)) : (pBig ? 1 : 0);
+        const qPow = q.type === 'fireball' ? (1 + (q.isGiant ? 1 : 0) + (q.reflected ? (1 + q.reflected) : 0)) : (qBig ? 1 : 0);
+        if (pPow === qPow) {
           playSfx('heavy', cx);
           addRing(cx, cy, '#ffcf66', 24, 162, 24, 4, 1, 'lotus');
           addSparks(cx, cy, 14, '#ffdf85', 11.5, 0.12, 4.2);
-          addPopup(cx, cy - 38, '抵銷！', '#ffe68c', 1.05);
+          addPopup(cx, cy - 38, '對波抵銷！', '#ffe68c', 1.05);
           projectiles.splice(i, 1);
           projectiles.splice(j, 1);
           i = Math.min(i - 1, projectiles.length);
           clashed = true;
           break;
+        }
+        if (pBig && qBig && pPow !== qPow) {
+          const winIdx = pPow > qPow ? i : j;
+          const loseIdx = pPow > qPow ? j : i;
+          const winPr = projectiles[winIdx];
+          playSfx('crush', cx);
+          triggerShake(8, 11);
+          camPunch = Math.max(camPunch, 0.06);
+          addRing(cx, cy, '#ffe07d', 22, 152, 22, 4, 0.96, 'lotus');
+          addImpactStar(cx, cy, '#fff0a8', 72, 13);
+          addSparks(cx, cy, 16, '#ffe588', 13, 0.14, 4.4);
+          addPopup(cx, cy - 44, winPr.reflected ? '反彈貫穿！' : '巨波吞噬！', '#ffd86b', 1.20);
+          projectiles.splice(loseIdx, 1);
+          if (loseIdx < winIdx) i -= 1;
+          else { clashed = true; break; }
+          continue;
         }
         const bigIdx = pBig ? i : j;
         const weakIdx = pBig ? j : i;
@@ -20352,7 +20688,7 @@ function updateProjectiles(tick) {
       : p.type === 'shadowHand'
       ? { x0:p.x-28, x1:p.x+28, y0:p.y-24, y1:p.y+24 }
       : p.type === 'fireball'
-      ? { x0:p.x-48, x1:p.x+48, y0:p.y-50, y1:p.y+50 }
+      ? { x0:p.x-(p.isGiant?66:48), x1:p.x+(p.isGiant?66:48), y0:p.y-(p.isGiant?68:50), y1:p.y+(p.isGiant?68:50) }
       : p.type === 'talisman'
       ? { x0:p.x-18, x1:p.x+18, y0:p.y-18, y1:p.y+18 }
       : { x0:p.x-26, x1:p.x+26, y0:p.y-28, y1:p.y+28 };
@@ -20387,6 +20723,20 @@ function updateProjectiles(tick) {
                 continue;
               }
               projectiles.splice(i, 1); continue;
+            }
+            if (p.type === 'fireball' && res === 'reflected') {
+              p.owner = def.slot;
+              p.d = -p.d;
+              const newSpd = Math.min(25, Math.max(15.6, Math.abs(p.vx || 12.6) * 1.35));
+              p.vx = p.d * newSpd;
+              p.vy = 0;
+              p.y = clamp(p.y, FLOOR - 115, FLOOR - 78);
+              p.reflected = (p.reflected || 0) + 1;
+              p.gDmg = 51;
+              p.life = 165;
+              p.hitIds = [];
+              addPopup(def.x, def.y - 148, p.reflected > 1 ? `反彈炎龍 ×${p.reflected}！` : '反彈加速波！', '#ffe678', 1.26);
+              continue;
             }
             if (p.type === 'fireball' || p.type === 'lowWave' || p.type === 'chainOrb' || p.type === 'talisman') { projectiles.splice(i, 1); continue; }
             if (!p.hitIds) p.hitIds = [];
@@ -21357,7 +21707,15 @@ function drawProjectiles(ctx, tSec, list = projectiles) {
     ctx.save();
     if (p.type === 'fireball') {
       const pitch = p.vy ? Math.atan2(p.vy, Math.abs(p.vx || 1)) : 0;
-      drawFireDragonProj(ctx, p.x, p.y, p.d, tSec, 1.0, pitch);
+      const fbScale = p.isGiant ? 1.44 : (p.reflected ? 1.18 : 1.0);
+      if (p.reflected) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const rg = ctx.createRadialGradient(p.x, p.y, 12, p.x, p.y, 92);
+        rg.addColorStop(0, 'rgba(255,252,210,0.68)'); rg.addColorStop(0.55, 'rgba(255,204,72,0.34)'); rg.addColorStop(1, 'rgba(255,140,30,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(p.x, p.y, 92, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      drawFireDragonProj(ctx, p.x, p.y, p.d, tSec, fbScale, pitch);
     } else if (p.type === 'boomer') {
       drawWindShurikenProj(ctx, p.x, p.y, p.vx, p.vy, tSec, !!p.ret, 1.0);
     } else if (p.type === 'lowWave') {
@@ -21384,7 +21742,108 @@ function isHazardThreatFor(hz, x, ownerSlot, pad) {
   }
   return hz.t < hz.delay + hz.active && Math.abs(x - hz.x) < hz.hw + pad;
 }
+function getFireballDuelAiInput() {
+  const dx = p1.x - p2.x;
+  const dist = Math.abs(dx);
+  const towardLeft = dx < 0;
+  const towardRight = dx > 0;
+  const diff = clamp(aiDiff, 0, 4);
+  const reactProb = [0.22, 0.42, 0.64, 0.80, 0.92][diff];
+  const parryProb = [0.00, 0.05, 0.16, 0.30, 0.46][diff];
+  const shootProb = [0.03, 0.05, 0.08, 0.12, 0.16][diff];
+
+  if (p2.state === 'knocked') {
+    if (p2.dashCd <= 0 && p2.y >= FLOOR - UKEMI_HEIGHT && p2.vy >= -2 && Math.random() < reactProb * 0.6) {
+      return { left: !towardLeft, right: !towardRight, jump: false, down: false, block: false, act: 'dash' };
+    }
+    return { left:false, right:false, jump:false, down:false, block:false, act:null };
+  }
+
+  let dangerProj = null, minD = 9999;
+  for (const pr of projectiles) {
+    if (pr.owner !== p1.slot || pr.type !== 'fireball') continue;
+    const rel = (p2.x - pr.x) * pr.d;
+    if (rel > -26 && rel < 360 && rel < minD) { minD = rel; dangerProj = pr; }
+  }
+  if (dangerProj) {
+    const closeNow = minD < (Math.abs(dangerProj.vx || 12) * 7.5 + 64);
+    const veryClose = minD < (Math.abs(dangerProj.vx || 12) * 4.5 + 58);
+    if (p2.aiDuelProjRef !== dangerProj) {
+      p2.aiDuelProjRef = dangerProj;
+      const r = Math.random();
+      if (r < parryProb && p2.guardBroken <= 0) {
+        p2.aiHzAct = 'parry';
+      } else if (r < parryProb + reactProb * 0.45 && p2.y >= FLOOR && !dangerProj.isAirSuper) {
+        p2.aiHzAct = 'jump';
+      } else if (r < parryProb + reactProb * 0.78 && p2.guard >= 34 && p2.guardBroken <= 0) {
+        p2.aiHzAct = 'block';
+      } else if (p2.mp >= 50 && !dangerProj.reflected) {
+        p2.aiHzAct = 'clash';
+      } else {
+        p2.aiHzAct = 'none';
+      }
+    }
+    if (p2.aiHzAct === 'parry' && veryClose) {
+      p2.aiAllowParry = true;
+      return { left:false, right:false, jump:false, down:false, block:true, act:null };
+    }
+    if (p2.aiHzAct === 'jump' && closeNow && p2.y >= FLOOR) {
+      return { left:towardLeft, right:towardRight, jump:true, down:false, block:false, act: p2.mp >= 50 && Math.random() < 0.45 ? 'super' : null };
+    }
+    if (p2.aiHzAct === 'block' && closeNow) {
+      p2.aiAllowParry = false;
+      return { left:false, right:false, jump:false, down:false, block:true, act:null };
+    }
+    if (p2.aiHzAct === 'clash' && minD < 260 && p2.mp >= 50) {
+      return { left:false, right:false, jump:false, down:!!dangerProj.isGiant, block:false, act:'super' };
+    }
+  } else {
+    p2.aiDuelProjRef = null;
+  }
+
+  if (dist < 102 && p2.y >= FLOOR && p1.y >= FLOOR - 18) {
+    if (p1.state === 'block' && Math.random() < reactProb * 0.22) {
+      return { left:false, right:false, jump:false, down:false, block:false, act:'throw' };
+    }
+    if (Math.random() < shootProb * 0.8) {
+      return { left:false, right:false, jump:false, down:false, block:false, act: Math.random() < 0.55 ? 'throw' : 'super' };
+    }
+  }
+
+  if (p2.mp >= 50 && Math.random() < shootProb) {
+    const r = Math.random();
+    if (r < 0.28 && p2.y >= FLOOR && dist > 200) {
+      return { left:false, right:false, jump:false, down:true, block:false, act:'super' };
+    } else if (r < 0.52 && p2.y >= FLOOR && dist > 180) {
+      return { left:towardLeft, right:towardRight, jump:true, down:false, block:false, act:null };
+    }
+    return { left:false, right:false, jump:false, down:false, block:false, act:'super' };
+  }
+  if (p2.y < FLOOR - 42 && p2.mp >= 50 && Math.random() < 0.22) {
+    return { left:false, right:false, jump:false, down:false, block:false, act:'super' };
+  }
+
+  p2.aiThink = Math.max(0, (p2.aiThink || 0) - 1);
+  if (p2.aiThink <= 0) {
+    p2.aiThink = 14 + Math.floor(Math.random() * 18);
+    const bnd = getArenaBounds();
+    const nearWall = (p2.x > bnd.R - 90) || (p2.x < bnd.L + 90);
+    const wantPush = nearWall || p1.guard < 45 || dist > 480;
+    const wantDash = wantPush && p2.dashCd <= 0 && dist > 150 && dist < 360 && Math.random() < reactProb * 0.35;
+    p2.aiAct = {
+      left: wantPush ? towardLeft : (dist < 170 ? !towardLeft : Math.random() < 0.35),
+      right: wantPush ? towardRight : (dist < 170 ? !towardRight : Math.random() < 0.35),
+      jump: false, down: false, block: false,
+      act: wantDash ? 'dash' : null
+    };
+  }
+  const out = { ...p2.aiAct };
+  p2.aiAct.act = null;
+  return out;
+}
+
 function getAiInput() {
+  if (isFireballDuel()) return getFireballDuelAiInput();
   if (mode === 'train') {
     if (trainAiMode === 'stand') return { left:false, right:false, jump:false, down:false, block:false, act:null };
     if (trainAiMode === 'crouch') return { left:false, right:false, jump:false, down:true, block:false, act:null };
@@ -21805,7 +22264,7 @@ function recordKoSnapshot() {
     groundHazards: groundHazards.map(hz => ({ ...hz })),
     vfx: vfx.filter(v => v.type !== 'banner').map(v => ({ ...v })),
     popups: popups.map(pp => ({ ...pp })),
-    camX, camZoom, camPunch, superDim, impactFlash, simTime, frameCount,
+    camX, camZoom, camPunch, superDim, impactFlash, simTime, frameCount, duelWallInset: isFireballDuel() ? duelWallInset : 0,
     sx: shakeTime > 0 ? (Math.random() - 0.5) * shakeMag * 1.4 : 0,
     sy: shakeTime > 0 ? (Math.random() - 0.5) * shakeMag * 1.4 : 0
   };
@@ -21945,7 +22404,7 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   if (!keepWins) {
     wins = [0, 0]; roundNum = 1; resetMatchStats();
     if (rollRandom && mode !== 'net') {
-      if (p1RandomMode) pickIdx = Math.floor(Math.random() * CHARS.length);
+      if (p1RandomMode && !isFireballDuel()) { pickIdx = Math.floor(Math.random() * CHARS.length); if (p1AltColor && !isAltSkinUnlocked(pickIdx)) p1AltColor = false; }
       if (stagePref === -1) stageIdx = Math.floor(Math.random() * 4);
       else stageIdx = stagePref;
     }
@@ -21960,9 +22419,20 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
     const _tCur = _tList[clamp(activeTrialIdx, 0, _tList.length - 1)];
     if (_tCur && _tCur.gap) spawnHalf = Math.round(_tCur.gap * 0.5);
   }
+  if (isFireballDuel()) {
+    pickIdx = 0; p2Char = 0; spawnHalf = 290;
+    duelWallInset = 0; duelWallTargetInset = 0; duelWallStage = 0; duelElapsedSec = 0;
+  } else {
+    duelWallInset = 0; duelWallTargetInset = 0; duelWallStage = 0; duelElapsedSec = 0;
+  }
+  if (mode !== 'net') {
+    if (p1AltColor && !isAltSkinUnlocked(pickIdx)) p1AltColor = false;
+    if (mode === 'versus' && p2AltColor && !isAltSkinUnlocked(p2Char)) p2AltColor = false;
+  }
   p1 = makeFighter(p1Left ? 0 : 1, pickIdx, p1Left ? WORLD_W / 2 - spawnHalf : WORLD_W / 2 + spawnHalf, p1Left ? 1 : -1);
   p2 = makeFighter(p1Left ? 1 : 0, p2Char, p1Left ? WORLD_W / 2 + spawnHalf : WORLD_W / 2 - spawnHalf, p1Left ? -1 : 1);
   if (mode === 'train') p1.mp = 100;
+  if (isFireballDuel()) { p1.mp = 100; p2.mp = 100; p1.guard = 100; p2.guard = 100; }
   if (typeof syncHudChatPos === 'function') syncHudChatPos();
   updateCamera(true);
   // 勝局殘留戰損：同一場次進入第 2 局／決勝局時，將前幾局擂台焦痕與裂痕淡化永久留場！
@@ -22303,6 +22773,8 @@ function stepCombat() {
       else if (p1Dead && !p2Dead) wins[1] += 1;
       else if (p1.hp / p1.maxHp > p2.hp / p2.maxHp) { wins[0] += 1; p1WonRnd = true; }
       else if (p2.hp / p2.maxHp > p1.hp / p1.maxHp) wins[1] += 1;
+      else if (isFireballDuel() && p1.guard > p2.guard) { wins[0] += 1; p1WonRnd = true; }
+      else if (isFireballDuel() && p2.guard > p1.guard) wins[1] += 1;
       else { wins[0] += 1; wins[1] += 1; }
       recordRoundOutcome(p1WonRnd);
 
@@ -22314,7 +22786,7 @@ function stepCombat() {
         resultText = mode === 'versus'
           ? (wins[0] > wins[1] ? 'P1 勝！' : wins[1] > wins[0] ? 'P2 勝！' : '平手')
           : (wins[0] > wins[1] ? '勝！' : wins[1] > wins[0] ? '敗' : '平手');
-        resultSub = `最終比數 ${wins[0]} - ${wins[1]} · 稱號「${career.equippedTitle}」${!isPositiveAchEligible() ? '（正面成就僅計困難+／連線）' : ''}`;
+        resultSub = isFireballDuel() ? `🔥 炎龍對波 · 最終比數 ${wins[0]} - ${wins[1]}（娛樂模式不計入戰績成就）` : `最終比數 ${wins[0]} - ${wins[1]} · 稱號「${career.equippedTitle}」${!isPositiveAchEligible() ? '（正面成就僅計困難+／連線）' : ''}`;
         $('over-title').textContent = resultText;
         $('over-sub').textContent = resultSub;
         renderOverStats();
@@ -22426,21 +22898,22 @@ function stepCombat() {
     } else if (f.state === 'ukemi' || f.state === 'taunt') {
       allowedActs = [];
     } else if (f.state === 'dash') {
-      allowedActs = earlyDash ? [] : (f.skillCd <= 0 ? ['normal','skill'] : ['normal']);
+      allowedActs = (earlyDash || isFireballDuel()) ? [] : (f.skillCd <= 0 ? ['normal','skill'] : ['normal']);
     } else if (curM) {
-      // Only consume actions that can ACTUALLY cancel right now; leave everything else buffered for recovery!
       allowedActs = [];
-      if (curM.chain && f.moveFrame >= curM.h0 + 3) {
-        allowedActs.push('normal');
-        if (f.hitConnected) {
-          if (f.skillCd <= 0) allowedActs.push('skill');
-          if (f.mp >= 50) allowedActs.push('super');
+      if (!isFireballDuel()) {
+        if (curM.chain && f.moveFrame >= curM.h0 + 3) {
+          allowedActs.push('normal');
+          if (f.hitConnected) {
+            if (f.skillCd <= 0) allowedActs.push('skill');
+            if (f.mp >= 50) allowedActs.push('super');
+          }
+        } else if (f.hitConnected && !curM.superMove && !curM.proj && !curM.hazard && (curM.heavy || curM.skill) && f.moveFrame >= curM.h0 + 5 && f.mp >= 50) {
+          allowedActs.push('super');
         }
-      } else if (f.hitConnected && !curM.superMove && !curM.proj && !curM.hazard && (curM.heavy || curM.skill) && f.moveFrame >= curM.h0 + 5 && f.mp >= 50) {
-        allowedActs.push('super');
       }
     } else {
-      allowedActs = ['super','skill','throw','dash','normal','taunt'];
+      allowedActs = isFireballDuel() ? ['super','throw','dash','taunt'] : ['super','skill','throw','dash','normal','taunt'];
     }
     return { ...h, act: consumeBuf(allowedActs, false, buf) };
   };
@@ -22622,6 +23095,50 @@ function stepCombat() {
       matchStats[0].tauntBoostFrames -= 1;
     }
   }
+  if (isFireballDuel() && roundPhase === 'fight') {
+    duelElapsedSec += 1 / 60;
+    const tgtStage = Math.min(4, Math.floor(duelElapsedSec / 15));
+    if (tgtStage > duelWallStage) {
+      duelWallStage = tgtStage;
+      duelWallTargetInset = tgtStage * 115;
+      playSfx('fire', W / 2);
+      playSfx('gong', W / 2);
+      triggerShake(9, 14);
+      addFlashBanner(`業火縮圈 第 ${tgtStage} 階！`, '#ff8c38');
+    }
+    if (duelWallInset < duelWallTargetInset) {
+      duelWallInset = Math.min(duelWallTargetInset, duelWallInset + 1.45);
+    }
+    const bnd = getArenaBounds();
+    for (const ff of [p1, p2]) {
+      if (ff.state === 'ko' || ff.thrownTimer > 0) continue;
+      const hitLeft = ff.x < bnd.L;
+      const hitRight = ff.x > bnd.R;
+      if (hitLeft || hitRight) {
+        const inDir = hitLeft ? 1 : -1;
+        ff.x = hitLeft ? bnd.L : bnd.R;
+        if (ff.vx * inDir < 0) ff.vx = 0;
+        if (duelWallInset > 10 && ff.wallSingeCd <= 0) {
+          ff.wallSingeCd = 72;
+          ff.guard = Math.max(0, ff.guard - 34);
+          ff.x = clamp(ff.x + inDir * 36, bnd.L, bnd.R);
+          ff.vx = inDir * 6.5;
+          ff.vy = Math.min(ff.vy, -5.6);
+          if (ff.y >= FLOOR) ff.y = FLOOR - 4;
+          ff.hitFlash = 7; ff.hitFlashCol = 'rgba(255,148,56,0.92)';
+          playSfx('fire', ff.x);
+          addSparks(ff.x - inDir * 16, ff.y - 80, 12, '#ff9436', 8.5, 0.08, 3.8);
+          addRing(ff.x - inDir * 12, ff.y - 78, '#ff7d26', 14, 72, 14, 3, 0.7, 'lotus');
+          addPopup(ff.x + inDir * 24, ff.y - 140, ff.guard <= 0 ? '業火碎盾！' : '業火灼盾！-1盾', '#ff8c38', 1.12);
+          if (ff.guard <= 0 && ff.guardBroken <= 0) {
+            ff.guardBroken = 180;
+            ff.state = 'hit'; ff.stun = 34; ff.dizzyFrames = 34;
+            playSfx('crush', ff.x);
+          }
+        }
+      }
+    }
+  }
   updateProjectiles(true);
   updateGroundHazards(true);
   updateCamera(false);
@@ -22657,6 +23174,45 @@ function stepCombat() {
 const gCanvas = $('game-canvas');
 const gCtx = gCanvas.getContext('2d');
 
+
+function drawDuelFlameWalls(ctx, inset, tNow) {
+  if (!inset || inset <= 2) return;
+  const bL = LEFT_W + Math.round(inset), bR = RIGHT_W - Math.round(inset);
+  const eco = isEco();
+  ctx.save();
+  for (const side of [-1, 1]) {
+    const wx = side < 0 ? bL - 22 : bR + 22;
+    const outX = side < 0 ? -120 : WORLD_W + 120;
+    const x0 = Math.min(wx, outX), x1 = Math.max(wx, outX);
+    const wg = ctx.createLinearGradient(wx, 0, wx - side * 140, 0);
+    wg.addColorStop(0, 'rgba(255,96,24,0.62)');
+    wg.addColorStop(0.45, 'rgba(180,28,14,0.34)');
+    wg.addColorStop(1, 'rgba(54,8,8,0.18)');
+    ctx.fillStyle = wg;
+    ctx.fillRect(x0, -80, x1 - x0, FLOOR + 120);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = '#ff7d26'; ctx.lineWidth = 10;
+    ctx.beginPath();
+    for (let y = -40; y <= FLOOR + 10; y += 22) {
+      const wob = Math.sin(tNow * 11 + y * 0.09 + side) * 7;
+      y === -40 ? ctx.moveTo(wx + wob, y) : ctx.lineTo(wx + wob, y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = '#fff2b0'; ctx.lineWidth = 3.2; ctx.stroke();
+    if (!eco) {
+      for (let k = 0; k < 5; k++) {
+        const ph = (tNow * 1.9 + k * 0.21) % 1;
+        const ey = FLOOR - ph * 340;
+        const ex = wx + Math.sin(tNow * 9 + k * 2.2) * 12;
+        ctx.fillStyle = k % 2 ? '#ffe588' : '#ff5e1c';
+        ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.85;
+        ctx.beginPath(); ctx.arc(ex, ey, 4.5 - ph * 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
 
 function renderKoReplay(ctx) {
   const kr = koReplay;
@@ -22706,6 +23262,7 @@ function renderKoReplay(ctx) {
 
   drawProjectiles(ctx, snap.simTime, snap.projectiles);
   drawGroundHazards(ctx, 'pillar', snap.groundHazards, snap.simTime);
+  if (snap.duelWallInset > 2) drawDuelFlameWalls(ctx, snap.duelWallInset, snap.simTime);
   updateAndDrawVfx(ctx, false, 'world', snap.vfx);
   updateAndDrawPopups(ctx, false, snap.popups);
 
@@ -23011,6 +23568,8 @@ function renderArena(tickFx) {
   drawProjectiles(gCtx, simTime);
   drawGroundHazards(gCtx, 'pillar');
 
+  if (isFireballDuel() && duelWallInset > 2) drawDuelFlameWalls(gCtx, duelWallInset, simTime);
+
   // 5. World-space Skill & Combat VFX (Guaranteed ON TOP of fighters & dim!)
   updateAndDrawVfx(gCtx, tickFx, 'world');
 
@@ -23198,14 +23757,25 @@ function renderArena(tickFx) {
   }
   const isTaunt = p1.state === 'taunt';
   if (_hudDom.taunt !== isTaunt) { _hudDom.taunt = isTaunt; $('btn-taunt').classList.toggle('taunting', isTaunt); }
+  const inDuel = isFireballDuel();
+  if (_hudDom.inDuel !== inDuel) {
+    _hudDom.inDuel = inDuel;
+    $('btn-normal').classList.toggle('duel-disabled', inDuel);
+    $('btn-skill').classList.toggle('duel-disabled', inDuel);
+    if ($('txt-throw')) $('txt-throw').textContent = inDuel ? '奪盾摔' : '投';
+    if ($('txt-super')) $('txt-super').textContent = inDuel ? '炎龍' : '必殺';
+  }
   const spReady = p1.mp >= 50;
   const spAir = spReady && p1.y < FLOOR - 8;
+  const spGiant = inDuel && spReady && !spAir && (held.down || gpHeld[0].down);
   const kSup = shortKeyLabel(p1Keys.super);
-  const spLbl = spAir ? ('空·' + kSup) : kSup;
-  if (_hudDom.spReady !== spReady || _hudDom.spAir !== spAir || _hudDom.spLbl !== spLbl) {
-    _hudDom.spReady = spReady; _hudDom.spAir = spAir; _hudDom.spLbl = spLbl;
+  const ammoCnt = inDuel ? Math.floor((p1.mp + 0.01) / 50) : 0;
+  const spLbl = spGiant ? ('巨波·' + kSup) : spAir ? ('空·' + kSup) : (inDuel ? `${ammoCnt}/2·${kSup}` : kSup);
+  if (_hudDom.spReady !== spReady || _hudDom.spAir !== spAir || _hudDom.spGiant !== spGiant || _hudDom.spLbl !== spLbl) {
+    _hudDom.spReady = spReady; _hudDom.spAir = spAir; _hudDom.spGiant = spGiant; _hudDom.spLbl = spLbl;
     $('btn-super').classList.toggle('ready', spReady);
     $('btn-super').classList.toggle('air-ready', spAir);
+    $('btn-super').classList.toggle('giant-ready', spGiant);
     if ($('lbl-super')) $('lbl-super').textContent = spLbl;
   }
   const inDashWin = (p1.dashAtkWindow > 0 && p1.y >= FLOOR) || (p1.state === 'dash' && p1.y >= FLOOR - 40);
@@ -23230,7 +23800,7 @@ function renderArena(tickFx) {
     $('lbl-skill').textContent = skLbl;
   }
 }
-const _hudDom = { pipKey:-1, sPct:-1, sTxt:'', dPct:-1, ukemi:false, dLbl:'', taunt:false, spReady:false, spAir:false, spLbl:'', dashWin:false, nLbl:'', skMode:-1, skLbl:'' };
+const _hudDom = { pipKey:-1, sPct:-1, sTxt:'', dPct:-1, ukemi:false, dLbl:'', taunt:false, inDuel:false, spReady:false, spAir:false, spGiant:false, spLbl:'', dashWin:false, nLbl:'', skMode:-1, skLbl:'' };
 
 /* ===== 16. Live Home Backdrop & Alive Character Select Preview ===== */
 const bgCanvas = $('bg-canvas');
@@ -24882,6 +25452,8 @@ function syncNetRoomUi(force = false) {
   const hostTitle = netHost ? myTitle : (netFoeTitle || '無名浪人');
   const hostChar = netHost ? pickIdx : p2.charIdx;
   const hostRand = netHost ? netMyRand : netFoeRand;
+  const myNrAltOk = netMyRand ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(pickIdx);
+  if (p1AltColor && !myNrAltOk) p1AltColor = false;
   const hostAlt = netHost ? p1AltColor : netFoeAlt;
   const hostReady = netHost ? netMyReady : netFoeReady;
 
@@ -24907,8 +25479,9 @@ function syncNetRoomUi(force = false) {
   const a1 = $('btn-nr-p1-alt');
   if (a1) {
     a1.style.display = netHost ? '' : 'none';
-    a1.textContent = hostAlt ? '異色' : '原色';
+    a1.textContent = hostAlt ? '異色 ✦' : (myNrAltOk ? '原色' : '原色 🔒');
     a1.classList.toggle('is-alt', !!hostAlt);
+    a1.classList.toggle('is-locked', !hostAlt && !myNrAltOk);
     a1.disabled = netMyReady || netLaunching;
   }
 
@@ -24929,8 +25502,9 @@ function syncNetRoomUi(force = false) {
   const a2 = $('btn-nr-p2-alt');
   if (a2) {
     a2.style.display = !netHost ? '' : 'none';
-    a2.textContent = guestAlt ? '異色' : '原色';
+    a2.textContent = guestAlt ? '異色 ✦' : (myNrAltOk ? '原色' : '原色 🔒');
     a2.classList.toggle('is-alt', !!guestAlt);
+    a2.classList.toggle('is-locked', !guestAlt && !myNrAltOk);
     a2.disabled = netMyReady || netLaunching;
   }
 
@@ -25054,9 +25628,14 @@ function syncPickUi() {
     el.classList.toggle('selected', !p1RandomMode && i === pickIdx);
     el.classList.toggle('p2-sel', mode !== 'net' && p2PickIdx === i);
   });
+  const p1AltOk = p1RandomMode ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(pickIdx);
+  if (p1AltColor && !p1AltOk) p1AltColor = false;
+  const p2AltOk = p2PickIdx < 0 ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(p2PickIdx);
+  if (p2AltColor && !p2AltOk) p2AltColor = false;
   const c = CHARS[pickIdx];
+  const tp = getCharTrialProgress(pickIdx);
   $('pv-name').textContent = p1RandomMode ? '🎲 隨機武者' : (c.name + (p1AltColor ? '（異色）' : ''));
-  $('pv-arch').textContent = p1RandomMode ? '開戰時隨機指派四位武者（預覽：' + c.name + '）' : c.arch;
+  $('pv-arch').textContent = p1RandomMode ? '開戰時隨機指派四位武者（預覽：' + c.name + '）' : (c.arch + (p1AltOk ? ' · ✦ 異色已解鎖' : ` · 演武試煉 ${tp.done}/${tp.total}`));
   const LORE_LINES = [
     '熔岩鳥居壇 · 以紅蓮鬥魂燃盡長夜的赤焰拳師',
     '蒼雷竹林崖 · 孤月破雲、一閃斷風的霜雷劍客',
@@ -25071,8 +25650,22 @@ function syncPickUi() {
   $('opp-rand-btn').style.display = 'inline-block';
   $('p2-alt-seg').style.display = mode === 'versus' ? 'inline-flex' : 'none';
   document.querySelectorAll('[data-p1rand]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.p1rand) === (p1RandomMode ? 1 : 0) ? 'true' : 'false'));
-  document.querySelectorAll('[data-alt]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.alt) === (p1AltColor ? 1 : 0) ? 'true' : 'false'));
-  document.querySelectorAll('[data-p2alt]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.p2alt) === (p2AltColor ? 1 : 0) ? 'true' : 'false'));
+  document.querySelectorAll('[data-alt]').forEach(o => {
+    const isAltBtn = Number(o.dataset.alt) === 1;
+    o.setAttribute('aria-pressed', Number(o.dataset.alt) === (p1AltColor ? 1 : 0) ? 'true' : 'false');
+    if (isAltBtn) {
+      o.textContent = p1AltOk ? '異色 ✦' : '異色 🔒';
+      o.classList.toggle('is-locked', !p1AltOk);
+    }
+  });
+  document.querySelectorAll('[data-p2alt]').forEach(o => {
+    const isAltBtn = Number(o.dataset.p2alt) === 1;
+    o.setAttribute('aria-pressed', Number(o.dataset.p2alt) === (p2AltColor ? 1 : 0) ? 'true' : 'false');
+    if (isAltBtn) {
+      o.textContent = p2AltOk ? '異色 ✦' : '異色 🔒';
+      o.classList.toggle('is-locked', !p2AltOk);
+    }
+  });
   document.querySelectorAll('[data-stage]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.stage) === stagePref ? 'true' : 'false'));
   document.querySelectorAll('[data-opp]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.opp) === p2PickIdx ? 'true' : 'false'));
   pvFighter.charIdx = pickIdx;
@@ -26152,6 +26745,9 @@ function goTo(screenId) {
   }
   if (typeof updateRealtimePresence === 'function') updateRealtimePresence(false);
   if (typeof syncSocialDrawerVisibility === 'function') syncSocialDrawerVisibility();
+  if (screenId !== 'play') {
+    if (screenId === 'home' || screenId === 'pick' || screenId === 'lobby' || screenId === 'net-room') funMode = null;
+  }
   if (screenId === 'home') {
     leaveNet(); paused = false; matchOver = false;
     $('pause-modal').classList.remove('active');
@@ -26183,8 +26779,8 @@ function goTo(screenId) {
     $('train-opts').style.display = mode === 'train' ? 'flex' : 'none';
     $('net-banner').innerHTML = '';
     $('net-banner').dataset.txt = '';
-    if ($('btn-pause-pick')) $('btn-pause-pick').textContent = mode === 'net' ? '返回待機室' : '回到選角';
-    if ($('btn-over-pick')) $('btn-over-pick').textContent = mode === 'net' ? '返回待機室' : '更換角色';
+    if ($('btn-pause-pick')) $('btn-pause-pick').textContent = mode === 'net' ? '返回待機室' : isFireballDuel() ? '娛樂大廳' : '回到選角';
+    if ($('btn-over-pick')) $('btn-over-pick').textContent = mode === 'net' ? '返回待機室' : isFireballDuel() ? '娛樂大廳' : '更換角色';
     buildQuickChatMenus();
     closeBattleQuickMenu();
     resetRound(false);
@@ -26444,12 +27040,33 @@ function bindUI() {
     scEl.addEventListener('touchcancel', endDrag, { passive: true });
   });
 
+  const syncFunHubUi = () => {
+    const fAi = clamp(aiDiff, 0, 4);
+    document.querySelectorAll('[data-fun-ai]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funAi) === fAi ? 'true' : 'false'));
+    document.querySelectorAll('[data-fun-stage]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funStage) === stagePref ? 'true' : 'false'));
+  };
+  const openSoloModeModal = () => {
+    if ($('fun-hub-modal')) $('fun-hub-modal').classList.remove('active');
+    if ($('solo-mode-modal')) $('solo-mode-modal').classList.add('active');
+  };
+  const closeSoloModeModal = () => {
+    if ($('solo-mode-modal')) $('solo-mode-modal').classList.remove('active');
+  };
+  const openFunHubModal = () => {
+    closeSoloModeModal();
+    syncFunHubUi();
+    if ($('fun-hub-modal')) $('fun-hub-modal').classList.add('active');
+  };
+  const closeFunHubModal = () => {
+    if ($('fun-hub-modal')) $('fun-hub-modal').classList.remove('active');
+  };
+
   // Home 2-Click Armed Selection + Scroll Curtain Entry!
   const HOME_ITEMS = [
-    { id:'btn-solo',   seal:'戰', title:'單機對戰', sub:'SOLO DUEL',     enter:() => { mode = 'solo'; goTo('pick'); } },
-    { id:'btn-versus', seal:'雙', title:'單機雙人', sub:'LOCAL VERSUS',  enter:() => { mode = 'versus'; goTo('pick'); } },
-    { id:'btn-online', seal:'連', title:'連線對戰', sub:'ONLINE MATCH',  enter:() => { mode = 'net'; goTo('lobby'); } },
-    { id:'btn-train',  seal:'演', title:'演武場',   sub:'DOJO TRAINING', enter:() => { mode = 'train'; goTo('pick'); } },
+    { id:'btn-solo',   seal:'戰', title:'單機對戰', sub:'SOLO DUEL',     direct:true, enter:() => { playSfx('ui'); openSoloModeModal(); } },
+    { id:'btn-versus', seal:'雙', title:'單機雙人', sub:'LOCAL VERSUS',  enter:() => { funMode = null; mode = 'versus'; goTo('pick'); } },
+    { id:'btn-online', seal:'連', title:'連線對戰', sub:'ONLINE MATCH',  enter:() => { funMode = null; mode = 'net'; goTo('lobby'); } },
+    { id:'btn-train',  seal:'演', title:'演武場',   sub:'DOJO TRAINING', enter:() => { funMode = null; mode = 'train'; goTo('pick'); } },
     { id:'btn-help',   seal:'譜', title:'玩法介紹', sub:'MARTIAL SCROLL',enter:() => { goTo('help'); } },
     { id:'btn-records',seal:'勳', title:'戰績成就', sub:'HALL OF FAME',  enter:() => { goTo('records'); } }
   ];
@@ -26478,7 +27095,50 @@ function bindUI() {
         playSfx('ui');
         return;
       }
+      if (it.direct) { it.enter(); return; }
       runScrollTransition(it, it.enter);
+    });
+  });
+  if ($('btn-solo-normal')) $('btn-solo-normal').addEventListener('click', () => {
+    if (scrollTransBusy) return;
+    closeSoloModeModal();
+    funMode = null;
+    runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { mode = 'solo'; goTo('pick'); });
+  });
+  if ($('btn-solo-fun')) $('btn-solo-fun').addEventListener('click', () => {
+    playSfx('ui');
+    openFunHubModal();
+  });
+  if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
+  if ($('solo-mode-modal')) $('solo-mode-modal').addEventListener('click', e => { if (e.target === $('solo-mode-modal')) { playSfx('ui'); closeSoloModeModal(); } });
+  if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); openSoloModeModal(); });
+  if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
+  document.querySelectorAll('[data-fun-ai]').forEach(b => {
+    b.addEventListener('click', () => {
+      playSfx('ui'); aiDiff = clamp(Number(b.dataset.funAi) || 0, 0, 4); savePrefs(); syncFunHubUi();
+      if (window.__syncAllOptionUi) window.__syncAllOptionUi();
+    });
+  });
+  document.querySelectorAll('[data-fun-stage]').forEach(b => {
+    b.addEventListener('click', () => {
+      playSfx('ui'); stagePref = Number(b.dataset.funStage);
+      stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
+      savePrefs(); syncFunHubUi();
+      if (window.__syncAllOptionUi) window.__syncAllOptionUi();
+    });
+  });
+  if ($('btn-start-fireball-duel')) $('btn-start-fireball-duel').addEventListener('click', () => {
+    if (scrollTransBusy) return;
+    ensureAudio();
+    closeFunHubModal();
+    if (aiDiff > 4) aiDiff = 2;
+    stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
+    runScrollTransition({ seal:'炎', title:'炎龍對波', sub:'FIREBALL DUEL' }, () => {
+      mode = 'solo';
+      funMode = 'fireballDuel';
+      pickIdx = 0;
+      p2PickIdx = 0;
+      goTo('play');
     });
   });
   syncHomeArmed();
@@ -26922,6 +27582,10 @@ function bindUI() {
     if (!el) return;
     el.addEventListener('click', () => {
       if (netMyReady || netLaunching) return;
+      if (!p1AltColor) {
+        const ok = netMyRand ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(pickIdx);
+        if (!ok) { showAltLockedToast(pickIdx, netMyRand); return; }
+      }
       playSfx('ui');
       p1AltColor = !p1AltColor;
       savePrefs();
@@ -27065,10 +27729,24 @@ function bindUI() {
     });
   });
   document.querySelectorAll('[data-alt]').forEach(b => {
-    b.addEventListener('click', () => { playSfx('ui'); p1AltColor = Number(b.dataset.alt) === 1; savePrefs(); syncPickUi(); });
+    b.addEventListener('click', () => {
+      const wantAlt = Number(b.dataset.alt) === 1;
+      if (wantAlt) {
+        const ok = p1RandomMode ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(pickIdx);
+        if (!ok) { showAltLockedToast(pickIdx, p1RandomMode); return; }
+      }
+      playSfx('ui'); p1AltColor = wantAlt; savePrefs(); syncPickUi();
+    });
   });
   document.querySelectorAll('[data-p2alt]').forEach(b => {
-    b.addEventListener('click', () => { playSfx('ui'); p2AltColor = Number(b.dataset.p2alt) === 1; savePrefs(); syncPickUi(); });
+    b.addEventListener('click', () => {
+      const wantAlt = Number(b.dataset.p2alt) === 1;
+      if (wantAlt) {
+        const ok = p2PickIdx < 0 ? (getCompletedTrialCharsCount() >= CHARS.length) : isAltSkinUnlocked(p2PickIdx);
+        if (!ok) { showAltLockedToast(p2PickIdx, p2PickIdx < 0); return; }
+      }
+      playSfx('ui'); p2AltColor = wantAlt; savePrefs(); syncPickUi();
+    });
   });
   document.querySelectorAll('[data-p1rand]').forEach(b => {
     b.addEventListener('click', () => {
@@ -27191,7 +27869,13 @@ function bindUI() {
     if ($('train-opp-char')) $('train-opp-char').value = String(p2PickIdx >= 0 ? p2PickIdx : p2.charIdx);
     document.querySelectorAll('[data-perf]').forEach(o => o.setAttribute('aria-pressed', o.dataset.perf === perfMode ? 'true' : 'false'));
     document.querySelectorAll('[data-stage]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.stage) === stagePref ? 'true' : 'false'));
-    $('pause-ai-diff').value = String(aiDiff);
+    const _pDiffSel = $('pause-ai-diff');
+    if (_pDiffSel) {
+      const _gOpt = _pDiffSel.querySelector('option[value="5"]');
+      if (_gOpt) { _gOpt.hidden = isFireballDuel(); _gOpt.disabled = isFireballDuel(); }
+      if (isFireballDuel() && aiDiff === 5) aiDiff = 2;
+      _pDiffSel.value = String(aiDiff);
+    }
     $('pause-ai-diff-wrap').style.display = mode === 'solo' ? 'flex' : 'none';
     document.querySelectorAll('[data-ctl]').forEach(o => o.setAttribute('aria-pressed', o.dataset.ctl === ctlMode ? 'true' : 'false'));
     document.querySelectorAll('[data-ai]').forEach(o => o.setAttribute('aria-pressed', Number(o.dataset.ai) === aiDiff ? 'true' : 'false'));
@@ -27233,7 +27917,7 @@ function bindUI() {
   $('btn-pause').addEventListener('click', openPause);
   $('btn-resume').addEventListener('click', () => { playSfx('ui'); closePause(true); });
   $('btn-exit-train').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
-  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; if (mode === 'net' && netOnline) enterNetRoom(); else goTo('pick'); });
+  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; const wasFun = !!funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(); } else goTo('pick'); });
   $('btn-pause-home').addEventListener('click', () => { goHomeWithScroll(() => { paused = false; resumeCdMs = 0; }); });
   $('train-ai-mode').addEventListener('change', e => { trainAiMode = e.target.value; if (trainAiMode === 'cpu' || trainAiMode === 'ghost') { p1.hp = p1.maxHp; p1.hpTrail = p1.maxHp; p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; } });
   $('train-opp-char').addEventListener('change', e => { p2PickIdx = Number(e.target.value); playSfx('ui'); resetRound(false, false); });
@@ -27315,7 +27999,7 @@ function bindUI() {
     }
     resetRound(false);
   });
-  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); if (mode === 'net' && netOnline) enterNetRoom(); else goTo('pick'); });
+  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = !!funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(); } else goTo('pick'); });
   $('btn-over-home').addEventListener('click', () => { goHomeWithScroll(); });
   if ($('btn-rc-retry')) $('btn-rc-retry').addEventListener('click', () => {
     playSfx('ui');
@@ -27736,6 +28420,14 @@ function bindUI() {
     }
     if ($('account-modal') && $('account-modal').classList.contains('active')) {
       if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeAccountModal(); }
+      return;
+    }
+    if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeFunHubModal(); openSoloModeModal(); }
+      return;
+    }
+    if ($('solo-mode-modal') && $('solo-mode-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeSoloModeModal(); }
       return;
     }
     if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (currentScreen !== 'play' || (!lookupP1Dir(e.code) && !lookupP1Act(e.code)))) {

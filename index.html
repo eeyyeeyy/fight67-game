@@ -759,8 +759,51 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   color:#a89985;font-size:11px;line-height:1.35;
 }
 .fun-soon-item b{display:block;color:#d6c5a8;font-family:var(--font-serif);font-size:12.5px;margin-bottom:2px}
+/* v9.35.59 Two-Step Entertainment Mode Selector Menu */
+.fun-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fun-menu-card{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:7px;padding:13px 14px 11px;border-radius:8px;text-align:left;
+  background:radial-gradient(ellipse at 85% 0%,rgba(255,112,42,.22),transparent 62%),linear-gradient(170deg,rgba(48,20,24,.96),rgba(16,10,16,.98));
+  border:1.5px solid rgba(255,168,82,.68);
+  box-shadow:0 8px 22px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,240,196,.18);
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.fun-menu-card:hover{
+  transform:translateY(-3px);border-color:#ffe8a4;
+  box-shadow:0 12px 26px rgba(0,0,0,.72),0 0 22px rgba(255,120,52,.30);
+}
+.fun-menu-card.is-soon{
+  background:linear-gradient(170deg,rgba(24,17,24,.88),rgba(14,10,16,.94));
+  border:1px dashed rgba(207,163,86,.34);box-shadow:none;opacity:.86;
+}
+.fun-menu-card.is-soon:hover{transform:translateY(-1px);border-color:rgba(242,210,136,.58);box-shadow:0 6px 16px rgba(0,0,0,.45);opacity:1}
+.fm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fm-title{display:flex;align-items:center;gap:8px;min-width:0}
+.fm-ico{
+  width:34px;height:34px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:17px;
+  background:rgba(0,0,0,.38);border:1px solid rgba(255,204,118,.48);
+}
+.fun-menu-card.is-soon .fm-ico{border-color:rgba(207,163,86,.26);filter:saturate(.75)}
+.fm-title strong{font-family:var(--font-serif);font-size:16.5px;color:#fff6dc;letter-spacing:.08em;line-height:1.2}
+.fm-title small{display:block;font-size:10.5px;color:var(--gold-hi);opacity:.85;margin-top:1px}
+.fm-badge{
+  flex:none;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.04em;
+  background:rgba(196,42,30,.82);border:1px solid #ffe49c;color:#fff7dc;
+}
+.fun-menu-card.is-soon .fm-badge{
+  background:rgba(255,255,255,.06);border-color:rgba(207,163,86,.34);color:#bfb097;
+}
+.fm-desc{margin:0;font-size:11.5px;line-height:1.5;color:#dfd0b4}
+.fm-foot{
+  margin-top:auto;padding-top:7px;border-top:1px solid rgba(242,210,136,.18);
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-serif);font-size:12px;font-weight:700;color:var(--gold-hi);letter-spacing:.08em;
+}
+.fun-menu-card.is-soon .fm-foot{color:#a89a84;border-top-color:rgba(207,163,86,.14)}
+.fun-view.hidden{display:none!important}
 @media (max-width:560px){
-  .solo-pick-grid,.fun-rules,.fun-soon-grid{grid-template-columns:1fr}
+  .solo-pick-grid,.fun-rules,.fun-soon-grid,.fun-menu-grid{grid-template-columns:1fr}
 }
 .char-list{
   flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,0.85vw,8px);
@@ -2424,25 +2467,75 @@ body.perf-eco .nr-tile.locked-p1,body.perf-eco .nr-tile.locked-p2,body.perf-eco 
 }
 .badge-dot.hidden{display:none}
 
-/* Real-Time Battle Invite Slide-Down Toast */
+/* Real-Time Battle Invite Modal (Centered when NOT in battle, Top Banner during live match — v9.35.59) */
+#invite-backdrop{
+  position:fixed;inset:0;z-index:954;
+  background:radial-gradient(ellipse at center,rgba(24,10,16,.58),rgba(5,3,9,.78));
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+#invite-backdrop.show{opacity:1;pointer-events:auto}
 #invite-toast{
   position:fixed;top:max(12px,var(--safe-t));left:50%;transform:translate(-50%,-150%);z-index:955;
-  width:min(420px,94vw);padding:10px 13px;border-radius:7px;
-  background:linear-gradient(135deg,rgba(54,22,28,.98),rgba(18,10,20,.98));
+  width:min(440px,94vw);padding:12px 15px;border-radius:9px;
+  background:linear-gradient(155deg,rgba(48,20,27,.985),rgba(16,10,18,.99));
   border:1.5px solid var(--gold-hi);
-  box-shadow:0 14px 36px rgba(0,0,0,.86),0 0 26px rgba(255,140,68,.36);
-  display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;
-  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+  box-shadow:0 16px 42px rgba(0,0,0,.88),0 0 28px rgba(255,140,68,.30),inset 0 1px 0 rgba(255,244,205,.22);
+  display:flex;flex-direction:column;gap:9px;opacity:0;pointer-events:none;
+  transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .20s ease;
 }
 #invite-toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.inv-top{display:flex;align-items:center;gap:10px}
+#invite-toast.is-center{
+  top:50%;transform:translate(-50%,-50%) scale(.93);
+  width:min(450px,93vw);padding:16px 18px;gap:11px;
+  border-width:2px;box-shadow:0 24px 60px rgba(0,0,0,.92),0 0 40px rgba(242,190,94,.26),inset 0 1px 0 rgba(255,244,205,.28);
+}
+#invite-toast.is-center.show{transform:translate(-50%,-50%) scale(1)}
+.inv-kicker{
+  display:none;font-family:var(--font-en);font-size:10px;font-weight:700;
+  letter-spacing:.26em;color:var(--gold-hi);opacity:.82;text-transform:uppercase;
+}
+#invite-toast.is-center .inv-kicker{display:block}
+.inv-top{display:flex;align-items:center;gap:11px}
 .inv-body{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px}
-.inv-body strong{font-family:var(--font-serif);font-size:14.5px;color:#fff7e2;letter-spacing:.05em}
-.inv-body span{font-size:11.5px;color:#e6d6b8}
-.inv-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.inv-body strong{font-family:var(--font-serif);font-size:15.5px;color:#fff7e2;letter-spacing:.06em}
+#invite-toast.is-center .inv-body strong{font-size:17px}
+.inv-body span{font-size:12px;color:#e6d6b8}
+.inv-bar{height:3.5px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
 .inv-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd86b,#ff683b);transition:width .25s linear}
-.inv-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:7px}
-.inv-actions .btn-wood{min-height:34px;padding:4px 10px;font-size:12.5px}
+.inv-actions{display:grid;grid-template-columns:1.25fr .85fr 1fr;gap:7px}
+.inv-actions .btn-wood{min-height:36px;padding:4px 8px;font-size:12px;white-space:nowrap}
+.inv-mute-btn{
+  background:linear-gradient(180deg,rgba(52,32,38,.94),rgba(24,14,20,.96))!important;
+  border-color:rgba(216,140,120,.58)!important;color:#f3cfc4!important;
+}
+.inv-mute-btn:hover{border-color:#ff9e84!important;color:#fff!important}
+.inv-decline-box{
+  display:none;flex-direction:column;gap:7px;padding-top:8px;
+  border-top:1px solid rgba(216,168,74,.26);
+}
+.inv-decline-box.open{display:flex}
+.inv-reason-chips{display:flex;flex-wrap:wrap;gap:5px}
+.inv-rchip{
+  padding:3px 9px;min-height:24px;border-radius:3px;font-size:11px;font-weight:700;
+  background:rgba(28,18,24,.92);border:1px solid rgba(207,163,86,.34);color:#e6d6b8;
+  transition:border-color .12s ease,background .12s ease,color .12s ease;
+}
+.inv-rchip:hover,.inv-rchip.picked{
+  border-color:var(--gold-hi);background:rgba(136,34,28,.78);color:#fff6dc;
+}
+.inv-reason-row{display:flex;align-items:center;gap:6px}
+.inv-reason-inp{
+  flex:1;min-width:0;min-height:34px;padding:5px 10px;border-radius:4px;
+  background:#110a10;border:1px solid rgba(216,168,74,.50);color:#fff6e2;font-size:12.5px;outline:none;
+}
+.inv-reason-inp:focus{border-color:var(--gold-hi)}
+.inv-reason-btns{display:grid;grid-template-columns:1.2fr .8fr;gap:6px}
+.inv-reason-btns .btn-wood{min-height:32px;padding:4px 10px;font-size:12px}
+@media (max-width:460px){
+  .inv-actions{grid-template-columns:1fr 1fr}
+  .inv-actions .cta{grid-column:1 / -1}
+}
 
 /* Profile Card Modal (#profile-modal) */
 #profile-modal{position:fixed;inset:0;z-index:268}
@@ -3258,7 +3351,9 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 <div class="bg-vignette" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div id="sys-toast" role="status" aria-live="polite"></div>
+<div id="invite-backdrop" aria-hidden="true"></div>
 <div id="invite-toast" role="dialog" aria-label="好友約戰邀請">
+  <span class="inv-kicker">DUEL INVITATION · 好友約戰邀請</span>
   <div class="inv-top">
     <div class="av-ring md" id="inv-avatar">武</div>
     <div class="inv-body">
@@ -3267,9 +3362,25 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     </div>
   </div>
   <div class="inv-bar"><i id="inv-bar-fill"></i></div>
-  <div class="inv-actions">
+  <div class="inv-actions" id="inv-actions-main">
     <button type="button" class="btn-wood cta" id="btn-inv-accept">⚔ 接受進房</button>
-    <button type="button" class="btn-wood" id="btn-inv-decline">婉拒</button>
+    <button type="button" class="btn-wood" id="btn-inv-decline">拒絕</button>
+    <button type="button" class="btn-wood inv-mute-btn" id="btn-inv-mute5">🔇 封鎖5分</button>
+  </div>
+  <div class="inv-decline-box" id="inv-decline-box">
+    <div class="inv-reason-chips" id="inv-reason-chips">
+      <button type="button" class="inv-rchip" data-inv-reason="稍等一下，馬上來！">稍等一下</button>
+      <button type="button" class="inv-rchip" data-inv-reason="先打完手邊這局～">先打完這局</button>
+      <button type="button" class="inv-rchip" data-inv-reason="晚點再約切磋！">晚點再約</button>
+      <button type="button" class="inv-rchip" data-inv-reason="現在不太方便，抱歉！">現在不方便</button>
+    </div>
+    <div class="inv-reason-row">
+      <input type="text" id="inv-reason-inp" class="inv-reason-inp" maxlength="40" enterkeyhint="send" placeholder="輸入拒絕理由回傳給對方（可留空直接拒絕）…" autocomplete="off" aria-label="拒絕理由">
+    </div>
+    <div class="inv-reason-btns">
+      <button type="button" class="btn-wood cta" id="btn-inv-decline-send">確認拒絕並回傳</button>
+      <button type="button" class="btn-wood" id="btn-inv-decline-cancel">返回</button>
+    </div>
   </div>
 </div>
 <div id="ach-toast" role="status" aria-live="polite">
@@ -3305,7 +3416,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.34.58</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.36.60</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -4427,66 +4538,164 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 </div>
 
-<!-- ===== Entertainment Mode Hub Modal (娛樂遊廊, v9.31) ===== -->
+<!-- ===== Entertainment Mode Hub Modal (兩層選單：先選遊戲 → 進入再介紹, v9.35.59) ===== -->
 <div class="modal" id="fun-hub-modal" aria-label="娛樂模式選擇">
   <div class="modal-card">
     <div class="sm-head">
       <button type="button" class="sm-close-x" id="btn-fun-hub-x" aria-label="關閉">✕</button>
-      <span class="sm-kicker">ARCADE PARTY · 娛樂遊廊</span>
-      <div class="sm-title-row"><i aria-hidden="true"></i><h3>娛樂模式</h3><i class="r" aria-hidden="true"></i></div>
-      <p>趣味特殊規則競技場 · 之後將持續擴充更多玩法</p>
+      <span class="sm-kicker" id="fun-hub-kicker">ARCADE PARTY · 娛樂遊廊</span>
+      <div class="sm-title-row"><i aria-hidden="true"></i><h3 id="fun-hub-title">娛樂模式</h3><i class="r" aria-hidden="true"></i></div>
+      <p id="fun-hub-sub">請先選擇一款娛樂玩法，點入後查看規則與開戰設定</p>
     </div>
     <div class="modal-scroll sm-body" style="display:flex;flex-direction:column;gap:9px">
-      <div class="fun-card">
-        <div class="fun-card-head">
-          <strong>🔥 炎龍對波（阿焰專屬）</strong>
-          <span class="mode-pill">一擊必殺 · 防龜規則</span>
+      <!-- Level 1: Game Selection Menu -->
+      <div class="fun-view" id="fun-menu-view">
+        <div class="fun-menu-grid">
+          <button type="button" class="fun-menu-card" id="btn-fun-pick-fireball">
+            <div class="fm-top">
+              <div class="fm-title">
+                <span class="fm-ico" aria-hidden="true">🔥</span>
+                <div><strong>炎龍對波</strong><small>阿焰專屬 · 1P／2P</small></div>
+              </div>
+              <span class="fm-badge">可遊玩</span>
+            </div>
+            <p class="fm-desc">一擊必殺火球對決！彈反加速反彈、奪盾過肩摔與業火縮圈。</p>
+            <div class="fm-foot"><span>進入介紹與設定</span><em>▸</em></div>
+          </button>
+
+          <button type="button" class="fun-menu-card" id="btn-fun-pick-naiwa" style="background:radial-gradient(ellipse at 85% 0%,rgba(130,224,96,.24),transparent 62%),linear-gradient(170deg,rgba(46,38,16,.96),rgba(14,12,16,.98));border-color:rgba(244,214,96,.78)">
+            <div class="fm-top">
+              <div class="fm-title">
+                <span class="fm-ico" aria-hidden="true">🐸</span>
+                <div><strong>奶蛙大討伐</strong><small>巨大 Boss 戰 · 三階段壓迫</small></div>
+              </div>
+              <span class="fm-badge" style="background:rgba(46,148,74,.88);border-color:#d8ff9e;color:#f6ffea">NEW</span>
+            </div>
+            <p class="fm-desc">直面 3D 柔光巨型奶蛙！入場懶躺切戰鬥模式、結印奶蛋、粉舌鞭擊與 P3 追蹤綠眼雷射。</p>
+            <div class="fm-foot" style="color:#d4ff8e"><span>進入介紹與設定</span><em>▸</em></div>
+          </button>
+
+          <button type="button" class="fun-menu-card is-soon" data-fun-soon="居合・一閃決鬥">
+            <div class="fm-top">
+              <div class="fm-title">
+                <span class="fm-ico" aria-hidden="true">⚡</span>
+                <div><strong>居合・一閃</strong><small>小嵐專屬 · 一刀瞬殺</small></div>
+              </div>
+              <span class="fm-badge">籌備中</span>
+            </div>
+            <p class="fm-desc">1 HP 極限拔刀居合，勝負只在剎那間。</p>
+            <div class="fm-foot"><span>後續更新</span><em>…</em></div>
+          </button>
+
+          <button type="button" class="fun-menu-card is-soon" data-fun-soon="炎龍乒乓球">
+            <div class="fm-top">
+              <div class="fm-title">
+                <span class="fm-ico" aria-hidden="true">🏐</span>
+                <div><strong>炎龍乒乓球</strong><small>極速彈反 · 越彈越快</small></div>
+              </div>
+              <span class="fm-badge">籌備中</span>
+            </div>
+            <p class="fm-desc">場上僅有一顆巨型炎龍，雙方互彈飆速直到其中一方失手。</p>
+            <div class="fm-foot"><span>後續更新</span><em>…</em></div>
+          </button>
         </div>
-        <div class="fun-tag-row">
-          <span class="fun-tag">僅用 炎龍 O / 防禦 L / 投擲 U</span>
-          <span class="fun-tag">2 發補彈 (1.35s)</span>
-          <span class="fun-tag">單發冷卻 1s</span>
-          <span class="fun-tag">3 格脆盾不回盾</span>
-          <span class="fun-tag">彈反加速反彈波</span>
-          <span class="fun-tag">S+O 慢速巨波</span>
-          <span class="fun-tag">15s 業火縮圈</span>
-        </div>
-        <div class="fun-rules">
-          <div><b>被炎龍直擊</b>：立即一擊必殺（1 Hit KO）</div>
-          <div><b>精準彈反 L</b>：金紅加速反彈波＋重置冷卻並回 1 盾 1 彈</div>
-          <div><b>過肩摔 U</b>：不致死，震碎敵 2 盾＋自回 1 盾</div>
-          <div><b>下蹲＋O</b>：慢速巨炎龍，可吞噬一般平波</div>
-        </div>
-        <div class="fun-cfg-row">
-          <div class="seg" role="group" aria-label="炎龍對波模式">
-            <span class="seg-lbl">對手</span>
-            <button type="button" data-fun-vs="0" aria-pressed="true">電腦 AI</button>
-            <button type="button" data-fun-vs="1" aria-pressed="false">同機雙人</button>
-          </div>
-          <div class="seg" id="fun-ai-seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
-            <span class="seg-lbl">難度</span>
-            <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
-            <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
-            <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
-            <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
-            <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
-          </div>
-          <div class="seg" role="group" aria-label="娛樂模式場景" style="flex-wrap:wrap">
-            <span class="seg-lbl">場景</span>
-            <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
-            <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
-            <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
-            <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
-            <button type="button" data-fun-stage="-1" aria-pressed="false">🎲</button>
-          </div>
-        </div>
-        <button type="button" class="btn-wood cta" id="btn-start-fireball-duel" style="min-height:42px;font-size:15.5px;letter-spacing:.12em">🔥 開始「炎龍對波」對決！</button>
       </div>
 
-      <div class="fun-soon-grid" aria-label="籌備中娛樂模式">
-        <div class="fun-soon-item"><b>⚡ 居合・一閃決鬥</b>小嵐專屬 1 HP 拔刀瞬殺（後續更新）</div>
-        <div class="fun-soon-item"><b>🏐 炎龍乒乓球</b>單顆巨波不斷彈反飆速（後續更新）</div>
-        <div class="fun-soon-item"><b>🌪️ 狂亂擂台</b>每 8 秒全場隨機天災（後續更新）</div>
+      <!-- Level 2: Fireball Duel Intro & Config (Only shown after picking the game!) -->
+      <div class="fun-view hidden" id="fun-detail-fireball">
+        <div class="fun-card">
+          <div class="fun-card-head">
+            <strong>🔥 炎龍對波（阿焰專屬）</strong>
+            <span class="mode-pill">一擊必殺 · 防龜規則</span>
+          </div>
+          <div class="fun-tag-row">
+            <span class="fun-tag">僅用 炎龍 O / 防禦 L / 投擲 U</span>
+            <span class="fun-tag">2 發補彈 (1.35s)</span>
+            <span class="fun-tag">單發冷卻 1s</span>
+            <span class="fun-tag">3 格脆盾不回盾</span>
+            <span class="fun-tag">彈反加速反彈波</span>
+            <span class="fun-tag">S+O 慢速巨波</span>
+            <span class="fun-tag">15s 業火縮圈</span>
+          </div>
+          <div class="fun-rules">
+            <div><b>被炎龍直擊</b>：立即一擊必殺（1 Hit KO）</div>
+            <div><b>精準彈反 L</b>：金紅加速反彈波＋重置冷卻並回 1 盾 1 彈</div>
+            <div><b>過肩摔 U</b>：不致死，震碎敵 2 盾＋自回 1 盾</div>
+            <div><b>下蹲＋O</b>：慢速巨炎龍，可吞噬一般平波</div>
+          </div>
+          <div class="fun-cfg-row">
+            <div class="seg" role="group" aria-label="炎龍對波模式">
+              <span class="seg-lbl">對手</span>
+              <button type="button" data-fun-vs="0" aria-pressed="true">電腦 AI</button>
+              <button type="button" data-fun-vs="1" aria-pressed="false">同機雙人</button>
+            </div>
+            <div class="seg" id="fun-ai-seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
+              <span class="seg-lbl">難度</span>
+              <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
+              <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
+              <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
+              <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
+              <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
+            </div>
+            <div class="seg" role="group" aria-label="娛樂模式場景" style="flex-wrap:wrap">
+              <span class="seg-lbl">場景</span>
+              <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+              <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+              <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+              <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+              <button type="button" data-fun-stage="-1" aria-pressed="false">🎲</button>
+            </div>
+          </div>
+          <button type="button" class="btn-wood cta" id="btn-start-fireball-duel" style="min-height:42px;font-size:15.5px;letter-spacing:.12em">🔥 開始「炎龍對波」對決！</button>
+        </div>
+      </div>
+
+      <!-- Level 2: Giant Naiwa Boss Raid Intro & Config -->
+      <div class="fun-view hidden" id="fun-detail-naiwa">
+        <div class="fun-card" style="background:radial-gradient(ellipse at 85% 12%,rgba(144,235,104,.20),transparent 58%),linear-gradient(175deg,rgba(44,36,18,.96),rgba(14,11,16,.98));border-color:rgba(244,214,96,.78)">
+          <div class="fun-card-head">
+            <strong>🐸 奶蛙大討伐（巨型 Boss 戰）</strong>
+            <span class="mode-pill" style="background:rgba(46,148,74,.34);border-color:#9ef288;color:#e6ffd8">三階段 · 破防連段</span>
+          </div>
+          <div class="fun-tag-row">
+            <span class="fun-tag">入場懶躺→飛躍切換戰鬥模式</span>
+            <span class="fun-tag">開局捧腹大笑 3s 緩速</span>
+            <span class="fun-tag">結印虛影→奶蛋</span>
+            <span class="fun-tag">粉舌斜下鞭擊</span>
+            <span class="fun-tag">P2 奶家軍 (1刀秒+15MP)</span>
+            <span class="fun-tag">P3 比耶追蹤綠眼波</span>
+          </div>
+          <div class="fun-rules">
+            <div><b>破防（笑到岔氣）</b>：連擊、必殺與<b>彈反 L</b>可打滿破防條，奶蛙跪地喘氣 3.5s 受傷 <b>×1.45</b>！</div>
+            <div><b>結印奶蛋 &amp; 吞噬</b>：身後閃過結印虛影即射奶蛋（可彈反打回）；吸氣時按 <b>U 投技</b>可直接噎破防！</div>
+            <div><b>P2 奶家軍衝鋒</b>：被撞到會小傷＋擊退，但任意攻擊<b>一下打飛</b>還能直接回復 <b>+15 MP</b>！</div>
+            <div><b>P3 追蹤綠眼雷射</b>：每 0.7s 發射 0.3s 雙道綠光，防禦須<b>全程撐完 0.3s</b>，中途鬆手即會被擊中！</div>
+          </div>
+          <div class="fun-cfg-row">
+            <div class="seg" role="group" aria-label="討伐武者" style="flex-wrap:wrap">
+              <span class="seg-lbl">武者</span>
+              <button type="button" data-naiwa-char="0" aria-pressed="true">阿焰</button>
+              <button type="button" data-naiwa-char="1" aria-pressed="false">小嵐</button>
+              <button type="button" data-naiwa-char="2" aria-pressed="false">鐵山</button>
+              <button type="button" data-naiwa-char="3" aria-pressed="false">墨影</button>
+            </div>
+            <div class="seg" role="group" aria-label="討伐難度" style="flex-wrap:wrap">
+              <span class="seg-lbl">難度</span>
+              <button type="button" data-naiwa-diff="0" aria-pressed="false">普通 650HP</button>
+              <button type="button" data-naiwa-diff="1" aria-pressed="true">狂熱 900HP</button>
+              <button type="button" data-naiwa-diff="2" aria-pressed="false">地獄 1200HP</button>
+            </div>
+            <div class="seg" role="group" aria-label="討伐場景" style="flex-wrap:wrap">
+              <span class="seg-lbl">場景</span>
+              <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+              <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+              <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+              <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+              <button type="button" data-fun-stage="-1" aria-pressed="false">🎲</button>
+            </div>
+          </div>
+          <button type="button" class="btn-wood cta" id="btn-start-naiwa-boss" style="min-height:42px;font-size:15.5px;letter-spacing:.12em;background:linear-gradient(180deg,#d9a528,#8c5910);border-color:#fff2a8">🐸 迎戰「巨型奶蛙」Boss！</button>
+        </div>
       </div>
     </div>
     <div class="solo-modal-foot">
@@ -4500,7 +4709,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.34.58 · 收錄 v1.0 ～ v9.34.58 共 58 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.36.60 · 收錄 v1.0 ～ v9.36.60 共 60 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4542,9 +4751,27 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.34.58';
+const GAME_VERSION = 'v9.36.60';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.36.60',
+    title: '全新大型娛樂 Boss 戰《🐸 奶蛙大討伐》實裝（3D 黏土柔光畫風、六大經典姿勢全還原）',
+    items: [
+      { tag: 'new', text: '娛樂遊廊開放全新 Boss 戰《🐸 奶蛙大討伐》：支援任選四武者出戰、三段難度（普通 650 HP／狂熱 900 HP／地獄 1200 HP 無復活）與四場景。' },
+      { tag: 'new', text: '專屬「壓迫感 3D 柔光黏土畫風」獨立繪製（無黑描邊，還原鵝黃軟軀、奶油圓肚、橄欖棕漸層手腳與翡翠綠大眼）：入場懶躺於地→一飛沖天重砸落地「切換戰鬥模式」→開局立刻捧腹大笑施加玩家 3 秒緩速！' },
+      { tag: 'new', text: '重構沉重「一步一步踏步」壓迫步行動畫（含抬腿、重心轉移、重踏震地塵土與肚皮物理晃動），並實裝完整三階段招式：結印雙指虛影→奶蛋發射（可彈反／擊碎）、粉色長舌斜下鞭擊、伸縮長臂橫掃、大胃袋壓頂、吞噬反吐（投技打斷噎住破防）、P2 奶家軍圍攻（撞到小傷＋擊退，一下打飛補 +15 MP）。' },
+      { tag: 'new', text: 'P3 絕境覺醒《雙手比耶吐舌・追蹤綠眼雷射波》：每 0.7 秒循環（0.4 秒鎖定＋0.3 秒持續追蹤發射雙道綠光），防禦必須全程撐完整條 0.3 秒光波，若防一半提早鬆開 L 鍵將會立刻遭到後續光波擊中！' }
+    ]
+  },
+  {
+    ver: 'v9.35.59',
+    title: '娛樂模式兩層選單重構、非對戰期中央彈窗好友約戰通知（可回傳拒絕理由／單向封鎖 5 分鐘）',
+    items: [
+      { tag: 'opt', text: '娛樂模式重構為「先選遊戲 → 進入再看介紹與設定」兩層流程：點開娛樂遊廊不再一進來就塞滿規則，而是呈現清爽的遊戲卡片選單，選定遊戲後再展開詳細玩法、難度與場景設定。' },
+      { tag: 'new', text: '好友約戰邀請全面升級：只要玩家不在對戰進行中，收到好友約戰會直接在畫面中央跳出顯眼通知彈窗（對戰中仍維持頂部不遮擋提示條）；內建「接受進房」、「拒絕（可輸入或快選理由即時回傳給邀請者）」、「封鎖 5 分鐘（5 分鐘內不再收到該好友邀請，但不影響你主動邀請對方）」。' }
+    ]
+  },
   {
     ver: 'v9.34.58',
     title: '修復 8 項實戰動畫、聊天室與火牆邊界 Bug，啟用累積改版次數版本號格式',
@@ -5795,6 +6022,10 @@ let funMode = null; // null | 'fireballDuel'
 let funDuelVersus = false;
 let savedNormalPick = null;
 const isFireballDuel = () => (mode === 'solo' || mode === 'versus') && funMode === 'fireballDuel';
+const isNaiwaBoss = () => mode === 'solo' && funMode === 'naiwaBoss';
+let naiwaDiff = 1; // 0: 普通 650HP (1復活), 1: 狂熱 900HP (1復活), 2: 地獄 1200HP (0復活)
+let naiwaCharIdx = 0;
+let naiwaBoss = null;
 let duelWallInset = 0;       // Shrinking flame wall inset from LEFT_W / RIGHT_W (0..460)
 let duelWallTargetInset = 0;
 let duelWallStage = 0;
@@ -5859,7 +6090,7 @@ function getP1Tag() {
   return mode === 'net' ? '你' : 'P1';
 }
 function isGhostMatch() {
-  if (isFireballDuel()) return false;
+  if (isFireballDuel() || isNaiwaBoss()) return false;
   return (mode === 'solo' && aiDiff === 5) || (mode === 'train' && trainAiMode === 'ghost');
 }
 function getActiveGhost() {
@@ -5873,6 +6104,7 @@ function getP2Tag() {
     const nm = sanitizePlayerName((g && g.name) || playerName);
     return nm ? `影·${nm}` : '影分身';
   }
+  if (isNaiwaBoss()) return '巨型奶蛙';
   if (mode === 'train') return '木樁';
   return 'AI';
 }
@@ -8348,7 +8580,7 @@ async function startSocialRuntime() {
         if (chg.type !== 'added') return;
         const d = chg.doc.data() || {};
         const inv = { id: chg.doc.id, ...d };
-        if (socialBlocks.has(inv.fromUid) || (inv.expiresAt && inv.expiresAt < now)) {
+        if (socialBlocks.has(inv.fromUid) || isInviteMuted(inv.fromUid) || (inv.expiresAt && inv.expiresAt < now)) {
           chg.doc.ref.delete().catch(() => {});
           return;
         }
@@ -8370,7 +8602,15 @@ async function startSocialRuntime() {
         if (Date.now() - (Number(d.createdAt) || 0) > 60000) return;
         if (socialProfile.manualStatus === 'dnd') return;
         playSfx('ui');
-        showToast(`👋 好友「${d.fromName || '武者'}」：${d.text || '向你打招呼！'}`, 3600);
+        if (d.kind === 'invite_decline') {
+          const msgTxt = d.text || '婉拒了你的約戰邀請';
+          showToast(`📩 好友「${d.fromName || '武者'}」${msgTxt}`, 4600);
+          if (currentScreen === 'net-room' && typeof appendNetChatLine === 'function') {
+            appendNetChatLine('', `${d.fromName || '好友'} ${msgTxt}`, true);
+          }
+        } else {
+          showToast(`👋 好友「${d.fromName || '武者'}」：${d.text || '向你打招呼！'}`, 3600);
+        }
       });
     }, () => {});
     _socialUnsubs.push(u6);
@@ -8401,11 +8641,63 @@ window.addEventListener('pagehide', () => {
   if (cloudUser) updateRealtimePresence(true);
 });
 
-// ---- Battle Invite Floating Banner Logic ----
+// ---- Battle Invite Centered Modal & 5-Min One-Way Mute Logic (v9.35.59) ----
+const INVITE_MUTE_KEY = 'lantern-fighters-inv-mute';
+let _invDeclineOpen = false;
+function loadInviteMuteMap() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(INVITE_MUTE_KEY) || '{}');
+    const now = Date.now(), clean = {};
+    if (obj && typeof obj === 'object') {
+      for (const k of Object.keys(obj)) {
+        if (Number(obj[k]) > now) clean[k] = Number(obj[k]);
+      }
+    }
+    return clean;
+  } catch (e) { return {}; }
+}
+let inviteMuteMap = loadInviteMuteMap();
+function saveInviteMuteMap() {
+  try { localStorage.setItem(INVITE_MUTE_KEY, JSON.stringify(inviteMuteMap)); } catch (e) {}
+}
+function isInviteMuted(uid) {
+  if (!uid) return false;
+  const until = Number(inviteMuteMap[uid]) || 0;
+  if (until <= Date.now()) {
+    if (until) { delete inviteMuteMap[uid]; saveInviteMuteMap(); }
+    return false;
+  }
+  return true;
+}
+function muteBattleInvitesFrom(uid, name = '好友', durMs = 5 * 60 * 1000) {
+  if (!uid) return;
+  inviteMuteMap[uid] = Date.now() + durMs;
+  saveInviteMuteMap();
+  showToast(`🔇 已暫時封鎖「${name}」的約戰邀請 5 分鐘（期間你仍可主動邀請對方）`, 3400);
+}
+function isActivelyInBattle() {
+  return currentScreen === 'play' && !matchOver && roundPhase !== 'over' && !victoryCut;
+}
+function setInviteDeclineBoxOpen(open) {
+  _invDeclineOpen = !!open;
+  if ($('inv-decline-box')) $('inv-decline-box').classList.toggle('open', _invDeclineOpen);
+  if ($('inv-actions-main')) $('inv-actions-main').style.display = _invDeclineOpen ? 'none' : '';
+  if (_invDeclineOpen && $('inv-reason-inp')) {
+    $('inv-reason-inp').value = '';
+    document.querySelectorAll('.inv-rchip').forEach(c => c.classList.remove('picked'));
+    setTimeout(() => { try { $('inv-reason-inp').focus(); } catch (e) {} }, 40);
+  }
+}
+
 function showIncomingBattleInvite(inv) {
   activeBattleInvite = inv;
   const el = $('invite-toast');
   if (!el) return;
+  setInviteDeclineBoxOpen(false);
+  const inBattle = isActivelyInBattle();
+  el.classList.toggle('is-center', !inBattle);
+  if ($('invite-backdrop')) $('invite-backdrop').classList.toggle('show', !inBattle);
+
   const prof = socialProfilesCache.get(inv.fromUid) || { name: inv.fromName, photoURL: inv.fromPhoto || '', avatarType: inv.fromAvatar || 'auto', titleTier: inv.fromTier || 0 };
   const av = $('inv-avatar');
   if (av) {
@@ -8421,14 +8713,16 @@ function showIncomingBattleInvite(inv) {
   }
   const winTxt = inv.winTarget === 1 ? '一戰定勝負' : inv.winTarget === 3 ? '五戰三勝' : '三戰兩勝';
   if ($('inv-title')) $('inv-title').textContent = `⚔ ${inv.fromName || '好友'} 邀請你切磋！`;
-  if ($('inv-sub')) $('inv-sub').textContent = `房號 ${inv.roomCode} · ${winTxt}${currentScreen === 'play' ? '（點接受將離開目前對戰）' : ''}`;
+  if ($('inv-sub')) $('inv-sub').textContent = `房號 ${inv.roomCode} · ${winTxt}${inBattle ? '（對戰中：接受將離開本局）' : ''}`;
   el.classList.add('show');
   playSfx('parry', W / 2);
   if (inviteCountdownTimer) clearInterval(inviteCountdownTimer);
-  const startMs = Date.now(), expMs = Math.max(startMs + 5000, inv.expiresAt || (startMs + 30000));
+  const startMs = Date.now(), expMs = Math.max(startMs + 8000, inv.expiresAt || (startMs + 30000));
   const totalMs = expMs - startMs;
   if ($('inv-bar-fill')) $('inv-bar-fill').style.width = '100%';
   inviteCountdownTimer = setInterval(() => {
+    // Pause auto-expire while user is typing a decline reason!
+    if (_invDeclineOpen) return;
     const rem = expMs - Date.now();
     if (rem <= 0) { dismissBattleInvite(true); return; }
     if ($('inv-bar-fill')) $('inv-bar-fill').style.width = `${clamp((rem / totalMs) * 100, 0, 100)}%`;
@@ -8439,10 +8733,45 @@ function dismissBattleInvite(deleteRemote = true) {
   if (inviteCountdownTimer) { clearInterval(inviteCountdownTimer); inviteCountdownTimer = null; }
   const inv = activeBattleInvite;
   activeBattleInvite = null;
-  if ($('invite-toast')) $('invite-toast').classList.remove('show');
+  setInviteDeclineBoxOpen(false);
+  if ($('invite-toast')) {
+    $('invite-toast').classList.remove('show');
+    $('invite-toast').classList.remove('is-center');
+  }
+  if ($('invite-backdrop')) $('invite-backdrop').classList.remove('show');
   if (deleteRemote && inv && inv.id && cloudUser && fbDb) {
     fbDb.collection('battleInvites').doc(cloudUser.uid).collection('inbox').doc(inv.id).delete().catch(() => {});
   }
+}
+
+async function declineBattleInviteWithReason(rawReason = '') {
+  const inv = activeBattleInvite;
+  if (!inv) { dismissBattleInvite(true); return; }
+  const reason = String(rawReason || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 40);
+  const targetUid = inv.fromUid;
+  const targetName = inv.fromName || '好友';
+  dismissBattleInvite(true);
+  if (cloudUser && fbDb && targetUid) {
+    const me = buildMyPublicProfileObj();
+    const replyText = reason ? `婉拒了你的約戰：「${reason}」` : '婉拒了你的約戰邀請';
+    fbDb.collection('friendPokes').doc(targetUid).collection('inbox').add({
+      kind: 'invite_decline',
+      fromUid: cloudUser.uid,
+      fromName: me.name || '武者',
+      text: replyText,
+      reason,
+      createdAt: Date.now()
+    }).catch(() => {});
+  }
+  showToast(reason ? `已拒絕「${targetName}」並回傳：「${reason}」` : `已拒絕「${targetName}」的約戰邀請`, 2600);
+}
+
+function muteCurrentBattleInvite5Min() {
+  const inv = activeBattleInvite;
+  if (!inv) return;
+  const uid = inv.fromUid, name = inv.fromName || '好友';
+  dismissBattleInvite(true);
+  muteBattleInvitesFrom(uid, name, 5 * 60 * 1000);
 }
 
 async function acceptBattleInvite() {
@@ -9970,9 +10299,11 @@ const BATTLE_QUICK_CHATS = [
   '別跑！', '手下留情', '看我反殺！', '失誤了…', '帥呆了！'
 ];
 function getMatchWinTarget() {
+  if (isNaiwaBoss()) return 1;
   return mode === 'net' ? clamp(Number(netRoomSettings.winTarget) || 2, 1, 3) : 2;
 }
 function getMatchRoundSec() {
+  if (isNaiwaBoss()) return 0;
   if (mode === 'net') {
     const rs = Number(netRoomSettings.roundSec);
     return (rs === 0 || rs === 60 || rs === 99) ? rs : 99;
@@ -15393,7 +15724,1472 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   ctx.restore();
 }
 
+
+/* ===== 15.5 GIANT 3D-CLAY NAIWA (奶蛙) BOSS MODE ENGINE (v9.36.60) ===== */
+const NAIWA_DIFF_CFG = [
+  { name: '普通討伐', hp: 650, revives: 1, dmgMul: 0.85, spdMul: 0.92, cdMul: 1.18 },
+  { name: '狂熱奶潮', hp: 900, revives: 1, dmgMul: 1.00, spdMul: 1.00, cdMul: 1.00 },
+  { name: '地獄迷因王', hp: 1200, revives: 0, dmgMul: 1.22, spdMul: 1.14, cdMul: 0.82 }
+];
+
+function playNaiwaSfx(kind, x = W / 2) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  if (pan) { pan.pan.value = clamp((x - WORLD_W / 2) / (WORLD_W / 2), -0.8, 0.8); pan.connect(compNode); }
+  const out = pan || compNode;
+  let pending = 0;
+  const done = (fn) => { try { fn(); } catch (e) {} pending -= 1; if (pending <= 0 && pan) { try { pan.disconnect(); } catch (e) {} } };
+  const osc = (f0, f1, dur, wave, vol, delay = 0) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    pending += 1;
+    o.type = wave;
+    o.frequency.setValueAtTime(Math.max(24, f0), t + delay);
+    o.frequency.exponentialRampToValueAtTime(Math.max(24, f1), t + delay + dur);
+    g.gain.setValueAtTime(0.001, t + delay);
+    g.gain.linearRampToValueAtTime(vol, t + delay + Math.min(0.015, dur * 0.25));
+    g.gain.exponentialRampToValueAtTime(0.001, t + delay + dur);
+    o.onended = () => done(() => { o.disconnect(); g.disconnect(); });
+    o.connect(g); g.connect(out);
+    o.start(t + delay); o.stop(t + delay + dur + 0.02);
+  };
+  if (kind === 'step') {
+    osc(86, 32, 0.16, 'sine', 0.34);
+    osc(135, 48, 0.10, 'triangle', 0.14);
+  } else if (kind === 'laugh') {
+    for (let k = 0; k < 5; k++) {
+      const d = k * 0.12;
+      const baseF = 240 + (k % 2) * 35 - k * 12;
+      osc(baseF, baseF * 1.48, 0.09, 'sawtooth', 0.14, d);
+      osc(baseF * 0.52, baseF * 0.42, 0.10, 'triangle', 0.16, d);
+    }
+  } else if (kind === 'seal') {
+    osc(196, 192, 0.65, 'sine', 0.30);
+    osc(392, 384, 0.52, 'triangle', 0.18);
+    osc(587.3, 880, 0.34, 'sine', 0.13, 0.06);
+  } else if (kind === 'tongue') {
+    osc(320, 920, 0.11, 'triangle', 0.24);
+    osc(880, 210, 0.16, 'sawtooth', 0.16, 0.09);
+  } else if (kind === 'beam_chg') {
+    osc(280, 1180, 0.36, 'sine', 0.18);
+    osc(140, 560, 0.36, 'triangle', 0.14);
+  } else if (kind === 'beam_fire') {
+    osc(920, 740, 0.29, 'sawtooth', 0.22);
+    osc(145, 96, 0.29, 'square', 0.15);
+    osc(1480, 1120, 0.26, 'sine', 0.12);
+  } else if (kind === 'pop') {
+    osc(360, 880, 0.09, 'sine', 0.24);
+    osc(760, 180, 0.11, 'triangle', 0.14, 0.04);
+  } else if (kind === 'stagger') {
+    osc(340, 72, 0.55, 'sawtooth', 0.28);
+    osc(120, 38, 0.62, 'sine', 0.36);
+  } else if (kind === 'revive') {
+    osc(293.7, 587.3, 0.45, 'triangle', 0.24);
+    osc(440, 880, 0.55, 'sine', 0.22, 0.08);
+  }
+}
+
+function createNaiwaBossState(x) {
+  const cfg = NAIWA_DIFF_CFG[clamp(naiwaDiff | 0, 0, 2)] || NAIWA_DIFF_CFG[1];
+  return {
+    x, y: FLOOR, vx: 0, vy: 0, facing: -1,
+    hp: cfg.hp, maxHp: cfg.hp, hpTrail: cfg.hp,
+    stagger: 0, staggerMax: 100, staggerT: 0,
+    phase: 1, didP2Note: false, didP3Cut: false, p3CutT: 0,
+    action: 'recline', actT: 0, actDur: 160, cd: 36,
+    didOpeningLaugh: false,
+    introT: 0, introDur: 158, introSfxJump: false, introSfxLand: false,
+    walkCycle: 0, lastStepIdx: -1,
+    bellyJiggle: 0, bellyVel: 0, squash: 1, squashVel: 0,
+    hitFlash: 0,
+    phantomT: 0, phantomMax: 36,
+    tongueTipX: x - 140, tongueTipY: FLOOR - 24, tongueTargetX: x - 200, tongueTargetY: FLOOR - 24, tongueExt: 0, tongueHit: false,
+    armExt: 0, armHit: false,
+    slamTargetX: x - 220, slamHit: false, slamPhase: 0,
+    inhaleSwallowed: 0, inhaleSpitDone: false,
+    beamPulseIdx: 0, beamPulseMax: 4, beamPulseT: 0,
+    beamTrackX: x - 240, beamTrackY: FLOOR - 78,
+    beamActive: false, beamBlockedThisPulse: false, beamHitThisPulse: false,
+    minions: [], eggs: [], laughWaves: [],
+    revivesLeft: cfg.revives,
+    elapsedSec: 0,
+    bannerT: 0, bannerMax: 72, bannerMain: '', bannerSub: '', bannerCol: '#e53935',
+    lastAtk: '',
+    diffCfg: cfg
+  };
+}
+
+function triggerNaiwaBanner(main, sub = '', col = '#d42c24', dur = 72) {
+  if (!naiwaBoss) return;
+  naiwaBoss.bannerT = dur;
+  naiwaBoss.bannerMax = dur;
+  naiwaBoss.bannerMain = main;
+  naiwaBoss.bannerSub = sub;
+  naiwaBoss.bannerCol = col;
+}
+
+function syncNaiwaProxy() {
+  if (!naiwaBoss || !p2) return;
+  p2.isNaiwaBoss = true;
+  p2.x = naiwaBoss.x;
+  p2.y = naiwaBoss.y;
+  p2.vx = naiwaBoss.vx;
+  p2.vy = naiwaBoss.vy;
+  p2.facing = naiwaBoss.facing;
+  p2.hp = naiwaBoss.hp;
+  p2.maxHp = naiwaBoss.maxHp;
+  p2.hpTrail = naiwaBoss.hpTrail;
+  p2.guard = Math.max(0, 100 - naiwaBoss.stagger);
+  p2.guardBroken = naiwaBoss.action === 'staggered' ? naiwaBoss.staggerT : 0;
+  p2.state = naiwaBoss.action === 'ko' ? 'ko' : (naiwaBoss.action === 'staggered' ? 'hit' : 'idle');
+  p2.hitFlash = Math.max(p2.hitFlash || 0, naiwaBoss.hitFlash);
+  p2.armor = (naiwaBoss.action === 'staggered' || naiwaBoss.action === 'ko') ? 0 : 99;
+}
+
+function addNaiwaStagger(amt, hx, hy) {
+  const b = naiwaBoss;
+  if (!b || b.action === 'ko' || b.action === 'staggered' || b.hp <= 0) return;
+  b.stagger = Math.min(b.staggerMax, b.stagger + amt);
+  if (b.stagger >= b.staggerMax) {
+    b.stagger = 0;
+    b.action = 'staggered';
+    b.actT = 0;
+    b.staggerT = 210; // 3.5 seconds kneeling & gasping!
+    b.vx = 0; b.vy = 0; b.y = FLOOR;
+    b.tongueExt = 0; b.armExt = 0; b.beamActive = false; b.phantomT = 0;
+    playNaiwaSfx('stagger', b.x);
+    playSfx('crush', b.x);
+    triggerShake(11, 14, 0, 1);
+    triggerImpactFrame(2, '#ffe878');
+    addRing(b.x, FLOOR - 90, '#ffe478', 24, 210, 26, 6, 0.85, 'shock');
+    addPopup(b.x, FLOOR - 235, '笑到岔氣！破防 1.45× 傷！', '#ffe478', 1.32);
+    triggerNaiwaBanner('破防！笑到岔氣！', '3.5 秒全開破綻 · 受傷 ×1.45', '#e5a020', 78);
+  }
+}
+
+function checkNaiwaReviveP1() {
+  if (!isNaiwaBoss() || !naiwaBoss || p1.hp > 0) return false;
+  if (naiwaBoss.revivesLeft > 0) {
+    naiwaBoss.revivesLeft -= 1;
+    p1.hp = p1.maxHp;
+    p1.hpTrail = p1.maxHp;
+    p1.mp = Math.min(100, p1.mp + 50);
+    p1.guard = 100;
+    p1.guardBroken = 0;
+    p1.slowFrames = 0; p1.burnFrames = 0; p1.dizzyFrames = 0;
+    p1.state = 'idle'; p1.stun = 0; p1.vx = 0; p1.vy = 0; p1.y = FLOOR;
+    p1.invuln = 96;
+    playNaiwaSfx('revive', p1.x);
+    playSfx('gong', p1.x);
+    triggerShake(10, 14);
+    triggerImpactFrame(2, '#ffe88c');
+    addRing(p1.x, FLOOR - 70, '#ffe68c', 22, 240, 28, 6, 0.9, 'lotus');
+    addSparks(p1.x, FLOOR - 90, 22, '#fff5cc', 12, -0.06, 4.2);
+    addPopup(p1.x, FLOOR - 165, '🔥 不屈鬥魂！滿血復活！', '#ffe882', 1.38);
+    const pushDir = Math.sign(naiwaBoss.x - p1.x) || 1;
+    naiwaBoss.x = clamp(naiwaBoss.x + pushDir * 140, LEFT_W + 60, RIGHT_W - 60);
+    for (const mn of naiwaBoss.minions) {
+      if (mn.alive) { mn.alive = false; mn.hitT = 28; mn.flyVx = (Math.sign(mn.x - p1.x) || 1) * 14; mn.flyVy = -11; }
+    }
+    return true;
+  }
+  return false;
+}
+
+function hitPlayerFromBoss(dmgBase, gDmg, kb, vy, opts = {}) {
+  if (!naiwaBoss || !p1 || p1.hp <= 0 || p1.state === 'ko') return 'skip';
+  if (p1.invuln > 0 && !opts.ignoreInvuln) return 'skip';
+  const b = naiwaBoss;
+  const dmg = Math.max(1, Math.round(dmgBase * b.diffCfg.dmgMul));
+  const dir = opts.dir != null ? opts.dir : (Math.sign(p1.x - b.x) || b.facing || -1);
+  const hx = opts.hx != null ? opts.hx : p1.x;
+  const hy = opts.hy != null ? opts.hy : (p1.y - 84);
+
+  const canBlock = !opts.unblockable && p1.state === 'block' && p1.guardBroken <= 0;
+  const guardOk = canBlock && (
+    (opts.low && p1.crouchFlag) ||
+    (opts.over && !p1.crouchFlag) ||
+    (!opts.low && !opts.over)
+  );
+
+  if (guardOk) {
+    if (p1.blockFrames <= PARRY_WINDOW && !opts.noParry) {
+      p1.parryFlash = 14;
+      p1.invuln = Math.max(p1.invuln, 14);
+      gainMp(p1, 16);
+      matchStats[0].parries = (matchStats[0].parries || 0) + 1;
+      playSfx('parry', hx);
+      addRing(hx, hy, '#ffe88a', 14, 128, 18, 6, 1, 'parry');
+      addImpactStar(hx, hy, '#fff6cc', 56, 12);
+      addPopup(hx, hy - 56, opts.parryText || '精準彈反！+破防', '#ffe882', 1.24);
+      hitstop = 7; triggerShake(5, 7);
+      if (opts.parryStagger) addNaiwaStagger(opts.parryStagger, b.x, b.y - 120);
+      return 'parried';
+    }
+    p1.guard = Math.max(0, p1.guard - gDmg);
+    p1.guardRegenDelay = GUARD_REGEN_DELAY;
+    p1.blockRecoil = 6;
+    p1.x = clamp(p1.x + dir * (opts.blockPush != null ? opts.blockPush : 7), LEFT_W, RIGHT_W);
+    playSfx('block', hx);
+    addSparks(hx, hy, opts.beamTick ? 5 : 8, opts.beamTick ? '#6eff88' : '#7ef2ff', 8, 0.14, 3.2);
+    if (p1.guard <= 0) {
+      p1.guardBroken = 180;
+      p1.state = 'hit'; p1.stun = 34; p1.dizzyFrames = 34;
+      playSfx('crush', hx);
+      addPopup(hx, hy - 58, '破防！', '#ff6452', 1.25);
+    }
+    return 'blocked';
+  }
+
+  p1.hp = Math.max(0, p1.hp - dmg);
+  matchStats[1].totalDmg += dmg;
+  p1.hitFlash = opts.heavy ? 10 : 7;
+  p1.hitFlashCol = opts.beamTick ? 'rgba(96,255,130,0.92)' : 'rgba(255,232,128,0.92)';
+  p1.hitZone = opts.low ? 'low' : 'mid';
+  p1.hitDirX = dir;
+  gainMp(p1, Math.min(10, Math.round(dmg * 0.55)));
+  addDamagePopup(hx, hy - 18, dmg, opts.heavy ? 'heavy' : 'normal');
+  playSfx(opts.heavy ? 'heavy' : 'hit', hx);
+  addDirSparks(hx, hy, dir, opts.heavy ? 16 : 9, opts.sparkCol || '#ffe478', 11, 0.72, 4.2);
+  addRing(hx, hy, opts.sparkCol || '#ffd966', 12, opts.heavy ? 92 : 56, 14, 5, 1);
+  if (opts.popup) addPopup(hx, hy - 54, opts.popup, opts.popupCol || '#ff8866', 1.18);
+  if (opts.slowFrames) {
+    p1.slowFrames = Math.max(p1.slowFrames || 0, opts.slowFrames);
+    addRing(p1.x, FLOOR - 10, '#a8ff78', 16, 86, 20, 5, 0.28);
+  }
+  hitstop = opts.heavy ? 8 : 4;
+  triggerShake(opts.heavy ? 10 : 5, opts.heavy ? 12 : 7, dir, 0.7);
+
+  if (p1.hp <= 0) {
+    if (checkNaiwaReviveP1()) return 'revived';
+    p1.state = 'ko'; p1.vx = dir * 10; p1.vy = -12;
+    slowMoFrames = 24;
+    hitstop = 14; triggerShake(14, 22);
+    return 'ko';
+  }
+  if (opts.launch) {
+    p1.state = 'knocked'; p1.stun = 34; p1.bounced = false; p1.canWallBounce = true; p1.wallBounced = false;
+    p1.vx = dir * kb; p1.vy = vy || -10.5;
+    if (p1.y >= FLOOR) p1.y = FLOOR - 4;
+  } else {
+    p1.state = 'hit'; p1.stun = opts.stun || 18;
+    p1.vx = dir * kb; p1.vy = vy || -2.2;
+    if (p1.vy < -1 && p1.y >= FLOOR) p1.y = FLOOR - 2;
+  }
+  p1.moveId = 0; p1.moveFrame = 0; p1.airSuper = false; p1.comboStep = 0;
+  return 'hit';
+}
+
+function pointToSegDist(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq < 0.0001) return Math.hypot(px - x1, py - y1);
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+function getNaiwaEyeWorldPos(b) {
+  const cx = b.x;
+  const cy = b.y - 178 * b.squash;
+  return [
+    { x: cx - 30, y: cy - 6 },
+    { x: cx + 30, y: cy - 6 }
+  ];
+}
+
+function startNaiwaAction(b, act) {
+  b.action = act;
+  b.actT = 0;
+  b.lastAtk = act;
+  b.tongueExt = 0; b.tongueHit = false;
+  b.armExt = 0; b.armHit = false;
+  b.slamHit = false; b.slamPhase = 0;
+  b.inhaleSwallowed = 0; b.inhaleSpitDone = false;
+  b.beamActive = false; b.beamPulseIdx = 0; b.beamPulseT = 0;
+  b.beamBlockedThisPulse = false; b.beamHitThisPulse = false;
+  b.facing = p1.x >= b.x ? 1 : -1;
+
+  if (act === 'laugh') {
+    b.actDur = 68;
+    playNaiwaSfx('laugh', b.x);
+    if (!b.didOpeningLaugh) {
+      b.didOpeningLaugh = true;
+      triggerNaiwaBanner('哈哈哈！太慢啦！', '捧腹嘲笑 · 玩家 3 秒緩速！', '#c99318', 78);
+    }
+  } else if (act === 'tongue') {
+    b.actDur = 58;
+    b.tongueTargetX = clamp(p1.x + (p1.vx || 0) * 10, LEFT_W + 24, RIGHT_W - 24);
+    b.tongueTargetY = Math.min(FLOOR - 14, p1.y - 34);
+    b.tongueTipX = b.x + b.facing * 26;
+    b.tongueTipY = b.y - 196;
+  } else if (act === 'egg') {
+    b.actDur = 68;
+    b.phantomT = 36; b.phantomMax = 36;
+    playNaiwaSfx('seal', b.x);
+    addRing(b.x, b.y - 140, '#a6ff88', 24, 190, 26, 4, 0.85, 'jade');
+    addPopup(b.x, b.y - 265, '領域結印・奶蛋！', '#ffe678', 1.18);
+  } else if (act === 'armSweep') {
+    b.actDur = 56;
+  } else if (act === 'bellySlam') {
+    b.actDur = 112;
+    b.slamTargetX = clamp(p1.x, LEFT_W + 80, RIGHT_W - 80);
+    playSfx('dash', b.x);
+  } else if (act === 'summonArmy') {
+    b.actDur = 52;
+    playNaiwaSfx('laugh', b.x);
+    triggerNaiwaBanner('「奶家軍」集結！', '小心衝撞！一下即可打飛並 +15 MP', '#429c46', 70);
+  } else if (act === 'inhale') {
+    b.actDur = 84;
+    addPopup(b.x, b.y - 255, '大胃袋吞噬！（U 投技可打斷）', '#ffe48c', 1.08);
+  } else if (act === 'eyeBeam') {
+    b.beamPulseMax = b.diffCfg.hp >= 1200 ? 5 : 4;
+    b.actDur = 20 + b.beamPulseMax * 42 + 24;
+    b.beamTrackX = p1.x;
+    b.beamTrackY = p1.y - 78;
+    playNaiwaSfx('seal', b.x);
+    triggerNaiwaBanner('✌ 綠眼追蹤光波 ✌', '每 0.7s 發射 0.3s · 防禦須撐完整條光波！', '#269c4a', 84);
+  }
+}
+
+function chooseNextNaiwaAttack(b) {
+  const dist = Math.abs(p1.x - b.x);
+  const pool = [];
+  if (b.phase >= 3) {
+    pool.push('eyeBeam', 'eyeBeam', 'egg', 'tongue', 'bellySlam', 'summonArmy', 'armSweep');
+  } else if (b.phase === 2) {
+    pool.push('egg', 'tongue', 'summonArmy', 'inhale', 'bellySlam', 'armSweep', 'laugh');
+  } else {
+    pool.push('egg', 'tongue', 'armSweep', 'bellySlam', 'laugh');
+  }
+  if (dist < 220) pool.push('armSweep', 'tongue', 'bellySlam');
+  else if (dist > 340) pool.push('egg', 'tongue', 'bellySlam');
+  if (b.phase >= 2 && b.minions.filter(m => m.alive).length === 0) pool.push('summonArmy');
+  const filtered = pool.filter(a => a !== b.lastAtk);
+  const pick = (filtered.length ? filtered : pool)[Math.floor(Math.random() * (filtered.length ? filtered.length : pool.length))];
+  startNaiwaAction(b, pick);
+}
+
+function stepNaiwaIntro() {
+  const b = naiwaBoss;
+  if (!b) return;
+  b.introT += 1;
+  const t = b.introT;
+  b.facing = p1.x >= b.x ? 1 : -1;
+
+  if (t < 72) {
+    b.action = 'recline';
+    b.y = FLOOR;
+  } else if (t < 86) {
+    b.action = 'introJump';
+    b.squash = lerp(1, 0.72, (t - 72) / 14);
+    b.y = FLOOR;
+  } else if (t < 126) {
+    b.action = 'introJump';
+    if (!b.introSfxJump) {
+      b.introSfxJump = true;
+      playSfx('dash', b.x);
+      addDust(b.x, FLOOR, 0, 12);
+    }
+    const u = (t - 86) / 40;
+    b.y = FLOOR - Math.sin(u * Math.PI) * 330;
+    b.squash = 1 + Math.sin(u * Math.PI) * 0.22;
+  } else {
+    b.action = 'introLand';
+    b.y = FLOOR;
+    if (!b.introSfxLand) {
+      b.introSfxLand = true;
+      b.squash = 0.68; b.squashVel = 0.06;
+      b.bellyVel = 10;
+      playSfx('quake', b.x);
+      playSfx('gong', b.x);
+      triggerShake(14, 18, 0, 1);
+      addGroundCrack(b.x, 120, 'slam', 360);
+      addRing(b.x, FLOOR, '#ffe478', 24, 240, 26, 6, 0.26, 'shock');
+      addDust(b.x, FLOOR, -1, 12); addDust(b.x, FLOOR, 1, 12);
+      triggerNaiwaBanner('切換戰鬥模式！', '巨型奶蛙・似龍非龍降臨', '#d62420', 84);
+    }
+  }
+  b.squashVel += (1 - b.squash) * 0.22;
+  b.squashVel *= 0.76;
+  b.squash = clamp(b.squash + b.squashVel, 0.62, 1.32);
+  b.bellyVel += -b.bellyJiggle * 0.18;
+  b.bellyVel *= 0.84;
+  b.bellyJiggle = clamp(b.bellyJiggle + b.bellyVel, -18, 18);
+  syncNaiwaProxy();
+
+  if (t >= b.introDur) {
+    roundPhase = 'fight';
+    inputBuf.length = 0;
+    startNaiwaAction(b, 'laugh');
+  }
+}
+
+function stepNaiwaBoss() {
+  const b = naiwaBoss;
+  if (!b) return;
+  if (roundPhase === 'fight' && b.action !== 'ko') b.elapsedSec += 1 / 60;
+  if (b.bannerT > 0) b.bannerT -= 1;
+  if (b.hitFlash > 0) b.hitFlash -= 1;
+  if (b.phantomT > 0) b.phantomT -= 1;
+  if (b.p3CutT > 0) b.p3CutT -= 1;
+  b.hpTrail = lerp(b.hpTrail, b.hp, 0.08);
+
+  b.squashVel += (1 - b.squash) * 0.22;
+  b.squashVel *= 0.76;
+  b.squash = clamp(b.squash + b.squashVel, 0.65, 1.30);
+  b.bellyVel += -b.bellyJiggle * 0.18;
+  b.bellyVel *= 0.84;
+  b.bellyJiggle = clamp(b.bellyJiggle + b.bellyVel, -20, 20);
+
+  const hpPct = b.hp / b.maxHp;
+  if (b.hp > 0 && b.phase < 2 && hpPct <= 0.65) {
+    b.phase = 2;
+    playSfx('gong', b.x);
+    triggerShake(9, 12);
+    triggerNaiwaBanner('第二階段・狂熱奶潮！', '奶家軍集結・大胃袋吞噬解禁！', '#d97a16', 84);
+  }
+  if (b.hp > 0 && b.phase < 3 && hpPct <= 0.30 && !b.didP3Cut) {
+    b.phase = 3;
+    b.didP3Cut = true;
+    b.p3CutT = 64;
+    superDim = 48;
+    playNaiwaSfx('seal', b.x);
+    playSfx('quake', b.x);
+    triggerShake(13, 18);
+    triggerImpactFrame(2, '#6eff8a');
+    triggerNaiwaBanner('似龍非龍・萬蛙降臨！', '第三階段覺醒 · 綠眼追蹤光波解禁！', '#1f9c4a', 100);
+    if (b.action !== 'staggered') startNaiwaAction(b, 'eyeBeam');
+  }
+
+  if (b.hp <= 0 || b.action === 'ko') {
+    b.action = 'ko';
+    b.actT += 1;
+    b.y = Math.min(FLOOR, b.y + 6);
+    b.beamActive = false; b.tongueExt = 0; b.armExt = 0;
+    b.eggs.length = 0; b.laughWaves.length = 0;
+    for (const mn of b.minions) if (mn.alive) { mn.alive = false; mn.hitT = 24; mn.flyVx = (Math.random() - 0.5) * 16; mn.flyVy = -11; }
+    syncNaiwaProxy();
+    return;
+  }
+
+  b.actT += 1;
+  const dist = Math.abs(p1.x - b.x);
+
+  if (b.action === 'staggered') {
+    b.staggerT -= 1;
+    b.y = FLOOR; b.vx = 0;
+    if (b.staggerT <= 0) {
+      b.action = 'idle'; b.actT = 0; b.cd = 18;
+      b.squashVel = 0.08;
+      addPopup(b.x, b.y - 230, '喘過氣了！', '#ffe478', 1.06);
+    }
+  } else if (b.action === 'laugh') {
+    b.vx = 0; b.y = FLOOR;
+    b.bellyJiggle = Math.sin(b.actT * 0.65) * 11;
+    if (b.actT === 14 || b.actT === 34) {
+      b.laughWaves.push({
+        x: b.x, y: b.y - 140, r: 42, maxR: b.actT === 14 ? 920 : 520,
+        hit: false, isOpening: (b.actT === 14 && b.elapsedSec < 3.0)
+      });
+      triggerShake(5, 7);
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(32 * b.diffCfg.cdMul); }
+  } else if (b.action === 'tongue') {
+    b.vx = 0; b.y = FLOOR;
+    const mx = b.x + b.facing * 26, my = b.y - 202;
+    if (b.actT < 22) {
+      if (b.actT < 16) {
+        b.facing = p1.x >= b.x ? 1 : -1;
+        b.tongueTargetX = clamp(p1.x + (p1.vx || 0) * 6, LEFT_W + 20, RIGHT_W - 20);
+        b.tongueTargetY = Math.min(FLOOR - 10, p1.y - 24);
+      }
+      b.tongueExt = 0;
+    } else if (b.actT <= 38) {
+      if (b.actT === 22) playNaiwaSfx('tongue', b.x);
+      const u = _eOutExpo((b.actT - 22) / 10);
+      b.tongueExt = clamp(u, 0, 1);
+      b.tongueTipX = lerp(mx, b.tongueTargetX, b.tongueExt);
+      b.tongueTipY = lerp(my, b.tongueTargetY, b.tongueExt);
+      if (!b.tongueHit && b.tongueExt > 0.35) {
+        const pCx = p1.x, pCy = p1.y - 76;
+        const dSeg = pointToSegDist(pCx, pCy, mx, my, b.tongueTipX, b.tongueTipY);
+        if (dSeg < 48) {
+          b.tongueHit = true;
+          const res = hitPlayerFromBoss(16, 22, 11, -6.5, {
+            hx: b.tongueTipX, hy: b.tongueTipY, heavy: true, sparkCol: '#ff8ea8',
+            parryStagger: 26, parryText: '彈反粉舌！+破防'
+          });
+          if (res === 'parried') b.actT = 39;
+        }
+      }
+    } else {
+      const u = clamp(1 - (b.actT - 38) / 16, 0, 1);
+      b.tongueExt = u;
+      b.tongueTipX = lerp(mx, b.tongueTargetX, u);
+      b.tongueTipY = lerp(my, b.tongueTargetY, u);
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.tongueExt = 0; b.cd = Math.round(36 * b.diffCfg.cdMul); }
+  } else if (b.action === 'egg') {
+    b.vx = 0; b.y = FLOOR;
+    const count = b.phase >= 3 ? 3 : b.phase === 2 ? 2 : 1;
+    const fireFrames = count === 3 ? [26, 38, 50] : count === 2 ? [28, 44] : [28];
+    const fi = fireFrames.indexOf(b.actT);
+    if (fi >= 0) {
+      playSfx('heavy', b.x);
+      b.bellyVel = -7;
+      const dir = p1.x >= b.x ? 1 : -1;
+      b.facing = dir;
+      const spd = (9.6 + b.phase * 1.1 + fi * 0.9) * b.diffCfg.spdMul;
+      const arcVy = fi === 1 ? -6.8 : (fi === 2 ? -3.4 : -1.5);
+      b.eggs.push({
+        x: b.x + dir * 68, y: b.y - 146,
+        vx: dir * spd, vy: arcVy, grav: fi === 1 ? 0.28 : 0.04,
+        r: 34, rot: 0, owner: 'boss', giant: false, life: 190
+      });
+      addSparks(b.x + dir * 68, b.y - 146, 10, '#ffe678', 8, 0.1, 3.6);
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(42 * b.diffCfg.cdMul); }
+  } else if (b.action === 'armSweep') {
+    b.vx = 0; b.y = FLOOR;
+    if (b.actT < 20) {
+      b.armExt = -0.25 * (b.actT / 20);
+    } else if (b.actT <= 36) {
+      if (b.actT === 20) playSfx('whiff', b.x);
+      b.armExt = Math.sin(((b.actT - 20) / 16) * Math.PI);
+      if (!b.armHit && b.armExt > 0.45) {
+        const reach = 320 * b.armExt;
+        const x0 = b.facing > 0 ? b.x + 20 : b.x - 20 - reach;
+        const x1 = b.facing > 0 ? b.x + 20 + reach : b.x - 20;
+        const aBox = { x0, x1, y0: b.y - 178, y1: b.y - 118 };
+        if (boxesHit(aBox, getHurtbox(p1))) {
+          b.armHit = true;
+          hitPlayerFromBoss(15, 22, 13, -7.2, {
+            hx: p1.x, hy: b.y - 146, heavy: true, launch: true,
+            parryStagger: 28, parryText: '彈反長臂！+破防'
+          });
+        }
+      }
+    } else {
+      b.armExt = 0;
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(34 * b.diffCfg.cdMul); }
+  } else if (b.action === 'bellySlam') {
+    if (b.actT < 16) {
+      b.squash = lerp(1, 0.72, b.actT / 16);
+      b.slamTargetX = clamp(p1.x, LEFT_W + 84, RIGHT_W - 84);
+    } else if (b.actT < 52) {
+      if (b.actT === 16) { playSfx('dash', b.x); addDust(b.x, FLOOR, 0, 10); }
+      if (b.actT < 36) b.slamTargetX = lerp(b.slamTargetX, clamp(p1.x, LEFT_W + 84, RIGHT_W - 84), 0.14);
+      const u = (b.actT - 16) / 36;
+      b.x = lerp(b.x, b.slamTargetX, 0.12);
+      b.y = FLOOR - Math.sin(u * Math.PI) * 340;
+      b.squash = 1.15;
+    } else if (b.actT === 52) {
+      b.y = FLOOR; b.squash = 0.62; b.squashVel = 0.05; b.bellyVel = 14;
+      playSfx('quake', b.x); playSfx('heavy', b.x);
+      triggerShake(14, 18, 0, 1);
+      addGroundCrack(b.x, 128, 'slam', 300);
+      addRing(b.x, FLOOR, '#ffd966', 24, 240, 24, 6, 0.25, 'shock');
+      addDust(b.x, FLOOR, -1, 12); addDust(b.x, FLOOR, 1, 12);
+      if (Math.abs(p1.x - b.x) < 156 && p1.y >= FLOOR - 96) {
+        hitPlayerFromBoss(22, 34, 15, -11.2, {
+          hx: p1.x, hy: FLOOR - 60, heavy: true, launch: true, low: true,
+          parryStagger: 32, parryText: '彈反壓頂！+大破防'
+        });
+      }
+    } else {
+      b.y = FLOOR;
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(30 * b.diffCfg.cdMul); }
+  } else if (b.action === 'summonArmy') {
+    b.vx = 0; b.y = FLOOR;
+    const total = b.phase >= 3 ? 4 : 3;
+    if (b.actT === 18) {
+      for (let k = 0; k < total; k++) {
+        const fromLeft = (k % 2 === 0);
+        const sx = fromLeft ? (LEFT_W + 10 - k * 42) : (RIGHT_W - 10 + k * 42);
+        const dir = fromLeft ? 1 : -1;
+        b.minions.push({
+          id: frameCount * 10 + k,
+          x: sx, y: FLOOR, vx: dir * (4.1 + (k % 3) * 0.55) * b.diffCfg.spdMul, vy: 0,
+          facing: dir, hopPhase: k * 1.4, alive: true, hitT: 0, flyVx: 0, flyVy: 0, rot: 0
+        });
+      }
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(36 * b.diffCfg.cdMul); }
+  } else if (b.action === 'inhale') {
+    b.vx = 0; b.y = FLOOR;
+    if (b.actT < 46) {
+      const pullDir = Math.sign(b.x - p1.x) || 1;
+      if (Math.abs(b.x - p1.x) < 460 && p1.state !== 'dash' && p1.state !== 'ukemi') {
+        p1.x = clamp(p1.x + pullDir * 1.75, LEFT_W, RIGHT_W);
+      }
+      if (b.actT % 6 === 0) addSparks(b.x + b.facing * 90, b.y - 175, 3, '#fff0a8', 4, 0, 2.8);
+      for (let pi = projectiles.length - 1; pi >= 0; pi--) {
+        const pr = projectiles[pi];
+        if (pr.owner === p1.slot && Math.abs(pr.x - b.x) < 160) {
+          b.inhaleSwallowed += 1;
+          b.bellyVel += 8;
+          playNaiwaSfx('pop', b.x);
+          addPopup(b.x, b.y - 240, '吞下去了！', '#ffe678', 1.15);
+          projectiles.splice(pi, 1);
+        }
+      }
+    } else if (b.actT === 54 && !b.inhaleSpitDone) {
+      b.inhaleSpitDone = true;
+      const dir = p1.x >= b.x ? 1 : -1;
+      b.facing = dir;
+      playSfx('heavy', b.x);
+      b.eggs.push({
+        x: b.x + dir * 74, y: b.y - 150,
+        vx: dir * (11.5 + b.inhaleSwallowed * 1.5), vy: -1.2, grav: 0.02,
+        r: b.inhaleSwallowed > 0 ? 52 : 38, rot: 0, owner: 'boss', giant: b.inhaleSwallowed > 0, life: 190
+      });
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.cd = Math.round(38 * b.diffCfg.cdMul); }
+  } else if (b.action === 'eyeBeam') {
+    // === IMAGE 6 POSE: Double-Peace Tongue-Out Tracking Emerald Eye-Lasers! ===
+    // Exact 0.7s (42f) cycle: 24f (0.4s) lock-on -> 18f (0.3s) continuous emerald beam!
+    b.vx = 0; b.y = FLOOR;
+    const tIn = b.actT - 20;
+    const totalPulseFrames = b.beamPulseMax * 42;
+    if (tIn >= 0 && tIn < totalPulseFrames) {
+      const pIdx = Math.floor(tIn / 42);
+      const pLocal = tIn % 42;
+      if (pLocal === 0) {
+        b.beamPulseIdx = pIdx;
+        b.beamBlockedThisPulse = false;
+        b.beamHitThisPulse = false;
+        playNaiwaSfx('beam_chg', b.x);
+      }
+      const trackRate = pLocal < 24 ? 0.24 : 0.13;
+      b.beamTrackX = lerp(b.beamTrackX, p1.x, trackRate);
+      b.beamTrackY = lerp(b.beamTrackY, p1.y - 76, trackRate);
+      b.beamActive = (pLocal >= 24);
+      if (pLocal === 24) {
+        playNaiwaSfx('beam_fire', b.x);
+        triggerShake(6, 12);
+      }
+      // Check every 3 frames during the 18f (0.3s) active laser!
+      // Releasing block partway immediately exposes player to the next tick of the same laser!
+      if (b.beamActive && (pLocal - 24) % 3 === 0 && !b.beamHitThisPulse) {
+        const eyes = getNaiwaEyeWorldPos(b);
+        const pCx = p1.x, pCy = p1.y - 78;
+        let inBeam = false;
+        for (const ey of eyes) {
+          const ang = Math.atan2(b.beamTrackY - ey.y, b.beamTrackX - ey.x);
+          const bx2 = ey.x + Math.cos(ang) * 1400;
+          const by2 = ey.y + Math.sin(ang) * 1400;
+          if (pointToSegDist(pCx, pCy, ey.x, ey.y, bx2, by2) < 42) { inBeam = true; break; }
+        }
+        if (inBeam) {
+          const wasBlocked = b.beamBlockedThisPulse;
+          const res = hitPlayerFromBoss(14, 5.5, 11, -5.5, {
+            hx: pCx, hy: pCy, heavy: true, beamTick: true, blockPush: 2.5,
+            sparkCol: '#56ff78',
+            parryStagger: 16, parryText: '彈反綠眼波！+破防',
+            popup: wasBlocked ? '防禦中斷！光波命中！' : '綠眼雷射！',
+            popupCol: '#6eff88'
+          });
+          if (res === 'blocked' || res === 'parried') {
+            b.beamBlockedThisPulse = true;
+          } else if (res === 'hit' || res === 'ko' || res === 'revived') {
+            b.beamHitThisPulse = true;
+          }
+        }
+      }
+    } else {
+      b.beamActive = false;
+    }
+    if (b.actT >= b.actDur) { b.action = 'idle'; b.actT = 0; b.beamActive = false; b.cd = Math.round(44 * b.diffCfg.cdMul); }
+  } else {
+    // === SLOW HEAVY STEP-BY-STEP WALKING ANIMATION ===
+    b.y = FLOOR;
+    b.facing = p1.x >= b.x ? 1 : -1;
+    if (b.cd > 0) b.cd -= 1;
+
+    if (dist > 170) {
+      b.action = 'walk';
+      b.walkCycle += 0.054 * b.diffCfg.spdMul;
+      const stepIdx = Math.floor(b.walkCycle / Math.PI);
+      const u = (b.walkCycle % Math.PI) / Math.PI;
+      const movePulse = (u > 0.24 && u < 0.78) ? Math.sin(((u - 0.24) / 0.54) * Math.PI) : 0;
+      const stepSpd = 3.25 * b.diffCfg.spdMul;
+      b.vx = b.facing * stepSpd * movePulse;
+      b.x = clamp(b.x + b.vx, LEFT_W + 76, RIGHT_W - 76);
+
+      if (u >= 0.80 && stepIdx !== b.lastStepIdx) {
+        b.lastStepIdx = stepIdx;
+        b.squashVel -= 0.048;
+        b.bellyVel += 5.2;
+        playNaiwaSfx('step', b.x);
+        triggerShake(3.2, 5, 0, 0.7);
+        const footOff = (stepIdx % 2 === 0 ? 1 : -1) * 34;
+        addDust(b.x + footOff, FLOOR, b.facing, 4);
+      }
+    } else {
+      b.action = 'idle';
+      b.vx = 0;
+    }
+
+    if (b.cd <= 0 && roundPhase === 'fight') {
+      chooseNextNaiwaAttack(b);
+    }
+  }
+
+  for (let i = b.laughWaves.length - 1; i >= 0; i--) {
+    const lw = b.laughWaves[i];
+    lw.r += lw.isOpening ? 16.5 : 11.5;
+    if (!lw.hit && roundPhase === 'fight') {
+      const dp = Math.hypot(p1.x - lw.x, (p1.y - 80) - lw.y);
+      if (Math.abs(dp - lw.r) < 34) {
+        lw.hit = true;
+        if (lw.isOpening) {
+          p1.slowFrames = Math.max(p1.slowFrames || 0, 180);
+          addRing(p1.x, FLOOR - 12, '#b8ff72', 16, 98, 22, 5, 0.28);
+          addPopup(p1.x, p1.y - 148, '嘲笑緩速 3 秒！', '#d8ff78', 1.24);
+          playSfx('block', p1.x);
+        } else {
+          hitPlayerFromBoss(10, 14, 7, -3.5, {
+            hx: p1.x, hy: p1.y - 86, slowFrames: 180, sparkCol: '#d8ff78',
+            parryStagger: 28, parryText: '彈反狂笑！+大破防',
+            popup: '笑聲緩速 3s！', popupCol: '#d8ff78'
+          });
+        }
+      }
+    }
+    if (lw.r >= lw.maxR) b.laughWaves.splice(i, 1);
+  }
+
+  const p1Hb = p1.state === 'attack' ? getMoveHitbox(p1) : null;
+  for (let i = b.eggs.length - 1; i >= 0; i--) {
+    const eg = b.eggs[i];
+    eg.x += eg.vx; eg.y += eg.vy; eg.vy += eg.grav;
+    if (eg.y > FLOOR - eg.r) {
+      eg.y = FLOOR - eg.r;
+      eg.vy = -Math.abs(eg.vy) * 0.72;
+      addDust(eg.x, FLOOR, Math.sign(eg.vx) || 1, 3);
+    }
+    eg.rot += eg.vx * 0.025;
+    eg.life -= 1;
+    const eBox = { x0: eg.x - eg.r, x1: eg.x + eg.r, y0: eg.y - eg.r, y1: eg.y + eg.r };
+
+    if (eg.owner === 'boss') {
+      if (p1Hb && boxesHit(p1Hb, eBox)) {
+        playNaiwaSfx('pop', eg.x);
+        addSparks(eg.x, eg.y, 12, '#ffe878', 9, 0.14, 4.0);
+        addPopup(eg.x, eg.y - 36, '擊碎奶蛋！', '#ffe88a', 1.05);
+        gainMp(p1, 8);
+        b.eggs.splice(i, 1); continue;
+      }
+      if (roundPhase === 'fight' && boxesHit(eBox, getHurtbox(p1))) {
+        const res = hitPlayerFromBoss(eg.giant ? 20 : 14, eg.giant ? 28 : 18, 10, -6.5, {
+          hx: eg.x, hy: eg.y, heavy: eg.giant, sparkCol: '#ffe668',
+          parryStagger: 22, parryText: '彈反奶蛋！反擊！'
+        });
+        if (res === 'parried') {
+          eg.owner = 'player';
+          eg.vx = -Math.sign(eg.vx || -1) * 18;
+          eg.vy = -2.2; eg.grav = 0.02; eg.life = 120;
+          continue;
+        }
+        addSparks(eg.x, eg.y, 14, '#ffe878', 10, 0.15, 4.2);
+        b.eggs.splice(i, 1); continue;
+      }
+    } else {
+      if (boxesHit(eBox, getHurtbox(p2))) {
+        const rdmg = eg.giant ? 44 : 28;
+        b.hp = Math.max(0, b.hp - rdmg);
+        b.hitFlash = 10; b.bellyVel -= 10;
+        addDamagePopup(eg.x, eg.y - 24, rdmg, 'counter');
+        addPopup(eg.x, eg.y - 62, '反彈奶蛋命中！', '#ffe878', 1.24);
+        playSfx('heavy', eg.x);
+        addSparks(eg.x, eg.y, 16, '#ffe878', 12, 0.14, 4.6);
+        addNaiwaStagger(30, eg.x, eg.y);
+        b.eggs.splice(i, 1); continue;
+      }
+    }
+    if (eg.life <= 0 || eg.x < -80 || eg.x > WORLD_W + 80) b.eggs.splice(i, 1);
+  }
+
+  for (let i = b.minions.length - 1; i >= 0; i--) {
+    const mn = b.minions[i];
+    if (!mn.alive) {
+      mn.hitT -= 1;
+      mn.x += mn.flyVx; mn.y += mn.flyVy; mn.flyVy += 0.65;
+      mn.rot += 0.34 * Math.sign(mn.flyVx || 1);
+      if (mn.hitT <= 0) b.minions.splice(i, 1);
+      continue;
+    }
+    mn.hopPhase += 0.19;
+    const wantDir = p1.x >= mn.x ? 1 : -1;
+    mn.vx = lerp(mn.vx, wantDir * 4.4 * b.diffCfg.spdMul, 0.045);
+    mn.facing = mn.vx >= 0 ? 1 : -1;
+    mn.x += mn.vx;
+    mn.y = FLOOR - Math.abs(Math.sin(mn.hopPhase)) * 22;
+
+    const mBox = { x0: mn.x - 26, x1: mn.x + 26, y0: mn.y - 66, y1: mn.y };
+
+    let killed = false;
+    if (p1Hb && boxesHit(p1Hb, mBox)) killed = true;
+    if (!killed) {
+      for (const pr of projectiles) {
+        if (pr.owner === p1.slot && Math.abs(pr.x - mn.x) < 52 && Math.abs(pr.y - (mn.y - 34)) < 58) { killed = true; break; }
+      }
+    }
+    if (!killed) {
+      for (const hz of groundHazards) {
+        if (hz.owner === p1.slot && hz.erupted && Math.abs(hz.x - mn.x) < hz.hw + 26) { killed = true; break; }
+      }
+    }
+    if (killed) {
+      mn.alive = false;
+      mn.hitT = 30;
+      const kDir = Math.sign(mn.x - p1.x) || p1.facing || 1;
+      mn.flyVx = kDir * 14.5;
+      mn.flyVy = -12.5;
+      gainMp(p1, 15);
+      playNaiwaSfx('pop', mn.x);
+      addSparks(mn.x, mn.y - 34, 10, '#ffe878', 9, 0.14, 3.6);
+      addPopup(mn.x, mn.y - 76, '擊飛奶家軍！+15 MP', '#8effc4', 1.06);
+      continue;
+    }
+
+    if (roundPhase === 'fight' && boxesHit(mBox, getHurtbox(p1))) {
+      const cDir = Math.sign(p1.x - mn.x) || mn.facing || 1;
+      const res = hitPlayerFromBoss(6, 10, 9.5, -4.8, {
+        hx: mn.x, hy: mn.y - 34, stun: 14, dir: cDir, sparkCol: '#ffe478',
+        parryStagger: 10, parryText: '彈飛小奶蛙！'
+      });
+      mn.alive = false;
+      mn.hitT = 26;
+      mn.flyVx = -cDir * 11;
+      mn.flyVy = -10;
+      if (res === 'parried') gainMp(p1, 15);
+      continue;
+    }
+    if (mn.x < -120 || mn.x > WORLD_W + 120) b.minions.splice(i, 1);
+  }
+
+  syncNaiwaProxy();
+}
+
+/* --- Soft 3D Matte Clay / Vinyl Naiwa Renderer (ZERO Black Ink Outlines — Matches Reference Photos!) --- */
+function drawClayOval(ctx, cx, cy, rx, ry, rot = 0, cTop = '#fff2a4', cMid = '#f6d860', cBot = '#c98e29') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (rot) ctx.rotate(rot);
+  const g = ctx.createRadialGradient(-rx * 0.28, -ry * 0.34, rx * 0.08, 0, 0, Math.max(rx, ry) * 1.15);
+  g.addColorStop(0, cTop);
+  g.addColorStop(0.54, cMid);
+  g.addColorStop(1, cBot);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawClayLimb(ctx, x0, y0, x1, y1, w0, w1, brownTip = true, fingers = 0, fingerDir = 0) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const ang = Math.atan2(dy, dx);
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.rotate(ang);
+
+  const g = ctx.createLinearGradient(0, -w0, 0, w0);
+  g.addColorStop(0, '#fff09c');
+  g.addColorStop(0.48, '#f5d55c');
+  g.addColorStop(1, '#c58c28');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(0, -w0);
+  ctx.lineTo(len, -w1);
+  ctx.arc(len, 0, w1, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(0, w0);
+  ctx.arc(0, 0, w0, Math.PI / 2, -Math.PI / 2);
+  ctx.closePath();
+  ctx.fill();
+
+  if (brownTip) {
+    ctx.save();
+    ctx.clip();
+    const bg = ctx.createLinearGradient(len * 0.42, 0, len + w1, 0);
+    bg.addColorStop(0, 'rgba(92,78,56,0)');
+    bg.addColorStop(0.48, 'rgba(96,82,58,0.78)');
+    bg.addColorStop(1, 'rgba(66,55,39,0.98)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(len * 0.35, -Math.max(w0, w1) - 4, len * 0.75 + w1 + 8, Math.max(w0, w1) * 2 + 8);
+    ctx.restore();
+  }
+
+  if (fingers > 0) {
+    ctx.translate(len, 0);
+    if (fingerDir) ctx.rotate(fingerDir);
+    for (let k = 0; k < fingers; k++) {
+      const fAng = ((k - (fingers - 1) * 0.5) / Math.max(1, fingers - 1)) * 1.15;
+      const fl = w1 * (fingers === 2 ? 1.85 : 1.05);
+      const fw = w1 * (fingers === 2 ? 0.44 : 0.32);
+      ctx.save();
+      ctx.rotate(fAng);
+      const fg = ctx.createRadialGradient(fl * 0.35, -fw * 0.3, 1, fl * 0.5, 0, fl);
+      fg.addColorStop(0, '#78684e');
+      fg.addColorStop(0.6, '#584b36');
+      fg.addColorStop(1, '#3b3224');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.ellipse(fl * 0.55, 0, fl * 0.62, fw, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function drawNaiwaEye3D(ctx, ex, ey, r, lookX = 0, lookY = 0, glowing = false) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(130,96,36,0.34)';
+  ctx.beginPath(); ctx.arc(ex, ey + 1.5, r * 1.12, 0, Math.PI * 2); ctx.fill();
+
+  const eg = ctx.createRadialGradient(ex - r * 0.25, ey - r * 0.3, r * 0.1, ex, ey, r);
+  if (glowing) {
+    eg.addColorStop(0, '#e6ffea');
+    eg.addColorStop(0.45, '#5aff7c');
+    eg.addColorStop(1, '#1a9c3c');
+  } else {
+    eg.addColorStop(0, '#cce3be');
+    eg.addColorStop(0.58, '#95b683');
+    eg.addColorStop(1, '#5b754f');
+  }
+  ctx.fillStyle = eg;
+  ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.fill();
+
+  const pr = r * (glowing ? 0.44 : 0.60);
+  const px = ex + clamp(lookX, -r * 0.24, r * 0.24);
+  const py = ey + clamp(lookY, -r * 0.22, r * 0.22);
+  ctx.fillStyle = glowing ? '#0b3818' : '#111314';
+  ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.beginPath(); ctx.arc(px - pr * 0.34, py - pr * 0.34, Math.max(1.5, pr * 0.28), 0, Math.PI * 2); ctx.fill();
+
+  if (glowing) {
+    ctx.globalCompositeOperation = 'lighter';
+    const gg = ctx.createRadialGradient(ex, ey, r * 0.2, ex, ey, r * 2.4);
+    gg.addColorStop(0, 'rgba(130,255,150,0.85)');
+    gg.addColorStop(0.5, 'rgba(46,230,96,0.36)');
+    gg.addColorStop(1, 'rgba(46,230,96,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(ex, ey, r * 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawNaiwaBellyPatch(ctx, cx, cy, rx, ry) {
+  ctx.save();
+  const bg = ctx.createRadialGradient(cx - rx * 0.14, cy - ry * 0.18, rx * 0.15, cx, cy, Math.max(rx, ry));
+  bg.addColorStop(0, 'rgba(253,246,228,0.96)');
+  bg.addColorStop(0.72, 'rgba(244,228,195,0.88)');
+  bg.addColorStop(0.92, 'rgba(235,204,132,0.35)');
+  bg.addColorStop(1, 'rgba(235,204,132,0)');
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+// === IMAGE 3 PHANTOM: Massive Domain-Expansion Hand-Seal Silhouette Behind Naiwa! ===
+function drawNaiwaSealPhantom(ctx, b, tSec) {
+  if (!b || b.phantomT <= 0) return;
+  const u = 1 - b.phantomT / (b.phantomMax || 36);
+  const alpha = u < 0.22 ? (u / 0.22) * 0.66 : clamp((1 - u) / 0.78, 0, 1) * 0.66;
+  const sc = 1.15 + u * 0.16;
+  ctx.save();
+  ctx.translate(b.x - b.facing * 26, FLOOR - 185 - u * 24);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = alpha;
+
+  const aura = ctx.createRadialGradient(0, -10, 20, 0, -10, 185);
+  aura.addColorStop(0, 'rgba(170,255,140,0.45)');
+  aura.addColorStop(0.55, 'rgba(255,216,88,0.22)');
+  aura.addColorStop(1, 'rgba(255,216,88,0)');
+  ctx.fillStyle = aura;
+  ctx.beginPath(); ctx.arc(0, -10, 185, 0, Math.PI * 2); ctx.fill();
+
+  drawClayOval(ctx, 0, 56, 84, 92, 0, '#fff4b0', '#f6cf54', '#c98e26');
+  drawNaiwaBellyPatch(ctx, 0, 62, 62, 64);
+  drawClayOval(ctx, 0, -48, 38, 62, -0.06, '#fff5b8', '#f7d864', '#cf9832');
+  drawNaiwaEye3D(ctx, -20, -82, 13, 0, 2, true);
+  drawNaiwaEye3D(ctx, 18, -80, 13, 0, 2, true);
+  ctx.strokeStyle = 'rgba(72,48,20,0.85)'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-14, -64); ctx.quadraticCurveTo(0, -68, 14, -63); ctx.stroke();
+
+  // Viewer-left hand: two fingers pointing DOWN
+  drawClayLimb(ctx, -78, 10, -34, 24, 22, 20, false, 0);
+  drawClayOval(ctx, -30, 32, 22, 20, 0.2, '#ffe88a', '#f2c54a', '#c98f28');
+  drawClayLimb(ctx, -36, 44, -38, 92, 8.5, 6.5, false, 0);
+  drawClayLimb(ctx, -24, 44, -24, 92, 8.5, 6.5, false, 0);
+
+  // Viewer-right hand: two fingers pointing UP
+  drawClayLimb(ctx, 78, 14, 34, 34, 22, 20, false, 0);
+  drawClayOval(ctx, 30, 36, 22, 24, -0.1, '#ffe88a', '#f2c54a', '#c98f28');
+  drawClayLimb(ctx, 22, 20, 18, -42, 8.5, 6.5, false, 0);
+  drawClayLimb(ctx, 34, 20, 30, -40, 8.5, 6.5, false, 0);
+
+  ctx.restore();
+}
+
+// === IMAGE 4: Smooth 3D Matte Clay Milk Egg Projectile ===
+function drawMilkEgg(ctx, eg) {
+  ctx.save();
+  ctx.translate(eg.x, eg.y);
+  ctx.rotate(eg.rot * 0.25);
+  const rx = eg.r * 0.90, ry = eg.r * 1.12;
+  if (eg.owner === 'player' || eg.giant) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = eg.owner === 'player' ? 'rgba(120,255,156,0.42)' : 'rgba(255,212,72,0.34)';
+    ctx.beginPath(); ctx.ellipse(0, 0, rx * 1.32, ry * 1.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  const g = ctx.createRadialGradient(-rx * 0.26, -ry * 0.34, rx * 0.08, 0, ry * 0.08, ry * 1.22);
+  g.addColorStop(0, '#fff29e');
+  g.addColorStop(0.55, '#f8cb42');
+  g.addColorStop(1, '#cf8b18');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(0, -ry);
+  ctx.bezierCurveTo(rx * 0.88, -ry * 0.92, rx * 1.12, ry * 0.25, rx * 0.86, ry * 0.78);
+  ctx.bezierCurveTo(rx * 0.56, ry * 1.12, -rx * 0.56, ry * 1.12, -rx * 0.86, ry * 0.78);
+  ctx.bezierCurveTo(-rx * 1.12, ry * 0.25, -rx * 0.88, -ry * 0.92, 0, -ry);
+  ctx.closePath();
+  ctx.fill();
+
+  const er = eg.r * 0.24;
+  drawNaiwaEye3D(ctx, -rx * 0.36, -ry * 0.22, er, 0, 0, eg.owner === 'player');
+  drawNaiwaEye3D(ctx, rx * 0.36, -ry * 0.22, er, 0, 0, eg.owner === 'player');
+  ctx.strokeStyle = '#6c4918'; ctx.lineWidth = Math.max(1.8, eg.r * 0.06); ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-rx * 0.22, -ry * 0.03);
+  ctx.quadraticCurveTo(0, ry * 0.05, rx * 0.22, -ry * 0.03);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// === Mini Naiwa Army Soldier (奶家軍) ===
+function drawNaiwaMinion(ctx, mn) {
+  ctx.save();
+  const airH = Math.max(0, FLOOR - mn.y);
+  ctx.fillStyle = `rgba(0,0,0,${0.34 * clamp(1 - airH / 160, 0.2, 1)})`;
+  ctx.beginPath(); ctx.ellipse(mn.x, FLOOR + 2, 22, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.translate(mn.x, mn.y);
+  if (!mn.alive) ctx.rotate(mn.rot);
+  ctx.scale(mn.facing, 1);
+
+  const bob = mn.alive ? Math.sin(mn.hopPhase * 2) * 3 : 0;
+  const legS = Math.sin(mn.hopPhase) * 9;
+  drawClayLimb(ctx, -7, -16, -9 - legS, -2, 6, 4.5, true, 0);
+  drawClayLimb(ctx, 7, -16, 9 + legS, -2, 6, 4.5, true, 0);
+  drawClayOval(ctx, 0, -34 + bob, 20, 23, 0, '#fff2a4', '#f6d860', '#c98e29');
+  drawNaiwaBellyPatch(ctx, 4, -30 + bob, 13, 14);
+  drawClayLimb(ctx, -14, -40 + bob, -26, -48 - legS * 0.4, 5.5, 4.2, true, 3);
+  drawClayLimb(ctx, 14, -40 + bob, 28, -46 + legS * 0.4, 5.5, 4.2, true, 3);
+  drawClayOval(ctx, 1, -56 + bob, 14, 15, 0, '#fff4ad', '#f7da64', '#cc942d');
+  drawNaiwaEye3D(ctx, -4, -58 + bob, 4.8, 1, 0, false);
+  drawNaiwaEye3D(ctx, 9, -58 + bob, 4.8, 1, 0, false);
+  ctx.strokeStyle = '#5e4016'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(-1, -51 + bob); ctx.lineTo(8, -51 + bob); ctx.stroke();
+  ctx.restore();
+}
+
+// === MAIN GIANT 3D-CLAY NAIWA BOSS RENDERER ===
+function drawNaiwaBoss(ctx, b, tSec) {
+  if (!b) return;
+  const airH = Math.max(0, FLOOR - b.y);
+  const shSc = clamp(1 - airH / 340, 0.30, 1);
+
+  if (b.phantomT > 0) drawNaiwaSealPhantom(ctx, b, tSec);
+
+  ctx.save();
+  ctx.fillStyle = `rgba(0,0,0,${0.56 * shSc})`;
+  ctx.beginPath();
+  ctx.ellipse(b.x, FLOOR + 5, (b.action === 'recline' ? 132 : 98) * shSc, 19 * shSc, 0, 0, Math.PI * 2);
+  ctx.fill();
+  if (b.phase >= 2 && b.action !== 'ko') {
+    ctx.globalCompositeOperation = 'lighter';
+    const ag = ctx.createRadialGradient(b.x, b.y - 130, 30, b.x, b.y - 130, b.phase === 3 ? 210 : 155);
+    ag.addColorStop(0, b.phase === 3 ? 'rgba(90,255,120,0.22)' : 'rgba(255,214,76,0.16)');
+    ag.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(b.x, b.y - 130, b.phase === 3 ? 210 : 155, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+
+  if (b.action === 'bellySlam' && b.actT >= 16 && b.actT < 52) {
+    ctx.save();
+    const p = (b.actT - 16) / 36;
+    ctx.strokeStyle = `rgba(255,68,54,${0.45 + 0.5 * Math.sin(tSec * 24)})`;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(b.slamTargetX, FLOOR + 2, 140 * (1 - p * 0.2), 24, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,62,48,0.18)'; ctx.fill();
+    ctx.restore();
+  }
+
+  for (const lw of b.laughWaves) {
+    const a = clamp(1 - lw.r / lw.maxR, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = lw.isOpening ? `rgba(180,255,110,${a * 0.88})` : `rgba(255,224,96,${a * 0.82})`;
+    ctx.lineWidth = 6 * a + 2;
+    ctx.beginPath(); ctx.arc(lw.x, lw.y, lw.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  const gx = clamp(((p1.x - b.x) / 320) * 3.2, -3.5, 3.5);
+  const gy = clamp((((p1.y - 90) - (b.y - 210)) / 240) * 2.5, -2.5, 2.5);
+  const hitGlow = b.hitFlash > 0;
+  const jig = b.bellyJiggle || 0;
+
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  const sxSquash = 1 + (1 - b.squash) * 0.45;
+  ctx.scale(sxSquash, b.squash);
+
+  // POSE A: IMAGE 1 — Lounging / Reclining Lazily on the Floor
+  if (b.action === 'recline') {
+    const br = Math.sin(tSec * 2.6) * 3;
+    ctx.scale(b.facing, 1);
+    drawClayLimb(ctx, -46, -66 + br, -92, -104 + br, 22, 17, false, 0);
+    drawClayLimb(ctx, -92, -104 + br, -44, -124 + br, 17, 15, true, 4, 0.3);
+    drawClayLimb(ctx, 26, -34, 72, -88, 28, 21, false, 0);
+    drawClayLimb(ctx, 72, -88, 122, -16, 20, 15, true, 3, 0.6);
+    drawClayLimb(ctx, 18, -56, 62, -96, 27, 21, false, 0);
+    drawClayLimb(ctx, 62, -96, 134, -138 + br * 1.4, 20, 15, true, 3, -0.5);
+    drawClayOval(ctx, -18, -54 + br, 78, 52, -0.22, '#fff2a4', '#f6d860', '#c88e28');
+    drawNaiwaBellyPatch(ctx, -12, -52 + br, 54, 34);
+    drawClayLimb(ctx, -56, -42 + br, -84, -18 + br, 20, 16, false, 0);
+    drawClayLimb(ctx, -84, -18 + br, -30, -24 + br, 16, 14, true, 4, 0);
+    drawClayOval(ctx, -54, -96 + br, 34, 42, 0.25, '#fff5b4', '#f7da64', '#cb922a');
+    drawNaiwaEye3D(ctx, -36, -104 + br, 11.5, 2.2, 0.4, false);
+    drawNaiwaEye3D(ctx, -64, -100 + br, 11.5, 2.2, 0.4, false);
+    ctx.strokeStyle = '#5a3d14'; ctx.lineWidth = 3.0; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-56, -85 + br); ctx.lineTo(-34, -88 + br); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  // POSE B: IMAGE 6 — Wide Frog Squat, Double Peace Signs (V), Pink Tongue & Glowing Green Eyes!
+  if (b.action === 'eyeBeam') {
+    const bob = Math.sin(tSec * 9) * 2.5;
+    const glowing = b.actT >= 20;
+    drawClayLimb(ctx, -46, -64, -112, -58, 32, 26, false, 0);
+    drawClayLimb(ctx, -112, -58, -94, -10, 24, 18, true, 3, 0.6);
+    drawClayLimb(ctx, 46, -64, 112, -58, 32, 26, false, 0);
+    drawClayLimb(ctx, 112, -58, 94, -10, 24, 18, true, 3, -0.6);
+
+    drawClayOval(ctx, 0, -98 + bob, 78 + jig * 0.3, 72 - jig * 0.2, 0, '#fff2a4', '#f6d860', '#c88e28');
+    drawNaiwaBellyPatch(ctx, 0, -92 + bob, 56, 48);
+
+    drawClayLimb(ctx, -64, -134 + bob, -112, -162 + bob, 22, 18, false, 0);
+    drawClayLimb(ctx, -112, -162 + bob, -76, -196 + bob, 18, 15, true, 2, -0.5);
+    drawClayLimb(ctx, 64, -134 + bob, 112, -162 + bob, 22, 18, false, 0);
+    drawClayLimb(ctx, 112, -162 + bob, 76, -196 + bob, 18, 15, true, 2, 0.5);
+
+    drawClayOval(ctx, 0, -176 + bob, 48, 52, 0, '#fff5b4', '#f7da64', '#cc932c');
+    ctx.fillStyle = '#331218';
+    ctx.beginPath(); ctx.moveTo(-22, -162 + bob); ctx.quadraticCurveTo(0, -152 + bob, 22, -162 + bob); ctx.quadraticCurveTo(0, -142 + bob, -22, -162 + bob); ctx.fill();
+    const tg = ctx.createRadialGradient(-3, -152 + bob, 2, 0, -148 + bob, 20);
+    tg.addColorStop(0, '#ffa6bc'); tg.addColorStop(0.55, '#eb6e8a'); tg.addColorStop(1, '#ba3e5c');
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.moveTo(-12, -159 + bob);
+    ctx.quadraticCurveTo(-13, -136 + bob, 0, -134 + bob);
+    ctx.quadraticCurveTo(13, -136 + bob, 12, -159 + bob);
+    ctx.closePath(); ctx.fill();
+    drawNaiwaEye3D(ctx, -28, -184 + bob, 14.5, gx, gy, glowing);
+    drawNaiwaEye3D(ctx, 28, -184 + bob, 14.5, gx, gy, glowing);
+
+    if (hitGlow) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255,250,210,0.34)';
+      ctx.beginPath(); ctx.ellipse(0, -112, 92, 118, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    if (b.actT >= 20 && b.actT < 20 + b.beamPulseMax * 42) {
+      const eyes = getNaiwaEyeWorldPos(b);
+      const pLocal = (b.actT - 20) % 42;
+      ctx.save();
+      for (const ey of eyes) {
+        const ang = Math.atan2(b.beamTrackY - ey.y, b.beamTrackX - ey.x);
+        const bx2 = ey.x + Math.cos(ang) * 1400;
+        const by2 = ey.y + Math.sin(ang) * 1400;
+        if (!b.beamActive) {
+          const chg = clamp(pLocal / 24, 0, 1);
+          ctx.strokeStyle = `rgba(96,255,136,${0.25 + chg * 0.65})`;
+          ctx.lineWidth = 1.8 + chg * 3.0;
+          ctx.setLineDash([12, 8]);
+          ctx.beginPath(); ctx.moveTo(ey.x, ey.y); ctx.lineTo(bx2, by2); ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          const fPulse = 0.85 + 0.15 * Math.sin(tSec * 65);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = 'rgba(36,245,98,0.42)'; ctx.lineWidth = 34 * fPulse; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(ey.x, ey.y); ctx.lineTo(bx2, by2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(128,255,160,0.84)'; ctx.lineWidth = 17 * fPulse;
+          ctx.beginPath(); ctx.moveTo(ey.x, ey.y); ctx.lineTo(bx2, by2); ctx.stroke();
+          ctx.strokeStyle = '#f2fff6'; ctx.lineWidth = 7.5;
+          ctx.beginPath(); ctx.moveTo(ey.x, ey.y); ctx.lineTo(bx2, by2); ctx.stroke();
+          ctx.fillStyle = '#c8ffd6';
+          ctx.beginPath(); ctx.arc(ey.x, ey.y, 16 * fPulse, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    return;
+  }
+
+  // POSE C: IMAGE 5 (Belly Laugh), IMAGE 2 (Battle Stance + Heavy Step Walk), STAGGER, KO, TONGUE, ARM
+  ctx.scale(b.facing, 1);
+
+  const isLaugh = b.action === 'laugh';
+  const isStag = b.action === 'staggered';
+  const isKo = b.action === 'ko';
+  const isWalk = b.action === 'walk';
+
+  let lFootX = -34, lFootY = -10, rFootX = 36, rFootY = -10;
+  let lKneeX = -38, lKneeY = -56, rKneeX = 40, rKneeY = -56;
+  let bodyDrop = 0, bodyTilt = 0;
+
+  if (isWalk) {
+    const stepIdx = Math.floor(b.walkCycle / Math.PI);
+    const u = (b.walkCycle % Math.PI) / Math.PI;
+    const liftArc = (u > 0.14 && u < 0.82) ? Math.sin(((u - 0.14) / 0.68) * Math.PI) : 0;
+    const stride = lerp(-26, 36, clamp((u - 0.18) / 0.62, 0, 1));
+    const plant = lerp(24, -22, clamp(u / 0.85, 0, 1));
+    const stompSquish = u >= 0.80 ? Math.sin(((u - 0.80) / 0.20) * Math.PI) * 9 : 0;
+    bodyDrop = -liftArc * 8 + stompSquish;
+    if (stepIdx % 2 === 0) {
+      rFootX = stride + 14; rFootY = -10 - liftArc * 46;
+      rKneeX = rFootX + 12; rKneeY = -58 - liftArc * 30;
+      lFootX = plant - 14; lFootY = -10;
+      lKneeX = lFootX - 6; lKneeY = -56 + stompSquish * 0.5;
+      bodyTilt = -0.055 * liftArc + 0.045 * (stompSquish / 9);
+    } else {
+      lFootX = stride - 12; lFootY = -10 - liftArc * 46;
+      lKneeX = lFootX + 12; lKneeY = -58 - liftArc * 30;
+      rFootX = plant + 16; rFootY = -10;
+      rKneeX = rFootX + 4; rKneeY = -56 + stompSquish * 0.5;
+      bodyTilt = 0.05 * liftArc + 0.045 * (stompSquish / 9);
+    }
+  } else if (isStag) {
+    bodyDrop = 46 + Math.sin(tSec * 12) * 3;
+    bodyTilt = 0.24;
+    lFootX = -46; rFootX = 32; lKneeX = -18; lKneeY = -20; rKneeX = 24; rKneeY = -20;
+  } else if (isKo) {
+    const u = clamp(b.actT / 28, 0, 1);
+    ctx.rotate(-u * 1.48);
+    ctx.translate(0, u * 54);
+  } else if (isLaugh) {
+    bodyTilt = -0.14 + Math.sin(b.actT * 0.7) * 0.04;
+    bodyDrop = Math.sin(b.actT * 0.7) * 4;
+  } else if (b.action === 'inhale') {
+    bodyTilt = -0.10;
+    bodyDrop = -6;
+  } else {
+    bodyDrop = Math.sin(tSec * 3.1) * 4;
+  }
+
+  drawClayLimb(ctx, -26, -78 + bodyDrop, lKneeX, lKneeY, 27, 21, false, 0);
+  drawClayLimb(ctx, lKneeX, lKneeY, lFootX, lFootY, 20, 14, true, 3, 0.2);
+
+  drawClayLimb(ctx, 26, -78 + bodyDrop, rKneeX, rKneeY, 27, 21, false, 0);
+  drawClayLimb(ctx, rKneeX, rKneeY, rFootX, rFootY, 20, 14, true, 3, 0.2);
+
+  ctx.save();
+  ctx.translate(0, -118 + bodyDrop);
+  ctx.rotate(bodyTilt);
+
+  if (isLaugh || isStag) {
+    drawClayLimb(ctx, -58, -32, -74, 8, 21, 17, false, 0);
+    drawClayLimb(ctx, -74, 8, -26, 20 + jig * 0.3, 17, 15, true, 4, 0);
+  } else {
+    const armBob = isWalk ? Math.sin(b.walkCycle) * 8 : Math.sin(tSec * 3.1) * 4;
+    drawClayLimb(ctx, -56, -34, -74, 6 + armBob, 21, 17, false, 0);
+    drawClayLimb(ctx, -74, 6 + armBob, -18, 12 + armBob * 0.6, 17, 15, true, 0);
+    drawClayOval(ctx, -14, 12 + armBob * 0.6, 16, 14, 0.1, '#78684e', '#564935', '#382f22');
+  }
+
+  const puff = b.action === 'inhale' ? (1 + clamp(b.actT / 40, 0, 1) * 0.24 + b.inhaleSwallowed * 0.12) : 1;
+  drawClayOval(ctx, 0, 10, (74 + jig * 0.45) * puff, (82 - jig * 0.25) * (0.96 + puff * 0.04), 0, '#fff2a4', '#f6d860', '#c88d27');
+  drawNaiwaBellyPatch(ctx, 14, 12, (56 + jig * 0.35) * puff, 58 * puff);
+
+  const headTilt = isLaugh ? -0.46 : isStag ? 0.28 : (b.action === 'tongue' ? 0.12 : 0);
+  ctx.save();
+  ctx.translate(4, -76);
+  ctx.rotate(headTilt);
+  drawClayOval(ctx, 0, -14, 42, 52, 0.04, '#fff5b6', '#f7da64', '#cc932c');
+
+  if (isLaugh) {
+    ctx.strokeStyle = '#382610'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(-14, -44, 11, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(20, -44, 11, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.fillStyle = '#380f14';
+    ctx.beginPath(); ctx.ellipse(10, -18, 28, 24, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fbf7f0';
+    ctx.beginPath();
+    ctx.moveTo(-13, -27);
+    ctx.quadraticCurveTo(10, -40, 32, -26);
+    ctx.quadraticCurveTo(10, -24, -13, -27);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#992c38';
+    ctx.beginPath(); ctx.ellipse(12, -4, 16, 8, 0, 0, Math.PI * 2); ctx.fill();
+  } else if (isStag || isKo) {
+    ctx.strokeStyle = '#3d2810'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-20, -34); ctx.lineTo(-8, -24); ctx.moveTo(-8, -34); ctx.lineTo(-20, -24);
+    ctx.moveTo(16, -34); ctx.lineTo(28, -24); ctx.moveTo(28, -34); ctx.lineTo(16, -24);
+    ctx.stroke();
+    ctx.fillStyle = '#401418';
+    ctx.beginPath(); ctx.ellipse(8, -8, 16, 11, 0, 0, Math.PI * 2); ctx.fill();
+  } else {
+    drawNaiwaEye3D(ctx, -10, -30, 12.5, gx * b.facing, gy, b.phase === 3);
+    drawNaiwaEye3D(ctx, 25, -30, 13.5, gx * b.facing, gy, b.phase === 3);
+    if (b.action === 'tongue' || b.action === 'inhale') {
+      ctx.fillStyle = '#3a1118';
+      ctx.beginPath(); ctx.ellipse(14, -10, 20, b.action === 'inhale' ? 18 : 14, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.strokeStyle = '#5a3d14'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-2, -12); ctx.quadraticCurveTo(14, -8, 28, -13); ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  if (isLaugh || isStag) {
+    drawClayLimb(ctx, 56, -28, 72, 12, 21, 17, false, 0);
+    drawClayLimb(ctx, 72, 12, 24, 22 + jig * 0.3, 17, 15, true, 4, 0);
+  } else if (b.action === 'armSweep') {
+    const ext = b.armExt;
+    const tx = 70 + ext * 265;
+    const ty = -26 - ext * 12;
+    drawClayLimb(ctx, 52, -32, tx, ty, 22, 16, true, 5, 0);
+  } else {
+    const armBob = isWalk ? -Math.sin(b.walkCycle) * 10 : Math.sin(tSec * 3.1) * 4;
+    drawClayLimb(ctx, 54, -32, 108, -50 + armBob, 21, 16, true, 5, -0.35);
+  }
+
+  if (hitGlow) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,250,210,0.34)';
+    ctx.beginPath(); ctx.ellipse(0, -10, 92, 132, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.restore();
+
+  // Glossy 3D Pink Frog Tongue Diagonal-Down Lash in World Space!
+  if (b.action === 'tongue') {
+    const mx = b.x + b.facing * 26, my = b.y - 202;
+    if (b.actT < 22) {
+      const u = b.actT / 22;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,126,162,${0.32 + u * 0.55})`;
+      ctx.lineWidth = 2.5 + u * 2.5;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(b.tongueTargetX, b.tongueTargetY); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ff9cb8';
+      ctx.beginPath(); ctx.arc(mx, my, 10 * u + 4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    } else if (b.tongueExt > 0.04) {
+      ctx.save();
+      const tx = b.tongueTipX, ty = b.tongueTipY;
+      ctx.strokeStyle = 'rgba(155,34,68,0.65)'; ctx.lineWidth = 24; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(tx, ty); ctx.stroke();
+      const tg = ctx.createLinearGradient(mx, my, tx, ty);
+      tg.addColorStop(0, '#dc5a7e'); tg.addColorStop(0.5, '#f886a4'); tg.addColorStop(1, '#ff9cb8');
+      ctx.strokeStyle = tg; ctx.lineWidth = 18;
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,230,238,0.72)'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(mx, my - 3); ctx.lineTo(tx, ty - 3); ctx.stroke();
+      drawClayOval(ctx, tx, ty, 19, 15, Math.atan2(ty - my, tx - mx), '#ffc2d2', '#f2789a', '#b5395c');
+      ctx.restore();
+    }
+  }
+}
+
+function drawNaiwaWorldExtras(ctx) {
+  const b = naiwaBoss;
+  if (!b) return;
+  for (const mn of b.minions) drawNaiwaMinion(ctx, mn);
+  for (const eg of b.eggs) drawMilkEgg(ctx, eg);
+}
+
+function drawNaiwaOverlay(ctx) {
+  const b = naiwaBoss;
+  if (!b) return;
+
+  if (b.bannerT > 0) {
+    const p = 1 - b.bannerT / (b.bannerMax || 72);
+    const a = p < 0.14 ? (p / 0.14) : p > 0.80 ? clamp((1 - p) / 0.20, 0, 1) : 1;
+    const sc = p < 0.12 ? lerp(1.18, 1.0, p / 0.12) : 1;
+    ctx.save();
+    ctx.translate(W / 2, 134);
+    ctx.scale(sc, sc);
+    ctx.globalAlpha = a;
+    rRect(ctx, -236, -30, 472, 60, 8);
+    ctx.fillStyle = b.bannerCol || '#c9241e';
+    ctx.fill();
+    ctx.strokeStyle = '#fff0b2'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = '900 24px "Shippori Mincho","Noto Serif TC",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(b.bannerMain, 0, b.bannerSub ? -7 : 1);
+    if (b.bannerSub) {
+      ctx.font = '700 12px "PingFang TC",sans-serif';
+      ctx.fillStyle = '#fff4cc';
+      ctx.fillText(b.bannerSub, 0, 16);
+    }
+    ctx.restore();
+  }
+
+  ctx.save();
+  const bx = W - 92 - 334, by = 52, bw = 334, bh = 11;
+  ctx.fillStyle = 'rgba(12,8,14,0.88)';
+  rRect(ctx, bx, by, bw, bh, 4); ctx.fill();
+  const stagRatio = b.action === 'staggered' ? (b.staggerT / 210) : (b.stagger / b.staggerMax);
+  const sg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+  if (b.action === 'staggered') {
+    sg.addColorStop(0, '#ff683b'); sg.addColorStop(1, '#ffe668');
+  } else {
+    sg.addColorStop(0, '#72c852'); sg.addColorStop(1, '#e8ff78');
+  }
+  ctx.fillStyle = sg;
+  if (stagRatio > 0.01) { rRect(ctx, bx + 1, by + 1, (bw - 2) * clamp(stagRatio, 0, 1), bh - 2, 3); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(242,210,136,0.58)'; ctx.lineWidth = 1.1;
+  rRect(ctx, bx, by, bw, bh, 4); ctx.stroke();
+
+  ctx.font = '800 10.5px "PingFang TC",sans-serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ctx.fillStyle = b.action === 'staggered' ? '#ffe878' : '#d8ff9e';
+  const phLbl = b.phase === 3 ? 'P3 絕境覺醒' : b.phase === 2 ? 'P2 狂熱奶潮' : 'P1 戰鬥模式';
+  ctx.fillText(`${phLbl} · ${b.action === 'staggered' ? '破防喘氣中！×1.45 傷' : `破防值 ${Math.round(b.stagger)}%`} · HP ${Math.ceil(b.hp)}/${b.maxHp}`, bx + bw, by + 14);
+
+  const sec = Math.floor(b.elapsedSec || 0);
+  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+  const ss = String(sec % 60).padStart(2, '0');
+  ctx.fillStyle = 'rgba(18,12,16,0.84)';
+  ctx.strokeStyle = 'rgba(244,214,96,0.68)'; ctx.lineWidth = 1.2;
+  rRect(ctx, W / 2 - 122, 83, 244, 24, 6); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff0b2';
+  const revTxt = b.revivesLeft > 0 ? `🔥 不屈復活 ×${b.revivesLeft}` : '💀 最後一命';
+  ctx.fillText(`${b.diffCfg.name} · ${mm}:${ss} · ${revTxt}`, W / 2, 95);
+  ctx.restore();
+}
+
 function drawFighterSprite(ctx, f, tSec, label, tintOverlay = false, overridePose = null) {
+  if (f && f.isNaiwaBoss && naiwaBoss) { drawNaiwaBoss(ctx, naiwaBoss, tSec); return; }
   const ch = getCharPalette(f.charIdx, tintOverlay);
   const sc = f.charIdx === 2 ? 1.12 : f.charIdx === 1 ? 0.99 : 1.04;
   const pose = overridePose || computeRigPose(f, tSec);
@@ -16966,6 +18762,28 @@ function stepPetals() {
 /* ===== 10. Top-Level Arcade HUD (Sculpted Lacquer-Brass Portraits, Beveled HP/Guard/MP Gauges v9.12) ===== */
 function drawPortraitFrame(ctx, cx, cy, size, f, isLeft) {
   const r = size / 2;
+  if (f && f.isNaiwaBoss) {
+    ctx.save();
+    ctx.translate(cx + (f.hitFlash > 0 ? Math.sin(frameCount * 2.4) * 2.2 : 0), cy);
+    const c = r * 0.42;
+    ctx.beginPath();
+    ctx.moveTo(-r + c, -r); ctx.lineTo(r - c, -r); ctx.lineTo(r, -r + c);
+    ctx.lineTo(r, r - c); ctx.lineTo(r - c, r); ctx.lineTo(-r + c, r);
+    ctx.lineTo(-r, r - c); ctx.lineTo(-r, -r + c); ctx.closePath();
+    const bg = ctx.createRadialGradient(0, -6, 4, 0, 0, r * 1.2);
+    bg.addColorStop(0, '#3a4a24'); bg.addColorStop(1, '#12160c');
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.save(); ctx.clip();
+    drawClayOval(ctx, 0, 12, 26, 28, 0, '#fff5b4', '#f7da64', '#c98e28');
+    drawNaiwaEye3D(ctx, -11, -4, 6.2, -1, 0, naiwaBoss && naiwaBoss.phase === 3);
+    drawNaiwaEye3D(ctx, 11, -4, 6.2, -1, 0, naiwaBoss && naiwaBoss.phase === 3);
+    ctx.strokeStyle = '#5a3d14'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-7, 8); ctx.quadraticCurveTo(0, 11, 7, 8); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = '#f2d288'; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.restore();
+    return;
+  }
   const ch = CHARS[f.charIdx];
   const lowHp = f.hp < f.maxHp * 0.25;
   const supReady = f.mp >= 50;
@@ -17155,6 +18973,7 @@ function drawHud(ctx) {
     ctx.fillText(hpTxt, hpTx, barY + barH / 2 + 0.5);
     ctx.restore();
 
+    if (f.isNaiwaBoss) continue;
     // 3) Crystalline Guard Shield Bar + 5-Hit Overload Pips!
     const gW = barW * 0.64, gH = 8.5, gY = barY + barH + 5;
     const gx = isL ? xOuter + barW - gW : xOuter;
@@ -17375,6 +19194,17 @@ function drawHud(ctx) {
   ctx.fillStyle = urgent ? '#ff6c56' : '#fff2cf';
   ctx.fillText(tStr, 0, 2);
   ctx.restore();
+
+  if (isNaiwaBoss() && naiwaBoss) {
+    ctx.save();
+    const bxB = W - 92 - barW;
+    ctx.fillStyle = 'rgba(18,10,12,0.88)';
+    for (const frac of [0.30, 0.65]) {
+      ctx.fillRect(bxB + barW * frac - 1, barY + 1, 2.4, barH - 2);
+    }
+    ctx.restore();
+    drawNaiwaOverlay(ctx);
+  }
 
   // Fireball Duel Mode Live Rule, Ammo Recharge Bars & Wall Strip (v9.32)
   if (isFireballDuel()) {
@@ -19830,6 +21660,16 @@ function triggerRoundCallout(kind, sub, main, accent = '#b82b22') {
 }
 
 function computeIntroCamera(baseCamX, baseZoom) {
+  if (isNaiwaBoss() && naiwaBoss && roundPhase === 'intro') {
+    const t = naiwaBoss.introT;
+    const bx = clamp(naiwaBoss.x - 20, 260, WORLD_W - 260);
+    if (t < 78) {
+      const u = _eOutCubic(clamp(t / 22, 0, 1));
+      return { camX: lerp(baseCamX, bx, u), camY: lerp(FLOOR, FLOOR - 18, u), zoom: lerp(baseZoom, 1.92, u) };
+    }
+    const u = _eOutCubic(clamp((t - 78) / 36, 0, 1));
+    return { camX: lerp(bx, baseCamX, u), camY: lerp(FLOOR - 18, FLOOR, u), zoom: lerp(1.92, baseZoom, u) };
+  }
   if (!matchIntro) return { camX: baseCamX, camY: FLOOR, zoom: baseZoom };
   const t = matchIntro.t;
   const lx = clamp(matchIntro.leftF.x + 58, 250, WORLD_W - 250);
@@ -19873,7 +21713,11 @@ const VICTORY_QUOTES = [
 ];
 
 function startVictoryCutscene(winnerF, loserF) {
-  if (!winnerF) {
+  if (!winnerF || winnerF.isNaiwaBoss) {
+    if (winnerF && winnerF.isNaiwaBoss && naiwaBoss) {
+      naiwaBoss.action = 'laugh'; naiwaBoss.actT = 0; naiwaBoss.actDur = 999;
+      playNaiwaSfx('laugh', naiwaBoss.x);
+    }
     $('over-modal').classList.add('active');
     return;
   }
@@ -20295,7 +22139,7 @@ function pushBuf(act) {
 function pushBufFor(buf, act, isP1) {
   if (paused || resumeCdMs > 0 || (mode === 'net' && netOnline && netFoePaused)) return;
   buf.push({ act, f: frameCount });
-  if (isP1 && roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play' && !isFireballDuel()) {
+  if (isP1 && roundPhase === 'fight' && !paused && !cheatCut && currentScreen === 'play' && !isFireballDuel() && !isNaiwaBoss()) {
     if (frameCount - cheatLastFrame > 110) cheatStep = 0;
     if (act === CHEAT_SEQ[cheatStep]) {
       cheatStep += 1;
@@ -20337,6 +22181,12 @@ function getMoveHitbox(f) {
   return { x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: f.y + m.y0, y1: f.y + m.y1, winIdx };
 }
 function getHurtbox(f) {
+  if (f && f.isNaiwaBoss && naiwaBoss) {
+    const low = naiwaBoss.action === 'eyeBeam' || naiwaBoss.action === 'staggered' || naiwaBoss.action === 'recline';
+    const w = low ? 156 : 138;
+    const h = low ? 198 : 254;
+    return { x0: f.x - w / 2, x1: f.x + w / 2, y0: f.y - h, y1: f.y };
+  }
   const cr = f.state === 'crouch' || f.state === 'ukemi' || (f.state === 'block' && f.crouchFlag) || (f.moveId >= 21 && f.moveId <= 24) || (f.moveId >= 81 && f.moveId <= 84);
   const h = f.charIdx === 2 ? (cr ? 124 : 186) : (cr ? 114 : 168);
   const w = f.charIdx === 2 ? 78 : 68;
@@ -21180,7 +23030,7 @@ function stepFighter(f, opp, inp, canAct) {
 }
 
 function resolvePushboxes() {
-  const minD = 62;
+  const minD = isNaiwaBoss() ? 98 : 62;
   const dy = Math.abs(p1.y - p2.y);
   if (dy > 95) return;
   const dx = p2.x - p1.x;
@@ -21189,8 +23039,15 @@ function resolvePushboxes() {
     const dir = dx >= 0 ? 1 : -1;
     const push = (minD - adx) / 2;
     const bnd = getArenaBounds();
-    p1.x = clamp(p1.x - dir * push, bnd.L, bnd.R);
-    p2.x = clamp(p2.x + dir * push, bnd.L, bnd.R);
+    if (p2.isNaiwaBoss && naiwaBoss) {
+      // Heavy giant Boss barely budges; player gets pushed away smoothly!
+      p1.x = clamp(p1.x - dir * push * 1.85, bnd.L, bnd.R);
+      naiwaBoss.x = clamp(naiwaBoss.x + dir * push * 0.15, LEFT_W + 76, RIGHT_W - 76);
+      p2.x = naiwaBoss.x;
+    } else {
+      p1.x = clamp(p1.x - dir * push, bnd.L, bnd.R);
+      p2.x = clamp(p2.x + dir * push, bnd.L, bnd.R);
+    }
   }
 }
 
@@ -21205,6 +23062,52 @@ function canHitTarget(def, m) {
 
 function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2) {
   if (!canHitTarget(def, m)) return false;
+  if (def && def.isNaiwaBoss && naiwaBoss) {
+    const b = naiwaBoss;
+    const realAtt = att.slot === p1.slot ? p1 : p2;
+    const hx = clamp(hitX, b.x - 68, b.x + 68);
+    const hy = Math.min(FLOOR - 42, Math.max(b.y - 210, (realAtt ? realAtt.y - 96 : FLOOR - 110)));
+    const isStag = b.action === 'staggered';
+    const isChoke = b.action === 'inhale' && (m.thr || m.heavy || m.superMove);
+    let dmg = Math.max(1, Math.round((m.dmg || 8) * (CHARS[realAtt.charIdx].atkMul || 1) * (isStag ? 1.45 : 1.0) * (isChoke ? 1.6 : 1.0)));
+    b.hp = Math.max(0, b.hp - dmg);
+    b.hitFlash = (m.heavy || m.superMove) ? 10 : 6;
+    b.bellyVel += ((realAtt.x < b.x) ? 1 : -1) * (m.heavy || m.superMove ? 9.5 : 5.2);
+    matchStats[0].totalDmg += dmg;
+    matchStats[0].curCombo = (matchStats[0].curCombo || 0) + 1;
+    if (matchStats[0].curCombo > matchStats[0].maxCombo) matchStats[0].maxCombo = matchStats[0].curCombo;
+    if (!m.superMove) gainMp(realAtt, m.mpGain != null ? m.mpGain : 7);
+    if (m.drainHp && realAtt.hp > 0) {
+      realAtt.hp = Math.min(realAtt.maxHp, realAtt.hp + m.drainHp);
+      addPopup(realAtt.x, realAtt.y - 135, `+${m.drainHp}`, '#6ef5c4', 1.05);
+    }
+    addDamagePopup(hx, hy - 18, dmg, isStag ? 'counter' : (m.heavy || m.superMove) ? 'heavy' : 'normal');
+    playSfx((m.heavy || m.superMove) ? 'heavy' : 'hit', hx);
+    const hitDir = Math.sign(b.x - realAtt.x) || 1;
+    addDirSparks(hx, hy, hitDir, (m.heavy || m.superMove) ? 18 : 9, isStag ? '#ffe878' : CHARS[realAtt.charIdx].accent, 11, 0.72, 4.4);
+    addRing(hx, hy, isStag ? '#ffe878' : '#fff0b8', 12, (m.heavy || m.superMove) ? 92 : 56, 14, 6, 1);
+    hitstop = (m.heavy || m.superMove) ? 6 : 3;
+    triggerShake((m.heavy || m.superMove) ? 7 : 3, (m.heavy || m.superMove) ? 9 : 4, hitDir, 0.6);
+    if (isChoke) {
+      b.action = 'idle'; b.actT = 0; b.inhaleSwallowed = 0;
+      addPopup(b.x, b.y - 250, '噎到了！大破防！', '#ffe678', 1.32);
+      addNaiwaStagger(48, hx, hy);
+    } else {
+      const stagGain = m.superMove ? 24 : m.thr ? 22 : m.heavy ? 14 : m.skill ? 12 : 6;
+      addNaiwaStagger(stagGain, hx, hy);
+    }
+    syncNaiwaProxy();
+    if (b.hp <= 0) {
+      b.action = 'ko'; b.actT = 0;
+      p2.hp = 0; p2.state = 'ko';
+      slowMoFrames = 32;
+      hitstop = 14; triggerShake(16, 26);
+      playNaiwaSfx('stagger', b.x);
+      addRing(b.x, b.y - 120, '#ffe878', 30, 310, 32, 8, 0.9, 'shock');
+      addSparks(b.x, b.y - 130, 28, '#ffe668', 14, -0.06, 5.0);
+    }
+    return true;
+  }
   const isAirCatch = def.state === 'knocked';
   if (m.cmdGrab && def.y < FLOOR - 46) return false; // Jumping escapes ground command grab!
 
@@ -23456,7 +25359,7 @@ function cloneFighterForReplay(f, isP1) {
 }
 
 function recordKoSnapshot() {
-  if (!koReplayOn || mode === 'train' || cheatCut || koReplay) return;
+  if (!koReplayOn || mode === 'train' || isNaiwaBoss() || cheatCut || koReplay) return;
   const c1 = cloneFighterForReplay(p1, true);
   const c2 = cloneFighterForReplay(p2, false);
   const seq = koSnapSeq++;
@@ -23561,7 +25464,7 @@ function renderOverStats() {
         <div class="over-av-wrap">${outcome === 'loss' ? '<span class="over-crown">👑</span>' : ''}${av2 ? `<img src="${av2}" alt="">` : ''}</div>
         <div class="over-side-meta">
           <strong>${p2L}</strong>
-          <span style="color:${c2.color}">${c2.name}${isFighterAlt(p2) ? '·異色' : ''}</span>
+          <span style="color:${isNaiwaBoss() ? '#ffe668' : c2.color}">${isNaiwaBoss() && naiwaBoss ? `巨型 Boss · ${naiwaBoss.diffCfg.name}` : `${c2.name}${isFighterAlt(p2) ? '·異色' : ''}`}</span>
         </div>
       </div>
     `;
@@ -23626,8 +25529,15 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   if (isFireballDuel()) {
     pickIdx = 0; p2Char = 0; spawnHalf = 290;
     duelWallInset = 0; duelWallTargetInset = 0; duelWallStage = 0; duelElapsedSec = 0;
+    naiwaBoss = null;
+  } else if (isNaiwaBoss()) {
+    pickIdx = clamp(naiwaCharIdx | 0, 0, 3);
+    p2Char = 2;
+    spawnHalf = 285;
+    duelWallInset = 0; duelWallTargetInset = 0; duelWallStage = 0; duelElapsedSec = 0;
   } else {
     duelWallInset = 0; duelWallTargetInset = 0; duelWallStage = 0; duelElapsedSec = 0;
+    naiwaBoss = null;
   }
   if (mode !== 'net') {
     if (p1AltColor && !isAltSkinUnlocked(pickIdx)) p1AltColor = false;
@@ -23637,6 +25547,11 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   p2 = makeFighter(p1Left ? 1 : 0, p2Char, p1Left ? WORLD_W / 2 + spawnHalf : WORLD_W / 2 - spawnHalf, p1Left ? -1 : 1);
   if (mode === 'train') p1.mp = 100;
   if (isFireballDuel()) { p1.mp = 100; p2.mp = 100; p1.guard = 100; p2.guard = 100; }
+  if (isNaiwaBoss()) {
+    naiwaBoss = createNaiwaBossState(WORLD_W / 2 + spawnHalf);
+    p1.mp = 50;
+    syncNaiwaProxy();
+  }
   if (typeof syncHudChatPos === 'function') syncHudChatPos();
   updateCamera(true);
   // 勝局殘留戰損：同一場次進入第 2 局／決勝局時，將前幾局擂台焦痕與裂痕淡化永久留場！
@@ -23663,7 +25578,11 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   $('over-modal').classList.remove('active'); $('btn-again').disabled = false;
   $('pause-modal').classList.remove('active');
   if (mode !== 'train') {
-    if (roundNum === 1) {
+    if (isNaiwaBoss() && naiwaBoss) {
+      matchIntro = null;
+      phaseTimer = naiwaBoss.introDur;
+      triggerRoundCallout('round', 'B O S S   R A I D', '奶 蛙 降 臨', '#c99318');
+    } else if (roundNum === 1) {
       startMatchIntro();
       phaseTimer = matchIntro.dur;
     } else {
@@ -23865,6 +25784,12 @@ function stepCombat() {
 
   // Intro countdown (Round 1 Cinematic Banter Pan -> Pull-Back -> Refined FIGHT Callout!)
   if (roundPhase === 'intro') {
+    if (isNaiwaBoss() && naiwaBoss) {
+      stepNaiwaIntro();
+      stepFighter(p1, p2, {}, false);
+      updateCamera(false);
+      return;
+    }
     if (matchIntro) {
       matchIntro.t += 1;
       const mt = matchIntro.t;
@@ -23954,7 +25879,8 @@ function stepCombat() {
   if (roundPhase === 'ko') {
     phaseTimer -= 1;
     stepFighter(p1, p2, {}, false);
-    stepFighter(p2, p1, {}, false);
+    if (isNaiwaBoss() && naiwaBoss) stepNaiwaBoss();
+    else stepFighter(p2, p1, {}, false);
     updateProjectiles(true);
     updateGroundHazards(true);
     updateCamera(false);
@@ -23990,7 +25916,11 @@ function stepCombat() {
         resultText = mode === 'versus'
           ? (wins[0] > wins[1] ? 'P1 勝！' : wins[1] > wins[0] ? 'P2 勝！' : '平手')
           : (wins[0] > wins[1] ? '勝！' : wins[1] > wins[0] ? '敗' : '平手');
-        resultSub = isFireballDuel() ? `🔥 炎龍對波 · 最終比數 ${wins[0]} - ${wins[1]}（娛樂模式不計入戰績成就）` : `最終比數 ${wins[0]} - ${wins[1]} · 稱號「${career.equippedTitle}」${!isPositiveAchEligible() ? '（正面成就僅計困難+／連線）' : ''}`;
+        resultSub = isNaiwaBoss() && naiwaBoss
+          ? `🐸 奶蛙大討伐（${naiwaBoss.diffCfg.name}）· 耗時 ${Math.floor(naiwaBoss.elapsedSec / 60)}分${String(Math.floor(naiwaBoss.elapsedSec % 60)).padStart(2, '0')}秒（娛樂模式不計入戰績成就）`
+          : isFireballDuel()
+          ? `🔥 炎龍對波 · 最終比數 ${wins[0]} - ${wins[1]}（娛樂模式不計入戰績成就）`
+          : `最終比數 ${wins[0]} - ${wins[1]} · 稱號「${career.equippedTitle}」${!isPositiveAchEligible() ? '（正面成就僅計困難+／連線）' : ''}`;
         $('over-title').textContent = resultText;
         $('over-sub').textContent = resultSub;
         renderOverStats();
@@ -24254,6 +26184,8 @@ function stepCombat() {
       }
     }
     stepFighter(p2, p1, _p2Inp, true);
+  } else if (isNaiwaBoss() && naiwaBoss) {
+    stepNaiwaBoss();
   } else {
     stepFighter(p2, p1, getAiInput(), true);
   }
@@ -24778,6 +26710,7 @@ function renderArena(tickFx) {
   drawGroundHazards(gCtx, 'pillar');
 
   if (isFireballDuel() && duelWallInset > 2) drawDuelFlameWalls(gCtx, duelWallInset, simTime);
+  if (isNaiwaBoss() && naiwaBoss) drawNaiwaWorldExtras(gCtx);
 
   // 5. World-space Skill & Combat VFX (Guaranteed ON TOP of fighters & dim!)
   updateAndDrawVfx(gCtx, tickFx, 'world');
@@ -28292,6 +30225,8 @@ function bindUI() {
     if ($('fun-ai-seg')) $('fun-ai-seg').style.display = funDuelVersus ? 'none' : 'inline-flex';
     document.querySelectorAll('[data-fun-ai]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funAi) === fAi ? 'true' : 'false'));
     document.querySelectorAll('[data-fun-stage]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.funStage) === stagePref ? 'true' : 'false'));
+    document.querySelectorAll('[data-naiwa-char]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.naiwaChar) === naiwaCharIdx ? 'true' : 'false'));
+    document.querySelectorAll('[data-naiwa-diff]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.naiwaDiff) === naiwaDiff ? 'true' : 'false'));
   };
   const openSoloModeModal = () => {
     if ($('fun-hub-modal')) $('fun-hub-modal').classList.remove('active');
@@ -28300,9 +30235,22 @@ function bindUI() {
   const closeSoloModeModal = () => {
     if ($('solo-mode-modal')) $('solo-mode-modal').classList.remove('active');
   };
-  const openFunHubModal = () => {
+  let activeFunHubView = 'menu'; // 'menu' | 'fireball' | 'naiwa'
+  const setFunHubView = (view = 'menu') => {
+    activeFunHubView = view;
+    const isMenu = view === 'menu';
+    if ($('fun-menu-view')) $('fun-menu-view').classList.toggle('hidden', !isMenu);
+    if ($('fun-detail-fireball')) $('fun-detail-fireball').classList.toggle('hidden', view !== 'fireball');
+    if ($('fun-detail-naiwa')) $('fun-detail-naiwa').classList.toggle('hidden', view !== 'naiwa');
+    if ($('fun-hub-kicker')) $('fun-hub-kicker').textContent = isMenu ? 'ARCADE PARTY · 娛樂遊廊' : view === 'naiwa' ? 'GIANT BOSS RAID · 奶蛙大討伐' : 'FIREBALL DUEL · 炎龍對波';
+    if ($('fun-hub-title')) $('fun-hub-title').textContent = isMenu ? '娛樂模式' : view === 'naiwa' ? '奶蛙大討伐' : '炎龍對波';
+    if ($('fun-hub-sub')) $('fun-hub-sub').textContent = isMenu ? '請先選擇一款娛樂玩法，點入後查看規則與開戰設定' : view === 'naiwa' ? '3D 巨型迷因奶蛙三階段討伐戰 · 選擇武者與難度開戰' : '一擊必殺火球對決 · 調整設定後即可開戰';
+    if ($('btn-fun-hub-back')) $('btn-fun-hub-back').textContent = isMenu ? '← 返回單機選單' : '← 返回遊戲選單';
+    if (!isMenu) syncFunHubUi();
+  };
+  const openFunHubModal = (initialView = 'menu') => {
     closeSoloModeModal();
-    syncFunHubUi();
+    setFunHubView(initialView);
     if ($('fun-hub-modal')) $('fun-hub-modal').classList.add('active');
   };
   const closeFunHubModal = () => {
@@ -28360,7 +30308,39 @@ function bindUI() {
   if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
   if ($('btn-solo-modal-x')) $('btn-solo-modal-x').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
   if ($('solo-mode-modal')) $('solo-mode-modal').addEventListener('click', e => { if (e.target === $('solo-mode-modal')) { playSfx('ui'); closeSoloModeModal(); } });
-  if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); openSoloModeModal(); });
+  if ($('btn-fun-pick-fireball')) $('btn-fun-pick-fireball').addEventListener('click', () => { playSfx('ui'); setFunHubView('fireball'); });
+  if ($('btn-fun-pick-naiwa')) $('btn-fun-pick-naiwa').addEventListener('click', () => { playSfx('ui'); setFunHubView('naiwa'); });
+  document.querySelectorAll('[data-naiwa-char]').forEach(b => {
+    b.addEventListener('click', () => { playSfx('ui'); naiwaCharIdx = clamp(Number(b.dataset.naiwaChar) || 0, 0, 3); syncFunHubUi(); });
+  });
+  document.querySelectorAll('[data-naiwa-diff]').forEach(b => {
+    b.addEventListener('click', () => { playSfx('ui'); naiwaDiff = clamp(Number(b.dataset.naiwaDiff) || 0, 0, 2); syncFunHubUi(); });
+  });
+  if ($('btn-start-naiwa-boss')) $('btn-start-naiwa-boss').addEventListener('click', () => {
+    if (scrollTransBusy) return;
+    ensureAudio();
+    closeFunHubModal();
+    stageIdx = stagePref >= 0 ? stagePref : Math.floor(Math.random() * 4);
+    runScrollTransition({ seal:'蛙', title:'奶蛙大討伐', sub:'GIANT NAIWA BOSS RAID' }, () => {
+      if (!savedNormalPick) savedNormalPick = { pickIdx, p2PickIdx, p1AltColor };
+      mode = 'solo';
+      funMode = 'naiwaBoss';
+      pickIdx = naiwaCharIdx;
+      p2PickIdx = 2;
+      goTo('play');
+    });
+  });
+  document.querySelectorAll('[data-fun-soon]').forEach(b => {
+    b.addEventListener('click', () => {
+      playSfx('ui');
+      showToast(`《${b.dataset.funSoon || '此玩法'}》籌備中，敬請期待！`, 2200);
+    });
+  });
+  if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => {
+    playSfx('ui');
+    if (activeFunHubView !== 'menu') { setFunHubView('menu'); return; }
+    closeFunHubModal(); openSoloModeModal();
+  });
   if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
   if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
   document.querySelectorAll('[data-fun-vs]').forEach(b => {
@@ -28579,7 +30559,36 @@ function bindUI() {
     }
   });
   if ($('btn-inv-accept')) $('btn-inv-accept').addEventListener('click', () => { playSfx('ui'); acceptBattleInvite(); });
-  if ($('btn-inv-decline')) $('btn-inv-decline').addEventListener('click', () => { playSfx('ui'); dismissBattleInvite(true); });
+  if ($('btn-inv-decline')) $('btn-inv-decline').addEventListener('click', () => {
+    playSfx('ui');
+    setInviteDeclineBoxOpen(true);
+  });
+  if ($('btn-inv-mute5')) $('btn-inv-mute5').addEventListener('click', () => {
+    playSfx('ui');
+    muteCurrentBattleInvite5Min();
+  });
+  if ($('btn-inv-decline-cancel')) $('btn-inv-decline-cancel').addEventListener('click', () => {
+    playSfx('ui');
+    setInviteDeclineBoxOpen(false);
+  });
+  if ($('btn-inv-decline-send')) $('btn-inv-decline-send').addEventListener('click', () => {
+    playSfx('ui');
+    declineBattleInviteWithReason($('inv-reason-inp') ? $('inv-reason-inp').value : '');
+  });
+  if ($('inv-reason-inp')) $('inv-reason-inp').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13) && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      playSfx('ui');
+      declineBattleInviteWithReason(e.target.value);
+    }
+  });
+  document.querySelectorAll('.inv-rchip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('ui');
+      document.querySelectorAll('.inv-rchip').forEach(c => c.classList.toggle('picked', c === btn));
+      if ($('inv-reason-inp')) $('inv-reason-inp').value = btn.dataset.invReason || '';
+    });
+  });
 
   const openNetRoomSlotProfile = (isLeftSlot) => {
     const isMeSlot = (isLeftSlot && netHost) || (!isLeftSlot && !netHost);
@@ -29236,7 +31245,7 @@ function bindUI() {
   $('btn-pause').addEventListener('click', openPause);
   $('btn-resume').addEventListener('click', () => { playSfx('ui'); closePause(true); });
   $('btn-exit-train').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
-  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; const wasFun = !!funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(); } else goTo('pick'); });
+  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(wasFun === 'naiwaBoss' ? 'naiwa' : 'fireball'); } else goTo('pick'); });
   $('btn-pause-home').addEventListener('click', () => { goHomeWithScroll(() => { paused = false; resumeCdMs = 0; }); });
   $('train-ai-mode').addEventListener('change', e => { trainAiMode = e.target.value; if (trainAiMode === 'cpu' || trainAiMode === 'ghost') { p1.hp = p1.maxHp; p1.hpTrail = p1.maxHp; p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; } });
   $('train-opp-char').addEventListener('change', e => { p2PickIdx = Number(e.target.value); playSfx('ui'); resetRound(false, false); });
@@ -29318,7 +31327,7 @@ function bindUI() {
     }
     resetRound(false);
   });
-  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = !!funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(); } else goTo('pick'); });
+  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { goTo('home'); openFunHubModal(wasFun === 'naiwaBoss' ? 'naiwa' : 'fireball'); } else goTo('pick'); });
   $('btn-over-home').addEventListener('click', () => { goHomeWithScroll(); });
   if ($('btn-rc-retry')) $('btn-rc-retry').addEventListener('click', () => {
     playSfx('ui');
@@ -29742,7 +31751,11 @@ function bindUI() {
       return;
     }
     if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active')) {
-      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeFunHubModal(); openSoloModeModal(); }
+      if (e.code === 'Escape') {
+        e.preventDefault(); playSfx('ui');
+        if (activeFunHubView !== 'menu') { setFunHubView('menu'); return; }
+        closeFunHubModal(); openSoloModeModal();
+      }
       return;
     }
     if ($('solo-mode-modal') && $('solo-mode-modal').classList.contains('active')) {

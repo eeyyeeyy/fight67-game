@@ -2568,7 +2568,17 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   background:rgba(44,26,33,.92);border:1px solid rgba(216,168,74,.46);color:var(--gold-hi);
 }
 .tr-foot button:hover{background:var(--jade);color:#fff;border-color:var(--jade-hi)}
-#trial-hud.just-clear{border-color:#7cf7c7;box-shadow:0 0 24px rgba(90,235,214,.62)}
+#trial-hud.just-clear{border-color:#7cf7c7;box-shadow:0 0 26px rgba(90,235,214,.72)}
+#trial-hud.is-cleared{border-color:#68f0d8;box-shadow:0 8px 26px rgba(0,0,0,.76),0 0 16px rgba(72,228,200,.26)}
+#trial-hud.is-cleared .tr-head{background:linear-gradient(90deg,rgba(22,116,104,.74),rgba(18,32,34,.82))}
+.tr-cleared-banner{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  padding:4px 8px;border-radius:4px;font-size:11px;font-weight:900;letter-spacing:.08em;
+  background:linear-gradient(90deg,rgba(28,144,128,.48),rgba(216,168,74,.28));
+  border:1px solid #8ef8ee;color:#e6fffb;
+}
+#trial-hud.is-cleared .tr-cleared-banner{display:flex}
+.tr-foot-btns{display:flex;align-items:center;gap:4px}
 #play.rot #trial-hud{top:74px;right:max(14px,var(--safe-b));width:min(238px,36%)}
 #play.rot .tr-step{padding:2px 6px;font-size:10px}
 @media (max-height:540px){
@@ -2911,7 +2921,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.23</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.28</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3004,7 +3014,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         <div class="hero-dots" id="hero-dots" aria-hidden="true">
           <i class="on"></i><i></i><i></i><i></i>
         </div>
-        <button type="button" class="hero-dance-btn" id="hero-dance-btn" title="點擊切換下一支流行舞蹈">♪ 滑步太空舞 ▸</button>
+        <button type="button" class="hero-dance-btn" id="hero-dance-btn" title="點擊切換下一支流行舞蹈">♪ 6-7 搖擺舞 ▸</button>
       </div>
       <button type="button" id="hero-next" aria-label="下一位武者">▶</button>
     </div>
@@ -3448,7 +3458,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
             <div class="help-list">
               <div class="help-kv"><span class="hk">單機雙人 P2</span><span><b>方向鍵</b>移動，<b>N</b> 普攻・<b>M</b> 技能・<b>,</b> 必殺・<b>.</b> 擋・<b>;</b> 投・<b>/</b> 衝刺・<b>'</b> 挑釁（亦可用右側小鍵盤 <b>1~6、0</b>）。</span></div>
               <div class="help-kv"><span class="hk">手把與改鍵</span><span>支援標準 USB／藍牙<b>遊戲手把</b>即插即玩；對戰中按暫停選單可隨時<b>自訂 P1 鍵盤按鍵</b>並自動記住。</span></div>
-              <div class="help-kv"><span class="hk">系統快捷鍵</span><span><kbd class="keycap">F</kbd> 切換全螢幕　<kbd class="keycap">H</kbd> 顯示判定框　<kbd class="keycap">R</kbd> 演武場重置站位血氣　<kbd class="keycap">Esc</kbd>／<kbd class="keycap">P</kbd> 暫停（可切換和風 BGM、月夜道場／雪夜竹林／楓橋雨夜三場景與省電畫質）。</span></div>
+              <div class="help-kv"><span class="hk">系統快捷鍵</span><span><kbd class="keycap">F</kbd> 切換全螢幕　<kbd class="keycap">H</kbd> 顯示判定框　<kbd class="keycap">R</kbd> 演武場重置站位血氣　<kbd class="keycap">Esc</kbd>／<kbd class="keycap">P</kbd> 暫停（可切換和風 BGM、月夜道場／雪夜竹林／楓橋雨夜／黃昏櫻吹雪四場景與省電畫質）。</span></div>
             </div>
           </div>
         </div>
@@ -3646,10 +3656,14 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         </div>
         <button type="button" class="tr-nav-btn" id="btn-tr-next" aria-label="下一題">▶</button>
       </div>
+      <div class="tr-cleared-banner" id="tr-cleared-banner">★ 本題試煉已達成！</div>
       <div class="tr-steps" id="tr-steps"></div>
       <div class="tr-foot">
         <span id="tr-status">照順序命中招式</span>
-        <button type="button" id="btn-tr-reset">重擺站位</button>
+        <div class="tr-foot-btns">
+          <button type="button" id="btn-tr-reset">重擺站位</button>
+          <button type="button" id="btn-tr-go-next" style="display:none">下一題 ▸</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3968,7 +3982,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.23 · 收錄 v1.0 ～ v9.23 共 47 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.28 · 收錄 v1.0 ～ v9.28 共 52 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4010,9 +4024,59 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.23';
+const GAME_VERSION = 'v9.28';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.28',
+    title: '零濾鏡極速異色引擎（根治阿焰鏡像卡頓）、全套精緻異色造型、劇場版禁忌大招細緻升級與勝局殘留戰損細節',
+    items: [
+      { tag: 'opt', text: '徹底根治「阿焰鏡像拼招卡頓」：以零 GPU 離屏緩衝的「快取式 RGB 色相換算引擎（withFastHue）」取代每顆粒子反覆開關的 ctx.filter，並加入殘影極速輪廓快徑與同幀火花動態節流，雙阿焰同場互轟炎龍／火蓮依然穩跑 60fps，且連省電模式與 Safari 皆完整支援異色特效！' },
+      { tag: 'new', text: '全面重製四武者「全套精緻異色造型」（含擂台本體、頂部 HUD 頭像與奧義特寫）：阿焰《蒼藍幽火・冰焰武神》、小嵐《夜櫻緋月・鬼武者》、鐵山《翠玉羅漢・古佛金剛》（附專屬翡翠琉璃念珠）、墨影《血月鬼狐・緋冥陰陽師》（附黑漆金紋血紅狐面與血色鎖鏈鬼爪）。' },
+      { tag: 'new', text: '四大禁忌大招（Forbidden Arts）極致細緻化＋異色同步演出：阿焰增繪紅蓮業火焚陣、三道日冕軌道環、雙火龍吐息與「業火焚天」篆字蓮瓣；小嵐增繪抽刀集中線、廿連瞬影殘像與碎鏡次元裂縫；鐵山增繪菩薩飄香梵文光粒與「如來神掌金印」壓頂引爆金剛法輪；墨影增繪八卦月印、鏡湖靈霧燈影、幽冥巨狐虛影與十二枚螺旋靈符！' },
+      { tag: 'new', text: '新增「勝局殘留戰損細節（Battle-Worn Persistence）」：進入第 2 局與決勝局時，擂台地板保留前幾局淡化焦痕與碎裂痕跡；武者臉頰、護甲與衣擺會隨局數與殘血累積擦傷、衣襟裂口與焦痕（決勝局墨影狐面具更會浮現裂紋、武者披風衣襬顯露戰損碎口），營造史詩決戰感！' }
+    ]
+  },
+  {
+    ver: 'v9.27',
+    title: '輸入緩衝與命中取消閘門徹底打通、演武場狀態完全淨空、連線異色特效補齊與結算異色標籤修正',
+    items: [
+      { tag: 'fix', text: '修復核心輸入緩衝 Bug：先前攻擊狀態下 allowedActs 僅開放 normal，導致 v9.26 的「命中取消（普攻→技能／必殺）」與「奧義取消（重擊／技能→必殺）」實際被輸入閘門擋住，且收招期提前按的普攻會被吃掉！現改為精準動態開放可取消指令，提前輸入會安全保留在 10 幀緩衝內，取消視窗一到立刻順暢出招。' },
+      { tag: 'fix', text: '強化演武場連段挑戰「重擺站位／再練一次／切換課題」狀態淨空：同步清除雙方灼燒／減速／蝕魂／鎖盾／破防／麻痺／過肩摔殘留與地面裂痕並即時對焦鏡頭；於重練模式按 R 重置時也不再誤鎖回已通關畫面。' },
+      { tag: 'fix', text: '補齊連線模式對手（P2）所有遠端招式起始／命中／火球／震地特效與空中《天降霸王震地》梵鐘波的「異色全特效換色」支援，並將單機招式內建環／斬擊特效完整納入異色濾鏡。' },
+      { tag: 'fix', text: '修正對戰結算彈窗對手「·異色」標籤改依實際出戰狀態（isFighterAlt）顯示，避免單機同角鏡像或舊雙人設定導致標示不符。' }
+    ]
+  },
+  {
+    ver: 'v9.26',
+    title: '正統格鬥命中取消（Hit-Cancel／Super-Cancel）、跳攻落地取消、連線過肩摔雙倍傷害修復與演武場最佳開局站距',
+    items: [
+      { tag: 'new', text: '導入正統 2D 格鬥「命中取消（Hit-Cancel）」與「奧義取消（Super-Cancel）」系統：普攻前三段命中／被擋可順暢取消接技能（K／S+K）或必殺（O），重擊與近戰技能命中可即時接必殺追擊；同時新增空中飛踢（W+J）落地取消（Landing Cancel），跳攻落地接連段零卡頓！' },
+      { tag: 'fix', text: '修正疾閃普攻（餘燼突拳／疾風點刃／震勁肘衝／影襲陰爪）原本命中硬直僅 18 幀導致實戰負幀斷連的問題，調升至 25 幀，讓四武者「I+J → J 普攻四連」成為真正流暢的實戰真連段！' },
+      { tag: 'fix', text: '依物理幀數精校 3 道連段道場題目：鐵山課題 5 改為中場必中的「蹲三連取消接霸王震地（21→22→23→O）」（修復原 24 擊飛距離超出震地 71px 的問題），並優化「破岳震地（gap 130）」與「陣眼誘殺（gap 120）」預設站距；進入演武場與按 R 重置皆自動擺至該題最佳站位並補滿 100 MP。' },
+      { tag: 'fix', text: '修復連線對戰「過肩摔（U）」於擒拿與摔地重複傳送傷害導致攻擊方總傷害與「毀天滅地」成就雙倍計算的 Bug，並更新玩法介紹為四場景說明。' }
+    ]
+  },
+  {
+    ver: 'v9.25',
+    title: '全武者成就判定公平性大修復（凌空奧義／控場支配／連動引爆／連段狂魔／撞壁全角色一致生效）',
+    items: [
+      { tag: 'fix', text: '修復「凌空奧義（air_super）」僅小嵐與鐵山容易判定的問題：為阿焰《天降炎龍》與墨影《懸空幽冥魔爪》飛行道具永久綁定空中必殺旗標（並移除低空退回地面版的門檻誤差），遠距命中與連線模式皆 100% 正確計入。' },
+      { tag: 'fix', text: '修復「控場支配者（match_control）」漏計阿焰灼燒的問題：將阿焰的灼燒狀態（burnFrames）正式納入控場時間統計，四位武者皆可透過各自專屬狀態公平累積控場秒數；同步將灼燒持續跳傷計入總傷害與「毀天滅地」成就。' },
+      { tag: 'fix', text: '修復「連動引爆王（synergy_burst）」兩處角色漏判：補上阿焰空技《流星落踵》觸發「炎踵彈躍」時的連動計數，以及鐵山《羅漢奔雷掌》對鎖盾對手防禦中觸發「震崩」與破防時的單機／連線連動計數。' },
+      { tag: 'fix', text: '修復「連段狂魔（best_combo_hit）」擊飛後接必殺空中追擊被誤歸零為 1 連的問題、補齊狀態招打出最後一擊 KO 時的「異常折磨師」計數，以及連線模式「撞壁破壞王（wall_wrecker）」回傳同步。' }
+    ]
+  },
+  {
+    ver: 'v9.24',
+    title: '連段挑戰道場全面重製（20 道實戰連招＋完成常駐鎖定）、飛道／陷阱命中判定修復與「6-7 搖擺舞」登場',
+    items: [
+      { tag: 'fix', text: '徹底修復飛行道具（炎龍火球、蒼風迴刃、蒼刃地走、幽冥鎖鏈、幽冥魔爪、冥符散華）與地面技能（破岳石柱、幽冥陣眼）因物件淺拷貝導致 att !== p1 的深層 Bug：連段試煉判定、命中回氣（+12 MP）、成就累計與異色火花現已 100% 精準觸發！' },
+      { tag: 'opt', text: '重製全部 20 道「連段挑戰道場」題庫：移除所有不合理連招（雙疾閃連續施放、蹲技接空技共用 CD 卡死、擊飛後不可接非奧義等），改為 100% 符合冷卻與幀數規則的實戰連段，並依題目自動擺放最佳練習站距！' },
+      { tag: 'opt', text: '修正連段挑戰「完成後被歸零」的問題：通關後所有步驟將永久保持綠色打勾與「★ 已通關」常駐狀態（不再自動歸零），並附「再練一次／下一題 ▸」快捷鍵，未通關連段也加入容錯寬限避免銜接瞬間誤重置。' },
+      { tag: 'new', text: '主畫面右側展示武者新增超人氣迷因「♪ 6-7 搖擺舞（Six Seven）」並設為首發舞曲！雙掌朝上交替天秤搖擺、律動屈膝滑步、雙倍速狂熱與定格，搭配隨拍跳動的金紅「6／7」字樣特效（共 5 支舞曲輪播）。' }
+    ]
+  },
   {
     ver: 'v9.23',
     title: '第四場景《黃昏櫻吹雪・天守閣》、20 關連段挑戰道場、異色全特效換色與專屬入場動作',
@@ -5352,73 +5416,73 @@ let trainComboDmg = 0;
 let trainComboScale = 1.0;
 let trainLastMove = '—';
 let trainLastMoveId = 0;
-/* ===== v9.23 Combo Trials Dojo Engine (20 Structured Trials: 5 per Fighter!) ===== */
+/* ===== v9.24 Combo Trials Dojo Engine (20 Engine-Verified Practical Combos + Persistent Clear Lock!) ===== */
 const COMBO_TRIALS = {
   0: [
-    { id:'0_1', name:'基礎四連', tip:'連續按 J 打出完整四連擊', steps:[
+    { id:'0_1', name:'基礎四連', gap:110, tip:'貼身連按 J 打出完整四連擊', steps:[
       { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[13], lbl:'旋肘', k:'J' }, { m:[14], lbl:'重擊', k:'J' }
     ]},
-    { id:'0_2', name:'下段炎渦', tip:'按住下蹲打出二連再接蹲技', steps:[
+    { id:'0_2', name:'下段炎渦', gap:110, tip:'按住下蹲打出二連再接炎渦雙掃（僅一招技能）', steps:[
       { m:[21], lbl:'蹲拳', k:'S+J' }, { m:[22], lbl:'蹲踢', k:'S+J' }, { m:[81], lbl:'炎渦雙掃', k:'S+K' }
     ]},
-    { id:'0_3', name:'灼燒引爆', tip:'疾閃上灼燒後接疾閃絕技引爆！', setup:true, steps:[
-      { m:[61], lbl:'餘燼突拳', k:'I+J' }, { m:[71], lbl:'炎輪爆裂蹴', k:'I+K' }
+    { id:'0_3', name:'跳攻昇炎', gap:160, tip:'跳起飛踢落地瞬間接拳腿與火蓮昇炎挑空', steps:[
+      { m:[31], lbl:'空中飛踢', k:'W+J' }, { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[41], lbl:'火蓮昇炎', k:'K' }
     ]},
-    { id:'0_4', name:'昇炎連打', tip:'普攻兩段後以火蓮昇炎挑空', steps:[
-      { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[41], lbl:'火蓮昇炎', k:'K' }
+    { id:'0_4', name:'餘燼連打', gap:210, tip:'單次疾閃突拳起手上灼燒，順勢接完整四連擊', steps:[
+      { m:[61], lbl:'餘燼突拳', k:'I+J' }, { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[13], lbl:'旋肘', k:'J' }, { m:[14], lbl:'重擊', k:'J' }
     ]},
-    { id:'0_5', name:'赤炎奧義', tip:'疾閃突進銜接普攻再以炎龍收尾', setup:true, steps:[
-      { m:[61], lbl:'餘燼突拳', k:'I+J' }, { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[51], lbl:'炎龍火球', k:'O' }
+    { id:'0_5', name:'昇炎追龍', gap:110, setup:true, tip:'火蓮昇炎挑空對手後，立刻施放必殺空中追擊！', steps:[
+      { m:[11], lbl:'拳', k:'J' }, { m:[12], lbl:'腿', k:'J' }, { m:[41], lbl:'火蓮昇炎', k:'K' }, { m:[51], lbl:'炎龍／天降炎龍', k:'O' }
     ]}
   ],
   1: [
-    { id:'1_1', name:'居合四連', tip:'連續按 J 打出流暢四連斬', steps:[
-      { m:[11], lbl:'拳／拔斬', k:'J' }, { m:[12], lbl:'腿／橫掃', k:'J' }, { m:[13], lbl:'旋肘／昇斬', k:'J' }, { m:[14], lbl:'重擊／斷月', k:'J' }
+    { id:'1_1', name:'居合四連', gap:115, tip:'貼身連按 J 打出流暢居合四連斬', steps:[
+      { m:[11], lbl:'拔斬', k:'J' }, { m:[12], lbl:'橫掃', k:'J' }, { m:[13], lbl:'昇斬', k:'J' }, { m:[14], lbl:'斷月', k:'J' }
     ]},
-    { id:'1_2', name:'貼地封足', tip:'蹲攻起手銜接蒼刃地走減速', steps:[
+    { id:'1_2', name:'貼地封足', gap:115, tip:'下蹲二連後接蒼刃地走（破站擋＋減速）', steps:[
       { m:[21], lbl:'蹲拳', k:'S+J' }, { m:[22], lbl:'蹲踢', k:'S+J' }, { m:[82], lbl:'蒼刃地走', k:'S+K' }
     ]},
-    { id:'1_3', name:'幻影絕隙', tip:'先以疾風點刃減速再瞬閃繞背斬！', setup:true, steps:[
-      { m:[62], lbl:'疾風點刃', k:'I+J' }, { m:[72], lbl:'疾雷幻影斬', k:'I+K' }
+    { id:'1_3', name:'疾風連斬', gap:220, tip:'單次疾風點刃突刺減速，順勢接完整四連斬', steps:[
+      { m:[62], lbl:'疾風點刃', k:'I+J' }, { m:[11], lbl:'拔斬', k:'J' }, { m:[12], lbl:'橫掃', k:'J' }, { m:[13], lbl:'昇斬', k:'J' }, { m:[14], lbl:'斷月', k:'J' }
     ]},
-    { id:'1_4', name:'迴刃連斬', tip:'丟出迴刃控場後上前補三連斬', setup:true, steps:[
-      { m:[42], lbl:'蒼風迴刃', k:'K' }, { m:[11], lbl:'拔斬', k:'J' }, { m:[12], lbl:'橫掃', k:'J' }, { m:[13], lbl:'昇斬', k:'J' }
+    { id:'1_4', name:'幻影追斬', gap:210, setup:true, tip:'疾雷幻影斬繞背斬擊後，立刻按 O 反身貫穿！', steps:[
+      { m:[72], lbl:'疾雷幻影斬', k:'I+K' }, { m:[52], lbl:'蒼雷瞬身斬', k:'O' }
     ]},
-    { id:'1_5', name:'蒼雷奧義', tip:'疾風點刃起手接普攻與蒼雷瞬身斬', setup:true, steps:[
-      { m:[62], lbl:'疾風點刃', k:'I+J' }, { m:[11], lbl:'拔斬', k:'J' }, { m:[52], lbl:'蒼雷瞬身斬', k:'O' }
+    { id:'1_5', name:'斷月瞬閃', gap:115, setup:true, tip:'四連斷月擊飛對手後，立刻施放蒼雷瞬身斬追空！', steps:[
+      { m:[11], lbl:'拔斬', k:'J' }, { m:[12], lbl:'橫掃', k:'J' }, { m:[13], lbl:'昇斬', k:'J' }, { m:[14], lbl:'斷月', k:'J' }, { m:[52], lbl:'蒼雷瞬身斬', k:'O' }
     ]}
   ],
   2: [
-    { id:'2_1', name:'僧拳四連', tip:'連續按 J 打出剛猛四連擊', steps:[
+    { id:'2_1', name:'僧拳四連', gap:115, tip:'貼身連按 J 打出剛猛四連擊', steps:[
       { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[13], lbl:'旋肩擺臂', k:'J' }, { m:[14], lbl:'雙槌破岳', k:'J' }
     ]},
-    { id:'2_2', name:'金剛破陣', tip:'普攻兩段後以金剛撞鐘霸體撞飛', steps:[
-      { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[43], lbl:'金剛撞鐘', k:'K' }
+    { id:'2_2', name:'跳壓破陣', gap:165, tip:'跳起飛踢落地接普攻二連，再以金剛撞鐘撞飛', steps:[
+      { m:[31], lbl:'空中飛踢', k:'W+J' }, { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[43], lbl:'金剛撞鐘', k:'K' }
     ]},
-    { id:'2_3', name:'震勁崩盾', tip:'肘衝鎖防後立刻接羅漢奔雷掌！', setup:true, steps:[
-      { m:[63], lbl:'震勁肘衝', k:'I+J' }, { m:[73], lbl:'羅漢奔雷掌', k:'I+K' }
+    { id:'2_3', name:'肘衝連拳', gap:205, tip:'單次震勁肘衝散氣鎖防，立刻銜接完整四連拳', steps:[
+      { m:[63], lbl:'震勁肘衝', k:'I+J' }, { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[13], lbl:'旋肩擺臂', k:'J' }, { m:[14], lbl:'雙槌破岳', k:'J' }
     ]},
-    { id:'2_4', name:'破岳追空', tip:'石柱挑空對手後跳起飛踢追擊', setup:true, steps:[
-      { m:[83], lbl:'破岳石柱', k:'S+K' }, { m:[31, 93], lbl:'空中飛踢／空技', k:'W+J / K' }
+    { id:'2_4', name:'破岳震地', gap:130, setup:true, tip:'破岳石柱挑空對手後，立刻按 O 霸王震地空中追擊！', steps:[
+      { m:[83], lbl:'破岳石柱', k:'S+K' }, { m:[53], lbl:'霸王／天降震地', k:'O' }
     ]},
-    { id:'2_5', name:'霸王震地', tip:'普攻起手銜接霸王震地終結！', steps:[
-      { m:[11], lbl:'開山掌', k:'J' }, { m:[12], lbl:'伏虎膝', k:'J' }, { m:[53], lbl:'霸王震地', k:'O' }
+    { id:'2_5', name:'崩拳奧義', gap:115, tip:'下段三連命中後立刻取消接霸王震地收尾！', steps:[
+      { m:[21], lbl:'蹲拳', k:'S+J' }, { m:[22], lbl:'蹲踢', k:'S+J' }, { m:[23], lbl:'掃肘', k:'S+J' }, { m:[53], lbl:'霸王震地', k:'O' }
     ]}
   ],
   3: [
-    { id:'3_1', name:'鬼爪四連', tip:'連續按 J 打出幽冥四連擊', steps:[
+    { id:'3_1', name:'鬼爪四連', gap:115, tip:'貼身連按 J 打出幽冥四連擊', steps:[
       { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'倒掛月踢', k:'J' }, { m:[13], lbl:'振袖影掌', k:'J' }, { m:[14], lbl:'雙爪撕裂', k:'J' }
     ]},
-    { id:'3_2', name:'鎖鏈拉斬', tip:'幽冥鎖鏈把敵拉至身前接三連擊', setup:true, steps:[
-      { m:[44], lbl:'幽冥鎖鏈', k:'K' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }
+    { id:'3_2', name:'鎖鏈拉斬', gap:240, setup:true, tip:'中遠距施放幽冥鎖鏈把敵拉至身前，立刻接完整四連！', steps:[
+      { m:[44], lbl:'幽冥鎖鏈', k:'K' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }, { m:[14], lbl:'雙爪撕裂', k:'J' }
     ]},
-    { id:'3_3', name:'蝕魂攝魄', tip:'中段陰爪上蝕魂後接指令投吸血！', setup:true, steps:[
-      { m:[64], lbl:'影襲陰爪', k:'I+J' }, { m:[74], lbl:'幽魂攝魄', k:'I+K' }
+    { id:'3_3', name:'陰爪破蹲', gap:210, tip:'單次中段影襲陰爪突襲起手，落地順接三連擊', steps:[
+      { m:[64], lbl:'影襲陰爪', k:'I+J' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }
     ]},
-    { id:'3_4', name:'陣眼誘殺', tip:'埋設幽冥陣眼後用鎖鏈把敵拉進去！', setup:true, steps:[
-      { m:[44], lbl:'幽冥鎖鏈拉拽', k:'K' }, { m:[84], lbl:'觸發幽冥陣眼', k:'先 S+K' }
+    { id:'3_4', name:'陣眼誘殺', gap:120, setup:true, tip:'站於預設間距按 S+K 埋陣引爆對手，順勢補三連擊！', steps:[
+      { m:[84], lbl:'幽冥陣眼引爆', k:'S+K' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }
     ]},
-    { id:'3_5', name:'幽冥奧義', tip:'幽冥魔爪抓拉定身後打出完整四連！', setup:true, steps:[
+    { id:'3_5', name:'魔爪攝魂', gap:250, setup:true, tip:'施放幽冥魔爪抓拉麻痺定身，輕鬆打出完整四連！', steps:[
       { m:[54], lbl:'幽冥魔爪', k:'O' }, { m:[11], lbl:'鬼爪', k:'J' }, { m:[12], lbl:'月踢', k:'J' }, { m:[13], lbl:'影掌', k:'J' }, { m:[14], lbl:'雙爪撕裂', k:'J' }
     ]}
   ]
@@ -5427,6 +5491,9 @@ const COMBO_TRIALS = {
 let activeTrialIdx = 0;
 let trialStep = 0;
 let trialLastStepAt = 0;
+let trialDropGrace = 0;
+let trialLastHitMoveId = 0;
+let trialReplayMode = false; // false: previously cleared trials stay visibly cleared until user clicks 再練一次
 let trialCollapsed = false;
 
 function getCurrentTrialList() {
@@ -5435,6 +5502,13 @@ function getCurrentTrialList() {
 function getCurrentTrial() {
   const list = getCurrentTrialList();
   return list[clamp(activeTrialIdx, 0, list.length - 1)];
+}
+function isCurrentTrialClearedView() {
+  const tr = getCurrentTrial();
+  if (!tr) return false;
+  if (trialStep >= tr.steps.length) return true;
+  const doneMap = career.trialsDone || {};
+  return !trialReplayMode && !!doneMap[tr.id];
 }
 function renderTrialHud() {
   const hud = $('trial-hud');
@@ -5455,30 +5529,57 @@ function renderTrialHud() {
     pill.classList.toggle('all-clear', clearedCnt >= list.length);
   }
   const isDone = !!doneMap[tr.id];
+  const clearedView = isCurrentTrialClearedView();
+  hud.classList.toggle('is-cleared', clearedView);
+  const effStep = clearedView ? tr.steps.length : trialStep;
   if ($('tr-name')) $('tr-name').textContent = `課題 ${activeTrialIdx + 1}/${list.length} · ${tr.name}${isDone ? ' ✓' : ''}`;
   if ($('tr-tip')) $('tr-tip').textContent = tr.tip;
+  if ($('tr-cleared-banner')) {
+    $('tr-cleared-banner').textContent = trialStep >= tr.steps.length ? '★ 本題試煉已完成！' : '★ 已通關此課題（點下方可再練）';
+  }
   const stepsEl = $('tr-steps');
   if (stepsEl) {
     stepsEl.innerHTML = tr.steps.map((st, idx) => {
-      const cls = idx < trialStep ? ' done' : idx === trialStep ? ' cur' : '';
-      const mark = idx < trialStep ? '✓ ' : idx === trialStep ? '▸ ' : '· ';
+      const cls = idx < effStep ? ' done' : idx === effStep ? ' cur' : '';
+      const mark = idx < effStep ? '✓ ' : idx === effStep ? '▸ ' : '· ';
       return `<div class="tr-step${cls}"><span>${mark}${st.lbl}</span><span class="tr-step-k">${st.k}</span></div>`;
     }).join('');
   }
   if ($('tr-status')) {
-    $('tr-status').textContent = trialStep >= tr.steps.length ? '★ 試煉達成！' : `進度 ${trialStep} / ${tr.steps.length}`;
+    $('tr-status').textContent = clearedView ? '★ 已完成' : `進度 ${trialStep} / ${tr.steps.length}`;
+  }
+  if ($('btn-tr-reset')) {
+    $('btn-tr-reset').textContent = clearedView ? '再練一次' : '重擺站位';
+  }
+  if ($('btn-tr-go-next')) {
+    $('btn-tr-go-next').style.display = clearedView ? '' : 'none';
   }
 }
-function resetTrialProgress(reposition = false) {
-  trialStep = 0;
+function resetTrialProgress(reposition = false, forceReplay = false) {
+  const tr = getCurrentTrial();
+  const doneMap = career.trialsDone || {};
+  trialReplayMode = !!forceReplay;
+  trialStep = (!trialReplayMode && tr && doneMap[tr.id]) ? tr.steps.length : 0;
   trialLastStepAt = 0;
+  trialDropGrace = 0;
+  trialLastHitMoveId = 0;
   if (reposition && mode === 'train') {
-    p1.x = WORLD_W / 2 - 140; p1.y = FLOOR; p1.vx = 0; p1.vy = 0; p1.facing = 1;
-    p2.x = WORLD_W / 2 + 120; p2.y = FLOOR; p2.vx = 0; p2.vy = 0; p2.facing = -1;
-    p1.mp = 100; p1.skillCd = 0; p1.dashCd = 0;
-    p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; p2.state = 'idle'; p2.stun = 0;
-    projectiles = []; groundHazards = [];
-    trainComboCount = 0; trainComboDmg = 0;
+    const gap = (tr && tr.gap) ? tr.gap : 150;
+    p1.x = WORLD_W / 2 - Math.round(gap * 0.5); p1.y = FLOOR; p1.vx = 0; p1.vy = 0; p1.facing = 1;
+    p2.x = WORLD_W / 2 + Math.round(gap * 0.5); p2.y = FLOOR; p2.vx = 0; p2.vy = 0; p2.facing = -1;
+    for (const ff of [p1, p2]) {
+      ff.hp = ff.maxHp; ff.hpTrail = ff.maxHp; ff.guard = 100; ff.guardBroken = 0; ff.guardHits = 0; ff.guardHitTimer = 0; ff.guardRegenDelay = 0;
+      ff.state = 'idle'; ff.moveId = 0; ff.moveFrame = 0; ff.airSuper = false; ff.hitConnected = false; ff.hitPhase = -1;
+      ff.comboStep = 0; ff.comboWindow = 0; ff.dashAtkWindow = 0; ff.dashFrames = 0; ff.stun = 0; ff.juggleHits = 0; ff.airCaught = false;
+      ff.armor = 0; ff.invuln = 0; ff.hitFlash = 0; ff.parryFlash = 0; ff.throwLanded = false; ff.thrownTimer = 0; ff.thrownBy = null;
+      ff.burnFrames = 0; ff.burnTick = 0; ff.slowFrames = 0; ff.guardLock = 0; ff.curseFrames = 0; ff.dizzyFrames = 0;
+      ff.ukemiFrames = 0; ff.tauntFrames = 0; ff.crouchFlag = false;
+    }
+    p1.mp = 100; p1.skillCd = 0; p1.dashCd = 0; p1.guardCancelCd = 0;
+    p2.mp = 50; p2.skillCd = 0; p2.dashCd = 0; p2.guardCancelCd = 0;
+    projectiles = []; groundHazards = []; groundCracks = []; inputBuf.length = 0;
+    trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0;
+    updateCamera(true);
   }
   renderTrialHud();
 }
@@ -5486,39 +5587,44 @@ function onComboTrialHit(mId) {
   if (mode !== 'train' || currentScreen !== 'play') return;
   const tr = getCurrentTrial();
   if (!tr) return;
+  // Once cleared in this view, KEEP IT CLEARED! Do not wipe checkmarks back to 0!
+  if (isCurrentTrialClearedView()) return;
+
   const now = performance.now();
-  if (trialStep > 0 && now - trialLastStepAt > 4800) {
+  trialDropGrace = 0;
+  if (trialStep > 0 && now - trialLastStepAt > (tr.setup ? 5500 : 3200)) {
     trialStep = 0;
+    trialLastHitMoveId = 0;
   }
   const want = tr.steps[trialStep];
   if (want && want.m.includes(mId)) {
     trialStep += 1;
     trialLastStepAt = now;
+    trialLastHitMoveId = mId;
     if (trialStep >= tr.steps.length) {
       if (!career.trialsDone || typeof career.trialsDone !== 'object') career.trialsDone = {};
       const firstClear = !career.trialsDone[tr.id];
       career.trialsDone[tr.id] = 1;
+      trialReplayMode = false;
       saveCareer();
       playSfx('parry', W / 2);
       playSfx('gong', W / 2);
       addPopup(p1.x, p1.y - 165, `★ 試煉達成：${tr.name}！`, '#7cf7c7', 1.32);
       showToast(firstClear ? `🎯 首次通過「${CHARS[p1.charIdx].name} · ${tr.name}」！` : `★ 試煉「${tr.name}」再次達成！`, 2600);
       const hud = $('trial-hud');
-      if (hud) { hud.classList.add('just-clear'); setTimeout(() => hud.classList.remove('just-clear'), 1100); }
+      if (hud) { hud.classList.add('just-clear'); setTimeout(() => hud.classList.remove('just-clear'), 1200); }
       renderTrialHud();
-      setTimeout(() => {
-        if (mode === 'train' && currentScreen === 'play' && trialStep >= tr.steps.length) {
-          trialStep = 0;
-          renderTrialHud();
-        }
-      }, 1150);
     } else {
       playSfx('ui', p1.x);
       renderTrialHud();
     }
+  } else if (trialStep > 0 && mId === trialLastHitMoveId) {
+    // Ignore 2nd hit of multi-hit moves (e.g., 81 炎渦雙掃 / 42 蒼風迴刃 / 94 冥符散華) so progress never breaks!
+    trialLastStepAt = now;
   } else if (trialStep > 0 && tr.steps[0].m.includes(mId)) {
     trialStep = 1;
     trialLastStepAt = now;
+    trialLastHitMoveId = mId;
     renderTrialHud();
   }
 }
@@ -5777,7 +5883,7 @@ const ACHIEVEMENTS = [
   },
   {
     id:'match_control', name:'控場支配者', icon:'控', cat:'combat',
-    desc:'單場讓對手處於麻痺／減速／蝕魂／鎖盾／受投控制總秒數',
+    desc:'單場讓對手處於灼燒／減速／蝕魂／鎖盾／麻痺／受投控制總秒數',
     val:() => Math.floor(career.bestMatchControlSec || 0), unit:'秒',
     tiers:[
       { req:3,  title:'束縛初現', tier:0 },
@@ -5921,7 +6027,7 @@ const ACHIEVEMENTS = [
   },
   {
     id:'synergy_burst', name:'連動引爆王', icon:'爆', cat:'combat',
-    desc:'累積觸發角色專屬狀態引爆連動（灼燒引爆／減速絕隙／震防崩解／蝕魂噬命）',
+    desc:'累積觸發角色專屬狀態連動（灼燒引爆・炎踵彈躍／減速絕隙／震防崩解／蝕魂噬命）',
     val:() => career.totalSynergies || 0, unit:'次',
     tiers:[
       { req:1,  title:'連動初成', tier:0 },
@@ -8871,6 +8977,19 @@ beadCache.width = 28; beadCache.height = 28;
   bc.strokeStyle = 'rgba(255,214,120,0.48)'; bc.lineWidth = 1.3;
   bc.beginPath(); bc.arc(14, 14, 6.2, 0.4, 1.6); bc.stroke();
 })();
+const beadCacheAlt = document.createElement('canvas');
+beadCacheAlt.width = 28; beadCacheAlt.height = 28;
+(() => {
+  const bc = beadCacheAlt.getContext('2d');
+  const g = bc.createRadialGradient(11, 10.5, 1, 14, 14, 9.2);
+  g.addColorStop(0, '#ecfff8'); g.addColorStop(0.28, '#58eab8'); g.addColorStop(0.62, '#148763'); g.addColorStop(1, '#072a20');
+  bc.fillStyle = g; bc.strokeStyle = '#0e1612'; bc.lineWidth = 2.0;
+  bc.beginPath(); bc.arc(14, 14, 8.4, 0, Math.PI * 2); bc.fill(); bc.stroke();
+  bc.fillStyle = 'rgba(240,255,248,0.90)';
+  bc.beginPath(); bc.ellipse(11.2, 10.2, 2.5, 1.5, -0.5, 0, Math.PI * 2); bc.fill();
+  bc.strokeStyle = 'rgba(255,222,126,0.56)'; bc.lineWidth = 1.3;
+  bc.beginPath(); bc.arc(14, 14, 6.2, 0.4, 1.6); bc.stroke();
+})();
 
 // Lightweight 64x64 Washi / Woven Silk Fabric Grain Cache (breaks flat vector plastic feel!)
 const washiCache = document.createElement('canvas');
@@ -8941,15 +9060,152 @@ function withFighterVfxHue(f, fn) {
   _vfxActiveHue = alt ? (ALT_CHAR_VFX[clamp(f.charIdx | 0, 0, 3)].hue || 0) : 0;
   try { return fn(); } finally { _vfxActiveHue = prev; }
 }
+// Zero-Offscreen-Allocation Fast RGB Hue-Rotation Engine (v9.28 — eliminates 阿焰 mirror-match ctx.filter GPU stalls!)
+let _fastHueDeg = 0;
+let _fastHueHooked = false;
+const _hueMatCache = new Map();
+const _hueRgbCache = new Map();
+
+function _getHueMat(deg) {
+  let m = _hueMatCache.get(deg);
+  if (m) return m;
+  const rad = (deg * Math.PI) / 180;
+  const c = Math.cos(rad), s = Math.sin(rad);
+  const sat = 1.10, invS = 1 - sat;
+  const lr = 0.213, lg = 0.715, lb = 0.072;
+  const h00 = lr + c * 0.787 - s * 0.213, h01 = lg - c * 0.715 - s * 0.715, h02 = lb - c * 0.072 + s * 0.928;
+  const h10 = lr - c * 0.213 + s * 0.143, h11 = lg + c * 0.285 + s * 0.140, h12 = lb - c * 0.072 - s * 0.283;
+  const h20 = lr - c * 0.213 - s * 0.787, h21 = lg - c * 0.715 + s * 0.715, h22 = lb + c * 0.928 + s * 0.072;
+  const s00 = lr * invS + sat, s01 = lg * invS, s02 = lb * invS;
+  const s10 = lr * invS, s11 = lg * invS + sat, s12 = lb * invS;
+  const s20 = lr * invS, s21 = lg * invS, s22 = lb * invS + sat;
+  m = [
+    s00*h00 + s01*h10 + s02*h20, s00*h01 + s01*h11 + s02*h21, s00*h02 + s01*h12 + s02*h22,
+    s10*h00 + s11*h10 + s12*h20, s10*h01 + s11*h11 + s12*h21, s10*h02 + s11*h12 + s12*h22,
+    s20*h00 + s21*h10 + s22*h20, s20*h01 + s21*h11 + s22*h21, s20*h02 + s21*h12 + s22*h22
+  ];
+  _hueMatCache.set(deg, m);
+  return m;
+}
+function _shiftRgbTriplet(r, g, b, deg) {
+  const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+  const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+  if (mx - mn < 8) return `${r},${g},${b}`;
+  const key = `${deg}|${r},${g},${b}`;
+  let out = _hueRgbCache.get(key);
+  if (out !== undefined) return out;
+  const m = _getHueMat(deg);
+  const nr = Math.max(0, Math.min(255, Math.round(r * m[0] + g * m[1] + b * m[2])));
+  const ng = Math.max(0, Math.min(255, Math.round(r * m[3] + g * m[4] + b * m[5])));
+  const nb = Math.max(0, Math.min(255, Math.round(r * m[6] + g * m[7] + b * m[8])));
+  out = `${nr},${ng},${nb}`;
+  if (_hueRgbCache.size > 2048) _hueRgbCache.clear();
+  _hueRgbCache.set(key, out);
+  return out;
+}
+function _shiftCssColor(val, deg) {
+  if (!deg || typeof val !== 'string') return val;
+  const ch0 = val.charCodeAt(0);
+  if (ch0 === 35) { // '#'
+    const ck = deg + val;
+    let res = _hueRgbCache.get(ck);
+    if (res !== undefined) return res;
+    let r = 0, g = 0, b = 0, aHex = '';
+    const n = val.length;
+    if (n === 4) {
+      r = parseInt(val[1] + val[1], 16); g = parseInt(val[2] + val[2], 16); b = parseInt(val[3] + val[3], 16);
+    } else if (n === 7 || n === 9) {
+      r = parseInt(val.slice(1, 3), 16); g = parseInt(val.slice(3, 5), 16); b = parseInt(val.slice(5, 7), 16);
+      if (n === 9) aHex = val.slice(7, 9);
+    } else return val;
+    if (isNaN(r) || isNaN(g) || isNaN(b)) return val;
+    const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+    const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+    if (mx - mn < 8) {
+      res = val;
+    } else {
+      const m = _getHueMat(deg);
+      const nr = Math.max(0, Math.min(255, Math.round(r * m[0] + g * m[1] + b * m[2])));
+      const ng = Math.max(0, Math.min(255, Math.round(r * m[3] + g * m[4] + b * m[5])));
+      const nb = Math.max(0, Math.min(255, Math.round(r * m[6] + g * m[7] + b * m[8])));
+      res = '#' + ((1 << 24) | (nr << 16) | (ng << 8) | nb).toString(16).slice(1) + aHex;
+    }
+    if (_hueRgbCache.size > 2048) _hueRgbCache.clear();
+    _hueRgbCache.set(ck, res);
+    return res;
+  }
+  if (ch0 === 114 || ch0 === 82) { // 'r' / 'R' (rgb/rgba)
+    const p0 = val.indexOf('('), p1 = val.lastIndexOf(')');
+    if (p0 > 0 && p1 > p0) {
+      const parts = val.slice(p0 + 1, p1).split(',');
+      if (parts.length >= 3) {
+        const r = parseInt(parts[0], 10), g = parseInt(parts[1], 10), b = parseInt(parts[2], 10);
+        if (!isNaN(r) && !isNaN(g) && !isNaN(b)) {
+          const trip = _shiftRgbTriplet(r, g, b, deg);
+          return parts.length >= 4 ? `rgba(${trip},${parts[3].trim()})` : `rgb(${trip})`;
+        }
+      }
+    }
+  }
+  return val;
+}
+(() => {
+  try {
+    const p2d = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+    const pGr = window.CanvasGradient && window.CanvasGradient.prototype;
+    if (!p2d || !pGr) return;
+    const fDesc = Object.getOwnPropertyDescriptor(p2d, 'fillStyle');
+    const sDesc = Object.getOwnPropertyDescriptor(p2d, 'strokeStyle');
+    const origStop = pGr.addColorStop;
+    if (fDesc && fDesc.set && sDesc && sDesc.set && typeof origStop === 'function') {
+      Object.defineProperty(p2d, 'fillStyle', {
+        configurable: true, enumerable: true,
+        get: fDesc.get,
+        set(v) { fDesc.set.call(this, (_fastHueDeg && typeof v === 'string') ? _shiftCssColor(v, _fastHueDeg) : v); }
+      });
+      Object.defineProperty(p2d, 'strokeStyle', {
+        configurable: true, enumerable: true,
+        get: sDesc.get,
+        set(v) { sDesc.set.call(this, (_fastHueDeg && typeof v === 'string') ? _shiftCssColor(v, _fastHueDeg) : v); }
+      });
+      pGr.addColorStop = function(off, col) {
+        return origStop.call(this, off, (_fastHueDeg && typeof col === 'string') ? _shiftCssColor(col, _fastHueDeg) : col);
+      };
+      _fastHueHooked = true;
+    }
+  } catch (e) { _fastHueHooked = false; }
+})();
+
+function withFastHue(ctx, hue, fn) {
+  if (!hue) return fn();
+  if (_fastHueHooked) {
+    const prev = _fastHueDeg;
+    _fastHueDeg = hue;
+    try { return fn(); } finally { _fastHueDeg = prev; }
+  }
+  if (isEco()) return fn();
+  ctx.save();
+  try { ctx.filter = `hue-rotate(${hue}deg) saturate(1.16)`; } catch (e) {}
+  try { return fn(); } finally { ctx.restore(); }
+}
 function applyHueFilter(ctx, hue) {
-  if (!hue || isEco()) return;
+  if (!hue || _fastHueHooked || isEco()) return;
   try { ctx.filter = `hue-rotate(${hue}deg) saturate(1.16)`; } catch (e) {}
 }
 
 function addVfx(obj) {
-  const vfxCap = isEco() ? 90 : 220;
+  const vfxCap = isEco() ? 90 : 200;
+  if (obj.type === 'spark') {
+    const maxSparks = isEco() ? 32 : 82;
+    let sc = 0, oldestSpark = -1;
+    for (let i = 0; i < vfx.length; i++) {
+      if (vfx[i].type === 'spark') { sc++; if (oldestSpark < 0) oldestSpark = i; }
+    }
+    if (sc >= maxSparks && oldestSpark >= 0) vfx.splice(oldestSpark, 1);
+  }
   if (obj.type !== 'banner' && vfx.length >= vfxCap) {
-    const idx = vfx.findIndex(v => v.type !== 'banner');
+    let idx = vfx.findIndex(v => v.type === 'spark' || v.type === 'dust');
+    if (idx < 0) idx = vfx.findIndex(v => v.type !== 'banner');
     if (idx >= 0) vfx.splice(idx, 1);
   }
   if (_vfxActiveHue && obj.hue === undefined && obj.type !== 'dust') obj.hue = _vfxActiveHue;
@@ -8972,7 +9228,8 @@ function addDamagePopup(x, y, dmg, kind = 'normal') {
 }
 function addDirSparks(x, y, dir, count, color, spd = 11, spread = 0.85, size = 4.4) {
   const baseAng = dir >= 0 ? 0 : Math.PI;
-  const scaled = Math.max(2, Math.round(count * (isEco() ? 0.35 : 0.55)));
+  const loadMul = vfx.length > 130 ? 0.52 : 1.0;
+  const scaled = Math.max(2, Math.round(count * (isEco() ? 0.35 : 0.55) * loadMul));
   for (let i = 0; i < scaled; i++) {
     const ang = baseAng + (Math.random() - 0.5) * spread * 2;
     const s = spd * (0.55 + Math.random() * 0.75);
@@ -8988,7 +9245,8 @@ function addImpactStar(x, y, color, r = 46, life = 11) {
   addVfx({ type: 'impactStar', x, y, color, r, life, maxLife: life });
 }
 function addSparks(x, y, count, color, spd = 8, grav = 0.25, size = 4) {
-  const scaled = Math.max(2, Math.round(count * (isEco() ? 0.35 : 0.50)));
+  const loadMul = vfx.length > 130 ? 0.52 : 1.0;
+  const scaled = Math.max(2, Math.round(count * (isEco() ? 0.35 : 0.50) * loadMul));
   for (let i = 0; i < scaled; i++) {
     const ang = Math.random() * Math.PI * 2;
     const s = spd * (0.45 + Math.random() * 0.8);
@@ -9224,8 +9482,11 @@ function addInkSplatter(x, y, dir, color = '#ff8a3b', count = 9, spd = 10.5) {
 }
 function addGroundCrack(x, radius = 64, style = 'slam', life = 240) {
   if (isEco()) return;
-  const maxC = 10;
-  if (groundCracks.length >= maxC) groundCracks.shift();
+  const maxC = 14;
+  if (groundCracks.length >= maxC) {
+    const rmIdx = groundCracks.findIndex(c => !c.persist);
+    groundCracks.splice(rmIdx >= 0 ? rmIdx : 0, 1);
+  }
   const rays = [];
   const cnt = style === 'quake' ? 8 : style === 'fire' ? 6 : 5;
   for (let i = 0; i < cnt; i++) {
@@ -9244,10 +9505,10 @@ function addGroundCrack(x, radius = 64, style = 'slam', life = 240) {
 function drawGroundCracks(ctx, tick) {
   for (let i = groundCracks.length - 1; i >= 0; i--) {
     const c = groundCracks[i];
-    if (tick) c.life -= 1;
-    if (c.life <= 0) { if (tick) groundCracks.splice(i, 1); continue; }
-    const alpha = clamp(c.life / Math.min(75, c.maxLife), 0, 1) * 0.78;
-    const glowA = clamp((c.life - (c.maxLife - 55)) / 55, 0, 1);
+    if (tick && !c.persist) c.life -= 1;
+    if (!c.persist && c.life <= 0) { if (tick) groundCracks.splice(i, 1); continue; }
+    const alpha = c.persist ? (c.persistAlpha || 0.44) : (clamp(c.life / Math.min(75, c.maxLife), 0, 1) * 0.78);
+    const glowA = c.persist ? 0 : clamp((c.life - (c.maxLife - 55)) / 55, 0, 1);
     ctx.save();
     ctx.translate(c.x, FLOOR + 2);
     ctx.globalAlpha = alpha;
@@ -10667,7 +10928,9 @@ function updateAndDrawVfx(ctx, tick, layer = 'all', list = vfx) {
     const p = 1 - t;
 
     ctx.save();
-    if (v.hue && v.type !== 'banner' && v.type !== 'dust') applyHueFilter(ctx, v.hue);
+    const _prevVfxHue = _fastHueDeg;
+    const _useVfxHue = (v.hue && v.type !== 'banner' && v.type !== 'dust') ? v.hue : 0;
+    if (_useVfxHue) { if (_fastHueHooked) _fastHueDeg = _useVfxHue; else applyHueFilter(ctx, _useVfxHue); }
     if (v.type === 'slash') {
       drawTaperedArc(ctx, v.x, v.y, v.facing, v.radius, v.ang0, v.ang1, v.lw, v.style || 'gold', v.color, t, p);
     } else if (v.type === 'ring') {
@@ -10850,6 +11113,7 @@ function updateAndDrawVfx(ctx, tick, layer = 'all', list = vfx) {
         drawBranchingBolt(ctx, tmp.segs, tmp.forks, v.color, 3.8, t, 'wind');
       }
     }
+    _fastHueDeg = _prevVfxHue;
     ctx.restore();
   }
 }
@@ -11300,7 +11564,7 @@ function drawFighterHand(ctx, pos, size, handType, cIdx, col, ang = 0, isBack = 
     ctx.stroke();
     // 墨影 sharp spectral shadow-claws on open fingers!
     if (cIdx === 3) {
-      ctx.fillStyle = glowing ? '#d8fff0' : '#52e3a8';
+      ctx.fillStyle = isAlt ? (glowing ? '#ffe4ea' : '#ff5c72') : (glowing ? '#d8fff0' : '#52e3a8');
       ctx.strokeStyle = INK; ctx.lineWidth = 1.1;
       for (const [fy, fl] of [[-0.52, 0.55], [-0.12, 0.68], [0.30, 0.55]]) {
         ctx.beginPath();
@@ -11329,19 +11593,17 @@ function drawFighterHand(ctx, pos, size, handType, cIdx, col, ang = 0, isBack = 
     ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-size * 0.35, size * 0.25); ctx.lineTo(size * 0.42, size * 0.1); ctx.stroke();
     if (!isBack && cIdx === 0) {
-      // Brass knuckle studs & flame plate (阿焰)
-      ctx.fillStyle = '#ffd45e';
+      ctx.fillStyle = isAlt ? '#d8ecff' : '#ffd45e';
       for (const [kx, ky] of [[0.42,-0.55],[0.68,-0.2],[0.66,0.22]]) {
         ctx.beginPath(); ctx.arc(kx * size, ky * size, 2.2, 0, Math.PI * 2); ctx.fill();
       }
     } else if (!isBack && cIdx === 2) {
-      // Massive hexagonal Vajra iron gauntlet knuckle plate + glowing violet rune
-      ctx.strokeStyle = glowing ? '#ffe894' : '#b78aff'; ctx.lineWidth = 2.0;
+      ctx.strokeStyle = isAlt ? (glowing ? '#e8fff6' : '#52eab8') : (glowing ? '#ffe894' : '#b78aff'); ctx.lineWidth = 2.0;
       ctx.beginPath(); ctx.moveTo(-size*0.1, -size*0.42); ctx.lineTo(size*0.62, -size*0.2); ctx.lineTo(size*0.48, size*0.38); ctx.stroke();
       ctx.fillStyle = '#f2c95d';
       ctx.beginPath(); ctx.arc(size*0.58, -size*0.18, 2.4, 0, Math.PI*2); ctx.fill();
     } else if (!isBack && cIdx === 3) {
-      ctx.strokeStyle = glowing ? '#d8fff0' : '#52e3a8'; ctx.lineWidth = 1.7;
+      ctx.strokeStyle = isAlt ? (glowing ? '#ffe4ea' : '#ff5c72') : (glowing ? '#d8fff0' : '#52e3a8'); ctx.lineWidth = 1.7;
       ctx.beginPath(); ctx.moveTo(-size*0.35, -size*0.45); ctx.lineTo(size*0.45, 0); ctx.lineTo(-size*0.35, size*0.45); ctx.stroke();
     }
   }
@@ -11358,29 +11620,28 @@ function drawFighterFoot(ctx, pos, ang, cIdx, col, isBack = false) {
     ctx.beginPath();
     ctx.moveTo(-11, -8); ctx.lineTo(14, -5); ctx.lineTo(17, 2); ctx.lineTo(-11, 2); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#d9b04c'; ctx.fillRect(-10, -1.5, 26, 3.2);
-    ctx.strokeStyle = '#e03528'; ctx.lineWidth = 1.6;
+    ctx.fillStyle = col.belt; ctx.fillRect(-10, -1.5, 26, 3.2);
+    ctx.strokeStyle = col.hi; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-2, -6); ctx.lineTo(4, 0); ctx.moveTo(4, -5); ctx.lineTo(10, 0); ctx.stroke();
   } else if (cIdx === 1) {
     ctx.beginPath();
     ctx.moveTo(-9, -7); ctx.lineTo(13, -4); ctx.lineTo(17, 2); ctx.lineTo(-9, 2); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#8cebf5'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = col.trim; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-6, -5); ctx.lineTo(9, -2); ctx.stroke();
   } else if (cIdx === 3) {
     ctx.beginPath();
     ctx.moveTo(-9, -7); ctx.lineTo(14, -4); ctx.lineTo(18, 2); ctx.lineTo(-9, 2); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#52e3a8'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = col.trim; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-5, -5); ctx.lineTo(10, -1); ctx.stroke();
   } else {
-    // Heavy armored Vajra monk war-boot with gilded toe guard & elevated platform heel
     ctx.beginPath();
     ctx.moveTo(-13, -9); ctx.lineTo(17, -6); ctx.lineTo(20, 3); ctx.lineTo(-13, 3); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e0b34c';
+    ctx.fillStyle = col.belt;
     ctx.beginPath(); ctx.moveTo(9, -6.5); ctx.lineTo(17, -5.5); ctx.lineTo(19.5, 2.5); ctx.lineTo(9, 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#a26eff'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = col.trim; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(-8, -5); ctx.lineTo(6, -3); ctx.stroke();
   }
   ctx.restore();
@@ -12839,14 +13100,14 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
   if (sheathed) return;
   ctx.save();
   ctx.translate(hand[0], hand[1]); ctx.rotate(ang);
-  ctx.strokeStyle = '#ff6b52'; ctx.lineWidth = 2.2;
+  ctx.strokeStyle = isAlt ? '#ff7ec4' : '#ff6b52'; ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.moveTo(-28, 0);
   ctx.quadraticCurveTo(-38, Math.sin(tSec * 14) * 6, -46, Math.sin(tSec * 14 + 1) * 9);
   ctx.stroke();
-  ctx.fillStyle = '#eee4ce'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.fillStyle = isAlt ? '#fff0f7' : '#eee4ce'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
   ctx.fillRect(-26, -4.2, 28, 8.4); ctx.strokeRect(-26, -4.2, 28, 8.4);
-  ctx.fillStyle = '#1d1620';
+  ctx.fillStyle = isAlt ? '#5e143e' : '#1d1620';
   for (let x = -24; x < -2; x += 6) {
     ctx.beginPath(); ctx.moveTo(x, -4.2); ctx.lineTo(x + 3, 0); ctx.lineTo(x, 4.2); ctx.lineTo(x + 2.5, 4.2); ctx.lineTo(x + 5.5, 0); ctx.lineTo(x + 2.5, -4.2); ctx.closePath(); ctx.fill();
   }
@@ -12863,7 +13124,11 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
   ctx.quadraticCurveTo(60, 0.8, 7, 4.2);
   ctx.closePath();
   const bg = ctx.createLinearGradient(7, -14, 7, 5);
-  bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.38, '#d4f1fa'); bg.addColorStop(0.75, '#7ba9c4'); bg.addColorStop(1, '#395c78');
+  if (isAlt) {
+    bg.addColorStop(0, '#fff7fc'); bg.addColorStop(0.38, '#f5c8e8'); bg.addColorStop(0.75, '#a85a98'); bg.addColorStop(1, '#4a1b45');
+  } else {
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.38, '#d4f1fa'); bg.addColorStop(0.75, '#7ba9c4'); bg.addColorStop(1, '#395c78');
+  }
   ctx.fillStyle = bg; ctx.fill();
   ctx.strokeStyle = INK; ctx.lineWidth = 2.0; ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 1.4;
@@ -12892,7 +13157,17 @@ function drawRefinedKatana(ctx, hand, ang, tSec, sheathed = false, powerBoost = 
 }
 
 // Sculpted High-Detail Character Head, Iconic Silhouettes (Kitsune Half-Mask, Brass Forehead Plate, Crescent Clasp, Dharma Mark)!
-function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
+function getFighterBattleWear(f) {
+  if (!f || currentScreen !== 'play' || mode === 'train') return 0;
+  if (f !== p1 && f !== p2 && f._isP1 === undefined) return 0;
+  const wt = typeof getMatchWinTarget === 'function' ? getMatchWinTarget() : 2;
+  const hpPct = (f.maxHp > 0) ? (f.hp / f.maxHp) : 1;
+  const isDecider = roundNum >= 3 || (wins[0] >= wt - 1 && wins[1] >= wt - 1 && wt >= 2);
+  if (isDecider) return hpPct < 0.55 ? 2 : 1;
+  if (roundNum >= 2) return hpPct < 0.35 ? 2 : 1;
+  return hpPct < 0.42 ? 1 : 0;
+}
+function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0, isAlt = false, dmgLvl = 0) {
   ctx.save();
   ctx.translate(head[0], head[1]);
   if (headTilt) ctx.rotate(headTilt);
@@ -12901,14 +13176,14 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
 
   // Back hair mass / flowing ponytail drawn BEFORE head contour
   if (cIdx === 0) {
-    ctx.fillStyle = '#241614'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    ctx.fillStyle = isAlt ? '#1a2438' : '#241614'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-14, -6); ctx.lineTo(-34, -14); ctx.lineTo(-22, -3); ctx.lineTo(-31, 8); ctx.lineTo(-14, 7); ctx.closePath();
     ctx.fill(); ctx.stroke();
   } else if (cIdx === 1) {
-    drawFlowRibbon(ctx, -10, -15, 64, 11, 8.8, tSec, lag, '#202d44', '#8cebf5', 15, true);
+    drawFlowRibbon(ctx, -10, -15, 64, 11, 8.8, tSec, lag, isAlt ? '#2c1630' : '#202d44', isAlt ? '#ff9ed6' : '#8cebf5', 15, true);
   } else if (cIdx === 3) {
-    drawFlowRibbon(ctx, -12, -12, 68, 13, 8.2, tSec, lag, '#132120', '#52e3a8', 16, true);
+    drawFlowRibbon(ctx, -12, -12, 68, 13, 8.2, tSec, lag, isAlt ? '#241016' : '#132120', isAlt ? '#ff5c72' : '#52e3a8', 16, true);
   }
 
   // Sculpted neck + sternocleidomastoid shadow
@@ -12953,64 +13228,56 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
     ctx.beginPath(); ctx.arc(-5.5, 10, 4.4, 0, Math.PI * 2); ctx.stroke();
   }
 
-  // Distinct layered hairstyles, ornaments & accessories!
+  // Distinct layered hairstyles, ornaments & accessories (Full Alt-Color Harmony!)
   if (cIdx === 0) {
-    // 阿焰: Wild multi-layered spiky flame-tipped hair + hachimaki + hammered brass forehead guard (額當)!
-    ctx.fillStyle = '#241614'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    ctx.fillStyle = isAlt ? '#1a2438' : '#241614'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-16, 0); ctx.lineTo(-28, -15); ctx.lineTo(-15, -14);
     ctx.lineTo(-22, -34); ctx.lineTo(-6, -21); ctx.lineTo(2, -39);
     ctx.lineTo(10, -21); ctx.lineTo(24, -32); ctx.lineTo(17, -14);
     ctx.lineTo(27, -10); ctx.lineTo(15, -4); ctx.lineTo(6, -10); ctx.lineTo(-4, -6);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#f58c28';
+    ctx.fillStyle = isAlt ? '#4ea8ff' : '#f58c28';
     ctx.beginPath(); ctx.moveTo(-22, -34); ctx.lineTo(-10, -24); ctx.lineTo(-16, -18); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(2, -39); ctx.lineTo(8, -24); ctx.lineTo(-1, -23); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(24, -32); ctx.lineTo(16, -18); ctx.lineTo(11, -21); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#ffe082';
+    ctx.fillStyle = isAlt ? '#e0f6ff' : '#ffe082';
     ctx.beginPath(); ctx.moveTo(2, -39); ctx.lineTo(5, -29); ctx.lineTo(0, -28); ctx.closePath(); ctx.fill();
-    // Crimson-gold hachimaki + gleaming brass brow-plate
-    ctx.fillStyle = '#c8261e'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+    ctx.fillStyle = isAlt ? '#1b4796' : '#c8261e'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(-16, -10); ctx.quadraticCurveTo(0, -14, 17, -9);
     ctx.lineTo(17, -2); ctx.quadraticCurveTo(0, -7, -16, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#f5c74c';
+    ctx.fillStyle = isAlt ? '#d6ecff' : '#f5c74c';
     ctx.beginPath(); ctx.moveTo(-15, -7); ctx.quadraticCurveTo(0, -11, 16, -6);
     ctx.lineTo(16, -4); ctx.quadraticCurveTo(0, -9, -15, -5); ctx.closePath(); ctx.fill();
-    // Hammered brass forehead crest plate
-    ctx.fillStyle = '#f2c95d'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+    ctx.fillStyle = isAlt ? '#dce8f6' : '#f2c95d'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
     rRect(ctx, 4, -12, 12, 8, 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#d93226'; ctx.beginPath(); ctx.arc(10, -8, 2.0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = isAlt ? '#36b8ff' : '#d93226'; ctx.beginPath(); ctx.arc(10, -8, 2.0, 0, Math.PI * 2); ctx.fill();
   } else if (cIdx === 1) {
-    // 小嵐: Sharp layered ronin bangs + silver-cyan crescent hair ornament (蒼月髮飾)
-    ctx.fillStyle = '#202e45'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    ctx.fillStyle = isAlt ? '#2c1630' : '#202e45'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-16, 4); ctx.lineTo(-23, -11); ctx.lineTo(-13, -23); ctx.lineTo(0, -31);
     ctx.lineTo(14, -25); ctx.lineTo(25, -10); ctx.lineTo(18, -1);
     ctx.lineTo(12, -10); ctx.lineTo(8, 2); ctx.lineTo(2, -8); ctx.lineTo(-3, 2); ctx.lineTo(-8, -8);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#a4f0fa'; ctx.lineWidth = 2.2;
+    ctx.strokeStyle = isAlt ? '#ffb4e0' : '#a4f0fa'; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(-9, -17); ctx.quadraticCurveTo(2, -24, 14, -15); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-4, -13); ctx.quadraticCurveTo(4, -17, 10, -12); ctx.stroke();
-    // Silver-cyan crescent hair ornament pinning the ponytail
-    ctx.fillStyle = '#d8ffff'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.fillStyle = isAlt ? '#ffe28a' : '#d8ffff'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(-13, -15, 5.5, 0.4, Math.PI * 1.75); ctx.quadraticCurveTo(-13, -15, -13 + Math.cos(0.4)*5.5, -15 + Math.sin(0.4)*5.5); ctx.fill(); ctx.stroke();
   } else if (cIdx === 3) {
-    // 墨影: Layered obsidian-jade hair + ICONIC Half-Face White Lacquered Kitsune Mask (半面幽冥狐面)!
-    ctx.fillStyle = '#142020'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    ctx.fillStyle = isAlt ? '#200f14' : '#142020'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-17, 5); ctx.lineTo(-24, -13); ctx.lineTo(-9, -30); ctx.lineTo(8, -27);
     ctx.lineTo(23, -11); ctx.lineTo(16, -4); ctx.lineTo(6, -12); ctx.lineTo(1, 0); ctx.lineTo(-5, -10);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#9efbe0'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = isAlt ? '#ff8a9c' : '#9efbe0'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-9, -19); ctx.quadraticCurveTo(3, -25, 14, -16); ctx.stroke();
   } else {
-    // 鐵山: Warrior-monk brow, glowing golden-violet Dharma forehead mark & thick sculpted beard!
     ctx.fillStyle = 'rgba(38,28,34,0.34)';
     ctx.beginPath(); ctx.arc(0, -4, 15.5, Math.PI * 1.05, Math.PI * 1.98); ctx.fill();
     ctx.fillStyle = 'rgba(255,230,200,0.45)';
     ctx.beginPath(); ctx.ellipse(4, -15, 6.2, 2.5, 0.2, 0, Math.PI * 2); ctx.fill();
-    // Glowing golden-violet Dharma brow mark (眉間法印)
-    ctx.fillStyle = '#ffd86b'; ctx.strokeStyle = '#3b146e'; ctx.lineWidth = 1.2;
+    ctx.fillStyle = isAlt ? '#6effcc' : '#ffd86b'; ctx.strokeStyle = isAlt ? '#0c4a38' : '#3b146e'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(11, -15.5); ctx.lineTo(14.5, -11.5); ctx.lineTo(11, -7.5); ctx.lineTo(7.5, -11.5); ctx.closePath(); ctx.fill(); ctx.stroke();
     // Thick fierce warrior-monk beard
     ctx.fillStyle = '#1b151a'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
@@ -13035,10 +13302,10 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
   } else if (expr === 'hit') {
     ctx.beginPath(); ctx.moveTo(ex - 4, ey - 3); ctx.lineTo(ex + 3, ey); ctx.lineTo(ex - 4, ey + 3); ctx.stroke();
   } else {
-    ctx.fillStyle = cIdx === 3 ? '#0c1c1a' : '#ffffff';
+    ctx.fillStyle = cIdx === 3 ? (isAlt ? '#24090e' : '#0c1c1a') : '#ffffff';
     ctx.beginPath(); ctx.moveTo(ex - 4, ey - 1.5); ctx.lineTo(ex + 5.6, ey - 2.3); ctx.lineTo(ex + 4.6, ey + 2.8); ctx.lineTo(ex - 3, ey + 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
     const eyeLook = Math.sin(tSec * 1.4 + cIdx) * 0.45;
-    ctx.fillStyle = cIdx === 0 ? '#e68c1c' : cIdx === 1 ? '#18bfd8' : cIdx === 3 ? '#52f7bc' : '#a968ff';
+    ctx.fillStyle = isAlt ? (cIdx === 0 ? '#45b8ff' : cIdx === 1 ? '#ff5ca8' : cIdx === 3 ? '#ff4a62' : '#3ce8a8') : (cIdx === 0 ? '#e68c1c' : cIdx === 1 ? '#18bfd8' : cIdx === 3 ? '#52f7bc' : '#a968ff');
     ctx.beginPath(); ctx.arc(ex + 1.5 + eyeLook, ey + 0.5, 2.3, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#120a0e'; ctx.fillRect(ex + 1.0 + eyeLook, ey - 0.5, 1.6, 2.0);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + 0.1 + eyeLook * 0.5, ey - 1.5, 1.3, 1.3);
@@ -13084,38 +13351,53 @@ function drawSculptedFace(ctx, cIdx, head, expr, tSec, lag = 0, headTilt = 0) {
     ctx.save();
     ctx.translate(4, -14);
     ctx.rotate(-0.18);
-    // Porcelain-ivory fox mask with twin fox-ear peaks
-    ctx.fillStyle = '#f5f1e6'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+    // Porcelain-ivory fox mask (Alt: Black-Lacquer & Gilded Crimson Blood-Moon Kitsune Mask!)
+    ctx.fillStyle = isAlt ? '#1a1116' : '#f5f1e6'; ctx.strokeStyle = isAlt ? '#f2c95d' : INK; ctx.lineWidth = 1.9;
     ctx.beginPath();
     ctx.moveTo(-14, 2);
-    ctx.lineTo(-12, -13); ctx.lineTo(-3, -6); // back fox ear
+    ctx.lineTo(-12, -13); ctx.lineTo(-3, -6);
     ctx.lineTo(5, -7);
-    ctx.lineTo(13, -15); ctx.lineTo(16, -2); // front fox ear
+    ctx.lineTo(13, -15); ctx.lineTo(16, -2);
     ctx.quadraticCurveTo(18, 7, 10, 10);
     ctx.quadraticCurveTo(-2, 11, -14, 2);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Crimson & emerald kitsune spirit markings on porcelain mask
-    ctx.fillStyle = '#c92a24';
+    ctx.fillStyle = isAlt ? '#ff4258' : '#c92a24';
     ctx.beginPath(); ctx.moveTo(-10, -9); ctx.lineTo(-6, -5); ctx.lineTo(-10, -3); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(12, -11); ctx.lineTo(13.5, -4); ctx.lineTo(9, -6); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#1fb887'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = isAlt ? '#f2c95d' : '#1fb887'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-6, 1); ctx.quadraticCurveTo(2, 4, 11, 1); ctx.stroke();
-    ctx.strokeStyle = '#c92a24'; ctx.lineWidth = 1.4;
+    ctx.strokeStyle = isAlt ? '#ff5c72' : '#c92a24'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(-1, -3); ctx.lineTo(6, -1); ctx.stroke();
-    // Porcelain lacquer specular highlight on mask brow
-    ctx.fillStyle = 'rgba(255,255,255,0.68)';
+    ctx.fillStyle = isAlt ? 'rgba(255,216,180,0.28)' : 'rgba(255,255,255,0.68)';
     ctx.beginPath(); ctx.ellipse(-3, -2, 5.5, 2.0, -0.35, 0, Math.PI * 2); ctx.fill();
-    // Glowing emerald slit eye on mask
-    ctx.fillStyle = '#4ef7ba';
+    ctx.fillStyle = isAlt ? '#ff5868' : '#4ef7ba';
     ctx.beginPath(); ctx.moveTo(3, 3.5); ctx.lineTo(11, 2.5); ctx.lineTo(7, 6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(7, 3.8, 1.1, 0, Math.PI * 2); ctx.fill();
+    if (dmgLvl >= 2) {
+      ctx.strokeStyle = isAlt ? '#ff9aa8' : '#1a0c10'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(12, -12); ctx.lineTo(6, -3); ctx.lineTo(9, 2); ctx.lineTo(3, 8); ctx.stroke();
+    }
     ctx.restore();
   }
 
   if (cIdx === 0) {
     ctx.strokeStyle = 'rgba(176,62,48,0.62)'; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(3, 5.5); ctx.lineTo(9, 7.2); ctx.stroke();
+  }
+  if (dmgLvl >= 1) {
+    ctx.strokeStyle = 'rgba(84,32,28,0.72)'; ctx.lineWidth = 1.15; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(1.5, 3.5); ctx.lineTo(5.8, 5.6);
+    ctx.moveTo(2.4, 6.2); ctx.lineTo(5.4, 7.6);
+    ctx.stroke();
+  }
+  if (dmgLvl >= 2) {
+    ctx.strokeStyle = 'rgba(148,26,24,0.82)'; ctx.lineWidth = 1.35;
+    ctx.beginPath();
+    ctx.moveTo(7.5, -7.8); ctx.lineTo(11.6, -4.6);
+    ctx.moveTo(-2.2, 6.4); ctx.lineTo(2.8, 10.6);
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -13145,13 +13427,23 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   const legW = spec.legW;
   const eco = isEco();
 
+  const isSil = !!silhouetteColor;
+  const dmgLvl = isSil ? 0 : getFighterBattleWear(f);
   const col = isC === 0
-    ? { main: tintOverlay?'#2d56ad':'#c4281f', dark: tintOverlay?'#1a3269':'#751412', hi: tintOverlay?'#6aa4ff':'#f26f3c', pant:'#201d29', pantDark:'#12101a', skin:'#e6b28c', skinDark:'#b87a56', wrap:'#f2e7d2', belt:'#e0b24b', boot:'#2c242b', gaunt: tintOverlay?'#1d3e78':'#9c1d18', trim:'#f5c74c' }
+    ? (tintOverlay
+      ? { main:'#1f4a9c', dark:'#0f2658', deep:'#091738', hi:'#68b8ff', pant:'#141a2e', pantDark:'#0a0e1b', skin:'#e6b28c', skinDark:'#b87a56', wrap:'#eef6ff', belt:'#cadcf0', boot:'#182034', gaunt:'#18366e', trim:'#cfe8ff', ribA:'#1e4ea6', ribB:'#112b63', knee:'#1d448a', cuff:'#dceaff' }
+      : { main:'#c4281f', dark:'#751412', deep:'#4a0c0a', hi:'#f26f3c', pant:'#201d29', pantDark:'#12101a', skin:'#e6b28c', skinDark:'#b87a56', wrap:'#f2e7d2', belt:'#e0b24b', boot:'#2c242b', gaunt:'#9c1d18', trim:'#f5c74c', ribA:'#b82119', ribB:'#8c1713', knee:'#8f1b16', cuff:'#f2c95d' })
     : isC === 1
-    ? { main: tintOverlay?'#913b78':'#1f758b', dark: tintOverlay?'#541e44':'#124554', hi: tintOverlay?'#e68cd0':'#5ee4f5', pant:'#182036', pantDark:'#0f1424', skin:'#ecc2a6', skinDark:'#be8c6e', wrap:'#ebf9fa', belt:'#d4ab4e', boot:'#202133', gaunt:'#2e2938', trim:'#7ef2ff' }
+    ? (tintOverlay
+      ? { main:'#7e2565', dark:'#451138', deep:'#290922', hi:'#ff94dc', pant:'#24132b', pantDark:'#140919', skin:'#ecc2a6', skinDark:'#be8c6e', wrap:'#fff0f7', belt:'#f0c966', boot:'#261326', gaunt:'#3b1a36', trim:'#ffa8e2', juban:'#241126', jubanD:'#140817', scarfA:'#fff0f7', scarfB:'#f5cfe4', scarfS:'#d43a8c', saya:'#3d0f1d', sageo:'#f5d87e', sode:'#3d1a38' }
+      : { main:'#1f758b', dark:'#124554', deep:'#0c2c38', hi:'#5ee4f5', pant:'#182036', pantDark:'#0f1424', skin:'#ecc2a6', skinDark:'#be8c6e', wrap:'#ebf9fa', belt:'#d4ab4e', boot:'#202133', gaunt:'#2e2938', trim:'#7ef2ff', juban:'#182138', jubanD:'#0e1324', scarfA:'#e8f9fb', scarfB:'#c8f0f5', scarfS:'#2ebad1', saya:'#18131a', sageo:'#c92e28', sode:'#2b3952' })
     : isC === 2
-    ? { main: tintOverlay?'#2c7e5f':'#d66b18', dark: tintOverlay?'#194a38':'#873c0c', hi: tintOverlay?'#6cd6b0':'#f5a43e', pant:'#262129', pantDark:'#151218', skin:'#cb9168', skinDark:'#96613e', wrap:'#e3d8c4', belt:'#e0b54c', boot:'#36271e', gaunt:'#463a54', trim:'#9e6cff' }
-    : { main: tintOverlay?'#472f75':'#184742', dark: tintOverlay?'#271945':'#0b2422', hi: tintOverlay?'#b89cff':'#52e3a8', pant:'#131c1e', pantDark:'#091012', skin:'#e4ddd4', skinDark:'#a69d96', wrap:'#e7f7f0', belt:'#52e3a8', boot:'#152121', gaunt:'#1d3632', trim:'#7cf7c7' };
+    ? (tintOverlay
+      ? { main:'#e8e0cf', dark:'#9e927c', deep:'#5e5445', hi:'#fff8e8', pant:'#182623', pantDark:'#0d1715', skin:'#cb9168', skinDark:'#96613e', wrap:'#e8f7f0', belt:'#e5be52', boot:'#213029', gaunt:'#214237', trim:'#4ce8b4', strap:'#168762', cord:'#4ce8b4', armor:['#5d6963','#434f49','#2e3a34','#1e2924'], shin:'#283f37', knee:'#395449' }
+      : { main:'#d66b18', dark:'#873c0c', deep:'#4e2107', hi:'#f5a43e', pant:'#262129', pantDark:'#151218', skin:'#cb9168', skinDark:'#96613e', wrap:'#e3d8c4', belt:'#e0b54c', boot:'#36271e', gaunt:'#463a54', trim:'#9e6cff', strap:'#7c40cc', cord:'#9c5cff', armor:['#655f73','#4d4759','#393342','#2a2432'], shin:'#443a50', knee:'#594e69' })
+    : (tintOverlay
+      ? { main:'#4a1321', dark:'#260811', deep:'#120308', hi:'#ff6e84', pant:'#1b0e12', pantDark:'#0d0608', skin:'#e4ddd4', skinDark:'#a69d96', wrap:'#ffedf0', belt:'#ff5c72', boot:'#210d12', gaunt:'#3d101b', trim:'#ff6b82', cloakA:'#2a0912', cloakB:'#110307', ribA:'#3b0d19', chain:'#ff7588', clawHi:'#ffe0e6', cowl:'#2e0a14', cowlInner:'#1a060b', sash:'#330a15', talBg:'#2b1318', talInk:'#f2c95d', wisp0:'rgba(255,232,236,0.94)', wisp1:'rgba(255,78,104,0.56)', wisp2:'rgba(168,20,44,0)', shin:'#33121a' }
+      : { main:'#184742', dark:'#0b2422', deep:'#061312', hi:'#52e3a8', pant:'#131c1e', pantDark:'#091012', skin:'#e4ddd4', skinDark:'#a69d96', wrap:'#e7f7f0', belt:'#52e3a8', boot:'#152121', gaunt:'#1d3632', trim:'#7cf7c7', cloakA:'#102624', cloakB:'#061312', ribA:'#163430', chain:'#6ef5c4', clawHi:'#c4ffea', cowl:'#122926', cowlInner:'#0c1918', sash:'#13302c', talBg:'#efe0a8', talInk:'#188f68', wisp0:'rgba(235,255,248,0.92)', wisp1:'rgba(82,227,168,0.52)', wisp2:'rgba(26,166,120,0)', shin:'#1b3430' });
 
   const activePower = f.state === 'attack' && (f.moveId >= 41 || f.moveId === 14 || f.moveId === 24);
   const coolRim = stageIdx === 1
@@ -13178,87 +13470,85 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   // LAYER 1: Secondary Dynamic Cloaks, Ribbons, Scabbards & Trailing Chains
   // =========================================================================
   if (isC === 0) {
-    // 阿焰: Twin flame-tail hachimaki ribbons + billowing torn martial coat-tail behind hip!
-    drawFlowRibbon(ctx, head[0]-12, head[1]-6, 62, 11.5, 9.8, tSec, lagVx, '#b82119', '#f5c74c', 10, true, clothLift);
-    drawFlowRibbon(ctx, head[0]-12, head[1]-1, 44, 8.5, 11.8, tSec+0.7, lagVx*0.9, '#8c1713', null, 8, false, clothLift);
-    drawFlowCloak(ctx, [sh[0]-6, sh[1]+16], hip, 34, 42, tSec, lagVx, clothLift, col.dark, '#4a0c0a', col.trim, true);
+    drawFlowRibbon(ctx, head[0]-12, head[1]-6, 62, 11.5, 9.8, tSec, lagVx, col.ribA, col.trim, 10, true, clothLift);
+    drawFlowRibbon(ctx, head[0]-12, head[1]-1, 44, 8.5, 11.8, tSec+0.7, lagVx*0.9, col.ribB, null, 8, false, clothLift);
+    drawFlowCloak(ctx, [sh[0]-6, sh[1]+16], hip, 34, 42, tSec, lagVx, clothLift, col.dark, col.deep, col.trim, true);
   } else if (isC === 1) {
-    // 小嵐: Flowing twin silk scarf tails + layered teal haori back-cloak + lacquered saya scabbard!
-    drawFlowCloak(ctx, sh, hip, 44, 52, tSec, lagVx, clothLift, col.dark, '#0c2c38', '#6cf0ff', false);
-    drawFlowRibbon(ctx, sh[0]-10, sh[1]-6, 78, 14, 10.6, tSec+0.3, lagVx*1.25, '#e8f9fb', '#2ebad1', 14, true, clothLift);
-    drawFlowRibbon(ctx, sh[0]-10, sh[1]+2, 54, 10.5, 9.0, tSec+1.1, lagVx, '#c8f0f5', '#227c92', 10, false, clothLift);
-    // Lacquered saya scabbard with gold kojiri tip & sageo bow
-    ctx.save(); ctx.translate(hip[0]-2, hip[1]+4); ctx.rotate(-0.32);
-    ctx.fillStyle = '#18131a'; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
-    ctx.beginPath(); ctx.moveTo(-64, -4.6); ctx.quadraticCurveTo(-24, -6.2, 12, -3.5); ctx.lineTo(12, 4.6); ctx.quadraticCurveTo(-24, 2, -64, 3.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#f0c85e'; ctx.fillRect(-64, -4.6, 8, 8.2); ctx.fillRect(0, -3.9, 5, 8.2);
-    ctx.fillStyle = '#c92e28'; ctx.fillRect(-16, -5.2, 9, 9.6);
-    if (pose.sheathed) {
-      const peek = clamp(pose.drawPeek || 0, 0, 1) * 34;
-      if (peek > 1.5) {
-        const bgS = ctx.createLinearGradient(12, -4, 12, 4);
-        bgS.addColorStop(0, '#ffffff'); bgS.addColorStop(0.55, '#c8f6ff'); bgS.addColorStop(1, '#5d92b5');
-        ctx.fillStyle = bgS; ctx.fillRect(12, -3.5, peek + 2, 7);
-        ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.strokeRect(12, -3.5, peek + 2, 7);
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.ellipse(12 + peek * 0.5, -1.5, peek * 0.72, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    drawFlowCloak(ctx, sh, hip, 44, 52, tSec, lagVx, clothLift, col.dark, col.deep, col.trim, dmgLvl >= 2);
+    drawFlowRibbon(ctx, sh[0]-10, sh[1]-6, 78, 14, 10.6, tSec+0.3, lagVx*1.25, col.scarfA, col.scarfS, 14, true, clothLift);
+    drawFlowRibbon(ctx, sh[0]-10, sh[1]+2, 54, 10.5, 9.0, tSec+1.1, lagVx, col.scarfB, col.main, 10, false, clothLift);
+    if (!isSil) {
+      ctx.save(); ctx.translate(hip[0]-2, hip[1]+4); ctx.rotate(-0.32);
+      ctx.fillStyle = col.saya; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
+      ctx.beginPath(); ctx.moveTo(-64, -4.6); ctx.quadraticCurveTo(-24, -6.2, 12, -3.5); ctx.lineTo(12, 4.6); ctx.quadraticCurveTo(-24, 2, -64, 3.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f0c85e'; ctx.fillRect(-64, -4.6, 8, 8.2); ctx.fillRect(0, -3.9, 5, 8.2);
+      ctx.fillStyle = col.sageo; ctx.fillRect(-16, -5.2, 9, 9.6);
+      if (pose.sheathed) {
+        const peek = clamp(pose.drawPeek || 0, 0, 1) * 34;
+        if (peek > 1.5) {
+          const bgS = ctx.createLinearGradient(12, -4, 12, 4);
+          bgS.addColorStop(0, '#ffffff'); bgS.addColorStop(0.55, tintOverlay ? '#f5c8e8' : '#c8f6ff'); bgS.addColorStop(1, tintOverlay ? '#8a3c78' : '#5d92b5');
+          ctx.fillStyle = bgS; ctx.fillRect(12, -3.5, peek + 2, 7);
+          ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.strokeRect(12, -3.5, peek + 2, 7);
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.ellipse(12 + peek * 0.5, -1.5, peek * 0.72, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        ctx.fillStyle = col.wrap; ctx.strokeStyle = INK; ctx.lineWidth = 2.0;
+        ctx.fillRect(12 + peek, -4, 24, 8); ctx.strokeRect(12 + peek, -4, 24, 8);
+        ctx.fillStyle = tintOverlay ? '#5e143e' : '#1d1620';
+        for (let hx = 15 + peek; hx < 33 + peek; hx += 6) ctx.fillRect(hx, -3.6, 3, 7.2);
+        ctx.fillStyle = '#f2c85c'; ctx.fillRect(10 + peek, -11, 4.5, 22); ctx.strokeRect(10 + peek, -11, 4.5, 22);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = peek > 2 ? '#ffffff' : col.trim;
+        ctx.beginPath(); ctx.arc(13 + peek, 0, (peek > 2 ? 8 : 5) + Math.sin(tSec * 24) * 2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       }
-      ctx.fillStyle = '#eee4ce'; ctx.strokeStyle = INK; ctx.lineWidth = 2.0;
-      ctx.fillRect(12 + peek, -4, 24, 8); ctx.strokeRect(12 + peek, -4, 24, 8);
-      ctx.fillStyle = '#1d1620';
-      for (let hx = 15 + peek; hx < 33 + peek; hx += 6) ctx.fillRect(hx, -3.6, 3, 7.2);
-      ctx.fillStyle = '#f2c85c'; ctx.fillRect(10 + peek, -11, 4.5, 22); ctx.strokeRect(10 + peek, -11, 4.5, 22);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = peek > 2 ? '#ffffff' : '#baffff';
-      ctx.beginPath(); ctx.arc(13 + peek, 0, (peek > 2 ? 8 : 5) + Math.sin(tSec * 24) * 2, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
-    ctx.restore();
   } else if (isC === 3) {
-    // 墨影: Dramatic Tattered Phantom Mantle + Floating Spirit Talismans (符咒) + Trailing Ghost Chains + Will-o'-the-Wisp!
-    drawFlowCloak(ctx, sh, hip, 56, 62, tSec, lagVx, clothLift, '#102624', '#061312', '#52e3a8', true);
-    drawFlowRibbon(ctx, sh[0]-10, sh[1]-4, 74, 13, 8.8, tSec+0.4, lagVx*1.2, '#163430', '#52e3a8', 15, true, clothLift);
-    // Trailing spectral iron chain links + glowing jade soul-hook
-    ctx.save(); ctx.strokeStyle = '#6ef5c4'; ctx.lineWidth = 2.0;
-    let lastCx = hip[0] - 14, lastCy = hip[1] + 8;
-    for (let k = 0; k < 4; k++) {
-      const cx = hip[0] - 18 - k * 11 - lagVx * (0.4 + k * 0.22);
-      const cy = hip[1] + 10 + k * 7 + Math.sin(tSec * 8 + k * 1.1) * 3.0;
-      ctx.beginPath(); ctx.ellipse(cx, cy, 5.5, 3.2, 0.45, 0, Math.PI * 2); ctx.stroke();
-      lastCx = cx; lastCy = cy;
-    }
-    ctx.fillStyle = '#c4ffea'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(lastCx, lastCy); ctx.lineTo(lastCx - 9, lastCy + 5); ctx.lineTo(lastCx - 3, lastCy + 11); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Floating yellow-jade Ofuda spirit talisman fluttering behind shoulder
-    if (!eco && !silhouetteColor) {
-      const tx = sh[0] - 32 - lagVx * 0.7, ty = sh[1] + 8 + Math.sin(tSec * 5.2) * 5;
-      ctx.save(); ctx.translate(tx, ty); ctx.rotate(-0.22 + Math.sin(tSec * 7.5) * 0.14);
-      ctx.fillStyle = '#efe0a8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
-      ctx.fillRect(-5, -12, 10, 22); ctx.strokeRect(-5, -12, 10, 22);
-      ctx.strokeStyle = '#188f68'; ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, 6); ctx.moveTo(-3, -3); ctx.lineTo(3, -3); ctx.moveTo(-3, 2); ctx.lineTo(3, 2); ctx.stroke();
+    drawFlowCloak(ctx, sh, hip, 56, 62, tSec, lagVx, clothLift, col.cloakA, col.cloakB, col.trim, true);
+    drawFlowRibbon(ctx, sh[0]-10, sh[1]-4, 74, 13, 8.8, tSec+0.4, lagVx*1.2, col.ribA, col.trim, 15, true, clothLift);
+    if (!isSil) {
+      ctx.save(); ctx.strokeStyle = col.chain; ctx.lineWidth = 2.0;
+      let lastCx = hip[0] - 14, lastCy = hip[1] + 8;
+      for (let k = 0; k < 4; k++) {
+        const cx = hip[0] - 18 - k * 11 - lagVx * (0.4 + k * 0.22);
+        const cy = hip[1] + 10 + k * 7 + Math.sin(tSec * 8 + k * 1.1) * 3.0;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 5.5, 3.2, 0.45, 0, Math.PI * 2); ctx.stroke();
+        lastCx = cx; lastCy = cy;
+      }
+      ctx.fillStyle = col.clawHi; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(lastCx, lastCy); ctx.lineTo(lastCx - 9, lastCy + 5); ctx.lineTo(lastCx - 3, lastCy + 11); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (!eco) {
+        const tx = sh[0] - 32 - lagVx * 0.7, ty = sh[1] + 8 + Math.sin(tSec * 5.2) * 5;
+        ctx.save(); ctx.translate(tx, ty); ctx.rotate(-0.22 + Math.sin(tSec * 7.5) * 0.14);
+        ctx.fillStyle = col.talBg; ctx.strokeStyle = tintOverlay ? '#f2c95d' : INK; ctx.lineWidth = 1.4;
+        ctx.fillRect(-5, -12, 10, 22); ctx.strokeRect(-5, -12, 10, 22);
+        ctx.strokeStyle = col.talInk; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, 6); ctx.moveTo(-3, -3); ctx.lineTo(3, -3); ctx.moveTo(-3, 2); ctx.lineTo(3, 2); ctx.stroke();
+        ctx.restore();
+        const wx = sh[0] - 42 + Math.cos(tSec * 3.4) * 8 - lagVx * 0.8;
+        const wy = sh[1] - 18 + Math.sin(tSec * 4.2) * 7;
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const wg = ctx.createRadialGradient(wx, wy, 1, wx, wy, 15);
+        wg.addColorStop(0, col.wisp0); wg.addColorStop(0.45, col.wisp1); wg.addColorStop(1, col.wisp2);
+        ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(wx, wy, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
       ctx.restore();
-      // Subtle floating jade Will-o'-the-Wisp orbiting behind shoulder!
-      const wx = sh[0] - 42 + Math.cos(tSec * 3.4) * 8 - lagVx * 0.8;
-      const wy = sh[1] - 18 + Math.sin(tSec * 4.2) * 7;
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const wg = ctx.createRadialGradient(wx, wy, 1, wx, wy, 15);
-      wg.addColorStop(0, 'rgba(235,255,248,0.92)'); wg.addColorStop(0.45, 'rgba(82,227,168,0.52)'); wg.addColorStop(1, 'rgba(26,166,120,0)');
-      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(wx, wy, 15, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
     }
-    ctx.restore();
   } else {
-    // 鐵山: Heavy billowing saffron-purple Kasaya cloak drape + fluttering white shide thunder-streamers!
-    drawFlowCloak(ctx, [sh[0]-10, sh[1]+8], hip, 46, 56, tSec, lagVx, clothLift, col.main, col.dark, '#7c48c4', false);
-    for (const ox of [-20, 6]) {
-      const sw = Math.sin(tSec * 6.5 + ox) * 4.2 - lagVx * 0.7;
-      ctx.fillStyle = '#f8f2e8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(hip[0]+ox, hip[1]+6);
-      ctx.lineTo(hip[0]+ox-6+sw, hip[1]+19); ctx.lineTo(hip[0]+ox+4+sw, hip[1]+25);
-      ctx.lineTo(hip[0]+ox-2+sw*1.4, hip[1]+38); ctx.lineTo(hip[0]+ox+8+sw*1.4, hip[1]+30);
-      ctx.lineTo(hip[0]+ox+1+sw, hip[1]+19); ctx.closePath(); ctx.fill(); ctx.stroke();
+    drawFlowCloak(ctx, [sh[0]-10, sh[1]+8], hip, 46, 56, tSec, lagVx, clothLift, col.main, col.dark, col.strap, dmgLvl >= 2);
+    if (!isSil) {
+      for (const ox of [-20, 6]) {
+        const sw = Math.sin(tSec * 6.5 + ox) * 4.2 - lagVx * 0.7;
+        ctx.fillStyle = tintOverlay ? '#eafff6' : '#f8f2e8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(hip[0]+ox, hip[1]+6);
+        ctx.lineTo(hip[0]+ox-6+sw, hip[1]+19); ctx.lineTo(hip[0]+ox+4+sw, hip[1]+25);
+        ctx.lineTo(hip[0]+ox-2+sw*1.4, hip[1]+38); ctx.lineTo(hip[0]+ox+8+sw*1.4, hip[1]+30);
+        ctx.lineTo(hip[0]+ox+1+sw, hip[1]+19); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
     }
   }
 
@@ -13277,12 +13567,12 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   // =========================================================================
   drawTaperedLimb(ctx, bSh, bElb, bHand, spec.armR[0]*0.92, spec.armR[1]*0.92, spec.armR[2]*0.92, col.skinDark, '#6e452e', null, isC===2?2.8:1.5, coolRim);
   if (isC === 1) {
-    drawDynamicSleeve(ctx, bSh, bElb, bHand, 22, col.dark, '#0b2c36', '#4dcfe0', lagVx, false);
+    drawDynamicSleeve(ctx, bSh, bElb, bHand, 22, col.dark, col.deep, col.trim, lagVx, dmgLvl >= 2);
   } else if (isC === 3) {
-    drawDynamicSleeve(ctx, bSh, bElb, bHand, 25, col.dark, '#071716', '#3db88b', lagVx, true);
+    drawDynamicSleeve(ctx, bSh, bElb, bHand, 25, col.dark, col.deep, col.trim, lagVx, true);
   } else if (isC === 0 || isC === 2) {
     const bBr = _lerpPt(bElb, bHand, 0.38);
-    drawTaperedLimb(ctx, bBr, _lerpPt(bBr, bHand, 0.5), bHand, spec.armR[1]*0.94, spec.armR[1]*0.90, spec.armR[2]*0.96, isC===2?'#32283d':'#6e1410', '#180f14', null, 0);
+    drawTaperedLimb(ctx, bBr, _lerpPt(bBr, bHand, 0.5), bHand, spec.armR[1]*0.94, spec.armR[1]*0.90, spec.armR[2]*0.96, col.gaunt, '#180f14', null, 0);
   }
   drawFighterHand(ctx, bHand, isC===2?10.8:8.4, pose.bHandType || 'fist', isC, col, bHandAng, true, !silhouetteColor && activePower && (f.moveId === 51 || f.moveId === 53 || f.moveId === 74), tintOverlay);
 
@@ -13294,165 +13584,183 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   const hw = spec.hw * torsoTurn;
   ctx.save();
   traceAnatomicalTorso(ctx, sh, waist, hip, sw, ww, hw);
-  ctx.fillStyle = isC === 1 ? '#182138' : col.main; ctx.fill();
+  ctx.fillStyle = isC === 1 ? col.juban : col.main; ctx.fill();
 
-  ctx.save(); ctx.clip();
-  const _wpT = getWashiPattern(ctx);
-  if (_wpT) { ctx.fillStyle = _wpT; ctx.fill(); }
-  // Painterly warm lantern key-light glow on front ribcage + deep shadow along back flank
-  if (!eco && !silhouetteColor) {
-    const kg = ctx.createLinearGradient(sh[0] - sw, sh[1], sh[0] + sw, sh[1]);
-    kg.addColorStop(0, 'rgba(10,6,18,0.28)');
-    kg.addColorStop(0.55, 'rgba(255,255,255,0)');
-    kg.addColorStop(1, warmKeyRim);
-    ctx.fillStyle = kg;
-    ctx.fillRect(sh[0] - sw - 12, sh[1] - 14, sw * 2 + 24, hip[1] - sh[1] + 32);
-  }
-  // Cel shadow along back flank + neck/waist Ambient Occlusion
-  ctx.fillStyle = isC === 1 ? '#0e1324' : col.dark;
-  ctx.fillRect(sh[0] - sw - 8, sh[1] - 10, sw * 0.72, hip[1] - sh[1] + 24);
-  ctx.fillStyle = 'rgba(10,4,12,0.28)';
-  ctx.fillRect(sh[0] - sw - 6, sh[1] - 10, sw * 2 + 12, 10);
-  ctx.fillRect(hip[0] - hw - 6, hip[1] - 12, hw * 2 + 12, 10);
-
-  if (isC === 0) {
-    // 阿焰: Open crimson martial vest showing criss-crossed white sarashi wraps, athletic abs shadow & gold flame-lapel trim!
-    ctx.fillStyle = col.wrap;
-    ctx.beginPath(); ctx.moveTo(sh[0]-9, sh[1]-6); ctx.lineTo(sh[0]+12, sh[1]-6);
-    ctx.lineTo(hip[0]+6, hip[1]-2); ctx.lineTo(hip[0]-4, hip[1]-2); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(130,90,60,0.52)'; ctx.lineWidth = 1.6;
-    for (let k = 0; k < 4; k++) {
-      const y = sh[1] + 8 + k * 10;
-      ctx.beginPath(); ctx.moveTo(sh[0]-8, y); ctx.lineTo(sh[0]+11, y + 3.5); ctx.stroke();
+  if (!isSil) {
+    ctx.save(); ctx.clip();
+    const _wpT = getWashiPattern(ctx);
+    if (_wpT) { ctx.fillStyle = _wpT; ctx.fill(); }
+    if (!eco) {
+      const kg = ctx.createLinearGradient(sh[0] - sw, sh[1], sh[0] + sw, sh[1]);
+      kg.addColorStop(0, 'rgba(10,6,18,0.28)');
+      kg.addColorStop(0.55, 'rgba(255,255,255,0)');
+      kg.addColorStop(1, warmKeyRim);
+      ctx.fillStyle = kg;
+      ctx.fillRect(sh[0] - sw - 12, sh[1] - 14, sw * 2 + 24, hip[1] - sh[1] + 32);
     }
-    // Gold embroidered collar lapels + flame diamond motif
-    ctx.strokeStyle = col.trim; ctx.lineWidth = 3.4;
-    ctx.beginPath(); ctx.moveTo(sh[0]-12, sh[1]-4); ctx.lineTo(hip[0]-6, hip[1]-2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+14, sh[1]-4); ctx.lineTo(hip[0]+8, hip[1]-2); ctx.stroke();
-    ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(sh[0]-9, sh[1]-4); ctx.lineTo(hip[0]-4, hip[1]-2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+11, sh[1]-4); ctx.lineTo(hip[0]+5, hip[1]-2); ctx.stroke();
-  } else if (isC === 1) {
-    // 小嵐: Layered silver-collar shinobi-samurai juban under draped asymmetric teal haori with wave crest hem!
-    ctx.strokeStyle = '#d4eef7'; ctx.lineWidth = 2.8;
-    ctx.beginPath(); ctx.moveTo(sh[0]-6, sh[1]-4); ctx.lineTo(hip[0]+5, hip[1]-2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+8, sh[1]-4); ctx.lineTo(waist[0]+2, waist[1]+4); ctx.stroke();
-    ctx.fillStyle = col.main;
-    ctx.beginPath(); ctx.moveTo(sh[0]-sw-4, sh[1]-2); ctx.lineTo(sh[0]+7, sh[1]-2);
-    ctx.lineTo(hip[0]+4, hip[1]+16); ctx.lineTo(hip[0]-hw-12, hip[1]+14); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#6cf0ff'; ctx.lineWidth = 2.6;
-    ctx.beginPath(); ctx.moveTo(hip[0]-hw-8, hip[1]+4); ctx.quadraticCurveTo(hip[0]-3, hip[1]+10, hip[0]+3, hip[1]+3); ctx.stroke();
-    // Subtle gold haori-himo chest tie cord
-    ctx.strokeStyle = '#f2cf72'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(waist[0]-6, waist[1]-10); ctx.quadraticCurveTo(waist[0]+3, waist[1]-6, waist[0]+11, waist[1]-11); ctx.stroke();
-  } else if (isC === 3) {
-    // 墨影: Layered dark-jade onmyoji coat with glowing spirit cross-sash & chest sealing sigil!
-    ctx.fillStyle = '#0c1918';
-    ctx.beginPath(); ctx.moveTo(sh[0]-8, sh[1]-4); ctx.lineTo(sh[0]+10, sh[1]-4); ctx.lineTo(hip[0]+6, hip[1]); ctx.lineTo(hip[0]-6, hip[1]); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#52e3a8'; ctx.lineWidth = 2.8;
-    ctx.beginPath(); ctx.moveTo(sh[0]-10, sh[1]-3); ctx.lineTo(hip[0]+8, hip[1]-2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+10, sh[1]-3); ctx.lineTo(hip[0]-6, hip[1]-2); ctx.stroke();
-    // Glowing octagonal chest charm
-    ctx.fillStyle = '#c4ffea';
-    ctx.beginPath(); ctx.arc(waist[0]+2, waist[1]-8, 3.2, 0, Math.PI * 2); ctx.fill();
-  } else {
-    // 鐵山: Colossal sculpted bare chest (traps, pecs, abs) + Raijin thunder-drum tattoo + royal purple-saffron kasaya!
-    ctx.fillStyle = col.skin;
-    ctx.beginPath(); ctx.moveTo(sh[0]-3, sh[1]-6); ctx.lineTo(sh[0]+sw+4, sh[1]-6);
-    ctx.lineTo(hip[0]+hw+4, hip[1]-4); ctx.lineTo(hip[0]-3, hip[1]-4); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = col.skinDark;
-    ctx.beginPath(); ctx.moveTo(sh[0]+2, sh[1]+17); ctx.lineTo(sh[0]+sw+4, sh[1]+14); ctx.lineTo(sh[0]+sw+4, sh[1]+23); ctx.lineTo(sh[0]+2, sh[1]+23); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = col.skinDark; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(sh[0]+3, sh[1]+19); ctx.quadraticCurveTo(sh[0]+16, sh[1]+25, sh[0]+28, sh[1]+17); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+12, sh[1]+21); ctx.lineTo(waist[0]+10, hip[1]-8); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(waist[0]+3, waist[1]+6); ctx.lineTo(waist[0]+18, waist[1]+6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(waist[0]+4, waist[1]+16); ctx.lineTo(waist[0]+16, waist[1]+16); ctx.stroke();
-    // Swirling indigo Raijin thunder-drum tattoo
-    ctx.strokeStyle = '#251d33'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(sh[0]+18, sh[1]+9, 9.5, 0.25, 2.8); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sh[0]+21, sh[1]+2); ctx.lineTo(sh[0]+27, sh[1]-2); ctx.stroke();
-    // Royal purple kasaya border strap
-    ctx.strokeStyle = '#7c40cc'; ctx.lineWidth = 8.5;
-    ctx.beginPath(); ctx.moveTo(sh[0]-5, sh[1]-5); ctx.lineTo(hip[0]+7, hip[1]-2); ctx.stroke();
-    ctx.strokeStyle = '#f2c95d'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(sh[0]-1, sh[1]-5); ctx.lineTo(hip[0]+11, hip[1]-2); ctx.stroke();
+    ctx.fillStyle = isC === 1 ? col.jubanD : col.dark;
+    ctx.fillRect(sh[0] - sw - 8, sh[1] - 10, sw * 0.72, hip[1] - sh[1] + 24);
+    ctx.fillStyle = 'rgba(10,4,12,0.28)';
+    ctx.fillRect(sh[0] - sw - 6, sh[1] - 10, sw * 2 + 12, 10);
+    ctx.fillRect(hip[0] - hw - 6, hip[1] - 12, hw * 2 + 12, 10);
+
+    if (isC === 0) {
+      ctx.fillStyle = col.wrap;
+      ctx.beginPath(); ctx.moveTo(sh[0]-9, sh[1]-6); ctx.lineTo(sh[0]+12, sh[1]-6);
+      ctx.lineTo(hip[0]+6, hip[1]-2); ctx.lineTo(hip[0]-4, hip[1]-2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = tintOverlay ? 'rgba(70,110,165,0.45)' : 'rgba(130,90,60,0.52)'; ctx.lineWidth = 1.6;
+      for (let k = 0; k < 4; k++) {
+        const y = sh[1] + 8 + k * 10;
+        ctx.beginPath(); ctx.moveTo(sh[0]-8, y); ctx.lineTo(sh[0]+11, y + 3.5); ctx.stroke();
+      }
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 3.4;
+      ctx.beginPath(); ctx.moveTo(sh[0]-12, sh[1]-4); ctx.lineTo(hip[0]-6, hip[1]-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+14, sh[1]-4); ctx.lineTo(hip[0]+8, hip[1]-2); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(sh[0]-9, sh[1]-4); ctx.lineTo(hip[0]-4, hip[1]-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+11, sh[1]-4); ctx.lineTo(hip[0]+5, hip[1]-2); ctx.stroke();
+    } else if (isC === 1) {
+      ctx.strokeStyle = col.wrap; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(sh[0]-6, sh[1]-4); ctx.lineTo(hip[0]+5, hip[1]-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+8, sh[1]-4); ctx.lineTo(waist[0]+2, waist[1]+4); ctx.stroke();
+      ctx.fillStyle = col.main;
+      ctx.beginPath(); ctx.moveTo(sh[0]-sw-4, sh[1]-2); ctx.lineTo(sh[0]+7, sh[1]-2);
+      ctx.lineTo(hip[0]+4, hip[1]+16); ctx.lineTo(hip[0]-hw-12, hip[1]+14); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(hip[0]-hw-8, hip[1]+4); ctx.quadraticCurveTo(hip[0]-3, hip[1]+10, hip[0]+3, hip[1]+3); ctx.stroke();
+      ctx.strokeStyle = '#f2cf72'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(waist[0]-6, waist[1]-10); ctx.quadraticCurveTo(waist[0]+3, waist[1]-6, waist[0]+11, waist[1]-11); ctx.stroke();
+    } else if (isC === 3) {
+      ctx.fillStyle = col.cowlInner;
+      ctx.beginPath(); ctx.moveTo(sh[0]-8, sh[1]-4); ctx.lineTo(sh[0]+10, sh[1]-4); ctx.lineTo(hip[0]+6, hip[1]); ctx.lineTo(hip[0]-6, hip[1]); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(sh[0]-10, sh[1]-3); ctx.lineTo(hip[0]+8, hip[1]-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+10, sh[1]-3); ctx.lineTo(hip[0]-6, hip[1]-2); ctx.stroke();
+      ctx.fillStyle = col.clawHi;
+      ctx.beginPath(); ctx.arc(waist[0]+2, waist[1]-8, 3.2, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = col.skin;
+      ctx.beginPath(); ctx.moveTo(sh[0]-3, sh[1]-6); ctx.lineTo(sh[0]+sw+4, sh[1]-6);
+      ctx.lineTo(hip[0]+hw+4, hip[1]-4); ctx.lineTo(hip[0]-3, hip[1]-4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = col.skinDark;
+      ctx.beginPath(); ctx.moveTo(sh[0]+2, sh[1]+17); ctx.lineTo(sh[0]+sw+4, sh[1]+14); ctx.lineTo(sh[0]+sw+4, sh[1]+23); ctx.lineTo(sh[0]+2, sh[1]+23); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = col.skinDark; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(sh[0]+3, sh[1]+19); ctx.quadraticCurveTo(sh[0]+16, sh[1]+25, sh[0]+28, sh[1]+17); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+12, sh[1]+21); ctx.lineTo(waist[0]+10, hip[1]-8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(waist[0]+3, waist[1]+6); ctx.lineTo(waist[0]+18, waist[1]+6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(waist[0]+4, waist[1]+16); ctx.lineTo(waist[0]+16, waist[1]+16); ctx.stroke();
+      ctx.strokeStyle = tintOverlay ? '#10362a' : '#251d33'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(sh[0]+18, sh[1]+9, 9.5, 0.25, 2.8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sh[0]+21, sh[1]+2); ctx.lineTo(sh[0]+27, sh[1]-2); ctx.stroke();
+      ctx.strokeStyle = col.strap; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(sh[0]-5, sh[1]-5); ctx.lineTo(hip[0]+7, hip[1]-2); ctx.stroke();
+      ctx.strokeStyle = '#f2c95d'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(sh[0]-1, sh[1]-5); ctx.lineTo(hip[0]+11, hip[1]-2); ctx.stroke();
+    }
+    if (dmgLvl >= 1) {
+      ctx.fillStyle = 'rgba(18,8,10,0.32)';
+      ctx.beginPath(); ctx.ellipse(waist[0] + 6, waist[1] - 4, 11, 5.5, -0.35, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(20,10,12,0.72)'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(waist[0] - 8, waist[1] - 12); ctx.lineTo(waist[0] + 10, waist[1] - 2);
+      ctx.moveTo(waist[0] - 5, waist[1] - 7); ctx.lineTo(waist[0] + 7, waist[1] + 1);
+      ctx.stroke();
+    }
+    if (dmgLvl >= 2) {
+      ctx.fillStyle = isC === 2 ? 'rgba(116,28,24,0.48)' : col.skinDark;
+      ctx.beginPath();
+      ctx.moveTo(waist[0] - 11, waist[1] + 5); ctx.lineTo(waist[0] + 9, waist[1] - 3);
+      ctx.lineTo(waist[0] + 4, waist[1] + 9); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.7; ctx.stroke();
+      ctx.fillStyle = 'rgba(12,6,8,0.42)';
+      ctx.beginPath(); ctx.ellipse(sh[0] - 4, sh[1] + 14, 12, 6, 0.4, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!eco) {
+      ctx.strokeStyle = warmKeyRim; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(sh[0] + sw * 0.76, sh[1] + 2); ctx.quadraticCurveTo(waist[0] + ww * 0.85, waist[1], hip[0] + hw * 0.80, hip[1] - 4); ctx.stroke();
+    }
+    ctx.restore();
   }
-  if (!silhouetteColor && !eco) {
-    ctx.strokeStyle = warmKeyRim; ctx.lineWidth = 1.7;
-    ctx.beginPath(); ctx.moveTo(sh[0] + sw * 0.76, sh[1] + 2); ctx.quadraticCurveTo(waist[0] + ww * 0.85, waist[1], hip[0] + hw * 0.80, hip[1] - 4); ctx.stroke();
-  }
-  ctx.restore();
   ctx.strokeStyle = INK; ctx.lineWidth = 2.8; ctx.stroke();
 
-  // Character-Specific Tall Collars, Belts, Waist Aprons (前垂) & Oversized Prayer Beads!
   if (isC === 0) {
-    // Turned-up martial vest collar + braided gold-crimson obi + flame-crested front waist tare!
     ctx.fillStyle = col.main; ctx.strokeStyle = INK; ctx.lineWidth = 2.0;
     ctx.beginPath(); ctx.moveTo(sh[0]-15, sh[1]-2); ctx.lineTo(sh[0]-11, sh[1]-14); ctx.lineTo(sh[0]+10, sh[1]-12); ctx.lineTo(sh[0]+13, sh[1]-2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = col.belt; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
-    rRect(ctx, hip[0]-hw-3, hip[1]-8, hw*2+6, 13, 3); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff0b2'; ctx.fillRect(hip[0]+2, hip[1]-6, 9, 4);
-    // Hanging martial front waist flap (前垂) with flame emblem
+    if (!isSil) {
+      ctx.fillStyle = col.belt; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+      rRect(ctx, hip[0]-hw-3, hip[1]-8, hw*2+6, 13, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = tintOverlay ? '#68b8ff' : '#fff0b2'; ctx.fillRect(hip[0]+2, hip[1]-6, 9, 4);
+    }
     const swFlap = -lagVx * 0.45 + Math.sin(tSec * 7.2) * 2.5;
     ctx.fillStyle = col.main; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
     ctx.beginPath();
     ctx.moveTo(hip[0]-9, hip[1]+4); ctx.lineTo(hip[0]+11, hip[1]+4);
-    ctx.lineTo(hip[0]+14+swFlap, hip[1]+30); ctx.lineTo(hip[0]+2+swFlap, hip[1]+36); ctx.lineTo(hip[0]-11+swFlap, hip[1]+28);
+    ctx.lineTo(hip[0]+14+swFlap, hip[1]+30);
+    if (dmgLvl >= 2) { ctx.lineTo(hip[0]+7+swFlap, hip[1]+26); ctx.lineTo(hip[0]+2+swFlap, hip[1]+37); ctx.lineTo(hip[0]-4+swFlap, hip[1]+25); }
+    else { ctx.lineTo(hip[0]+2+swFlap, hip[1]+36); }
+    ctx.lineTo(hip[0]-11+swFlap, hip[1]+28);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = col.trim; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(hip[0]-7+swFlap*0.6, hip[1]+24); ctx.lineTo(hip[0]+2+swFlap, hip[1]+31); ctx.lineTo(hip[0]+11+swFlap*0.8, hip[1]+25); ctx.stroke();
+    if (!isSil) {
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(hip[0]-7+swFlap*0.6, hip[1]+24); ctx.lineTo(hip[0]+2+swFlap, hip[1]+31); ctx.lineTo(hip[0]+11+swFlap*0.8, hip[1]+25); ctx.stroke();
+    }
   } else if (isC === 1) {
-    // High wrapped white-cyan scarf + sculpted obi sash with hanging tassel
-    ctx.fillStyle = '#ebf9fa'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    ctx.fillStyle = col.wrap; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
     rRect(ctx, sh[0]-16, sh[1]-11, 32, 13, 5); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#38bdd4'; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(sh[0]-13, sh[1]-4); ctx.lineTo(sh[0]+13, sh[1]-2); ctx.stroke();
-    ctx.fillStyle = col.belt; rRect(ctx, hip[0]-hw-2, hip[1]-6, hw*2+4, 9, 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#35c4db'; ctx.fillRect(hip[0]-hw-1, hip[1]-3, hw*2+2, 3);
+    if (!isSil) {
+      ctx.strokeStyle = col.scarfS; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(sh[0]-13, sh[1]-4); ctx.lineTo(sh[0]+13, sh[1]-2); ctx.stroke();
+      ctx.fillStyle = col.belt; rRect(ctx, hip[0]-hw-2, hip[1]-6, hw*2+4, 9, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col.scarfS; ctx.fillRect(hip[0]-hw-1, hip[1]-3, hw*2+2, 3);
+    }
   } else if (isC === 3) {
-    // High standing phantom cowl collar + emerald obi + layered split coat-tails!
-    ctx.fillStyle = '#122926'; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
+    ctx.fillStyle = col.cowl; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
     ctx.beginPath(); ctx.moveTo(sh[0]-17, sh[1]+2); ctx.lineTo(sh[0]-19, sh[1]-14); ctx.lineTo(sh[0]+15, sh[1]-11); ctx.lineTo(sh[0]+14, sh[1]+2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#52e3a8'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(sh[0]-17, sh[1]-10); ctx.lineTo(sh[0]+13, sh[1]-8); ctx.stroke();
-    ctx.fillStyle = '#102422'; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
-    rRect(ctx, hip[0]-hw-2, hip[1]-7, hw*2+4, 11, 3); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#7cf7c7'; ctx.fillRect(hip[0]-3, hip[1]-5, 8, 7);
-    // Split front phantom sash tails
+    if (!isSil) {
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(sh[0]-17, sh[1]-10); ctx.lineTo(sh[0]+13, sh[1]-8); ctx.stroke();
+      ctx.fillStyle = col.cowlInner; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
+      rRect(ctx, hip[0]-hw-2, hip[1]-7, hw*2+4, 11, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col.trim; ctx.fillRect(hip[0]-3, hip[1]-5, 8, 7);
+    }
     const swS = -lagVx * 0.5 + Math.sin(tSec * 6.5) * 3;
-    ctx.fillStyle = '#13302c'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+    ctx.fillStyle = col.sash; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
     ctx.beginPath();
     ctx.moveTo(hip[0]-7, hip[1]+4); ctx.lineTo(hip[0]+7, hip[1]+4);
     ctx.lineTo(hip[0]+10+swS, hip[1]+34); ctx.lineTo(hip[0]+swS, hip[1]+26); ctx.lineTo(hip[0]-9+swS, hip[1]+35);
     ctx.closePath(); ctx.fill(); ctx.stroke();
   } else {
-    // 鐵山: Thick braided golden rope obi + heavy pleated monk skirt-apron (僧裙前垂) + swaying giant prayer beads!
-    ctx.fillStyle = '#e5b84c'; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
-    rRect(ctx, hip[0]-hw-4, hip[1]-9, hw*2+8, 15, 7); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#8f6218'; ctx.lineWidth = 1.6;
-    for (let x = -hw; x <= hw; x += 8) {
-      ctx.beginPath(); ctx.moveTo(hip[0]+x-2, hip[1]-8); ctx.lineTo(hip[0]+x+4, hip[1]+5); ctx.stroke();
+    if (!isSil) {
+      ctx.fillStyle = col.belt; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
+      rRect(ctx, hip[0]-hw-4, hip[1]-9, hw*2+8, 15, 7); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#8f6218'; ctx.lineWidth = 1.6;
+      for (let x = -hw; x <= hw; x += 8) {
+        ctx.beginPath(); ctx.moveTo(hip[0]+x-2, hip[1]-8); ctx.lineTo(hip[0]+x+4, hip[1]+5); ctx.stroke();
+      }
     }
-    // Heavy saffron-purple front monk apron (前垂)
     const swA = -lagVx * 0.35 + Math.sin(tSec * 5.4) * 2.2;
     ctx.fillStyle = col.main; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
     ctx.beginPath();
     ctx.moveTo(hip[0]-15, hip[1]+5); ctx.lineTo(hip[0]+17, hip[1]+5);
-    ctx.lineTo(hip[0]+22+swA, hip[1]+38); ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+44, hip[0]-18+swA, hip[1]+37);
+    ctx.lineTo(hip[0]+22+swA, hip[1]+38);
+    if (dmgLvl >= 2) { ctx.lineTo(hip[0]+10+swA, hip[1]+33); ctx.lineTo(hip[0]+1+swA, hip[1]+43); ctx.lineTo(hip[0]-8+swA, hip[1]+32); }
+    else { ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+44, hip[0]-18+swA, hip[1]+37); }
+    ctx.lineTo(hip[0]-18+swA, hip[1]+37);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#7c40cc'; ctx.lineWidth = 3.2;
-    ctx.beginPath(); ctx.moveTo(hip[0]-15+swA*0.8, hip[1]+33); ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+38, hip[0]+19+swA*0.9, hip[1]+34); ctx.stroke();
-    ctx.strokeStyle = '#f2c95d'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(hip[0]-13+swA*0.7, hip[1]+29); ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+34, hip[0]+17+swA*0.8, hip[1]+30); ctx.stroke();
-
-    // Giant swaying Amethyst-Gold Prayer Beads draping in a catenary across chest!
-    const beadSway = -lagVx * 0.38 + Math.sin(tSec * 6.0) * 2.2;
-    for (let b = 0; b < 7; b++) {
-      const u = b / 6;
-      const sag = Math.sin(u * Math.PI) * 10;
-      const bx = lerp(sh[0]-16, hip[0]+20, u) + beadSway * Math.sin(u * Math.PI);
-      const by = lerp(sh[1]-4, hip[1]-9, u) + sag;
-      ctx.drawImage(beadCache, bx - 15, by - 15, 30, 30);
+    if (!isSil) {
+      ctx.strokeStyle = col.strap; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(hip[0]-15+swA*0.8, hip[1]+33); ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+38, hip[0]+19+swA*0.9, hip[1]+34); ctx.stroke();
+      ctx.strokeStyle = '#f2c95d'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(hip[0]-13+swA*0.7, hip[1]+29); ctx.quadraticCurveTo(hip[0]+1+swA, hip[1]+34, hip[0]+17+swA*0.8, hip[1]+30); ctx.stroke();
+      const beadSway = -lagVx * 0.38 + Math.sin(tSec * 6.0) * 2.2;
+      const beadImg = tintOverlay ? beadCacheAlt : beadCache;
+      for (let b = 0; b < 7; b++) {
+        const u = b / 6;
+        const sag = Math.sin(u * Math.PI) * 10;
+        const bx = lerp(sh[0]-16, hip[0]+20, u) + beadSway * Math.sin(u * Math.PI);
+        const by = lerp(sh[1]-4, hip[1]-9, u) + sag;
+        ctx.drawImage(beadImg, bx - 15, by - 15, 30, 30);
+      }
     }
   }
   ctx.restore();
@@ -13466,61 +13774,71 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
     drawGiPant(ctx, rHip, rKnee, rFoot, legW*1.16, legW*0.98, col.pant, col.pantDark, 'rgba(255,220,165,0.24)', col.trim);
   }
   const wTop = _lerpPt(rKnee, rFoot, 0.42);
-  drawTaperedLimb(ctx, wTop, _lerpPt(wTop, rFoot, 0.5), [rFoot[0], rFoot[1]-4], legW*0.58, legW*0.52, legW*0.44, isC===2?'#443a50':(isC===1?'#26283e':(isC===3?'#1b3430':col.wrap)), isC===1?'#161726':'#b8aa90', isC===2?'rgba(220,180,255,0.35)':null, 0);
-  // Subtle knee guard plate for 阿焰 & 鐵山
-  if ((isC === 0 || isC === 2) && !eco) {
-    ctx.fillStyle = isC === 2 ? '#594e69' : '#8f1b16'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+  drawTaperedLimb(ctx, wTop, _lerpPt(wTop, rFoot, 0.5), [rFoot[0], rFoot[1]-4], legW*0.58, legW*0.52, legW*0.44, isC===2?col.shin:(isC===1?col.pant:(isC===3?col.shin:col.wrap)), isC===1?col.pantDark:'#b8aa90', isC===2?(tintOverlay?'rgba(140,255,215,0.35)':'rgba(220,180,255,0.35)'):null, 0);
+  if ((isC === 0 || isC === 2) && !eco && !isSil) {
+    ctx.fillStyle = col.knee; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.ellipse(rKnee[0]+4, rKnee[1], isC===2?8:6, isC===2?9:7, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   drawFighterFoot(ctx, rFoot, pose.rFootAng || 0, isC, col, false);
 
-  // =========================================================================
-  // LAYER 6: Sculpted Head, Hair, Kitsune Mask & Dynamic Facial Expression
-  // =========================================================================
-  drawSculptedFace(ctx, isC, head, pose.expr, tSec, lagVx, pose.headTilt || 0);
+  if (isSil) {
+    ctx.save(); ctx.translate(head[0], head[1]);
+    if (pose.headTilt) ctx.rotate(pose.headTilt);
+    const bigS = isC === 2 ? 1.15 : 1.0; ctx.scale(bigS, bigS);
+    ctx.fillStyle = col.main;
+    ctx.beginPath(); ctx.arc(0, -2, 18, 0, Math.PI * 2); ctx.fill();
+    if (isC === 0) { ctx.beginPath(); ctx.moveTo(-18,-6); ctx.lineTo(-24,-34); ctx.lineTo(2,-39); ctx.lineTo(24,-32); ctx.lineTo(18,-4); ctx.closePath(); ctx.fill(); }
+    else if (isC === 1) { drawFlowRibbon(ctx, -10, -15, 62, 10, 8.8, tSec, lagVx, col.main, null, 12, true); }
+    else if (isC === 3) { drawFlowRibbon(ctx, -12, -12, 64, 12, 8.2, tSec, lagVx, col.main, null, 12, true); }
+    ctx.restore();
+  } else {
+    drawSculptedFace(ctx, isC, head, pose.expr, tSec, lagVx, pose.headTilt || 0, tintOverlay, dmgLvl);
+  }
 
-  // =========================================================================
-  // LAYER 7: Front Arm + Signature Sleeves / Pauldrons / Chains / Katana / Gauntlet
-  // =========================================================================
   drawTaperedLimb(ctx, fSh, fElb, fHand, spec.armR[0], spec.armR[1], spec.armR[2], col.skin, col.skinDark, 'rgba(255,228,185,0.40)', isC===2?3.6:1.8, coolRim);
 
   if (isC === 0) {
-    // 阿焰: Asymmetrical Crimson-Brass Shoulder Guard + Ribbon!
     ctx.save(); ctx.translate(fSh[0]-2, fSh[1]-6); ctx.rotate(-0.14);
     ctx.fillStyle = col.main; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
     ctx.beginPath(); ctx.moveTo(-14, -4); ctx.quadraticCurveTo(2, -11, 16, -2); ctx.lineTo(13, 12); ctx.quadraticCurveTo(0, 15, -13, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = col.trim; ctx.lineWidth = 2.0;
-    ctx.beginPath(); ctx.moveTo(-11, 8); ctx.quadraticCurveTo(0, 11, 11, 9); ctx.stroke();
-    ctx.fillStyle = '#f2c95d'; ctx.beginPath(); ctx.arc(1, 2, 2.6, 0, Math.PI * 2); ctx.fill();
+    if (!isSil) {
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(-11, 8); ctx.quadraticCurveTo(0, 11, 11, 9); ctx.stroke();
+      ctx.fillStyle = col.cuff; ctx.beginPath(); ctx.arc(1, 2, 2.6, 0, Math.PI * 2); ctx.fill();
+      if (dmgLvl >= 2) { ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-8, -3); ctx.lineTo(7, 6); ctx.stroke(); }
+    }
     ctx.restore();
   } else if (isC === 1) {
-    // 小嵐: Sculpted Ronin Shoulder Plate + Wide Flowing Azure Haori Sleeve!
-    drawDynamicSleeve(ctx, fSh, fElb, fHand, 24, col.main, col.dark, '#7ef2ff', lagVx, false);
-    ctx.save(); ctx.translate(fSh[0]-3, fSh[1]-5); ctx.rotate(-0.15);
-    ctx.fillStyle = '#2b3952'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
-    rRect(ctx, -12, -5, 22, 11, 3); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#7ef2ff'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(-9, 3); ctx.lineTo(7, 3); ctx.stroke();
-    ctx.restore();
+    drawDynamicSleeve(ctx, fSh, fElb, fHand, 24, col.main, col.dark, col.trim, lagVx, dmgLvl >= 2);
+    if (!isSil) {
+      ctx.save(); ctx.translate(fSh[0]-3, fSh[1]-5); ctx.rotate(-0.15);
+      ctx.fillStyle = col.sode; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+      rRect(ctx, -12, -5, 22, 11, 3); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = col.trim; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-9, 3); ctx.lineTo(7, 3); ctx.stroke();
+      if (dmgLvl >= 2) { ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-5, -4); ctx.lineTo(4, 5); ctx.stroke(); }
+      ctx.restore();
+    }
   } else if (isC === 2) {
-    // 鐵山: 4-Plate Curved Iron Lamellar Samurai Sode Pauldron with Purple Odoshi Cords!
     ctx.save(); ctx.translate(fSh[0]-8, fSh[1]-9); ctx.rotate(-0.18);
     for (let pl = 3; pl >= 0; pl--) {
       const py = pl * 8, pw = 24 - pl * 2;
-      ctx.fillStyle = pl === 0 ? '#655f73' : pl === 1 ? '#4d4759' : pl === 2 ? '#393342' : '#2a2432';
+      ctx.fillStyle = col.armor[pl];
       ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
       rRect(ctx, -pw, py - 5, pw * 1.92, 10, 3); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#9c5cff'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(-pw*0.65, py-4); ctx.lineTo(-pw*0.65, py+4); ctx.moveTo(pw*0.65, py-4); ctx.lineTo(pw*0.65, py+4); ctx.stroke();
-      ctx.fillStyle = '#e0b34c';
-      for (const rx of [-pw*0.42, 0, pw*0.42]) { ctx.beginPath(); ctx.arc(rx, py, 1.7, 0, Math.PI*2); ctx.fill(); }
+      if (!isSil) {
+        ctx.strokeStyle = col.cord; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-pw*0.65, py-4); ctx.lineTo(-pw*0.65, py+4); ctx.moveTo(pw*0.65, py-4); ctx.lineTo(pw*0.65, py+4); ctx.stroke();
+        ctx.fillStyle = '#e0b34c';
+        for (const rx of [-pw*0.42, 0, pw*0.42]) { ctx.beginPath(); ctx.arc(rx, py, 1.7, 0, Math.PI*2); ctx.fill(); }
+      }
     }
+    if (!isSil && dmgLvl >= 2) { ctx.strokeStyle = '#fff0b8'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-12, 2); ctx.lineTo(10, 16); ctx.stroke(); }
     ctx.restore();
   } else if (isC === 3) {
-    // 墨影: Wide Jagged Onmyoji Sleeve + Coiled Spectral Iron Forearm Chains!
-    drawDynamicSleeve(ctx, fSh, fElb, fHand, 27, col.main, col.dark, '#52e3a8', lagVx, true);
-    if (!eco) {
-      ctx.save(); ctx.strokeStyle = '#8efbd0'; ctx.lineWidth = 1.8;
+    drawDynamicSleeve(ctx, fSh, fElb, fHand, 27, col.main, col.dark, col.trim, lagVx, true);
+    if (!eco && !isSil) {
+      ctx.save(); ctx.strokeStyle = col.chain; ctx.lineWidth = 1.8;
       for (const u of [0.52, 0.72, 0.88]) {
         const cp = _lerpPt(fElb, fHand, u);
         ctx.beginPath(); ctx.ellipse(cp[0], cp[1], 6.5, 3.2, fHandAng + 1.2, 0, Math.PI * 2); ctx.stroke();
@@ -13530,14 +13848,13 @@ function drawVectorBody(ctx, f, pose, tSec, tintOverlay = false, silhouetteColor
   }
 
   if (isC === 1 && !pose.sheathed) {
-    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower, !!silhouetteColor, tintOverlay);
+    drawRefinedKatana(ctx, fHand, swordAng, tSec, false, activePower, isSil, tintOverlay);
   }
   const brTop = _lerpPt(fElb, fHand, 0.34);
   drawTaperedLimb(ctx, brTop, _lerpPt(brTop, fHand, 0.5), fHand, isC===2?11.0:7.4, isC===2?10.4:7.1, isC===2?9.8:6.6, col.gaunt, '#1f161b', 'rgba(255,220,165,0.34)', 0);
-  // Gold wrist cuff ring on gauntlets
-  if ((isC === 0 || isC === 2) && !eco) {
+  if ((isC === 0 || isC === 2) && !eco && !isSil) {
     ctx.save(); ctx.translate(brTop[0], brTop[1]); ctx.rotate(fHandAng);
-    ctx.fillStyle = '#f2c95d'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.fillStyle = isC === 0 ? col.cuff : '#f2c95d'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
     rRect(ctx, -3, -(isC===2?11:8), 6, isC===2?22:16, 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
@@ -15252,7 +15569,7 @@ function drawPortraitFrame(ctx, cx, cy, size, f, isLeft) {
   octPath(r - 1.5); ctx.clip();
   ctx.scale(isLeft ? 1.12 : -1.12, 1.12);
   const expr = f.state === 'ko' ? 'ko' : f.state === 'victory' ? 'victory' : f.hitFlash > 0 ? 'hit' : (f.state === 'attack' || f.hp < f.maxHp * 0.30) ? 'fierce' : 'neutral';
-  drawSculptedFace(ctx, f.charIdx, [0, 8], expr, simTime, 0);
+  drawSculptedFace(ctx, f.charIdx, [0, 8], expr, simTime, 0, 0, isFighterAlt(f), getFighterBattleWear(f));
   // Top lacquer glass reflection + hit flash
   const gloss = ctx.createLinearGradient(0, -r, 0, 0);
   gloss.addColorStop(0, 'rgba(255,246,225,0.20)'); gloss.addColorStop(1, 'rgba(255,246,225,0)');
@@ -16104,11 +16421,11 @@ function _drawSakugaImpact(ctx, art, tx, ty, f, impF) {
   ctx.restore();
 }
 
-function drawCutInFace(ctx, charIdx, x, y, size, facing) {
+function drawCutInFace(ctx, charIdx, x, y, size, facing, isAlt = false, dmgLvl = 0) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(facing * (size / 62), size / 62);
-  drawSculptedFace(ctx, charIdx, [0, 4], 'fierce', simTime, 0);
+  drawSculptedFace(ctx, charIdx, [0, 4], 'fierce', simTime, 0, 0, isAlt, dmgLvl);
   ctx.restore();
 }
 
@@ -16176,7 +16493,7 @@ function drawAnimeCutIn(ctx, cc, art, t) {
   ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(px, py, 148, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  drawCutInFace(ctx, cc.charIdx, px, py, 186, 1);
+  drawCutInFace(ctx, cc.charIdx, px, py, 186, 1, isFighterAlt(cc.caster), getFighterBattleWear(cc.caster));
 
   if (t >= 6 && t <= 22) {
     const gp = Math.sin(((t - 6) / 16) * Math.PI);
@@ -16248,6 +16565,31 @@ function _drawOutlineBodhisattva(ctx, x, y, sc, openP, alpha, t, eco) {
   nimG.addColorStop(1, 'rgba(24,10,36,0)');
   ctx.fillStyle = nimG;
   ctx.beginPath(); ctx.arc(0, 0, hR * 1.18, 0, Math.PI * 2); ctx.fill();
+
+  if (!eco) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const s of [-1, 1]) {
+      ctx.strokeStyle = 'rgba(255,222,126,0.34)'; ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      for (let k = 0; k <= 14; k++) {
+        const u = k / 14;
+        const rx = s * (58 + u * 85 + Math.sin(u * 4.5 - t * 0.08 + s) * 16);
+        const ry = 138 - u * 235;
+        k === 0 ? ctx.moveTo(rx, ry) : ctx.lineTo(rx, ry);
+      }
+      ctx.stroke();
+    }
+    const dRunes = ['卍','梵','鎮','滅','金','剛'];
+    ctx.font = '900 18px "Noto Serif TC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let rk = 0; rk < dRunes.length; rk++) {
+      const ra = -t * 0.014 + (rk / dRunes.length) * Math.PI * 2;
+      const rr = hR * 1.56 + Math.sin(t * 0.08 + rk) * 6;
+      ctx.fillStyle = rk % 2 === 0 ? 'rgba(255,232,140,0.82)' : 'rgba(216,162,255,0.78)';
+      ctx.fillText(dRunes[rk], Math.cos(ra) * rr, Math.sin(ra) * rr);
+    }
+    ctx.restore();
+  }
 
   // Carved Lotus Petals Ring around Nimbus
   if (!eco) {
@@ -16506,12 +16848,14 @@ function drawCheatBackdrop(ctx, camCenterX, camCenterY, viewScale) {
   if (!cc) return;
   const f = cc.t;
   const eco = isEco();
+  const _ccHue = isFighterAlt(cc.caster) ? (ALT_CHAR_VFX[clamp(cc.charIdx | 0, 0, 3)].hue || 0) : 0;
   const art = FORBIDDEN_ARTS[cc.charIdx] || FORBIDDEN_ARTS[0];
   const toSx = wx => W * 0.5 + (wx - camCenterX) * viewScale;
   const toSy = wy => FLOOR + (wy - camCenterY) * viewScale;
   const cx = toSx(cc.caster.x), cy = toSy(cc.caster.y);
   const tx = toSx(cc.target.x), fy = toSy(FLOOR);
 
+  withFastHue(ctx, _ccHue, () => {
   ctx.save();
   const fadeOut = f > cc.dur - 40 ? clamp((cc.dur - f) / 40, 0, 1) : 1;
   const veil = Math.min(1, f / 18) * fadeOut;
@@ -16617,6 +16961,31 @@ function drawCheatBackdrop(ctx, camCenterX, camCenterY, viewScale) {
         ctx.fillStyle = '#030c0b'; ctx.beginPath(); ctx.arc(tx, moonY, moonR * 0.92 * eclP, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#52e3a8'; ctx.lineWidth = 4.5 * eclP; ctx.stroke();
       }
+      if (!eco) {
+        const bgTri = ['☰','☱','☲','☳','☴','☵','☶','☷'];
+        ctx.save();
+        ctx.translate(tx, moonY);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = `rgba(110,245,196,${0.42 * domIn})`; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, moonR * 1.32, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = '700 18px "Noto Serif TC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = `rgba(180,255,232,${0.75 * domIn})`;
+        for (let bi = 0; bi < 8; bi++) {
+          const ba = f * 0.008 + (bi / 8) * Math.PI * 2;
+          ctx.fillText(bgTri[bi], Math.cos(ba) * moonR * 1.44, Math.sin(ba) * moonR * 1.44);
+        }
+        ctx.restore();
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (let li = 0; li < 6; li++) {
+          const lx = ((li * 172 + f * (li % 2 ? 0.55 : -0.45) + W * 2) % W);
+          const ly = fy - 78 - (li % 3) * 46 + Math.sin(f * 0.06 + li * 1.9) * 10;
+          const lg = ctx.createRadialGradient(lx, ly, 2, lx, ly, 18);
+          lg.addColorStop(0, `rgba(210,255,238,${0.52 * domIn})`); lg.addColorStop(1, 'rgba(26,166,120,0)');
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, ly, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#d8fff0'; ctx.fillRect(lx - 3, ly - 5, 6, 10);
+        }
+        ctx.restore();
+      }
 
       const toriiRise = _eOutCubic(clamp((f - 32) / 42, 0, 1));
       const toriiY = lerp(fy + 250, fy + 2, toriiRise);
@@ -16635,9 +17004,18 @@ function drawCheatBackdrop(ctx, camCenterX, camCenterY, viewScale) {
         ctx.fillStyle = `rgba(128,248,205,${(0.34 - r * 0.03) * domIn})`;
         ctx.fillRect(tx - rw, ry, rw * 2, 2.2);
       }
+      if (!eco) {
+        for (let ms = 0; ms < 4; ms++) {
+          const mx = ((ms * 260 + f * (ms % 2 ? 1.8 : -1.4) + W * 2) % (W + 240)) - 120;
+          const mgM = ctx.createRadialGradient(mx, lakeY + 6, 10, mx, lakeY + 6, 150);
+          mgM.addColorStop(0, `rgba(92,232,182,${0.18 * domIn})`); mgM.addColorStop(1, 'rgba(10,60,48,0)');
+          ctx.fillStyle = mgM; ctx.beginPath(); ctx.ellipse(mx, lakeY + 6, 150, 20, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     }
   }
   ctx.restore();
+  });
 }
 
 // ==============================================================================
@@ -16724,6 +17102,29 @@ function drawCheatFire(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
   const openP = _eOutBack(clamp((f - 34) / 24, 0, 1));
   const sunR = (36 + _eInOutQuad(sunChargeP) * 96 + (fallP > 0 ? fallP * 14 : 0)) * clamp(openP, 0.05, 1.06);
 
+  if (f >= 36 && f < 163 && !eco) {
+    const arrP = _eOutCubic(clamp((f - 36) / 28, 0, 1));
+    const arrR = lerp(42, 205, arrP) * (1 + Math.sin(f * 0.16) * 0.03);
+    ctx.save();
+    ctx.translate(tx, fy + 2);
+    ctx.scale(1, 0.26);
+    ctx.rotate(f * 0.022);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(255,196,88,${0.72 * arrP})`; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.arc(0, 0, arrR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = `rgba(255,82,24,${0.65 * arrP})`; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(0, 0, arrR * 0.72, 0, Math.PI * 2); ctx.stroke();
+    for (let pi = 0; pi < 8; pi++) {
+      ctx.save(); ctx.rotate((pi / 8) * Math.PI * 2);
+      ctx.strokeStyle = pi % 2 === 0 ? `rgba(255,232,140,${0.78 * arrP})` : `rgba(255,108,36,${0.68 * arrP})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(0, -arrR * 0.32); ctx.quadraticCurveTo(arrR * 0.24, -arrR * 0.68, 0, -arrR);
+      ctx.quadraticCurveTo(-arrR * 0.24, -arrR * 0.68, 0, -arrR * 0.32); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   // 1. Accelerating Torrent of 18 Detailed Fire Serpents & Whips pouring into the Eclipse Sun (36..136f)
   if (f >= 36 && f < 140) {
     if (f >= 60 && f < 134) {
@@ -16801,6 +17202,18 @@ function drawCheatFire(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
 
     ctx.save();
     ctx.translate(sunX, sunY);
+    if (!eco) {
+      ctx.save(); ctx.translate(sunX, sunY); ctx.globalCompositeOperation = 'lighter';
+      for (let oi = 0; oi < 3; oi++) {
+        ctx.save();
+        ctx.rotate((oi * 0.62 - 0.55) + f * (oi % 2 ? 0.025 : -0.02));
+        ctx.strokeStyle = oi === 0 ? 'rgba(255,238,158,0.68)' : 'rgba(255,112,34,0.52)';
+        ctx.lineWidth = oi === 0 ? 2.6 : 1.9;
+        ctx.beginPath(); ctx.ellipse(0, 0, sunR * (1.42 + oi * 0.16), sunR * (0.34 + oi * 0.06), 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     // Volumetric Solar Corona Bloom + Jagged Rotating Flame-Crown Spikes
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const cor = ctx.createRadialGradient(0, 0, sunR * 0.85, 0, 0, sunR * 2.5);
@@ -16940,10 +17353,29 @@ function drawCheatFire(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
         ctx.bezierCurveTo(-pWid, -pLen * 0.35, -pWid * 0.75, -pLen * 0.78, 0, -pLen);
         ctx.bezierCurveTo(pWid * 0.75, -pLen * 0.78, pWid, -pLen * 0.35, 0, 0);
         ctx.closePath(); ctx.fill(); if (!eco) ctx.stroke();
-        // Bright lotus vein spine
+        // Bright lotus vein spine + blazing Kanji fire-seals (業・火・焚・天) inside outer petals!
         ctx.strokeStyle = '#fff5c4'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, -pLen * 0.82); ctx.stroke();
+        if (!eco && i >= 1 && i <= 8 && i % 2 === 1) {
+          const kChar = ['業','火','焚','天'][((i - 1) >> 1) % 4];
+          ctx.font = '900 22px "Noto Serif TC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = `rgba(255,248,200,${0.86 * pAlpha})`;
+          ctx.fillText(kChar, 0, -pLen * 0.56);
+        }
         ctx.restore();
+      }
+      if (!eco && dt < 56) {
+        const dP = _eOutCubic(clamp(dt / 26, 0, 1));
+        const dFade = clamp(1 - dt / 56, 0, 1);
+        for (const ds of [-1, 1]) {
+          ctx.save();
+          ctx.translate(ds * lerp(58, 178, dP), -lerp(90, 265, dP));
+          ctx.rotate(ds * (-0.38 - dP * 0.22));
+          ctx.scale(ds * (0.72 + dP * 0.34), 0.72 + dP * 0.34);
+          ctx.globalAlpha = dFade * 0.92;
+          drawFireDragonProj(ctx, 0, 0, 1, f * 0.04, 0.78, -0.35);
+          ctx.restore();
+        }
       }
 
       // Twin Sweeping Horizontal Ground Fire-Waves & Supersonic Thermal Shock-Dome!
@@ -17154,11 +17586,22 @@ function drawCheatLightning(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
       const lp = (f - 72) / 11;
       const gp = Math.sin(lp * Math.PI);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = clamp(gp * 1.2, 0, 1);
+      if (!eco) {
+        ctx.strokeStyle = 'rgba(180,252,255,0.48)'; ctx.lineWidth = 1.6;
+        for (let sl = 0; sl < 22; sl++) {
+          const sa = (sl / 22) * Math.PI * 2 + 0.12;
+          const r0 = lerp(160, 88, gp) + (sl % 3) * 28;
+          ctx.beginPath(); ctx.moveTo(gx + Math.cos(sa) * r0, gy + Math.sin(sa) * r0);
+          ctx.lineTo(gx + Math.cos(sa) * 520, gy + Math.sin(sa) * 520); ctx.stroke();
+        }
+      }
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.ellipse(gx, gy, lerp(16, 310, gp), 3.0, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(gx, gy, 3.2, lerp(12, 115, gp), 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#9cfaff'; ctx.lineWidth = 2.4 * (1 - lp);
-      ctx.beginPath(); ctx.arc(gx, gy, lerp(8, 128, _eOutCubic(lp)), 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#9cfaff'; ctx.lineWidth = 2.6 * (1 - lp);
+      ctx.beginPath(); ctx.arc(gx, gy, lerp(8, 132, _eOutCubic(lp)), 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4 * (1 - lp);
+      ctx.beginPath(); ctx.arc(gx, gy, lerp(4, 182, _eOutCubic(lp)), 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
   }
@@ -17204,6 +17647,18 @@ function drawCheatLightning(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
         const prog = _eOutExpo(clamp(age / (c.final ? 8 : 5), 0, 1));
         const fade = clamp(1 - age / ribbonDur, 0, 1);
         _drawTaperedBladeSlash(ctx, cutX, cutY, c.ang, c.len, c.curve, c.w, prog, fade, eco, 'wind');
+        if (!eco && age < 8 && (i % 3 === 1 || c.final)) {
+          const sxA = cutX + Math.cos(c.ang) * c.len * 0.36;
+          const syA = cutY + Math.sin(c.ang) * c.len * 0.36;
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (1 - age / 8) * 0.44;
+          ctx.translate(sxA, syA); ctx.rotate(c.ang * 0.35);
+          ctx.fillStyle = '#4deeff';
+          ctx.beginPath(); ctx.ellipse(0, -14, 11, 24, 0.25, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(6, -38, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-26, -12); ctx.lineTo(38, -28); ctx.stroke();
+          ctx.restore();
+        }
         if (age < 4 && !eco && (i % 2 === 0 || c.final)) {
           addImpactStar(tx + c.ox * 0.5, ty + c.oy * 0.5, '#c8ffff', 18 + uRank * 48, 4);
         }
@@ -17227,6 +17682,9 @@ function drawCheatLightning(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
       riftG.addColorStop(0.65, 'rgba(18,108,225,0.36)'); riftG.addColorStop(1, 'rgba(6,24,68,0)');
       ctx.fillStyle = riftG; ctx.fillRect(0, 0, W, H);
       ctx.save(); ctx.translate(lerp(tx, W * 0.5, 0.45), lerp(ty, H * 0.5, 0.45)); ctx.rotate(-0.50);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(4,10,28,${boltFade * 0.85})`; ctx.fillRect(-780, -16 * boltFade, 1560, 32 * boltFade);
+      ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = '#ffffff'; ctx.fillRect(-780, -6 * boltFade, 1560, 12 * boltFade);
       ctx.restore();
       ctx.translate(tx, ty);
@@ -17476,6 +17934,27 @@ function drawCheatVajra(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
         ctx.stroke();
         ctx.strokeStyle = '#fff9d6'; ctx.lineWidth = 2.1 * cp + 0.6; ctx.stroke();
       }
+      if (f >= 158 && !eco) {
+        const palmP = _eInCubic(clamp((f - 158) / 18, 0, 1));
+        const palmY = lerp(-235, -18, palmP);
+        ctx.save(); ctx.translate(0, palmY); ctx.scale(1.15 - palmP * 0.12, 1.15 - palmP * 0.12);
+        ctx.globalAlpha = clamp((f - 158) / 6, 0, 1) * 0.92;
+        ctx.fillStyle = 'rgba(255,214,88,0.28)'; ctx.strokeStyle = '#ffe994'; ctx.lineWidth = 3.6;
+        ctx.beginPath(); ctx.ellipse(0, 14, 34, 38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const fingers = [[-36, 4, -0.55, 28], [-22, -32, -0.22, 42], [-5, -40, -0.04, 48], [13, -36, 0.12, 44], [29, -22, 0.34, 34]];
+        for (const [fx, fyF, fa, fl] of fingers) {
+          ctx.save(); ctx.translate(fx, fyF); ctx.rotate(fa);
+          ctx.beginPath(); ctx.ellipse(0, -fl * 0.36, 8.5, fl * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(0, 14, 15, 0, Math.PI * 2); ctx.stroke();
+        for (let sp = 0; sp < 4; sp++) {
+          const sa = sp * Math.PI * 0.25 + palmP;
+          ctx.beginPath(); ctx.moveTo(Math.cos(sa) * -14, 14 + Math.sin(sa) * -14); ctx.lineTo(Math.cos(sa) * 14, 14 + Math.sin(sa) * 14); ctx.stroke();
+        }
+        ctx.restore();
+      }
       ctx.restore();
     }
   }
@@ -17489,8 +17968,22 @@ function drawCheatVajra(ctx, cc, art, cx, cy, tx, ty, fy, viewScale) {
       const dp = _eOutCubic(dt / 44);
       const dFade = 1 - dt / 44;
       const blastR = lerp(80, 680, dp);
-      // Expanding Ornate Vajra Mandala Shock-Burst + Radial Amethyst-Gold Light Shafts!
+      // Expanding Ornate Vajra Mandala Shock-Burst + Rotating 8-Spoke Golden Dharma Wheel!
       drawOrnateRing(ctx, sphereX, sphereY, blastR * 0.72, 1.0, 'bell', '#ffd86b', dFade, dp * 1.4);
+      if (!eco) {
+        ctx.save(); ctx.translate(sphereX, sphereY); ctx.rotate(dp * 1.1);
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = dFade * 0.85;
+        const dwR = blastR * 0.44;
+        ctx.strokeStyle = '#ffe58f'; ctx.lineWidth = 4.2 * dFade + 1;
+        ctx.beginPath(); ctx.arc(0, 0, dwR, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, dwR * 0.24, 0, Math.PI * 2); ctx.stroke();
+        for (let sp = 0; sp < 8; sp++) {
+          const sa = (sp / 8) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(Math.cos(sa) * dwR * 0.24, Math.sin(sa) * dwR * 0.24);
+          ctx.lineTo(Math.cos(sa) * dwR * 1.14, Math.sin(sa) * dwR * 1.14); ctx.stroke();
+        }
+        ctx.restore();
+      }
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = dFade;
       if (!eco) {
         for (let k = 0; k < 10; k++) {
@@ -17666,6 +18159,32 @@ function drawCheatShadow(ctx, cc, art, cx, cy, tx, ty, fy) {
       const a = anchors[i];
       _drawPerspectiveChain(ctx, a[0], a[1], tx, ty, a[2] * (1 - taut * 0.9), chP, 0.96, eco);
     }
+    if (!eco) {
+      const kAlpha = clamp((f - 82) / 18, 0, 1) * (f > 138 ? clamp((150 - f) / 12, 0, 1) : 1);
+      ctx.save();
+      ctx.translate(tx, ty - 112);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = kAlpha * 0.62;
+      ctx.strokeStyle = '#6ef5c4'; ctx.lineWidth = 3.2;
+      ctx.fillStyle = 'rgba(18,78,64,0.28)';
+      ctx.beginPath();
+      ctx.moveTo(-105, -22); ctx.lineTo(-124, -124); ctx.lineTo(-42, -62);
+      ctx.quadraticCurveTo(0, -78, 42, -62);
+      ctx.lineTo(124, -124); ctx.lineTo(105, -22);
+      ctx.quadraticCurveTo(102, 54, 0, 86);
+      ctx.quadraticCurveTo(-102, 54, -105, -22);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      const eyeGlow = 1 + taut * 0.7;
+      for (const es of [-1, 1]) {
+        ctx.fillStyle = '#c4ffea';
+        ctx.beginPath();
+        ctx.moveTo(es * 18, 2); ctx.quadraticCurveTo(es * 48, -14 * eyeGlow, es * 76, -10);
+        ctx.quadraticCurveTo(es * 48, 12 * eyeGlow, es * 18, 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.ellipse(es * 46, -2, 18, 3.2 * eyeGlow, es * -0.15, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
     // Rotating Ornate Jade Bagua Binding Seal directly under bound target!
     drawOrnateRing(ctx, tx, fy + 4, lerp(40, 145, chP), 0.25, 'jade', '#52e3a8', 0.85, f * 0.04);
     if (f >= 130 && !eco) {
@@ -17710,6 +18229,23 @@ function drawCheatShadow(ctx, cc, art, cx, cy, tx, ty, fy) {
     if (dt < 54) {
       const rp = _eOutCubic(dt / 54);
       drawOrnateRing(ctx, tx, fy + 8, lerp(30, 480, rp), 0.14, 'jade', '#7cf7c7', 1 - dt / 54, rp);
+      if (!eco) {
+        const tfFade = 1 - dt / 54;
+        ctx.save(); ctx.globalAlpha = tfFade * 0.92;
+        for (let ti = 0; ti < 12; ti++) {
+          const ta = (ti / 12) * Math.PI * 2 + rp * 2.4;
+          const tr = lerp(24, 340 + (ti % 3) * 65, rp);
+          const ox = tx + Math.cos(ta) * tr;
+          const oy = ty - 16 + Math.sin(ta) * tr * 0.62;
+          ctx.save(); ctx.translate(ox, oy); ctx.rotate(ta + rp * 5.2);
+          ctx.fillStyle = '#efe0a8'; ctx.strokeStyle = '#071412'; ctx.lineWidth = 1.4;
+          ctx.fillRect(-6, -15, 12, 30); ctx.strokeRect(-6, -15, 12, 30);
+          ctx.strokeStyle = '#188f68'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 9); ctx.moveTo(-4, -4); ctx.lineTo(4, -4); ctx.moveTo(-4, 3); ctx.lineTo(4, 3); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
     }
     if (f >= 156) {
       const fFade = f > 192 ? clamp((225 - f) / 33, 0, 1) : clamp((f - 156) / 14, 0, 1);
@@ -17740,27 +18276,28 @@ function drawCheatCutscene(ctx, camCenterX = W / 2, camCenterY = FLOOR, viewScal
   const ty = FLOOR + (cc.target.y - 92 - camCenterY) * viewScale;
   const fy = FLOOR + (FLOOR - camCenterY) * viewScale;
 
+  const _ccFgHue = isFighterAlt(cc.caster) ? (ALT_CHAR_VFX[clamp(cc.charIdx | 0, 0, 3)].hue || 0) : 0;
   ctx.save();
-  // Foreground character-specific effects!
-  if (cc.charIdx === 0) drawCheatFire(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
-  else if (cc.charIdx === 1) drawCheatLightning(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
-  else if (cc.charIdx === 2) drawCheatVajra(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
-  else drawCheatShadow(ctx, cc, art, cx, cy, tx, ty, fy);
+  withFastHue(ctx, _ccFgHue, () => {
+    if (cc.charIdx === 0) drawCheatFire(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
+    else if (cc.charIdx === 1) drawCheatLightning(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
+    else if (cc.charIdx === 2) drawCheatVajra(ctx, cc, art, cx, cy, tx, ty, fy, viewScale);
+    else drawCheatShadow(ctx, cc, art, cx, cy, tx, ty, fy);
+  });
 
-  // Act I: Torn Sumi-e Brush Anime Cut-In (0..36f)
+  // Act I: Torn Sumi-e Brush Anime Cut-In (0..36f) — face renders bespoke alt palette!
   drawAnimeCutIn(ctx, cc, art, f);
 
-  // Climax: Authentic Sakuga Impact Frames at each character's exact impF!
-  _drawSakugaImpact(ctx, art, tx, ty, f, cc.impF);
-
-  // Subtle edge vignette + 2.39:1 Widescreen Cinema Letterbox Bars (NO square/diamond stamp!)
-  const vig = ctx.createRadialGradient(tx, ty, 130, W * 0.5, H * 0.5, W * 0.78);
-  vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, art.dark + 'aa');
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, 0, W, H);
-
-  _drawCinemaLetterbox(ctx, f, cc.dur, art.hi);
+  // Climax: Authentic Sakuga Impact Frames + Vignette + Cinema Letterbox Bars!
+  withFastHue(ctx, _ccFgHue, () => {
+    _drawSakugaImpact(ctx, art, tx, ty, f, cc.impF);
+    const vig = ctx.createRadialGradient(tx, ty, 130, W * 0.5, H * 0.5, W * 0.78);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, art.dark + 'aa');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    _drawCinemaLetterbox(ctx, f, cc.dur, art.hi);
+  });
   ctx.restore();
 }
 
@@ -17920,8 +18457,9 @@ function drawVictoryAuraWorld(ctx) {
   if (!victoryCut || !victoryCut.winner || isEco()) return;
   const w = victoryCut.winner, cid = victoryCut.charIdx, t = victoryCut.t;
   const fadeIn = _eOutCubic(clamp(t / 28, 0, 1));
+  const _vHue = isFighterAlt(w) ? (ALT_CHAR_VFX[clamp(cid, 0, 3)].hue || 0) : 0;
+  withFastHue(ctx, _vHue, () => {
   ctx.save();
-  if (isFighterAlt(w)) applyHueFilter(ctx, ALT_CHAR_VFX[clamp(cid, 0, 3)].hue || 0);
   ctx.globalAlpha = fadeIn * 0.85;
   if (cid === 0) {
     // 阿焰: Rising golden-crimson solar halo behind triumphant fist
@@ -17949,6 +18487,7 @@ function drawVictoryAuraWorld(ctx) {
     }
   }
   ctx.restore();
+  });
 }
 
 function drawVictoryOverlay(ctx) {
@@ -18466,7 +19005,12 @@ function stepFighter(f, opp, inp, canAct) {
     if (f.burnTick >= BURN_TICK) {
       f.burnTick = 0;
       if (f.hp > 1 || isTrainNoHp()) {
-        if (!isTrainNoHp()) f.hp = Math.max(1, f.hp - 1);
+        if (!isTrainNoHp()) {
+          f.hp = Math.max(1, f.hp - 1);
+          const burnAttIdx = f === p2 ? 0 : 1;
+          matchStats[burnAttIdx].totalDmg = (matchStats[burnAttIdx].totalDmg || 0) + 1;
+          if (burnAttIdx === 0 && mode !== 'train') recordLiveEvent('dmg', 1);
+        }
         addDamagePopup(f.x + (Math.random() - 0.5) * 20, f.y - 120, 1, 'burn');
         addSparks(f.x, f.y - 80, 4, '#ff8a3b', 4.0, -0.18, 2.8);
       }
@@ -18568,7 +19112,7 @@ function stepFighter(f, opp, inp, canAct) {
         addPopup(sx, sy - 54, '過肩重摔！', '#ffbc54', 1.22);
       }
       if (mode === 'net' && netOnline && f === p1 && tdmg > 0) {
-        sendNetMsg({ type:'hit', peer:netPeerId, k:'heavy', hx:Math.round(sx), hy:Math.round(sy), d:tdmg, syn:'', mp:0, heal:0, grab:0, c:0, tp:0, mn:'過肩摔' });
+        sendNetMsg({ type:'hit', peer:netPeerId, k:'throw_slam', hx:Math.round(sx), hy:Math.round(sy), d:0, pop:tdmg, syn:'', mp:0, heal:0, grab:0, c:0, tp:0, mn:'過肩摔' });
       }
     }
     return;
@@ -18636,6 +19180,9 @@ function stepFighter(f, opp, inp, canAct) {
           const oppIdx = f === p1 ? 1 : 0;
           matchStats[oppIdx].wallBounces = (matchStats[oppIdx].wallBounces || 0) + 1;
           if (oppIdx === 0 && mode !== 'train') recordLiveEvent('wallBounce', 1);
+          if (f === p1 && mode === 'net' && netOnline) {
+            sendNetMsg({ type:'hit', peer:netPeerId, k:'wb', hx:Math.round(f.x), hy:Math.round(f.y - 76), d:0 });
+          }
         } else {
           f.vx *= 0.45;
         }
@@ -18831,11 +19378,13 @@ function stepFighter(f, opp, inp, canAct) {
       if (f.moveFrame % 2 === 0) recordAfterimage(f);
       if (f.moveFrame === 14) {
         playSfx('slash', f.x);
-        addRing(f.x, f.y - 92, '#4df0ff', 24, 154, 22, 4, 0.90, 'wind');
-        addRing(f.x, FLOOR, '#baffff', 20, 164, 20, 3, 0.26, 'wind');
-        for (let k = 0; k < 3; k++) {
-          addSlash(f.x - f.facing * k * 42, f.y - 92, f.facing, '#5cf2ff', 92, -1.25, 1.25, 22 - k * 5, 16);
-        }
+        withFighterVfxHue(f, () => {
+          addRing(f.x, f.y - 92, '#4df0ff', 24, 154, 22, 4, 0.90, 'wind');
+          addRing(f.x, FLOOR, '#baffff', 20, 164, 20, 3, 0.26, 'wind');
+          for (let k = 0; k < 3; k++) {
+            addSlash(f.x - f.facing * k * 42, f.y - 92, f.facing, '#5cf2ff', 92, -1.25, 1.25, 22 - k * 5, 16);
+          }
+        });
       }
     }
     if (m.blinkSlash && f.moveFrame === Math.max(1, m.h0 - 1) && opp) {
@@ -18848,9 +19397,11 @@ function stepFighter(f, opp, inp, canAct) {
       f.invuln = Math.max(f.invuln, 10);
       f.facing = opp.x >= f.x ? 1 : -1;
       playSfx('cheat_shing', f.x);
-      addVfx({ type:'crossCut', x0:oldX, y0:f.y - 96, x1:f.x, y1:f.y - 96, life:18, maxLife:18 });
-      addLightning(oldX, f.y - 102, f.x, f.y - 90, '#7dfaff', 15, 7, 16, 2.8, 'wind');
-      addSparks(oldX, f.y - 94, 5, '#c8ffff', 7.5, 0.04, 2.8);
+      withFighterVfxHue(f, () => {
+        addVfx({ type:'crossCut', x0:oldX, y0:f.y - 96, x1:f.x, y1:f.y - 96, life:18, maxLife:18 });
+        addLightning(oldX, f.y - 102, f.x, f.y - 90, '#7dfaff', 15, 7, 16, 2.8, 'wind');
+        addSparks(oldX, f.y - 94, 5, '#c8ffff', 7.5, 0.04, 2.8);
+      });
     }
     if (f.moveFrame === Math.max(1, m.h0 - 1) || (f.moveId === 81 && f.moveFrame === 20)) withFighterVfxHue(f, () => spawnMoveActiveVfx(f, f.moveId));
     if (f.charIdx === 1 && f.moveId === 52 && f.moveFrame === 29) {
@@ -18862,19 +19413,21 @@ function stepFighter(f, opp, inp, canAct) {
     if (m.proj && f.moveFrame === m.h0 && opp) {
       const px = clamp(f.x + f.facing * 52, 42, WORLD_W - 42);
       if (m.proj === 'fireball') {
-        const isAirFb = !!f.airSuper && f.y < FLOOR - 12;
+        const isAirFb = !!f.airSuper;
         const py = isAirFb ? clamp(f.y - 82, 56, FLOOR - 68) : (FLOOR - 96);
         const fvx = f.facing * (isAirFb ? 12.2 : 12.6);
         const fvy = isAirFb ? 6.2 : 0;
         playSfx('fire', px);
         playSfx('heavy', px);
-        addRing(px - f.facing * 12, py, '#ff8d33', 24, 148, 22, 4, 0.92, 'lotus');
-        addRing(px, py, '#ffe082', 18, 120, 18, 3, 0.55, 'shock');
-        addSlash(px - f.facing * 6, py, f.facing, '#ff7b29', 96, -1.05, 1.05, 22, 16, 'fire');
+        withFighterVfxHue(f, () => {
+          addRing(px - f.facing * 12, py, '#ff8d33', 24, 148, 22, 4, 0.92, 'lotus');
+          addRing(px, py, '#ffe082', 18, 120, 18, 3, 0.55, 'shock');
+          addSlash(px - f.facing * 6, py, f.facing, '#ff7b29', 96, -1.05, 1.05, 22, 16, 'fire');
+        });
         triggerShake(7, 10);
         camPunch = Math.max(camPunch, 0.055);
         if (isAirFb) { f.vy = -5.8; f.vx = -f.facing * 4.4; }
-        projectiles.push({ type:'fireball', owner:f.slot, x:px, y:py, vx:fvx, vy:fvy, d:f.facing, dmg:m.dmg, gDmg:m.gDmg, pierce:true, status:'burn', life:145 });
+        projectiles.push({ type:'fireball', owner:f.slot, x:px, y:py, vx:fvx, vy:fvy, d:f.facing, dmg:m.dmg, gDmg:m.gDmg, pierce:true, status:'burn', isAirSuper:isAirFb, life:145 });
       } else if (m.proj === 'boomer') {
         projectiles.push(makeBoomerang(f.slot, px, FLOOR - 92, f.facing, m.dmg, m.gDmg));
       } else if (m.proj === 'lowWave') {
@@ -18900,7 +19453,7 @@ function stepFighter(f, opp, inp, canAct) {
       } else if (m.proj === 'shadowHand') {
         playSfx('dash', px);
         playSfx('heavy', px);
-        const isAirSh = !!f.airSuper && f.y < FLOOR - 12;
+        const isAirSh = !!f.airSuper;
         const startX = clamp(f.x + f.facing * 48, 42, WORLD_W - 42);
         const startY = isAirSh ? clamp(f.y - 96, 62, FLOOR - 70) : (FLOOR - 98);
         let hvx = f.facing * SHADOW_HAND_SPD, hvy = 0;
@@ -18917,7 +19470,7 @@ function stepFighter(f, opp, inp, canAct) {
           vx:hvx, vy:hvy, d:f.facing,
           outDist:0, maxDist:SHADOW_HAND_DIST + (isAirSh ? 40 : 0),
           pullT:0, pullDur:12, pullStartX:startX, pullStartY:startY, pullDestX:startX, retractT:0, waitT:0,
-          dmg:m.dmg, gDmg:m.gDmg, superMove:1, life:82, hitIds:[]
+          dmg:m.dmg, gDmg:m.gDmg, superMove:1, isAirSuper:isAirSh, life:82, hitIds:[]
         });
       }
     }
@@ -18927,16 +19480,33 @@ function stepFighter(f, opp, inp, canAct) {
       triggerShake(f.airSuper ? 15 : 12, f.airSuper ? 20 : 16, 0, 1);
       if (f.airSuper) { f.landSquash = 8; triggerImpactFrame(2, '#e0b8ff'); }
       addGroundCrack(f.x, f.airSuper ? 115 : 92, 'quake', 300);
-      addSpikes(f.x, '#c98aff', rxUse, f.airSuper ? 34 : 30);
+      withFighterVfxHue(f, () => {
+        addSpikes(f.x, '#c98aff', rxUse, f.airSuper ? 34 : 30);
+        if (f.airSuper) {
+          addVfx({ type:'bellWave', x:f.x, y:FLOOR, r:154, life:28, maxLife:28 });
+          addRing(f.x, FLOOR, '#ffd452', 24, rxUse + 32, 26, 5, 0.24, 'bell');
+        }
+      });
       if (f.airSuper) {
-        addVfx({ type:'bellWave', x:f.x, y:FLOOR, r:154, life:28, maxLife:28 });
-        addRing(f.x, FLOOR, '#ffd452', 24, rxUse + 32, 26, 5, 0.24, 'bell');
         addDust(f.x - 36, FLOOR, -1, 7);
         addDust(f.x + 36, FLOOR, 1, 7);
       }
     }
-    if (m.chain && f.moveFrame >= m.h0 + 3 && inp.act === 'normal') {
-      startMove(f, m.chain); return;
+    // Classic 2D Fighting Hit-Cancel & Super-Cancel System (v9.26)
+    if (m.chain && f.moveFrame >= m.h0 + 3) {
+      if (inp.act === 'normal') { startMove(f, m.chain); return; }
+      if (f.hitConnected) {
+        const chC = CHARS[f.charIdx];
+        if (inp.act === 'super' && f.mp >= 50) { startMove(f, chC.superId); return; }
+        if (inp.act === 'skill' && f.skillCd <= 0) {
+          startMove(f, inp.down ? CROUCH_SKILL_MAP[f.charIdx] : chC.skillId);
+          return;
+        }
+      }
+    } else if (f.hitConnected && !m.superMove && !m.proj && !m.hazard && (m.heavy || m.skill) && f.moveFrame >= m.h0 + 5 && inp.act === 'super' && f.mp >= 50) {
+      // Super Cancel from melee heavy finishers & melee skills (e.g. 火蓮昇炎->天降炎龍, 斷月->蒼雷瞬身斬, 幻影斬->蒼雷瞬身斬)!
+      startMove(f, CHARS[f.charIdx].superId);
+      return;
     }
     if (f.moveFrame >= m.dur) {
       if (m.chain) f.comboWindow = COMBO_WINDOW;
@@ -18967,6 +19537,9 @@ function stepFighter(f, opp, inp, canAct) {
       if (f.y >= FLOOR) {
         if (preVyA > 4.5) { f.landSquash = clamp(Math.round(preVyA * 0.55), 5, 8); addDust(f.x, FLOOR, f.facing, 4); }
         f.vy = 0; f.vx = 0;
+        if (f.moveId === 31) {
+          f.state = 'idle'; f.moveId = 0; f.moveFrame = 0; f.airSuper = false; f.comboStep = 0;
+        }
       }
     }
     return;
@@ -19154,7 +19727,9 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   const hx = fromProj ? hitX : (att.x + def.x) / 2;
   const hy = def.y - (def.crouchFlag ? 56 : 96);
 
-  const attIdx = att === p1 ? 0 : 1;
+  const realAtt = (att === p1 || (att && att.slot === p1.slot)) ? p1 : p2;
+  const attIsP1 = realAtt === p1;
+  const attIdx = attIsP1 ? 0 : 1;
   const defIdx = def === p1 ? 0 : 1;
   if (guardOk) {
     const isAiDef = (def === p2 && mode !== 'net' && mode !== 'versus' && !(mode === 'train' && trainAiMode === 'guard'));
@@ -19163,7 +19738,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       if (isAiDef) def.aiAllowParry = false;
       matchStats[defIdx].parries += 1;
       if (def === p1 && mode !== 'train') recordLiveEvent('parry', 1);
-      if (att === p1 && mode !== 'train') recordLiveEvent('gotParried', 1);
+      if (attIsP1 && mode !== 'train') recordLiveEvent('gotParried', 1);
       playSfx('parry', hx);
       def.parryFlash = 14; gainMp(def, 15);
       const didStagger = !fromProj && att && att.state === 'attack' && att.armor <= 0 && !m.superMove;
@@ -19189,7 +19764,10 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     const extraGDmg = (m.bonusDisrupt && def.guardLock > 0) ? 16 : 0;
     const totalGDmg = Math.round(((m.gDmg || 10) + extraGDmg) * fatigueMul);
     def.guard = Math.max(0, def.guard - totalGDmg);
-    if (extraGDmg > 0) addPopup(hx, hy - 48, '震崩！', '#e0aaff', 1.15);
+    if (extraGDmg > 0) {
+      addPopup(hx, hy - 48, '震崩！', '#e0aaff', 1.15);
+      if (attIsP1 && mode !== 'train') recordLiveEvent('synergy', 1);
+    }
     const chipDmg = m.superMove ? 3 : 1;
     if (!isTrainNoHp()) def.hp = Math.max(1, def.hp - chipDmg);
     matchStats[attIdx].totalDmg += chipDmg;
@@ -19217,7 +19795,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     const overloadBreak = def.guardHits >= GUARD_MAX_HITS;
     if (def.guard <= 0 || overloadBreak) {
       matchStats[attIdx].guardBreaks += 1;
-      if (att === p1 && mode !== 'train') recordLiveEvent('guardBreak', 1);
+      if (attIsP1 && mode !== 'train') recordLiveEvent('guardBreak', 1);
       playSfx('crush', hx);
       def.guard = 0; def.guardHits = 0; def.guardHitTimer = 0;
       def.guardBroken = 180; def.state = 'hit';
@@ -19233,7 +19811,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       addHitShockCone(hx, hy, pushDir, '#ff7258', 150, 48, 16);
       addInkSplatter(hx, hy, pushDir, '#ff6852', 12, 11.5);
       triggerShake(11, 16, pushDir, 0.3); triggerImpactFrame(2, '#ff8e68'); camPunch = Math.max(camPunch, 0.072); hitstop = 12;
-      if (mode === 'net' && netOnline && def === p1) sendNetMsg({ type:'hit', peer:netPeerId, k:'crush', hx:Math.round(hx), hy:Math.round(hy), d:chipDmg });
+      if (mode === 'net' && netOnline && def === p1) sendNetMsg({ type:'hit', peer:netPeerId, k:'crush', hx:Math.round(hx), hy:Math.round(hy), d:chipDmg, syn:extraGDmg>0?'disrupt':'' });
       return 'blocked_break';
     } else {
       hitstop = m.shadowGrab ? 7 : 4;
@@ -19254,10 +19832,11 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   if (m.detonateBurn && def.burnFrames > 0) { synBonus = 7; synTag = 'detonate'; def.burnFrames = 0; def.burnTick = 0; }
   else if (m.diveKick && def.burnFrames > 0) {
     synBonus = 4;
-    if (att && att.state === 'attack' && att.moveId === 91) {
-      att.vy = -8.8; att.vx = -att.facing * 3.8;
-      att.moveFrame = Math.max(att.moveFrame, MOVES[91].dur - 5);
-      addPopup(att.x, att.y - 128, '炎踵彈躍！', '#ffbe52', 1.08);
+    synTag = 'diveBurn';
+    if (realAtt && realAtt.state === 'attack' && realAtt.moveId === 91) {
+      realAtt.vy = -8.8; realAtt.vx = -realAtt.facing * 3.8;
+      realAtt.moveFrame = Math.max(realAtt.moveFrame, MOVES[91].dur - 5);
+      addPopup(realAtt.x, realAtt.y - 128, '炎踵彈躍！', '#ffbe52', 1.08);
     }
   }
   else if (m.bonusSlow && def.slowFrames > 0) { synBonus = 7; synTag = 'slow'; }
@@ -19278,14 +19857,20 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     matchStats[attIdx].throws = (matchStats[attIdx].throws || 0) + 1;
     matchStats[attIdx].curCombo = 1;
     if (matchStats[attIdx].curCombo > matchStats[attIdx].maxCombo) matchStats[attIdx].maxCombo = 1;
-    if (att === p1 && mode !== 'train') {
+    if (attIsP1 && mode !== 'train') {
       recordLiveEvent('throw', 1);
       recordLiveEvent('dmg', dmg);
+    }
+    if (attIsP1 && mode === 'train') {
+      trainComboCount = 1;
+      trainComboDmg = dmg;
+      trainComboScale = comboScale;
+      onComboTrialHit(40);
     }
     if (mode === 'net' && netOnline && def === p1) {
       sendNetMsg({ type:'hit', peer:netPeerId, k:'throw', hx:Math.round(hx), hy:Math.round(hy), d:dmg, mp:8, thr:1, mn:'過肩摔' });
     }
-    gainMp(att, 8);
+    gainMp(realAtt, 8);
     gainMp(def, 6);
     att.throwLanded = true;
     att.moveFrame = 11;
@@ -19314,9 +19899,9 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   }
   if (!isTrainNoHp()) def.hp = Math.max(0, def.hp - dmg);
   matchStats[attIdx].totalDmg += dmg;
-  matchStats[attIdx].curCombo = def.state === 'hit' ? (matchStats[attIdx].curCombo + 1) : 1;
+  matchStats[attIdx].curCombo = (def.state === 'hit' || isAirCatch) ? (matchStats[attIdx].curCombo + 1) : 1;
   if (matchStats[attIdx].curCombo > matchStats[attIdx].maxCombo) matchStats[attIdx].maxCombo = matchStats[attIdx].curCombo;
-  if (att === p1 && mode !== 'train') {
+  if (attIsP1 && mode !== 'train') {
     recordLiveEvent('dmg', dmg);
     if (matchStats[attIdx].curCombo >= 3) recordLiveEvent('comboHit', matchStats[attIdx].curCombo);
     if (synTag) recordLiveEvent('synergy', 1);
@@ -19324,13 +19909,14 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   const isFourComboHit = (mId === 14 || mId === 24) && (matchStats[attIdx].curCombo >= 4 || def.juggleHits >= 3);
   if (isFourComboHit) {
     matchStats[attIdx].fourCombos = (matchStats[attIdx].fourCombos || 0) + 1;
-    if (att === p1 && mode !== 'train') recordLiveEvent('fourCombo', 1);
+    if (attIsP1 && mode !== 'train') recordLiveEvent('fourCombo', 1);
   }
-  if (m.superMove && att === p1 && mode !== 'train') {
-    if (att.airSuper) recordLiveEvent('airSuper', 1);
+  const _isAirSuperHit = !!(m.superMove && (m.isAirSuper || realAtt.airSuper || (att && att.airSuper)));
+  if (m.superMove && attIsP1 && mode !== 'train') {
+    if (_isAirSuperHit) recordLiveEvent('airSuper', 1);
     else recordLiveEvent('super', 1);
   }
-  if (m.cmdGrab && att === p1 && mode !== 'train') {
+  if (m.cmdGrab && attIsP1 && mode !== 'train') {
     matchStats[attIdx].throws = (matchStats[attIdx].throws || 0) + 1;
     recordLiveEvent('throw', 1);
   }
@@ -19342,20 +19928,20 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   if (!fromProj && att) { att.atkRecoil = (m.heavy || m.superMove) ? 6 : 3; att.atkRecoilDir = -_hDirPre; }
   const mpGainVal = m.superMove ? 0 : (m.mpGain != null ? m.mpGain : 6);
   const totalAttMp = mpGainVal + (synTag === 'siphon' ? 10 : 0);
-  gainMp(att, totalAttMp);
+  gainMp(realAtt, totalAttMp);
   gainMp(def, Math.min(10, Math.round(dmg * 0.6)));
   let healSent = 0;
-  if (m.drainHp && att.hp > 0) {
+  if (m.drainHp && realAtt.hp > 0) {
     const heal = m.drainHp + (synTag === 'siphon' ? 4 : 0);
     healSent = heal;
-    if (!isTrainNoHp()) att.hp = Math.min(att.maxHp, att.hp + heal);
-    addPopup(att.x, att.y - 135, `+${heal}`, '#6ef5c4', 1.05, 0, -1.8, 0.03, 34);
+    if (!isTrainNoHp()) realAtt.hp = Math.min(realAtt.maxHp, realAtt.hp + heal);
+    addPopup(realAtt.x, realAtt.y - 135, `+${heal}`, '#6ef5c4', 1.05, 0, -1.8, 0.03, 34);
   }
 
   const willGrab = !!(m.shadowGrab && def.hp > 0 && def.armor <= 0);
   const dmgKind = (tauntPunish || counter) ? 'counter' : def.armor > 0 ? 'armor' : (m.heavy || m.superMove) ? 'heavy' : 'normal';
   addDamagePopup(hx, hy - 18, dmg, dmgKind);
-  const _didStatus = !!(def.hp > 0 && m.status && synTag !== 'detonate' && synTag !== 'siphon');
+  const _didStatus = !!(m.status && synTag !== 'detonate' && synTag !== 'siphon');
   if (mode === 'net' && netOnline && def === p1) {
     sendNetMsg({
       type:'hit', peer:netPeerId, k:dmgKind, hx:Math.round(hx), hy:Math.round(hy),
@@ -19363,14 +19949,14 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       grab:willGrab?1:0, c:counter?1:0, tp:tauntPunish?1:0,
       cmb:matchStats[attIdx].curCombo || 1,
       fc:isFourComboHit?1:0,
-      sp:m.superMove?(att.airSuper?2:1):0,
+      sp:m.superMove?(_isAirSuperHit?2:1):0,
       thr:m.cmdGrab?1:0,
       st:_didStatus?1:0,
       mn:(MOVES[mId] && MOVES[mId].name) || ''
     });
   }
 
-  if (att === p1 && mode === 'train') {
+  if (attIsP1 && mode === 'train') {
     trainComboCount = def.state === 'hit' ? trainComboCount + 1 : 1;
     trainComboDmg = trainComboCount === 1 ? dmg : trainComboDmg + dmg;
     trainComboScale = comboScale;
@@ -19380,18 +19966,18 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   const hitDirV = (m.both && !fromProj) ? (Math.sign(def.x - att.x) || att.facing || 1) : (fromProj ? (att.d || 1) : att.facing);
   if (m.heavy || m.superMove) playSfx('heavy', hx);
   else playSfx('hit', hx);
-  const _attPal = getCharPalette(att.charIdx, isFighterAlt(att));
-  withFighterVfxHue(att, () => {
+  const _attPal = getCharPalette(realAtt.charIdx, isFighterAlt(realAtt));
+  withFighterVfxHue(realAtt, () => {
     addDirSparks(hx, hy, hitDirV, m.heavy || m.superMove ? 20 : 10, counter ? '#ff6f5c' : _attPal.accent, m.heavy || m.superMove ? 13 : 9, 0.72, m.heavy ? 5.0 : 3.8);
     addSparks(hx, hy, m.heavy ? 10 : 5, '#fff6d6', 7, 0.2, 3.2);
     addRing(hx, hy, counter ? '#ff684f' : '#fff0b8', 10, m.heavy ? 98 : 60, 16, m.heavy ? 11 : 6, 1);
-    if (att && att.charIdx === 0) {
+    if (realAtt && realAtt.charIdx === 0) {
       addVfx({ type:'ember', x:hx, y:hy, vx:hitDirV * 4.5, vy:-3.2, r:7.5, color:'#ff8528', swirl:0.35, life:16, maxLife:16 });
-    } else if (att && att.charIdx === 1) {
+    } else if (realAtt && realAtt.charIdx === 1) {
       addLightning(hx - hitDirV * 24, hy - 22, hx + hitDirV * 36, hy + 20, '#8ef8ff', 10, 4, 10, 2.4, 'wind');
-    } else if (att && att.charIdx === 2 && (m.heavy || m.skill || m.superMove || mId === 13 || mId === 14)) {
+    } else if (realAtt && realAtt.charIdx === 2 && (m.heavy || m.skill || m.superMove || mId === 13 || mId === 14)) {
       addRing(hx, hy, '#ffd452', 14, 78, 14, 3, 1, 'bell');
-    } else if (att && att.charIdx === 3) {
+    } else if (realAtt && realAtt.charIdx === 3) {
       addInkSplatter(hx, hy, hitDirV, '#52e3a8', 6, 8.8);
     }
     if (m.heavy || m.superMove || counter || tauntPunish) {
@@ -19436,8 +20022,8 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
   }
 
   // Dash-Attack / Dash-Skill Special Status Effects (non-blocking hit only; skip re-apply on detonate/siphon!)
-  if (def.hp > 0 && m.status && synTag !== 'detonate' && synTag !== 'siphon') {
-    if (att === p1 && mode !== 'train') recordLiveEvent('status', 1);
+  if (_didStatus && attIsP1 && mode !== 'train') recordLiveEvent('status', 1);
+  if (def.hp > 0 && _didStatus) {
     if (m.status === 'burn') {
       def.burnFrames = BURN_DUR;
       def.burnTick = 0;
@@ -19474,6 +20060,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       else if (m.low) tags.push('下段命中');
       else if (m.over) tags.push('中段命中');
       if (synTag === 'detonate') tags.push('灼燒引爆');
+      else if (synTag === 'diveBurn') tags.push('炎踵彈躍');
       else if (synTag === 'slow') tags.push('減速絕隙');
       else if (synTag === 'disrupt') tags.push('震防崩解');
       else if (synTag === 'siphon') tags.push('蝕魂噬命');
@@ -19539,7 +20126,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
     addPopup(hx, hy - 62, '鉤魂！', '#7cf7c7', 1.15);
     hitstop = 6; triggerShake(5, 7); buzz(40);
   } else {
-    def.state = 'hit'; def.stun = m.dashAtk ? 18 : 22; def.dashAtkWindow = 0;
+    def.state = 'hit'; def.stun = m.dashAtk ? 25 : 22; def.dashAtkWindow = 0;
     def.vx = hitDir * (m.kb * 0.42);
     // Low controlled vertical pop so Hit 4 ALWAYS connects!
     if (m.vy && m.vy < -2) {
@@ -19769,10 +20356,10 @@ function updateProjectiles(tick) {
           : p.type === 'chainOrb'
           ? { dmg: p.dmg, gDmg: p.gDmg, kb: 4, vy: -3.4, pullToAtt: 1, status: 'curse', mpGain: p.mpGain != null ? p.mpGain : 12, heavy: 0, launch: 0 }
           : p.type === 'shadowHand'
-          ? { dmg: p.dmg, gDmg: p.gDmg, kb: 0, vy: 0, heavy: 1, superMove: 1, mpGain: 0, shadowGrab: 1 }
+          ? { dmg: p.dmg, gDmg: p.gDmg, kb: 0, vy: 0, heavy: 1, superMove: 1, isAirSuper: !!p.isAirSuper, mpGain: 0, shadowGrab: 1 }
           : p.type === 'talisman'
           ? { dmg: p.dmg, gDmg: p.gDmg, kb: 5, vy: -2.4, status: 'curse', mpGain: p.mpGain != null ? p.mpGain : 5, heavy: 0, launch: 0 }
-          : { dmg: p.dmg, gDmg: p.gDmg, kb: 14, vy: -7.5, heavy: isFire, launch: isFire ? 1 : 0, superMove: isFire ? 1 : 0, status: isFire ? 'burn' : null, mpGain: isFire ? 0 : 12 };
+          : { dmg: p.dmg, gDmg: p.gDmg, kb: 14, vy: -7.5, heavy: isFire, launch: isFire ? 1 : 0, superMove: isFire ? 1 : 0, isAirSuper: isFire ? !!p.isAirSuper : false, status: isFire ? 'burn' : null, mpGain: isFire ? 0 : 12 };
         if (canHitTarget(def, pm)) {
           let res = false;
           if (mode === 'net' && netOnline && def === p2) {
@@ -20284,8 +20871,8 @@ function drawGroundHazards(ctx, layer, list = groundHazards, tNow = simTime) {
   for (const hz of list) {
     const _hzOwner = hz.owner === p1.slot ? p1 : p2;
     const _hzHue = _hzOwner && isFighterAlt(_hzOwner) ? (ALT_CHAR_VFX[clamp(_hzOwner.charIdx | 0, 0, 3)].hue || 0) : 0;
+    withFastHue(ctx, _hzHue, () => {
     ctx.save();
-    if (_hzHue) applyHueFilter(ctx, _hzHue);
     if (hz.type === 'trap') {
       if (layer === 'telegraph' && !hz.erupted) {
         const armed = hz.t >= hz.arm;
@@ -20531,6 +21118,7 @@ function drawGroundHazards(ctx, layer, list = groundHazards, tNow = simTime) {
       ctx.restore();
     }
     ctx.restore();
+    });
   }
 }
 
@@ -20759,8 +21347,8 @@ function drawProjectiles(ctx, tSec, list = projectiles) {
   for (const p of list) {
     const _prOwner = p.owner === p1.slot ? p1 : p2;
     const _prHue = _prOwner && isFighterAlt(_prOwner) ? (ALT_CHAR_VFX[clamp(_prOwner.charIdx | 0, 0, 3)].hue || 0) : 0;
+    withFastHue(ctx, _prHue, () => {
     ctx.save();
-    if (_prHue) applyHueFilter(ctx, _prHue);
     if (p.type === 'fireball') {
       const pitch = p.vy ? Math.atan2(p.vy, Math.abs(p.vx || 1)) : 0;
       drawFireDragonProj(ctx, p.x, p.y, p.d, tSec, 1.0, pitch);
@@ -20777,6 +21365,7 @@ function drawProjectiles(ctx, tSec, list = projectiles) {
       drawShadowHandProj(ctx, p.x, p.y, p.x0, p.y0, p.d, tSec, p.phase || 'extend', 1.0, pitch);
     }
     ctx.restore();
+    });
   }
 }
 
@@ -21292,7 +21881,7 @@ function renderOverStats() {
         <div class="over-av-wrap">${outcome === 'win' ? '<span class="over-crown">👑</span>' : ''}${av1 ? `<img src="${av1}" alt="">` : ''}</div>
         <div class="over-side-meta">
           <strong>${p1L}</strong>
-          <span style="color:${c1.color}">${c1.name}${p1AltColor ? '·異色' : ''}</span>
+          <span style="color:${c1.color}">${c1.name}${isFighterAlt(p1) ? '·異色' : ''}</span>
         </div>
       </div>
       <div class="over-score-mid">
@@ -21303,7 +21892,7 @@ function renderOverStats() {
         <div class="over-av-wrap">${outcome === 'loss' ? '<span class="over-crown">👑</span>' : ''}${av2 ? `<img src="${av2}" alt="">` : ''}</div>
         <div class="over-side-meta">
           <strong>${p2L}</strong>
-          <span style="color:${c2.color}">${c2.name}${p2AltColor ? '·異色' : ''}</span>
+          <span style="color:${c2.color}">${c2.name}${isFighterAlt(p2) ? '·異色' : ''}</span>
         </div>
       </div>
     `;
@@ -21359,11 +21948,29 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   if (mode === 'net') p2Char = p2.charIdx;
   else p2Char = p2PickIdx >= 0 ? p2PickIdx : (keepWins ? p2.charIdx : Math.floor(Math.random() * CHARS.length));
   const p1Left = mode !== 'net' || netHost;
-  p1 = makeFighter(p1Left ? 0 : 1, pickIdx, p1Left ? WORLD_W / 2 - 220 : WORLD_W / 2 + 220, p1Left ? 1 : -1);
-  p2 = makeFighter(p1Left ? 1 : 0, p2Char, p1Left ? WORLD_W / 2 + 220 : WORLD_W / 2 - 220, p1Left ? -1 : 1);
+  let spawnHalf = 220;
+  if (mode === 'train') {
+    const _tList = COMBO_TRIALS[clamp(pickIdx | 0, 0, 3)] || COMBO_TRIALS[0];
+    const _tCur = _tList[clamp(activeTrialIdx, 0, _tList.length - 1)];
+    if (_tCur && _tCur.gap) spawnHalf = Math.round(_tCur.gap * 0.5);
+  }
+  p1 = makeFighter(p1Left ? 0 : 1, pickIdx, p1Left ? WORLD_W / 2 - spawnHalf : WORLD_W / 2 + spawnHalf, p1Left ? 1 : -1);
+  p2 = makeFighter(p1Left ? 1 : 0, p2Char, p1Left ? WORLD_W / 2 + spawnHalf : WORLD_W / 2 - spawnHalf, p1Left ? -1 : 1);
+  if (mode === 'train') p1.mp = 100;
   if (typeof syncHudChatPos === 'function') syncHudChatPos();
   updateCamera(true);
-  projectiles = []; groundHazards = []; groundCracks = []; vfx = []; popups = []; inputBuf.length = 0; inputBuf2.length = 0;
+  // 勝局殘留戰損：同一場次進入第 2 局／決勝局時，將前幾局擂台焦痕與裂痕淡化永久留場！
+  if (keepWins && mode !== 'train' && groundCracks.length > 0) {
+    const kept = [];
+    for (let ci = Math.max(0, groundCracks.length - 10); ci < groundCracks.length; ci++) {
+      const oc = groundCracks[ci];
+      kept.push({ ...oc, persist: true, persistAlpha: clamp((oc.persistAlpha || 0.50) * 0.86, 0.28, 0.54) });
+    }
+    groundCracks = kept;
+  } else {
+    groundCracks = [];
+  }
+  projectiles = []; groundHazards = []; vfx = []; popups = []; inputBuf.length = 0; inputBuf2.length = 0;
   cheatStep = 0; cheatCut = null; superCut = null; matchIntro = null; victoryCut = null; roundCallout = null; clearKoRing(); koReplay = null; koMeta = null; koPostRec = 0; hitstop = 0; superDim = 0; impactFlash = 0; impactFrame = 0; shakeDirX = 0; shakeDirY = 0; camPunch = 0; slowMoFrames = 0;
   $('btn-skip-replay').style.display = 'none'; $('controls').style.visibility = '';
   netFoeSeenSeq = 0; netRematchWaitAt = 0; p1.lastHzSeq = 0; p2.lastHzSeq = 0;
@@ -21372,7 +21979,7 @@ function resetRound(keepWins = true, rollRandom = !keepWins) {
   roundPhase = mode === 'train' ? 'fight' : 'intro';
   matchOver = false; paused = false; resumeCdMs = 0; resumeCdLastSec = 0; resumeGoMs = 0;
   trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0; trainLastMove = '—'; trainLastMoveId = 0;
-  trialStep = 0; trialLastStepAt = 0; renderTrialHud();
+  resetTrialProgress(false, mode === 'train' ? trialReplayMode : false);
   $('over-modal').classList.remove('active'); $('btn-again').disabled = false;
   $('pause-modal').classList.remove('active');
   if (mode !== 'train') {
@@ -21765,15 +22372,23 @@ function stepCombat() {
       if (p2.state === 'ko') p2.state = 'idle';
       if (p2.stun <= 0 && p2.hitFlash <= 0 && trainComboCount > 0 && p1.state !== 'attack') {
         trainComboCount = 0; trainComboDmg = 0;
-        const _ct1 = getCurrentTrial();
-        if (trialStep > 0 && _ct1 && !_ct1.setup && trialStep < _ct1.steps.length) { trialStep = 0; renderTrialHud(); }
       }
     } else if (p2.state === 'idle' || p2.state === 'crouch' || p2.state === 'block') {
       if (trainAutoHeal) p2.hp = Math.min(p2.maxHp, p2.hp + p2.maxHp * 0.012);
       if (p2.stun <= 0 && p2.hitFlash <= 0 && trainComboCount > 0 && p1.state !== 'attack') {
         trainComboCount = 0; trainComboDmg = 0; trainComboScale = 1.0;
-        const _ct2 = getCurrentTrial();
-        if (trialStep > 0 && _ct2 && !_ct2.setup && trialStep < _ct2.steps.length) { trialStep = 0; renderTrialHud(); }
+      }
+    }
+    // Forgiving trial drop check: ONLY resets mid-attempt non-setup trials after dummy fully recovers for 28f, NEVER wipes cleared trials!
+    const _ctCur = getCurrentTrial();
+    if (_ctCur && !isCurrentTrialClearedView() && trialStep > 0 && trialStep < _ctCur.steps.length && !_ctCur.setup) {
+      const dummyRecovered = (p2.state === 'idle' || p2.state === 'crouch' || p2.state === 'block') && p2.stun <= 0 && p2.hitFlash <= 0;
+      const p1Busy = p1.state === 'attack' || p1.state === 'dash' || projectiles.length > 0 || groundHazards.length > 0;
+      if (dummyRecovered && !p1Busy) {
+        trialDropGrace += 1;
+        if (trialDropGrace >= 28) { trialStep = 0; trialDropGrace = 0; trialLastHitMoveId = 0; renderTrialHud(); }
+      } else {
+        trialDropGrace = 0;
       }
     }
     if (trainAutoMp) p1.mp = Math.min(100, p1.mp + 0.25);
@@ -21799,15 +22414,29 @@ function stepCombat() {
     const curM = f.state === 'attack' ? MOVES[f.moveId] : null;
     const earlyDash = f.state === 'dash' && f.dashFrames > DASH_FRAMES - 3;
     const canUkemiNow = f.state === 'knocked' && f.dashCd <= 0 && (h.left || h.right) && f.y >= FLOOR - UKEMI_HEIGHT && (f.vy >= -3 || f.y >= FLOOR - 6);
-    const deferNorm = !!((curM && curM.chain && f.moveFrame < curM.h0 + 3) || earlyDash);
-    const allowedActs = f.state === 'knocked'
-      ? (canUkemiNow ? ['dash'] : [])
-      : (f.state === 'ukemi' || f.state === 'taunt')
-      ? []
-      : f.state === 'dash'
-      ? ['normal','skill']
-      : (curM ? ['normal'] : ['super','skill','throw','dash','normal','taunt']);
-    return { ...h, act: consumeBuf(allowedActs, deferNorm, buf) };
+    let allowedActs;
+    if (f.state === 'knocked') {
+      allowedActs = canUkemiNow ? ['dash'] : [];
+    } else if (f.state === 'ukemi' || f.state === 'taunt') {
+      allowedActs = [];
+    } else if (f.state === 'dash') {
+      allowedActs = earlyDash ? [] : (f.skillCd <= 0 ? ['normal','skill'] : ['normal']);
+    } else if (curM) {
+      // Only consume actions that can ACTUALLY cancel right now; leave everything else buffered for recovery!
+      allowedActs = [];
+      if (curM.chain && f.moveFrame >= curM.h0 + 3) {
+        allowedActs.push('normal');
+        if (f.hitConnected) {
+          if (f.skillCd <= 0) allowedActs.push('skill');
+          if (f.mp >= 50) allowedActs.push('super');
+        }
+      } else if (f.hitConnected && !curM.superMove && !curM.proj && !curM.hazard && (curM.heavy || curM.skill) && f.moveFrame >= curM.h0 + 5 && f.mp >= 50) {
+        allowedActs.push('super');
+      }
+    } else {
+      allowedActs = ['super','skill','throw','dash','normal','taunt'];
+    }
+    return { ...h, act: consumeBuf(allowedActs, false, buf) };
   };
   const _p1Inp = buildPlayerInp(p1, held, gpHeld[0], inputBuf);
   // SOCD Last-Input-Wins cleaning + 6-frame Jump Input Forgiveness Buffer (v9.14!)
@@ -21833,22 +22462,24 @@ function stepCombat() {
     if (p2.state === 'attack' && MOVES[p2.moveId]) {
       const rm = MOVES[p2.moveId];
       p2.moveFrame = Math.min(rm.dur, p2.moveFrame + 1);
-      if (p2.moveFrame === Math.max(1, rm.h0 - 1) || (p2.moveId === 81 && p2.moveFrame === 20)) spawnMoveActiveVfx(p2, p2.moveId);
+      if (p2.moveFrame === Math.max(1, rm.h0 - 1) || (p2.moveId === 81 && p2.moveFrame === 20)) withFighterVfxHue(p2, () => spawnMoveActiveVfx(p2, p2.moveId));
       if (p2.charIdx === 1 && p2.moveId === 52 && p2.moveFrame === 29) {
         playSfx('cheat_shing', p2.x);
-        addImpactStar(p2.x + p2.facing * 6, p2.y - 74, '#baffff', 36, 12);
+        withFighterVfxHue(p2, () => addImpactStar(p2.x + p2.facing * 6, p2.y - 74, '#baffff', 36, 12));
       }
       if (rm.proj && p2.moveFrame === rm.h0) {
         const px = clamp(p2.x + p2.facing * 52, 42, WORLD_W - 42);
         if (rm.proj === 'fireball') {
-          const isAirFb = !!p2.airSuper && p2.y < FLOOR - 12;
+          const isAirFb = !!p2.airSuper;
           const py = isAirFb ? clamp(p2.y - 82, 56, FLOOR - 68) : (FLOOR - 96);
           playSfx('fire', px);
           playSfx('heavy', px);
-          addRing(px - p2.facing * 12, py, '#ff8d33', 24, 148, 22, 4, 0.92, 'lotus');
-          addSlash(px - p2.facing * 6, py, p2.facing, '#ff7b29', 96, -1.05, 1.05, 22, 16, 'fire');
+          withFighterVfxHue(p2, () => {
+            addRing(px - p2.facing * 12, py, '#ff8d33', 24, 148, 22, 4, 0.92, 'lotus');
+            addSlash(px - p2.facing * 6, py, p2.facing, '#ff7b29', 96, -1.05, 1.05, 22, 16, 'fire');
+          });
           triggerShake(7, 10);
-          projectiles.push({ type:'fireball', owner:p2.slot, x:px, y:py, vx:p2.facing*(isAirFb?12.2:12.6), vy:isAirFb?6.2:0, d:p2.facing, dmg:rm.dmg, gDmg:rm.gDmg, pierce:true, status:'burn', life:145 });
+          projectiles.push({ type:'fireball', owner:p2.slot, x:px, y:py, vx:p2.facing*(isAirFb?12.2:12.6), vy:isAirFb?6.2:0, d:p2.facing, dmg:rm.dmg, gDmg:rm.gDmg, pierce:true, status:'burn', isAirSuper:isAirFb, life:145 });
         } else if (rm.proj === 'boomer') {
           projectiles.push(makeBoomerang(p2.slot, px, FLOOR - 92, p2.facing, rm.dmg, rm.gDmg));
         } else if (rm.proj === 'lowWave') {
@@ -21872,7 +22503,7 @@ function stepCombat() {
           }
         } else if (rm.proj === 'shadowHand') {
           playSfx('dash', px); playSfx('heavy', px);
-          const isAirSh = !!p2.airSuper && p2.y < FLOOR - 12;
+          const isAirSh = !!p2.airSuper;
           const startX = clamp(p2.x + p2.facing * 48, 42, WORLD_W - 42);
           const startY = isAirSh ? clamp(p2.y - 96, 62, FLOOR - 70) : (FLOOR - 98);
           let hvx = p2.facing * SHADOW_HAND_SPD, hvy = 0;
@@ -21888,12 +22519,22 @@ function stepCombat() {
             vx:hvx, vy:hvy, d:p2.facing,
             outDist:0, maxDist:SHADOW_HAND_DIST + (isAirSh ? 40 : 0),
             pullT:0, pullDur:12, pullStartX:startX, pullStartY:startY, pullDestX:startX, retractT:0, waitT:0,
-            dmg:rm.dmg, gDmg:rm.gDmg, superMove:1, life:82, hitIds:[]
+            dmg:rm.dmg, gDmg:rm.gDmg, superMove:1, isAirSuper:isAirSh, life:82, hitIds:[]
           });
         }
       }
       if (p2.moveId === 53 && p2.moveFrame === rm.h0) {
-        playSfx('quake', p2.x); triggerShake(12, 16); addSpikes(p2.x, '#c98aff', rm.rx, 30);
+        const rxUse2 = p2.airSuper ? (rm.rx + 24) : rm.rx;
+        playSfx('quake', p2.x);
+        triggerShake(p2.airSuper ? 15 : 12, p2.airSuper ? 20 : 16, 0, 1);
+        addGroundCrack(p2.x, p2.airSuper ? 115 : 92, 'quake', 300);
+        withFighterVfxHue(p2, () => {
+          addSpikes(p2.x, '#c98aff', rxUse2, p2.airSuper ? 34 : 30);
+          if (p2.airSuper) {
+            addVfx({ type:'bellWave', x:p2.x, y:FLOOR, r:154, life:28, maxLife:28 });
+            addRing(p2.x, FLOOR, '#ffd452', 24, rxUse2 + 32, 26, 5, 0.24, 'bell');
+          }
+        });
       }
     }
     if ((p2.state === 'dash' || p2.state === 'ukemi' || (p2.state === 'attack' && (p2.moveId === 52 || p2.moveId === 72))) && frameCount % 2 === 0) {
@@ -21947,7 +22588,8 @@ function stepCombat() {
           att.hitConnected = true;
           att.hitPhase = hb.winIdx;
           const hx = (att.x + def.x) / 2, hy = def.y - 94;
-          addSparks(hx, hy, 7, CHARS[att.charIdx].accent, 8, 0.18, 3.4);
+          const _netPal = getCharPalette(att.charIdx, isFighterAlt(att));
+          withFighterVfxHue(att, () => addSparks(hx, hy, 7, _netPal.accent, 8, 0.18, 3.4));
           playSfx(hm.heavy ? 'heavy' : 'hit', hx);
           hitstop = 4; triggerShake(4, 6);
         } else {
@@ -21962,10 +22604,10 @@ function stepCombat() {
   }
 
   if (mode !== 'train' && roundPhase === 'fight') {
-    if (p2.dizzyFrames > 0 || p2.slowFrames > 0 || p2.curseFrames > 0 || p2.guardLock > 0 || p2.thrownTimer > 0) {
+    if (p2.burnFrames > 0 || p2.dizzyFrames > 0 || p2.slowFrames > 0 || p2.curseFrames > 0 || p2.guardLock > 0 || p2.thrownTimer > 0) {
       matchStats[0].controlFrames = (matchStats[0].controlFrames || 0) + 1;
     }
-    if (p1.dizzyFrames > 0 || p1.slowFrames > 0 || p1.curseFrames > 0 || p1.guardLock > 0 || p1.thrownTimer > 0) {
+    if (p1.burnFrames > 0 || p1.dizzyFrames > 0 || p1.slowFrames > 0 || p1.curseFrames > 0 || p1.guardLock > 0 || p1.thrownTimer > 0) {
       matchStats[1].controlFrames = (matchStats[1].controlFrames || 0) + 1;
     }
     if (p1.state === 'taunt' && p1.tauntFrames === 1) {
@@ -22615,8 +23257,9 @@ fitBgCanvas();
 
 const homeHeroDummy = { slot: 0, charIdx: 0, x: 0, y: FLOOR, state: 'dance', vx: 0, vy: 0, facing: -1, moveId: 0, moveFrame: 0, crouchFlag: false };
 
-// ===== Home Showcase Viral / Social-Media Dance Choreography Engine (4 Looping Routines, 7.4–8.0s each!) =====
+// ===== Home Showcase Viral / Social-Media Dance Choreography Engine (5 Looping Routines, incl. 6-7 Six Seven!) =====
 const HOME_DANCES = [
+  { id: 'sixseven',  name: '6-7 搖擺舞', dur: 7.8, bpm: 132 },
   { id: 'slickback', name: '滑步太空舞', dur: 7.5, bpm: 124 },
   { id: 'kemusan',   name: '絲滑搖花手', dur: 8.0, bpm: 128 },
   { id: 'yareyare',  name: '晚安大小姐', dur: 7.6, bpm: 120 },
@@ -22675,7 +23318,78 @@ function computeHomeDanceState(f, tSec) {
   };
   let offX = 0, offY = 0;
 
-  if (cur.id === 'slickback') {
+  if (cur.id === 'sixseven') {
+    // 6-7 (Six Seven) Viral Meme Dance: palms-up alternating scale-weighing arms + bouncy knee groove + swag glide!
+    const seg = u < 0.34 ? 0 : u < 0.66 ? 1 : u < 0.87 ? 2 : 3;
+    const alt = Math.sin(beat * Math.PI * 2);           // alternates +1 (SIX!) / -1 (SEVEN!) every beat
+    const fastAlt = Math.sin(beat * Math.PI * 4);       // double-time hyper 6-7 pump
+    const dip = Math.abs(alt) * 11.5;                   // deep rhythmic knee bounce
+    if (seg === 0) {
+      // Seg 0: Iconic stationary "6-7" palms-up balance-scale groove!
+      p.hip = [alt * 6, -63 + dip];
+      p.sh = [-alt * 5, -119 + dip * 0.90];
+      p.head = [-alt * 3, -144 + dip * 0.84];
+      p.tilt = -alt * 0.09;
+      p.headTilt = alt * 0.16;
+      p.torsoYaw = alt * 0.28;
+      p.lFoot = [-25, 0]; p.rFoot = [25, 0];
+      p.bElb = [-24, -92 + dip * 0.5];
+      p.fElb = [ 24, -92 + dip * 0.5];
+      // Alternating palms-up weighing gesture (one hand high, one hand low, swapping on every beat!)
+      p.bHand = [-34 + alt * 5, -104 - alt * 26];
+      p.fHand = [ 38 - alt * 5, -104 + alt * 26];
+      p.bHandType = 'open'; p.fHandType = 'open';
+      p.lagVx = alt * 6.5;
+    } else if (seg === 1) {
+      // Seg 1: Side-to-side swag glide while keeping the 6-7 scale pump!
+      const sw = Math.sin(beat * Math.PI * 0.5);
+      offX = sw * 28;
+      offY = -Math.max(0, Math.cos(beat * Math.PI * 2)) * 5;
+      p.hip = [sw * 9 + alt * 4, -62 + dip];
+      p.sh = [sw * 11 - alt * 4, -118 + dip * 0.92];
+      p.head = [sw * 10 - alt * 2, -143 + dip * 0.86];
+      p.tilt = sw * 0.11 - alt * 0.06;
+      p.headTilt = -sw * 0.09 + alt * 0.14;
+      p.torsoYaw = alt * 0.36;
+      p.lFoot = [-24 + sw * 8, -Math.max(0, alt) * 11];
+      p.rFoot = [ 24 + sw * 8, -Math.max(0, -alt) * 11];
+      p.bHand = [-36 + sw * 6, -106 - alt * 28];
+      p.fHand = [ 40 + sw * 6, -106 + alt * 28];
+      p.bHandType = 'open'; p.fHandType = 'open';
+      p.lagVx = sw * 8.5;
+    } else if (seg === 2) {
+      // Seg 2: Double-time hype "6-7-6-7!" frantic palm bounce!
+      const fastDip = Math.abs(fastAlt) * 9.5;
+      offX = hSin * 12;
+      p.hip = [fastAlt * 6, -60 + fastDip];
+      p.sh = [-fastAlt * 6, -116 + fastDip * 0.9];
+      p.head = [-fastAlt * 4, -141 + fastDip * 0.85];
+      p.tilt = -fastAlt * 0.10;
+      p.headTilt = fastAlt * 0.18;
+      p.torsoYaw = fastAlt * 0.34;
+      p.lFoot = [-28, -Math.max(0, fastAlt) * 7];
+      p.rFoot = [ 28, -Math.max(0, -fastAlt) * 7];
+      p.bHand = [-38, -106 - fastAlt * 30];
+      p.fHand = [ 42, -106 + fastAlt * 30];
+      p.bHandType = 'open'; p.fHandType = 'open';
+      p.expr = 'battle';
+      p.lagVx = fastAlt * 9.5;
+    } else {
+      // Seg 3: Big drop-in confident "6-7!" palms-up freeze pose!
+      const fin = _eOutBack(clamp((u - 0.87) / 0.13, 0, 1));
+      p.hip = [0, -64 + 6 * fin];
+      p.sh = [4 * fin, -120 + 4 * fin];
+      p.head = [6 * fin, -145 + 3 * fin];
+      p.tilt = 0.06 * fin;
+      p.headTilt = -0.14 * fin;
+      p.torsoYaw = 0.24 * fin;
+      p.lFoot = [-27, 0]; p.rFoot = [27, 0];
+      p.bHand = [-40 * fin - 24 * (1 - fin), -122 * fin - 102 * (1 - fin)];
+      p.fHand = [ 44 * fin + 26 * (1 - fin), -88 * fin - 104 * (1 - fin)];
+      p.bHandType = 'open'; p.fHandType = 'open';
+      p.expr = 'blink';
+    }
+  } else if (cur.id === 'slickback') {
     const seg = u < 0.34 ? 0 : u < 0.68 ? 1 : u < 0.88 ? 2 : 3;
     const bounce = Math.abs(hSin) * 11;
     if (seg === 0 || seg === 1) {
@@ -22897,17 +23611,36 @@ function renderHomeBg(tSec) {
       bgCtx.restore();
 
       bgCtx.save();
-      bgCtx.font = `700 ${Math.round(16 * fitH)}px var(--font-ui)`;
       bgCtx.textAlign = 'center';
-      const notes = ['♪', '♫', '♪'];
-      for (let ni = 0; ni < 3; ni++) {
-        const np = (tSec * 0.52 + ni * 0.33) % 1;
-        const side = ni === 1 ? 1 : -1;
-        const nx = hx + side * (86 + Math.sin(tSec * 3.2 + ni * 2.1) * 18) * fitH;
-        const ny = hy - (95 + np * 155) * fitH;
-        bgCtx.globalAlpha = Math.sin(np * Math.PI) * 0.65;
-        bgCtx.fillStyle = ni % 2 === 0 ? hero.accent : hero.color;
-        bgCtx.fillText(notes[ni], nx, ny);
+      if (dSt.routine && dSt.routine.id === 'sixseven') {
+        // Stylized floating "6" & "7" pops synced with the alternating palms-up 6-7 rhythm!
+        const items = ['6', '7', '6-7!'];
+        for (let ni = 0; ni < 3; ni++) {
+          const np = (tSec * 0.66 + ni * 0.33) % 1;
+          const side = ni === 0 ? -1 : ni === 1 ? 1 : (Math.sin(tSec * 4) >= 0 ? 1 : -1);
+          const nx = hx + side * (94 + Math.sin(tSec * 3.8 + ni * 2.2) * 16) * fitH;
+          const ny = hy - (112 + np * 148) * fitH;
+          const sz = ni === 2 ? Math.round(18 * fitH) : Math.round(24 * fitH);
+          bgCtx.font = `900 ${sz}px "Cormorant Garamond","Shippori Mincho",serif`;
+          bgCtx.globalAlpha = Math.sin(np * Math.PI) * 0.88;
+          bgCtx.strokeStyle = '#12080e';
+          bgCtx.lineWidth = Math.max(2, 3.2 * fitH);
+          bgCtx.strokeText(items[ni], nx, ny);
+          bgCtx.fillStyle = ni === 0 ? '#ffe588' : ni === 1 ? '#ff7a4d' : hero.accent;
+          bgCtx.fillText(items[ni], nx, ny);
+        }
+      } else {
+        bgCtx.font = `700 ${Math.round(16 * fitH)}px var(--font-ui)`;
+        const notes = ['♪', '♫', '♪'];
+        for (let ni = 0; ni < 3; ni++) {
+          const np = (tSec * 0.52 + ni * 0.33) % 1;
+          const side = ni === 1 ? 1 : -1;
+          const nx = hx + side * (86 + Math.sin(tSec * 3.2 + ni * 2.1) * 18) * fitH;
+          const ny = hy - (95 + np * 155) * fitH;
+          bgCtx.globalAlpha = Math.sin(np * Math.PI) * 0.65;
+          bgCtx.fillStyle = ni % 2 === 0 ? hero.accent : hero.color;
+          bgCtx.fillText(notes[ni], nx, ny);
+        }
       }
       bgCtx.restore();
     }
@@ -23537,8 +24270,9 @@ function renderPickPreview(tSec) {
     if (v.life <= 0) { pvFx.splice(i, 1); continue; }
     const t = v.life / v.maxLife;
     const p = 1 - t;
+    const _prevPvHue = _fastHueDeg;
+    if (_pvHue) { if (_fastHueHooked) _fastHueDeg = _pvHue; else applyHueFilter(pvCtx, _pvHue); }
     pvCtx.save();
-    if (_pvHue) applyHueFilter(pvCtx, _pvHue);
     if (v.type === 'slash') {
       drawTaperedArc(pvCtx, v.x, v.y, 1, v.r, -1.15, 1.05, 22, v.style || 'gold', v.color, t, p);
     } else if (v.type === 'ring') {
@@ -23689,6 +24423,7 @@ function renderPickPreview(tSec) {
       }
     }
     pvCtx.restore();
+    _fastHueDeg = _prevPvHue;
   }
   pvCtx.restore();
   if (pvFighter.demoSuperLoop) {
@@ -24548,6 +25283,13 @@ function handleNetPacket(d) {
         addPopup(d.hx, d.hy - 48, '震崩！', '#e0aaff', 1.15);
       }
       hitstop = 4;
+    } else if (d.k === 'wb') {
+      matchStats[0].wallBounces = (matchStats[0].wallBounces || 0) + 1;
+      recordLiveEvent('wallBounce', 1);
+      playSfx('heavy', d.hx);
+      addRing(d.hx, d.hy, '#ffbc54', 18, 122, 18, 4, 0.45, 'shock');
+      addPopup(d.hx, d.hy - 36, '撞牆反彈！', '#ffae42', 1.24);
+      triggerShake(9, 12);
     } else if (d.k === 'crush') {
       resolveWaitHand(false);
       matchStats[0].guardBreaks = (matchStats[0].guardBreaks || 0) + 1;
@@ -24556,9 +25298,10 @@ function handleNetPacket(d) {
         matchStats[0].totalDmg += chipD;
         recordLiveEvent('dmg', chipD);
       }
+      if (d.syn === 'disrupt') recordLiveEvent('synergy', 1);
       recordLiveEvent('guardBreak', 1);
       playSfx('crush', d.hx);
-      addPopup(d.hx, d.hy - 46, '破防！', '#ff5b4a', 1.3);
+      addPopup(d.hx, d.hy - 46, d.syn === 'disrupt' ? '震崩破防！' : '破防！', '#ff5b4a', 1.3);
       triggerShake(9, 12); hitstop = 10;
     } else {
       if (d.grab) resolveWaitHand(true);
@@ -24590,13 +25333,16 @@ function handleNetPacket(d) {
         p1.hp = Math.min(p1.maxHp, p1.hp + healRecv);
         addPopup(p1.x, p1.y - 135, `+${healRecv}`, '#6ef5c4', 1.05, 0, -1.8, 0.03, 34);
       }
-      if (d.k !== 'throw') addDamagePopup(d.hx, d.hy - 18, d.d, d.k || 'normal');
+      if (d.k === 'throw_slam') addDamagePopup(d.hx, d.hy - 18, Number(d.pop) || 0, 'heavy');
+      else if (d.k !== 'throw') addDamagePopup(d.hx, d.hy - 18, d.d, d.k || 'normal');
       if (d.tp) addPopup(d.hx, d.hy - 66, '挑釁破綻 ×1.5！', '#ff4a5a', 1.24);
       else if (d.c) addPopup(d.hx, d.hy - 62, '反擊！', '#ff7b54', 1.15);
       if (d.syn === 'detonate') {
         playSfx('heavy', d.hx);
         addRing(d.hx, d.hy, '#ff8d33', 22, 148, 24, 4, 0.92, 'lotus');
         addPopup(d.hx, d.hy - 68, '引爆！', '#ff7034', 1.32);
+      } else if (d.syn === 'diveBurn') {
+        addPopup(d.hx, d.hy - 66, '炎踵彈躍！', '#ffbe52', 1.15);
       } else if (d.syn === 'slow') {
         addImpactStar(d.hx, d.hy, '#6ef5ff', 60, 12);
         addPopup(d.hx, d.hy - 66, '絕隙！', '#6ef5ff', 1.24);
@@ -25268,7 +26014,7 @@ function applyRemoteState(q) {
     } else {
       p2.moveId = Number(q.m); p2.moveFrame = clamp(Number(q.mf) || 0, 0, 4); p2.hitConnected = false; p2.hitPhase = -1;
 
-      spawnMoveStartVfx(p2, p2.moveId);
+      withFighterVfxHue(p2, () => spawnMoveStartVfx(p2, p2.moveId));
     }
   }
   const prevFoePaused = netFoePaused;
@@ -25421,7 +26167,7 @@ function goTo(screenId) {
   if (screenId === 'pick') { syncPickUi(); updatePickNetBadge(); if (mode === 'net' && netOnline) sendNetMsg(packLocalState()); }
   if (screenId !== 'play' && $('trial-hud')) $('trial-hud').classList.remove('active');
   if (screenId === 'play') {
-    activeTrialIdx = 0; trialStep = 0; renderTrialHud();
+    activeTrialIdx = 0; resetTrialProgress(false, false);
     netMatchSynced = false;
     netMatchEverSynced = false;
     netSynced = false;
@@ -26493,17 +27239,23 @@ function bindUI() {
     e.stopPropagation(); playSfx('ui');
     const len = getCurrentTrialList().length;
     activeTrialIdx = (activeTrialIdx - 1 + len) % len;
-    resetTrialProgress(true);
+    resetTrialProgress(true, false);
   });
   if ($('btn-tr-next')) $('btn-tr-next').addEventListener('click', e => {
     e.stopPropagation(); playSfx('ui');
     const len = getCurrentTrialList().length;
     activeTrialIdx = (activeTrialIdx + 1) % len;
-    resetTrialProgress(true);
+    resetTrialProgress(true, false);
   });
   if ($('btn-tr-reset')) $('btn-tr-reset').addEventListener('click', e => {
     e.stopPropagation(); playSfx('ui');
-    resetTrialProgress(true);
+    resetTrialProgress(true, true);
+  });
+  if ($('btn-tr-go-next')) $('btn-tr-go-next').addEventListener('click', e => {
+    e.stopPropagation(); playSfx('ui');
+    const len = getCurrentTrialList().length;
+    activeTrialIdx = (activeTrialIdx + 1) % len;
+    resetTrialProgress(true, false);
   });
   $('btn-dmg-toggle').addEventListener('click', () => { showDamageNumbers = !showDamageNumbers; savePrefs(); syncAllOptionUi(); playSfx('ui'); });
   $('btn-sfx-toggle').addEventListener('click', () => { sfxOn = !sfxOn; savePrefs(); syncAllOptionUi(); if (sfxOn) playSfx('ui'); });

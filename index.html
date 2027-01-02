@@ -237,50 +237,25 @@ input{font:inherit;color:var(--paper);user-select:text;-webkit-user-select:text}
 .slat:not(.armed):hover .slat-arrow{opacity:.78;transform:translateX(2px)}
 
 /* Armed / 1st-Click Special Protruding Crimson-Gold State + Breathing Pulse Halo */
-@keyframes slatArmedGlow{
-  0%,100%{
-    box-shadow:0 12px 28px rgba(0,0,0,.68),-4px 0 22px rgba(223,67,52,.38),inset 0 1px 0 rgba(255,235,190,.22);
-    border-top-color:rgba(246,212,125,.52);
-  }
-  50%{
-    box-shadow:0 14px 32px rgba(0,0,0,.74),-5px 0 34px rgba(246,192,102,.52),0 0 24px rgba(232,72,54,.36),inset 0 1px 0 rgba(255,244,205,.38);
-    border-top-color:rgba(255,236,178,.86);
-  }
-}
 @keyframes slatBarBreath{
-  0%,100%{opacity:.85;box-shadow:0 0 8px rgba(246,212,125,.48)}
-  50%{opacity:1;box-shadow:0 0 18px rgba(255,232,160,.96),0 0 28px rgba(232,72,54,.55)}
-}
-@keyframes hintPulse{
-  0%,100%{
-    border-color:rgba(246,212,125,.48);
-    box-shadow:0 0 6px rgba(246,212,125,.16);
-    background:rgba(16,6,8,.42);
-    color:#fff2d1;
-  }
-  50%{
-    border-color:rgba(255,238,184,.96);
-    box-shadow:0 0 14px rgba(246,212,125,.58),inset 0 0 8px rgba(246,212,125,.24);
-    background:rgba(52,18,16,.62);
-    color:#fffdf2;
-  }
+  0%,100%{opacity:.68}
+  50%{opacity:1}
 }
 .slat.armed{
-  transform:translateX(15px) scale(1.028);
+  transform:translate3d(14px,0,0) scale(1.024);
   z-index:2;
   background:linear-gradient(90deg,rgba(162,32,25,.95) 0%,rgba(106,20,19,.82) 72%,rgba(46,10,14,.30) 100%);
   border-left:4px solid var(--gold-hi);
-  border-top:1px solid rgba(246,212,125,.58);
-  border-bottom:1px solid rgba(246,212,125,.30);
-  box-shadow:0 12px 28px rgba(0,0,0,.68),-4px 0 24px rgba(223,67,52,.40),inset 0 1px 0 rgba(255,235,190,.22);
-  animation:slatArmedGlow 2.2s ease-in-out infinite;
+  border-top:1px solid rgba(246,212,125,.64);
+  border-bottom:1px solid rgba(246,212,125,.32);
+  box-shadow:0 10px 24px rgba(0,0,0,.64),-4px 0 20px rgba(223,67,52,.36),inset 0 1px 0 rgba(255,235,190,.24);
 }
-.slat.armed::before{opacity:1;transform:scaleY(1);animation:slatBarBreath 1.9s ease-in-out infinite}
+.slat.armed::before{opacity:1;transform:scaleY(1);box-shadow:0 0 12px rgba(255,224,140,.85);animation:slatBarBreath 1.9s ease-in-out infinite}
 .slat.armed::after{opacity:1}
 .slat.armed .slat-num{color:#ffe6b5;border-right-color:rgba(255,222,158,.46);opacity:1}
 .slat.armed .slat-title{color:#fffaf0;letter-spacing:.21em}
 .slat.armed .slat-sub{color:#f6ddd0;opacity:.96}
-.slat.armed .slat-enter-hint{display:inline-block;animation:hintPulse 1.9s ease-in-out infinite}
+.slat.armed .slat-enter-hint{display:inline-block;border-color:rgba(255,232,168,.78);background:rgba(48,16,15,.58);color:#fff9e4}
 .slat.armed .slat-arrow{opacity:1;color:var(--gold-hi);transform:translateX(3px) scale(1.12)}
 .slat.armed:hover{
   background:linear-gradient(90deg,rgba(186,38,30,.97) 0%,rgba(122,23,21,.86) 74%,rgba(56,12,16,.34) 100%);
@@ -291,25 +266,24 @@ input{font:inherit;color:var(--paper);user-select:text;-webkit-user-select:text}
 /* ===== Theatrical Japanese Scroll / Shoji Screen Transition ===== */
 #screen-trans{
   position:fixed;top:0;left:0;width:100%;height:100%;z-index:820;pointer-events:none;overflow:hidden;
-  transform-origin:0 0;opacity:0;visibility:hidden;
+  transform-origin:0 0;opacity:0;visibility:hidden;contain:layout style paint;
 }
 #screen-trans.active{opacity:1;visibility:visible;pointer-events:auto}
 .st-panel{
   position:absolute;top:0;bottom:0;width:51%;
   background:
-    repeating-linear-gradient(90deg,rgba(207,163,86,.045) 0 1px,transparent 1px 44px),
-    repeating-linear-gradient(0deg,rgba(207,163,86,.04) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,rgba(207,163,86,.04) 0 1px,transparent 1px 44px),
     linear-gradient(180deg,#160d14 0%,#1d1118 48%,#10090f 100%);
-  box-shadow:inset 0 0 60px rgba(0,0,0,.78);
-  transition:transform .26s cubic-bezier(.76,0,.24,1);
-  will-change:transform;
+  box-shadow:inset 0 0 42px rgba(0,0,0,.76);
+  transition:transform .24s cubic-bezier(.76,0,.24,1);
+  will-change:transform;backface-visibility:hidden;contain:layout style paint;
 }
-.st-l{left:0;transform:translateX(-104%)}
-.st-r{right:0;transform:translateX(104%)}
-#screen-trans.closed .st-l{transform:translateX(0)}
-#screen-trans.closed .st-r{transform:translateX(0)}
-#screen-trans.opening .st-l{transform:translateX(-104%);transition-duration:.30s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
-#screen-trans.opening .st-r{transform:translateX(104%);transition-duration:.30s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.st-l{left:0;transform:translate3d(-104%,0,0)}
+.st-r{right:0;transform:translate3d(104%,0,0)}
+#screen-trans.closed .st-l{transform:translate3d(0,0,0)}
+#screen-trans.closed .st-r{transform:translate3d(0,0,0)}
+#screen-trans.opening .st-l{transform:translate3d(-104%,0,0);transition-duration:.28s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+#screen-trans.opening .st-r{transform:translate3d(104%,0,0);transition-duration:.28s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 
 /* Gilded wooden scroll rollers on the inner edge of each scroll half */
 .st-roller{
@@ -417,8 +391,7 @@ input{font:inherit;color:var(--paper);user-select:text;-webkit-user-select:text}
 /* ===== Sub-Screen Header Bar ===== */
 .panel-screen{
   flex-direction:column;gap:clamp(8px,1.8vh,14px);
-  background:rgba(12,8,14,.74);
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  background:rgba(11,7,13,.88);
 }
 .fs-float-btn{
   position:fixed;top:max(8px,var(--safe-t));right:max(10px,var(--safe-r));z-index:320;
@@ -439,7 +412,7 @@ input{font:inherit;color:var(--paper);user-select:text;-webkit-user-select:text}
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   flex:none;border-bottom:1px solid rgba(216,168,74,.32);
   padding-bottom:clamp(6px,1.2vh,10px);
-  padding-right:34px;
+  padding-right:42px;
 }
 .top-bar h2{
   margin:0;font-family:var(--font-serif);font-weight:600;
@@ -554,41 +527,25 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   box-shadow:0 4px 0 #4a0a06,0 0 24px rgba(255,212,92,.98);
 }
 
-/* Beautified Moonlit Lacquer Solo Mode Choice & Entertainment Hub Modals (v9.31) */
-#solo-mode-modal,#fun-hub-modal{
-  position:fixed;inset:0;z-index:262;
-  background:radial-gradient(ellipse at 50% 45%,rgba(28,12,18,.68),rgba(6,3,10,.86));
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+/* Fullscreen Solo Mode Choice (#solo-mode) & Entertainment Hub (#fun-hub) Screens (v11.5.78) */
+#solo-mode,#fun-hub{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
-#solo-mode-modal .modal-card{
-  position:relative;max-width:min(660px,93vw);width:100%;padding:0;gap:0;
-  border:1.5px solid rgba(242,210,136,.82);border-radius:12px;
-  background:
-    radial-gradient(ellipse at 22% 0%,rgba(92,188,214,.14) 0%,transparent 50%),
-    radial-gradient(ellipse at 78% 0%,rgba(255,112,52,.18) 0%,transparent 52%),
-    repeating-linear-gradient(90deg,rgba(242,210,136,.022) 0 1px,transparent 1px 44px),
-    linear-gradient(180deg,rgba(30,17,25,.985) 0%,rgba(12,7,14,.995) 100%);
-  box-shadow:0 24px 64px rgba(0,0,0,.94),0 0 44px rgba(207,163,86,.20),inset 0 1px 0 rgba(255,246,214,.28);
+.solo-screen-body{
+  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  width:min(920px,100%);margin:0 auto;padding:clamp(8px,2.2vh,22px) 2px 16px;
+  display:flex;flex-direction:column;justify-content:center;gap:14px;
 }
-#solo-mode-modal .modal-card::before,#solo-mode-modal .modal-card::after{
-  content:"";position:absolute;left:24px;right:24px;height:1px;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,transparent,rgba(242,210,136,.72) 30%,rgba(255,244,205,.88) 50%,rgba(242,210,136,.72) 70%,transparent);
+.solo-screen-lead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:6px;border-bottom:1px solid rgba(207,163,86,.22);
+  font-family:var(--font-serif);font-size:clamp(12.5px,1.8vh,14.5px);color:var(--paper-dim);letter-spacing:.12em;
 }
-#solo-mode-modal .modal-card::before{top:6px}
-#solo-mode-modal .modal-card::after{bottom:6px}
-.sm-corners{position:absolute;inset:7px;pointer-events:none;z-index:3}
-.sm-corners i{position:absolute;width:13px;height:13px;border-color:rgba(242,210,136,.68);border-style:solid;border-width:0}
-.sm-corners .sc-tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
-.sm-corners .sc-tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
-.sm-corners .sc-bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
-.sm-corners .sc-br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
-#fun-hub-modal .modal-card{
-  position:relative;max-width:min(650px,95vw);max-height:90dvh;padding:0;gap:0;
-  border:1.5px solid rgba(255,178,92,.78);border-radius:11px;
-  background:
-    radial-gradient(ellipse at 50% -18%,rgba(255,118,46,.22) 0%,rgba(24,13,20,0) 60%),
-    linear-gradient(180deg,rgba(31,17,24,.985) 0%,rgba(13,8,15,.995) 100%);
-  box-shadow:0 22px 58px rgba(0,0,0,.92),0 0 38px rgba(255,120,52,.20),inset 0 1px 0 rgba(255,244,205,.24);
+.solo-screen-lead small{font-family:var(--font-en);font-size:11.5px;letter-spacing:.22em;color:var(--gold);opacity:.82}
+.fun-screen-body{
+  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  width:min(920px,100%);margin:0 auto;padding:clamp(6px,1.6vh,14px) 2px 20px;
+  display:flex;flex-direction:column;gap:12px;
 }
 .sm-head{
   position:relative;padding:15px 44px 11px;text-align:center;flex:none;
@@ -1442,6 +1399,100 @@ body.perf-eco .pick-scroll-hint .psh-up,body.perf-eco .pick-scroll-hint .psh-dn{
   cursor:pointer;opacity:.75;transition:opacity .12s ease,background .12s ease;
 }
 .gc-del-btn:hover{opacity:1;background:rgba(212,42,32,.92);color:#fff;border-color:#ffe49c}
+.gc-del-btn.is-armed{
+  opacity:1;padding:1px 7px;font-size:10px;letter-spacing:.04em;
+  background:linear-gradient(180deg,#e03024,#8c1210);
+  border-color:#ffe88e;color:#fff9e0;
+  box-shadow:0 0 10px rgba(235,54,42,.72);
+}
+.gc-adm-crown{
+  display:inline-block;margin-right:2px;font-size:11.5px;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.85));vertical-align:-1px;
+}
+.gc-login-line{
+  display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;
+  margin:5px auto 2px;padding:1px 6px;max-width:98%;
+  font-size:10.5px;line-height:1.35;color:rgba(244,240,234,.72);text-align:center;
+}
+.gc-login-line .gc-login-name{
+  color:rgba(255,255,255,.92);font-weight:700;cursor:pointer;
+}
+.gc-login-line .gc-login-name:hover{text-decoration:underline;color:#fff}
+.gc-login-line .gc-login-id{font-family:var(--font-en),monospace;font-size:10px;color:rgba(220,224,230,.72)}
+.gc-login-line .gc-login-time{font-size:10px;color:rgba(210,210,216,.62);font-variant-numeric:tabular-nums}
+.gc-login-line .gc-del-btn{margin-left:3px;min-height:15px;font-size:9px;padding:0 4px}
+.gc-mention{
+  display:inline;padding:0 3px;border-radius:3px;font-weight:800;
+  color:#8ff2e6;background:rgba(35,156,142,.20);
+}
+.gc-mention.is-me{
+  color:#1c0e06;background:linear-gradient(180deg,#ffe896,#e0a430);
+  box-shadow:0 0 6px rgba(255,214,102,.55);
+}
+.gc-msg.is-mentioned .gc-bubble{
+  border-color:#ffe488;
+  box-shadow:0 0 12px rgba(255,204,88,.24);
+}
+.gc-mention-pop{
+  display:none;flex-direction:column;gap:3px;max-height:132px;overflow-y:auto;
+  padding:4px;border-radius:5px;
+  background:rgba(16,10,17,.97);border:1px solid rgba(242,210,136,.58);
+  box-shadow:0 -6px 20px rgba(0,0,0,.78);
+}
+.gc-mention-pop.open{display:flex}
+.gc-mention-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:5px 8px;border-radius:4px;text-align:left;
+  background:rgba(34,21,28,.86);border:1px solid transparent;color:#fff6e2;font-size:12px;
+}
+.gc-mention-opt:hover,.gc-mention-opt:active{
+  background:rgba(156,36,28,.85);border-color:rgba(242,210,136,.68);
+}
+.gc-mention-opt strong{font-family:var(--font-serif);font-size:12.5px}
+.gc-mention-opt small{font-family:var(--font-en),monospace;font-size:10.5px;color:var(--gold-hi);opacity:.88}
+.notice-pill-btn{
+  position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:2px;
+  padding:3px 9px;border-radius:3px;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  background:linear-gradient(90deg,rgba(46,34,22,.92),rgba(20,13,18,.94));
+  border:1px solid rgba(235,192,108,.62);color:#fff2d0;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.44);
+  transition:transform .14s ease,border-color .14s ease,background .14s ease;
+}
+.notice-pill-btn:hover{transform:translateY(-1px);border-color:#ffe9a4;background:linear-gradient(90deg,rgba(82,46,24,.96),rgba(30,18,22,.96));color:#fff}
+.notice-red-dot{
+  position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;
+  background:#ff3b30;border:1.5px solid #fff3d4;box-shadow:0 0 8px rgba(255,59,48,.92);
+}
+.notice-red-dot.hidden{display:none}
+#notice-modal{position:fixed;inset:0;z-index:267}
+#notice-modal .modal-card{max-width:min(490px,94vw);max-height:86dvh}
+.nt-list{display:flex;flex-direction:column;gap:7px;text-align:left}
+.nt-item{
+  border-radius:5px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(30,19,25,.94),rgba(15,10,16,.97));
+  border:1px solid rgba(216,168,74,.36);border-left:3px solid var(--gold-hi);
+}
+.nt-item.is-latest{border-left-color:#ff6a42;border-color:rgba(242,210,136,.62)}
+.nt-item summary{
+  cursor:pointer;list-style:none;padding:9px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:700;color:#fff6e2;line-height:1.4;
+}
+.nt-item summary::-webkit-details-marker{display:none}
+.nt-item summary .nt-ver{
+  flex:none;padding:1px 6px;border-radius:3px;font-family:var(--font-en),monospace;font-size:10.5px;font-weight:800;
+  background:rgba(207,163,86,.18);border:1px solid rgba(242,210,136,.50);color:var(--gold-hi);
+}
+.nt-item.is-latest summary .nt-ver{background:rgba(196,42,30,.85);border-color:#ffe494;color:#fff8e0}
+.nt-item summary .nt-t{flex:1;min-width:0}
+.nt-item summary .nt-chev{flex:none;font-size:11px;color:var(--gold-hi);opacity:.82}
+.nt-item[open] summary{border-bottom:1px solid rgba(216,168,74,.20);background:rgba(242,210,136,.06)}
+.nt-body{padding:8px 12px 10px;font-size:12px;line-height:1.58;color:#e5d8be}
+.nt-body ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+@media (max-height:540px){
+  .notice-pill-btn{padding:2px 7px;font-size:10.5px;margin-top:0}
+  #social-drawer .sd-head{padding-right:38px}
+}
 .gc-sys-card.is-admin{
   background:linear-gradient(90deg,rgba(26,10,14,.55),rgba(132,26,22,.88) 20%,rgba(132,26,22,.88) 80%,rgba(26,10,14,.55));
   border-top:1.5px solid #ffe388;border-bottom:1.5px solid rgba(255,212,110,.65);
@@ -2056,7 +2107,7 @@ body.perf-eco .pick-scroll-hint .psh-up,body.perf-eco .pick-scroll-hint .psh-dn{
 /* ===== Overlays: Pause / Match Over ===== */
 .modal{
   display:none;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;
-  background:rgba(8,5,10,.62);backdrop-filter:blur(2px);
+  background:rgba(7,4,10,.76);
   align-items:center;justify-content:center;
 }
 .modal.active{display:flex}
@@ -2122,7 +2173,7 @@ body.perf-eco .pick-scroll-hint .psh-up,body.perf-eco .pick-scroll-hint .psh-dn{
 .char-card.p2-sel::before{content:"P2";position:absolute;left:6px;top:6px;z-index:2;padding:1px 6px;font-size:10px;font-weight:800;background:#137c8a;color:#e6ffff;border:1px solid #9ef8ff;border-radius:3px}
 
 /* ===== v9.17 Beautified Lacquer-Gold Match Result Modal (#over-modal) ===== */
-#over-modal{background:radial-gradient(ellipse at 50% 42%,rgba(28,12,18,.62),rgba(6,3,9,.82));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#over-modal{background:radial-gradient(ellipse at 50% 42%,rgba(26,11,17,.78),rgba(6,3,9,.90))}
 #over-modal .modal-card{
   position:relative;min-width:min(320px,94%);max-width:min(540px,94%);padding:0;gap:0;
   border:2px solid var(--gold-hi);border-radius:10px;
@@ -2853,8 +2904,7 @@ body.perf-eco .nr-tile.locked-p1,body.perf-eco .nr-tile.locked-p2,body.perf-eco 
 /* Real-Time Battle Invite Modal (Centered when NOT in battle, Top Banner during live match — v9.35.59) */
 #invite-backdrop{
   position:fixed;inset:0;z-index:954;
-  background:radial-gradient(ellipse at center,rgba(24,10,16,.58),rgba(5,3,9,.78));
-  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  background:radial-gradient(ellipse at center,rgba(24,10,16,.72),rgba(5,3,9,.86));
   opacity:0;pointer-events:none;transition:opacity .22s ease;
 }
 #invite-backdrop.show{opacity:1;pointer-events:auto}
@@ -3128,8 +3178,7 @@ body.perf-eco .nr-tile.locked-p1,body.perf-eco .nr-tile.locked-p2,body.perf-eco 
 /* First-Visit Welcome Onboarding Modal (#welcome-modal) */
 #welcome-modal{
   position:fixed;inset:0;z-index:280;
-  background:radial-gradient(ellipse at 50% 42%,rgba(30,13,20,.74),rgba(5,3,9,.88));
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  background:radial-gradient(ellipse at 50% 42%,rgba(26,11,18,.84),rgba(5,3,9,.92));
 }
 #welcome-modal .modal-card{
   max-width:min(490px,94vw);max-height:92dvh;padding:0;gap:0;
@@ -3247,7 +3296,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 .ach-soon-top b{color:#fff4dc}.ach-soon-top em{font-style:normal;color:#ffbe6b;font-weight:800;font-size:10.5px}
 .ach-soon-sub{font-size:10.5px;color:#d6c6ab;display:flex;align-items:center;justify-content:space-between;gap:6px}
 
-#net-reconn-modal{z-index:68;background:rgba(8,4,12,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#net-reconn-modal{z-index:68;background:rgba(8,4,12,.82)}
 #net-reconn-modal .modal-card{
   max-width:min(410px,92%);padding:16px 18px;gap:10px;
   border:2px solid #ffb85c;
@@ -3489,7 +3538,16 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 
 .sd-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;
-  padding-bottom:8px;border-bottom:1px solid rgba(216,168,74,.32);
+  padding-bottom:8px;padding-right:40px;border-bottom:1px solid rgba(216,168,74,.32);
+}
+.sd-handle-dot.is-red-dot{
+  min-width:9px;width:9px;height:9px;padding:0;font-size:0;line-height:0;
+  top:7px;left:7px;background:#ff3b30;border:1.5px solid #fff2d6;
+  box-shadow:0 0 8px rgba(255,59,48,.92);
+}
+.badge-dot.is-red-dot{
+  min-width:8px;width:8px;height:8px;padding:0;font-size:0;line-height:0;
+  background:#ff3b30;border:1px solid #ffe49e;box-shadow:0 0 6px rgba(255,59,48,.88);
 }
 .sd-head-l{display:flex;flex-direction:column;gap:2px;min-width:0}
 .sd-head-l h3{
@@ -4138,7 +4196,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.5.76</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v11.5.78</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -4152,8 +4210,12 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
           <button type="button" class="title-seal-badge tier-0" id="home-title-badge" title="點擊檢視戰績與切換稱號">
             <i id="home-title-tier">初</i><span id="home-title-text">無名浪人</span>
           </button>
+          <button type="button" class="notice-pill-btn" id="home-notice-btn" title="重要模式與規則更新通知">
+            <span>🔔 通知</span>
+            <i class="notice-red-dot hidden" id="notice-red-dot" aria-hidden="true"></i>
+          </button>
           <button type="button" class="changelog-pill-btn" id="home-changelog-btn" title="檢視歷代版本更新日誌">
-            <span>📜 更新日誌</span>
+            <span>📜 日誌</span>
             <i class="cl-new-dot" id="cl-new-dot" aria-hidden="true">NEW</i>
           </button>
           <button type="button" class="settings-pill-btn" id="home-settings-btn" title="遊戲設定與客服問題回報">
@@ -5203,12 +5265,13 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
       <button type="button" class="sd-chat-qchip" data-gc-quick="有人想打炎龍對波嗎？">炎龍對波</button>
       <button type="button" class="sd-chat-qchip" data-gc-quick="好局，打得精彩。">好局</button>
     </div>
+    <div class="gc-mention-pop" id="gc-mention-pop" role="listbox" aria-label="提及玩家候選"></div>
     <div class="sd-chat-bar" id="sd-chat-bar">
-      <input type="text" id="gc-inp" class="sd-chat-inp" maxlength="120" enterkeyhint="send" placeholder="輸入訊息…" autocomplete="off" aria-label="全服聊天訊息">
+      <input type="text" id="gc-inp" class="sd-chat-inp" maxlength="120" enterkeyhint="send" placeholder="輸入訊息，打 @名號 或 @ID 可提及對方…" autocomplete="off" aria-label="全服聊天訊息">
       <button type="button" class="btn-wood sd-chat-send" id="btn-gc-send">送出</button>
     </div>
     <div class="sd-chat-login-bar" id="sd-chat-login-bar" style="display:none">
-      <span>登入 Google 帳號後即可發言</span>
+      <span>訪客僅供瀏覽聊天室 · 登入 Google 即可發言</span>
       <button type="button" class="btn-wood" id="btn-gc-login">登入</button>
     </div>
   </div>
@@ -5228,321 +5291,302 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 </div>
 
-<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v11.4.74 Refined Lacquer Duel UI) ===== -->
-<div class="modal" id="solo-mode-modal" aria-label="單機模式選擇">
-  <div class="modal-card">
-    <div class="sm-corners" aria-hidden="true"><i class="sc-tl"></i><i class="sc-tr"></i><i class="sc-bl"></i><i class="sc-br"></i></div>
-    <div class="sm-head">
-      <button type="button" class="sm-close-x" id="btn-solo-modal-x" aria-label="關閉">✕</button>
-      <span class="sm-kicker">SOLO ARENA · 單機模式</span>
-      <div class="sm-title-row"><i aria-hidden="true"></i><h3>單機對戰</h3><i class="r" aria-hidden="true"></i></div>
-      <p>擇一道場出陣：正統三戰兩勝，或特色娛樂玩法</p>
-    </div>
-    <div class="sm-body">
-      <div class="solo-pick-grid">
-        <button type="button" class="solo-pick-card" id="btn-solo-normal">
-          <span class="sp-wm" aria-hidden="true">武</span>
-          <div class="sp-card-top">
-            <span class="sp-crest" aria-hidden="true">武</span>
-            <div class="sp-head-txt">
-              <strong>一般對戰</strong>
-              <small>ORTHODOX DUEL</small>
-            </div>
-            <span class="sp-pill">計入成就</span>
-          </div>
-          <p>正統三戰兩勝水墨格鬥，完整體驗連段、彈反與奧義攻防。</p>
-          <div class="sp-chips">
-            <span>四武者自選</span><span>五段 AI／分身</span><span>四大場景</span>
-          </div>
-          <div class="sp-enter-bar"><span>⚔ 選擇武者出陣</span><em>▸</em></div>
-        </button>
-
-        <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
-          <span class="sp-wm" aria-hidden="true">遊</span>
-          <div class="sp-card-top">
-            <span class="sp-crest" aria-hidden="true">遊</span>
-            <div class="sp-head-txt">
-              <strong>娛樂模式</strong>
-              <small>ARCADE PARTY</small>
-            </div>
-            <span class="sp-pill">3 款玩法</span>
-          </div>
-          <p>炎龍對波、巨型奶蛙三階討伐與燈籠結界搶點等趣味挑戰。</p>
-          <div class="sp-chips">
-            <span>炎龍對波</span><span>奶蛙大討伐</span><span>燈籠結界</span>
-          </div>
-          <div class="sp-enter-bar"><span>🏮 進入娛樂遊廊</span><em>▸</em></div>
-        </button>
-      </div>
-    </div>
-    <div class="solo-modal-foot">
+<!-- ===== Fullscreen Solo Mode Choice Screen (#solo-mode, v11.5.78) ===== -->
+<section id="solo-mode" class="screen panel-screen" aria-label="單機模式選擇">
+  <div class="top-bar">
+    <h2>單機對戰 <span class="mode-pill">擇一道場</span></h2>
+    <div class="top-actions">
       <button type="button" class="btn-wood" id="btn-solo-modal-close">← 返回主選單</button>
     </div>
   </div>
-</div>
-
-<!-- ===== Entertainment Mode Hub Modal (兩層選單＋點開詳情, v9.40.64) ===== -->
-<div class="modal" id="fun-hub-modal" aria-label="娛樂模式選擇">
-  <div class="modal-card">
-    <div class="sm-head">
-      <button type="button" class="sm-close-x" id="btn-fun-hub-x" aria-label="關閉">✕</button>
-      <span class="sm-kicker" id="fun-hub-kicker">ARCADE PARTY · 娛樂遊廊</span>
-      <div class="sm-title-row"><i aria-hidden="true"></i><h3 id="fun-hub-title">娛樂模式</h3><i class="r" aria-hidden="true"></i></div>
-      <p id="fun-hub-sub">請選擇一款玩法，進入後可調整設定並展開規則說明</p>
+  <div class="solo-screen-body">
+    <div class="solo-screen-lead">
+      <span>選擇正統三戰兩勝對決，或進入特色規則娛樂模式</span>
+      <small>SOLO ARENA</small>
     </div>
-    <div class="modal-scroll sm-body" style="display:flex;flex-direction:column;gap:9px">
-      <!-- Level 1: Game Selection Menu -->
-      <div class="fun-view" id="fun-menu-view">
-        <div class="fun-menu-grid">
-          <button type="button" class="fun-menu-card" id="btn-fun-pick-fireball">
-            <div class="fm-top">
-              <div class="fm-title">
-                <span class="fm-ico is-img is-fire" aria-hidden="true"><img id="fun-fireball-ico-img" alt="炎龍對波頭像"></span>
-                <div><strong>炎龍對波</strong><small>阿焰專屬 · 1P／2P</small></div>
-              </div>
-              <span class="fm-badge">開放遊玩</span>
-            </div>
-            <p class="fm-desc">一擊必殺火球對決，結合彈反加速、奪盾過肩摔與業火縮圈。</p>
-            <div class="fm-foot"><span>進入設定與介紹</span><em>▸</em></div>
-          </button>
-
-          <button type="button" class="fun-menu-card" id="btn-fun-pick-naiwa" style="background:radial-gradient(ellipse at 85% 0%,rgba(130,224,96,.22),transparent 62%),linear-gradient(170deg,rgba(44,36,16,.96),rgba(14,12,16,.98));border-color:rgba(244,214,96,.78)">
-            <div class="fm-top">
-              <div class="fm-title">
-                <span class="fm-ico is-img" aria-hidden="true"><img id="fun-naiwa-ico-img" alt="奶蛙頭像"></span>
-                <div><strong>奶蛙大討伐</strong><small>巨型 Boss 戰 · 計入討伐成就</small></div>
-              </div>
-              <span class="fm-badge" style="background:rgba(46,148,74,.88);border-color:#d8ff9e;color:#f6ffea">NEW</span>
-            </div>
-            <p class="fm-desc">挑戰三階段巨型奶蛙，累積破防條打斷攻勢並擊敗 Boss。</p>
-            <div class="fm-foot" style="color:#d4ff8e"><span>進入設定與介紹</span><em>▸</em></div>
-          </button>
-
-          <button type="button" class="fun-menu-card" id="btn-fun-pick-domain" style="background:radial-gradient(ellipse at 85% 0%,rgba(255,212,92,.24),transparent 62%),linear-gradient(170deg,rgba(48,30,18,.96),rgba(14,10,16,.98));border-color:rgba(255,216,112,.80)">
-            <div class="fm-top">
-              <div class="fm-title">
-                <span class="fm-ico is-img" aria-hidden="true" style="border-color:rgba(255,222,126,.85);background:#22130e"><img id="fun-domain-ico-img" alt="燈籠結界頭像"></span>
-                <div><strong>燈籠結界</strong><small>三燈輪亮搶點 · 1P／2P</small></div>
-              </div>
-              <span class="fm-badge" style="background:linear-gradient(180deg,#e09c24,#9c560c);border-color:#fff2a8;color:#fffbe6">NEW</span>
-            </div>
-            <p class="fm-desc">三盞神燈每 10 秒輪亮，站進離子光域累積秒數，先滿 50 秒或 99 秒最高者勝！</p>
-            <div class="fm-foot" style="color:#ffe694"><span>進入設定與介紹</span><em>▸</em></div>
-          </button>
-
-          <button type="button" class="fun-menu-card is-soon" data-fun-soon="炎龍乒乓球">
-            <div class="fm-top">
-              <div class="fm-title">
-                <span class="fm-ico is-seal" aria-hidden="true">球</span>
-                <div><strong>炎龍乒乓球</strong><small>極速彈反 · 越彈越快</small></div>
-              </div>
-              <span class="fm-badge">籌備中</span>
-            </div>
-            <p class="fm-desc">場上僅有一顆巨型炎龍，雙方互彈飆速直到失手。</p>
-            <div class="fm-foot"><span>後續更新</span><em>…</em></div>
-          </button>
+    <div class="solo-pick-grid">
+      <button type="button" class="solo-pick-card" id="btn-solo-normal">
+        <span class="sp-wm" aria-hidden="true">武</span>
+        <div class="sp-card-top">
+          <span class="sp-crest" aria-hidden="true">武</span>
+          <div class="sp-head-txt">
+            <strong>一般對戰</strong>
+            <small>ORTHODOX DUEL</small>
+          </div>
+          <span class="sp-pill">計入成就</span>
         </div>
-      </div>
-
-      <!-- Level 2: Fireball Duel Config & Collapsible Rules -->
-      <div class="fun-view hidden" id="fun-detail-fireball">
-        <div class="fun-card">
-          <div class="fun-card-head">
-            <div class="fun-head-l">
-              <img id="fun-fireball-detail-av" class="fun-detail-av is-fire" alt="炎龍對波頭像">
-              <strong>炎龍對波（阿焰專屬）</strong>
-            </div>
-            <span class="mode-pill">一擊必殺 · 防龜縮圈</span>
-          </div>
-          <p class="fun-brief">僅限使用炎龍（O）、防禦（L）與過肩摔（U）。被炎龍直擊即刻勝負分曉。</p>
-          <div class="fun-cfg-row">
-            <div class="seg" role="group" aria-label="炎龍對波模式">
-              <span class="seg-lbl">對手</span>
-              <button type="button" data-fun-vs="0" aria-pressed="true">電腦 AI</button>
-              <button type="button" data-fun-vs="1" aria-pressed="false">同機雙人</button>
-            </div>
-            <div class="seg" id="fun-ai-seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
-              <span class="seg-lbl">難度</span>
-              <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
-              <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
-              <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
-              <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
-              <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
-            </div>
-            <div class="seg" role="group" aria-label="娛樂模式場景" style="flex-wrap:wrap">
-              <span class="seg-lbl">場景</span>
-              <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
-              <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
-              <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
-              <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
-              <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
-            </div>
-          </div>
-          <details class="fun-details">
-            <summary><span>玩法與規則詳解（點擊展開）</span><span>▾</span></summary>
-            <div class="fun-details-body">
-              <div>
-                <div class="fun-sec-h">核心規則</div>
-                <ul class="fun-ul">
-                  <li><b>彈藥與冷卻</b>：上限 2 發、每 1.35 秒補 1 發，單發射擊冷卻 1 秒。</li>
-                  <li><b>脆盾機制</b>：僅 3 格護盾且不會自動回復，無法長時間龜縮。</li>
-                  <li><b>業火縮圈</b>：開局 15 秒後兩側火牆逐步內縮，迫使近身決戰。</li>
-                </ul>
-              </div>
-              <div>
-                <div class="fun-sec-h">進階攻防</div>
-                <ul class="fun-ul">
-                  <li><b>精準彈反（L）</b>：化為高速金紅反彈波，並重置冷卻、回復 1 盾與 1 彈。</li>
-                  <li><b>奪盾過肩摔（U）</b>：不致死，震碎敵方 2 格盾並回復自身 1 格盾。</li>
-                  <li><b>下蹲＋O</b>：施放慢速巨型炎龍，可直接吞噬對手的一般平波。</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-          <button type="button" class="btn-wood cta" id="btn-start-fireball-duel" style="min-height:42px;font-size:15.5px;letter-spacing:.12em">開始「炎龍對波」</button>
+        <p>三戰兩勝制 1v1 格鬥，可自選武者、五段 AI 或挑戰影子分身。</p>
+        <div class="sp-chips">
+          <span>三戰兩勝</span><span>五段 AI／分身</span><span>四武者自選</span>
         </div>
-      </div>
+        <div class="sp-enter-bar"><span>⚔ 選擇武者出陣</span><em>▸</em></div>
+      </button>
 
-      <!-- Level 2: Lantern Domain Config & Collapsible Rules (v11.1.70) -->
-      <div class="fun-view hidden" id="fun-detail-domain">
-        <div class="fun-card" style="background:radial-gradient(ellipse at 85% 12%,rgba(255,212,96,.20),transparent 58%),linear-gradient(175deg,rgba(46,28,18,.96),rgba(14,10,16,.98));border-color:rgba(255,216,112,.80)">
-          <div class="fun-card-head">
-            <div class="fun-head-l">
-              <img id="fun-domain-detail-av" class="fun-detail-av" style="border-color:rgba(255,222,126,.88);background:#22130e" alt="燈籠結界頭像">
-              <strong>燈籠結界（三燈輪亮搶點戰）</strong>
-            </div>
-            <span class="mode-pill" style="background:rgba(214,148,28,.34);border-color:#ffe592;color:#fff6cc">先滿 50s ／ 99s 決戰</span>
+      <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
+        <span class="sp-wm" aria-hidden="true">遊</span>
+        <div class="sp-card-top">
+          <span class="sp-crest" aria-hidden="true">遊</span>
+          <div class="sp-head-txt">
+            <strong>娛樂模式</strong>
+            <small>ARCADE PARTY</small>
           </div>
-          <p class="fun-brief">場上左、中、右三盞神燈每 10 秒輪流點亮，站進亮燈離子結界即累積秒數，將對手轟出光域奪得制霸權！</p>
-          <div class="fun-cfg-row">
-            <div class="seg" role="group" aria-label="結界對手模式">
-              <span class="seg-lbl">對手</span>
-              <button type="button" data-dom-vs="0" aria-pressed="true">電腦 AI</button>
-              <button type="button" data-dom-vs="1" aria-pressed="false">同機雙人</button>
-            </div>
-            <div class="seg" role="group" aria-label="我方武者" style="flex-wrap:wrap">
-              <span class="seg-lbl">P1武者</span>
-              <button type="button" data-dom-p1="0" aria-pressed="true">阿焰</button>
-              <button type="button" data-dom-p1="1" aria-pressed="false">小嵐</button>
-              <button type="button" data-dom-p1="2" aria-pressed="false">鐵山</button>
-              <button type="button" data-dom-p1="3" aria-pressed="false">墨影</button>
-            </div>
-            <div class="seg" role="group" aria-label="對手武者" style="flex-wrap:wrap">
-              <span class="seg-lbl" id="dom-p2-lbl">AI武者</span>
-              <button type="button" data-dom-p2="-1" aria-pressed="true">隨機</button>
-              <button type="button" data-dom-p2="0" aria-pressed="false">阿焰</button>
-              <button type="button" data-dom-p2="1" aria-pressed="false">小嵐</button>
-              <button type="button" data-dom-p2="2" aria-pressed="false">鐵山</button>
-              <button type="button" data-dom-p2="3" aria-pressed="false">墨影</button>
-            </div>
-            <div class="seg" id="dom-ai-seg" role="group" aria-label="結界電腦難度" style="flex-wrap:wrap">
-              <span class="seg-lbl">難度</span>
-              <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
-              <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
-              <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
-              <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
-              <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
-            </div>
-            <div class="seg" role="group" aria-label="結界場景" style="flex-wrap:wrap">
-              <span class="seg-lbl">場景</span>
-              <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
-              <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
-              <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
-              <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
-              <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
-            </div>
-          </div>
-          <details class="fun-details">
-            <summary><span>玩法與規則詳解（點擊展開）</span><span>▾</span></summary>
-            <div class="fun-details-body">
-              <div>
-                <div class="fun-sec-h">核心規則</div>
-                <ul class="fun-ul">
-                  <li><b>三燈輪亮（每 10 秒切換）</b>：擂台左、中、右三盞結界燈籠每次僅點亮一盞，倒數最後 2 秒閃爍預警後移轉至下一盞。</li>
-                  <li><b>西方法陣＋場景反色調光域</b>：亮燈的古銅馬燈下方會展開旋轉的西方六芒星法陣與離子微粒（自動採當局場景反色調發光），踏入範圍即即時累加佔領秒數。</li>
-                  <li><b>勝負判定</b>：率先累積滿 <b>50 秒</b> 立即觸發結界制霸獲勝；若 <b>99 秒</b> 時間到，則由累計秒數較多的一方勝出！</li>
-                </ul>
-              </div>
-              <div>
-                <div class="fun-sec-h">破體彈飛與奪點技巧</div>
-                <ul class="fun-ul">
-                  <li><b>不致死破體彈飛</b>：本模式不會因血量歸零提前結束；打空對手血條會觸發強烈「<b>破體彈飛</b>」，將其遠遠轟出結界並重整再戰，為你賺取大把搶點秒數！</li>
-                  <li><b>控場神技</b>：多利用<b>過肩摔（U）</b>、<b>重擊撞牆</b>、<b>鐵山撞鐘</b>或<b>墨影鎖鏈</b>把對手強制扯離亮燈光域。</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-          <button type="button" class="btn-wood cta" id="btn-start-lantern-domain" style="min-height:42px;font-size:15.5px;letter-spacing:.12em;background:linear-gradient(180deg,#e09c24,#8f4a0c);border-color:#fff2a8">開啟「燈籠結界」</button>
+          <span class="sp-pill">3 款玩法</span>
         </div>
-      </div>
-
-      <!-- Level 2: Giant Naiwa Boss Raid Config & Collapsible Rules -->
-      <div class="fun-view hidden" id="fun-detail-naiwa">
-        <div class="fun-card" style="background:radial-gradient(ellipse at 85% 12%,rgba(144,235,104,.18),transparent 58%),linear-gradient(175deg,rgba(44,36,18,.96),rgba(14,11,16,.98));border-color:rgba(244,214,96,.78)">
-          <div class="fun-card-head">
-            <div class="fun-head-l">
-              <img id="fun-naiwa-detail-av" class="fun-detail-av" alt="奶蛙頭像">
-              <strong>奶蛙大討伐（巨型 Boss 戰）</strong>
-            </div>
-            <span class="mode-pill" style="background:rgba(46,148,74,.34);border-color:#9ef288;color:#e6ffd8">三階段 · 計入討伐成就</span>
-          </div>
-          <p class="fun-brief">任選四位武者迎戰巨型奶蛙，透過連段與精準彈反打滿破防條創造高傷輸出窗口。</p>
-          <div class="fun-cfg-row">
-            <div class="seg" role="group" aria-label="討伐武者" style="flex-wrap:wrap">
-              <span class="seg-lbl">武者</span>
-              <button type="button" data-naiwa-char="0" aria-pressed="true">阿焰</button>
-              <button type="button" data-naiwa-char="1" aria-pressed="false">小嵐</button>
-              <button type="button" data-naiwa-char="2" aria-pressed="false">鐵山</button>
-              <button type="button" data-naiwa-char="3" aria-pressed="false">墨影</button>
-            </div>
-            <div class="seg" role="group" aria-label="討伐難度" style="flex-wrap:wrap">
-              <span class="seg-lbl">難度</span>
-              <button type="button" data-naiwa-diff="0" aria-pressed="true">普通 820HP</button>
-              <button type="button" data-naiwa-diff="1" aria-pressed="false">狂熱 1120HP 🔒</button>
-              <button type="button" data-naiwa-diff="2" aria-pressed="false">地獄 1480HP 🔒</button>
-            </div>
-            <div class="seg" role="group" aria-label="討伐場景" style="flex-wrap:wrap">
-              <span class="seg-lbl">場景</span>
-              <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
-              <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
-              <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
-              <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
-              <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
-            </div>
-          </div>
-          <details class="fun-details">
-            <summary><span>三階段招式與應對詳解（點擊展開）</span><span>▾</span></summary>
-            <div class="fun-details-body">
-              <div>
-                <div class="fun-sec-h">通用機制與第一階段</div>
-                <ul class="fun-ul">
-                  <li><b>破防（笑到岔氣）</b>：連段、必殺與精準彈反（L）可累積破防條；滿值後奶蛙跪地喘氣 3.5 秒，期間受到 <b>×1.45 傷害</b>。</li>
-                  <li><b>捧腹嘲笑</b>：開局發動大範圍笑聲波，命中會造成 3 秒緩速。</li>
-                  <li><b>結印奶蛋與粉舌鞭擊</b>：身後浮現巨大結印虛影後拋射奶蛋（可擊碎或彈反打回），近中距會以粉舌斜下鞭擊。</li>
-                </ul>
-              </div>
-              <div>
-                <div class="fun-sec-h">第二階段（HP 65% 以下）</div>
-                <ul class="fun-ul">
-                  <li><b>奶家軍衝鋒</b>：小兵撞擊會造成小傷與擊退，但任意攻擊一下即可打飛並回復 <b>+15 MP</b>。</li>
-                  <li><b>大胃袋吞噬</b>：吸氣期間貼身施放過肩摔（U）可直接噎住打斷並大幅破防。</li>
-                </ul>
-              </div>
-              <div>
-                <div class="fun-sec-h">第三階段（HP 30% 以下）</div>
-                <ul class="fun-ul">
-                  <li><b>追蹤綠眼雷射</b>：每 0.7 秒循環發射 0.3 秒雙道綠光，格擋必須撐完整段光波，中途鬆手即遭命中。</li>
-                  <li><b>巨型奶屎</b>：高舉拋擲大型螺旋黏土彈，命中會造成 <b>1.25 秒僵直暈眩</b>，可防禦、跳閃或精準彈反砸回。</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-          <button type="button" class="btn-wood cta" id="btn-start-naiwa-boss" style="min-height:42px;font-size:15.5px;letter-spacing:.12em;background:linear-gradient(180deg,#d9a528,#8c5910);border-color:#fff2a8">迎戰「巨型奶蛙」</button>
+        <p>炎龍對波一擊必殺、奶蛙三階段 Boss 討伐，以及燈籠結界搶點戰。</p>
+        <div class="sp-chips">
+          <span>炎龍對波</span><span>奶蛙大討伐</span><span>燈籠結界</span>
         </div>
-      </div>
+        <div class="sp-enter-bar"><span>🏮 進入娛樂遊廊</span><em>▸</em></div>
+      </button>
     </div>
-    <div class="solo-modal-foot">
+  </div>
+</section>
+
+<!-- ===== Fullscreen Entertainment Mode Hub Screen (#fun-hub, v11.5.78) ===== -->
+<section id="fun-hub" class="screen panel-screen" aria-label="娛樂模式遊廊">
+  <div class="top-bar">
+    <h2><span id="fun-hub-title">娛樂模式</span> <span class="mode-pill" id="fun-hub-pill">娛樂遊廊</span></h2>
+    <div class="top-actions">
       <button type="button" class="btn-wood" id="btn-fun-hub-back">← 返回單機選單</button>
+    </div>
+  </div>
+  <div class="fun-screen-body" id="fun-screen-body">
+    <div class="solo-screen-lead">
+      <span id="fun-hub-sub">選擇一款娛樂玩法，進入後可調整設定並查看規則</span>
+      <small id="fun-hub-kicker">ARCADE PARTY</small>
+    </div>
+
+    <!-- Level 1: Game Selection Menu -->
+    <div class="fun-view" id="fun-menu-view">
+      <div class="fun-menu-grid">
+        <button type="button" class="fun-menu-card" id="btn-fun-pick-fireball">
+          <div class="fm-top">
+            <div class="fm-title">
+              <span class="fm-ico is-img is-fire" aria-hidden="true"><img id="fun-fireball-ico-img" alt="炎龍對波頭像"></span>
+              <div><strong>炎龍對波</strong><small>阿焰專屬 · 1P／2P</small></div>
+            </div>
+            <span class="fm-badge">開放遊玩</span>
+          </div>
+          <p class="fm-desc">火球一擊必殺，靠彈反加速、奪盾過肩摔與 15 秒縮圈決勝負。</p>
+          <div class="fm-foot"><span>進入設定與規則</span><em>▸</em></div>
+        </button>
+
+        <button type="button" class="fun-menu-card" id="btn-fun-pick-naiwa" style="background:radial-gradient(ellipse at 85% 0%,rgba(130,224,96,.22),transparent 62%),linear-gradient(170deg,rgba(44,36,16,.96),rgba(14,12,16,.98));border-color:rgba(244,214,96,.78)">
+          <div class="fm-top">
+            <div class="fm-title">
+              <span class="fm-ico is-img" aria-hidden="true"><img id="fun-naiwa-ico-img" alt="奶蛙頭像"></span>
+              <div><strong>奶蛙大討伐</strong><small>Boss 戰 · 計入成就與速通榜</small></div>
+            </div>
+            <span class="fm-badge" style="background:rgba(46,148,74,.88);border-color:#d8ff9e;color:#f6ffea">NEW</span>
+          </div>
+          <p class="fm-desc">三階段 Boss 戰，累積破防條觸發 3.5 秒高傷破防期並擊敗 Boss。</p>
+          <div class="fm-foot" style="color:#d4ff8e"><span>進入設定與規則</span><em>▸</em></div>
+        </button>
+
+        <button type="button" class="fun-menu-card" id="btn-fun-pick-domain" style="background:radial-gradient(ellipse at 85% 0%,rgba(255,212,92,.24),transparent 62%),linear-gradient(170deg,rgba(48,30,18,.96),rgba(14,10,16,.98));border-color:rgba(255,216,112,.80)">
+          <div class="fm-top">
+            <div class="fm-title">
+              <span class="fm-ico is-img" aria-hidden="true" style="border-color:rgba(255,222,126,.85);background:#22130e"><img id="fun-domain-ico-img" alt="燈籠結界頭像"></span>
+              <div><strong>燈籠結界</strong><small>三點輪亮搶點 · 1P／2P</small></div>
+            </div>
+            <span class="fm-badge" style="background:linear-gradient(180deg,#e09c24,#9c560c);border-color:#fff2a8;color:#fffbe6">NEW</span>
+          </div>
+          <p class="fm-desc">左中右三點每 10 秒輪亮，站進亮點累計滿 50 秒或 99 秒最高者勝。</p>
+          <div class="fm-foot" style="color:#ffe694"><span>進入設定與規則</span><em>▸</em></div>
+        </button>
+
+        <button type="button" class="fun-menu-card is-soon" data-fun-soon="炎龍乒乓球">
+          <div class="fm-top">
+            <div class="fm-title">
+              <span class="fm-ico is-seal" aria-hidden="true">球</span>
+              <div><strong>炎龍乒乓球</strong><small>極速彈反 · 越彈越快</small></div>
+            </div>
+            <span class="fm-badge">籌備中</span>
+          </div>
+          <p class="fm-desc">場上僅有一顆火球，雙方互彈提速直到一方失手。</p>
+          <div class="fm-foot"><span>後續更新</span><em>…</em></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Level 2: Fireball Duel Config & Concise Rules -->
+    <div class="fun-view hidden" id="fun-detail-fireball">
+      <div class="fun-card">
+        <div class="fun-card-head">
+          <div class="fun-head-l">
+            <img id="fun-fireball-detail-av" class="fun-detail-av is-fire" alt="炎龍對波頭像">
+            <strong>炎龍對波（阿焰專屬）</strong>
+          </div>
+          <span class="mode-pill">一擊必殺 · 防龜縮圈</span>
+        </div>
+        <p class="fun-brief">僅能使用必殺（O）、防禦（L）與過肩摔（U）；被火球直擊即一擊敗北。</p>
+        <div class="fun-cfg-row">
+          <div class="seg" role="group" aria-label="炎龍對波模式">
+            <span class="seg-lbl">對手</span>
+            <button type="button" data-fun-vs="0" aria-pressed="true">電腦 AI</button>
+            <button type="button" data-fun-vs="1" aria-pressed="false">同機雙人</button>
+          </div>
+          <div class="seg" id="fun-ai-seg" role="group" aria-label="娛樂模式難度" style="flex-wrap:wrap">
+            <span class="seg-lbl">難度</span>
+            <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
+            <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
+            <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
+            <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
+            <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
+          </div>
+          <div class="seg" role="group" aria-label="娛樂模式場景" style="flex-wrap:wrap">
+            <span class="seg-lbl">場景</span>
+            <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+            <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+            <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+            <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+            <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
+          </div>
+        </div>
+        <details class="fun-details" open>
+          <summary><span>規則重點（點擊收合／展開）</span><span>▾</span></summary>
+          <div class="fun-details-body">
+            <ul class="fun-ul">
+              <li><b>彈藥與冷卻</b>：上限 2 發、每 1.35 秒補 1 發，射擊冷卻 1 秒。</li>
+              <li><b>3 格脆盾</b>：格擋不自動回盾；15 秒後兩側邊界內縮。</li>
+              <li><b>精準彈反（L）</b>：反彈加速火球，並重置冷卻、回 1 盾 1 彈。</li>
+              <li><b>過肩摔（U）</b>：不致死，震碎對手 2 盾並回復自身 1 盾。</li>
+              <li><b>蹲＋O 巨炎龍</b>：慢速但可直接吞噬一般平波。</li>
+            </ul>
+          </div>
+        </details>
+        <button type="button" class="btn-wood cta" id="btn-start-fireball-duel" style="min-height:42px;font-size:15.5px;letter-spacing:.12em">開始「炎龍對波」</button>
+      </div>
+    </div>
+
+    <!-- Level 2: Lantern Domain Config & Concise Rules -->
+    <div class="fun-view hidden" id="fun-detail-domain">
+      <div class="fun-card" style="background:radial-gradient(ellipse at 85% 12%,rgba(255,212,96,.20),transparent 58%),linear-gradient(175deg,rgba(46,28,18,.96),rgba(14,10,16,.98));border-color:rgba(255,216,112,.80)">
+        <div class="fun-card-head">
+          <div class="fun-head-l">
+            <img id="fun-domain-detail-av" class="fun-detail-av" style="border-color:rgba(255,222,126,.88);background:#22130e" alt="燈籠結界頭像">
+            <strong>燈籠結界（三點輪亮搶點戰）</strong>
+          </div>
+          <span class="mode-pill" style="background:rgba(214,148,28,.34);border-color:#ffe592;color:#fff6cc">先滿 50s ／ 99s 決戰</span>
+        </div>
+        <p class="fun-brief">左、中、右三點每 10 秒輪流亮起，站進亮點累計滿 50 秒或 99 秒最高者勝。</p>
+        <div class="fun-cfg-row">
+          <div class="seg" role="group" aria-label="結界對手模式">
+            <span class="seg-lbl">對手</span>
+            <button type="button" data-dom-vs="0" aria-pressed="true">電腦 AI</button>
+            <button type="button" data-dom-vs="1" aria-pressed="false">同機雙人</button>
+          </div>
+          <div class="seg" role="group" aria-label="我方武者" style="flex-wrap:wrap">
+            <span class="seg-lbl">P1武者</span>
+            <button type="button" data-dom-p1="0" aria-pressed="true">阿焰</button>
+            <button type="button" data-dom-p1="1" aria-pressed="false">小嵐</button>
+            <button type="button" data-dom-p1="2" aria-pressed="false">鐵山</button>
+            <button type="button" data-dom-p1="3" aria-pressed="false">墨影</button>
+          </div>
+          <div class="seg" role="group" aria-label="對手武者" style="flex-wrap:wrap">
+            <span class="seg-lbl" id="dom-p2-lbl">AI武者</span>
+            <button type="button" data-dom-p2="-1" aria-pressed="true">隨機</button>
+            <button type="button" data-dom-p2="0" aria-pressed="false">阿焰</button>
+            <button type="button" data-dom-p2="1" aria-pressed="false">小嵐</button>
+            <button type="button" data-dom-p2="2" aria-pressed="false">鐵山</button>
+            <button type="button" data-dom-p2="3" aria-pressed="false">墨影</button>
+          </div>
+          <div class="seg" id="dom-ai-seg" role="group" aria-label="結界電腦難度" style="flex-wrap:wrap">
+            <span class="seg-lbl">難度</span>
+            <button type="button" data-fun-ai="0" aria-pressed="false">新手</button>
+            <button type="button" data-fun-ai="1" aria-pressed="false">簡單</button>
+            <button type="button" data-fun-ai="2" aria-pressed="true">普通</button>
+            <button type="button" data-fun-ai="3" aria-pressed="false">困難</button>
+            <button type="button" data-fun-ai="4" aria-pressed="false">地獄</button>
+          </div>
+          <div class="seg" role="group" aria-label="結界場景" style="flex-wrap:wrap">
+            <span class="seg-lbl">場景</span>
+            <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+            <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+            <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+            <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+            <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
+          </div>
+        </div>
+        <details class="fun-details" open>
+          <summary><span>規則重點（點擊收合／展開）</span><span>▾</span></summary>
+          <div class="fun-details-body">
+            <ul class="fun-ul">
+              <li><b>三點輪換</b>：每次僅亮一處，每 10 秒切換（最後 2 秒閃爍預警），踏入亮區即累計秒數。</li>
+              <li><b>勝負條件</b>：先累積滿 <b>50 秒</b> 立即獲勝；若 <b>99 秒</b> 時間到，秒數多者勝。</li>
+              <li><b>破體彈飛（不致死）</b>：打空對手血條會將其遠遠轟出據點並重整血量，藉此搶佔秒數。</li>
+              <li><b>奪點技巧</b>：善用過肩摔（U）、擊飛招與墨影鎖鏈把對手扯離亮點。</li>
+            </ul>
+          </div>
+        </details>
+        <button type="button" class="btn-wood cta" id="btn-start-lantern-domain" style="min-height:42px;font-size:15.5px;letter-spacing:.12em;background:linear-gradient(180deg,#e09c24,#8f4a0c);border-color:#fff2a8">開啟「燈籠結界」</button>
+      </div>
+    </div>
+
+    <!-- Level 2: Giant Naiwa Boss Raid Config & Concise Rules -->
+    <div class="fun-view hidden" id="fun-detail-naiwa">
+      <div class="fun-card" style="background:radial-gradient(ellipse at 85% 12%,rgba(144,235,104,.18),transparent 58%),linear-gradient(175deg,rgba(44,36,18,.96),rgba(14,11,16,.98));border-color:rgba(244,214,96,.78)">
+        <div class="fun-card-head">
+          <div class="fun-head-l">
+            <img id="fun-naiwa-detail-av" class="fun-detail-av" alt="奶蛙頭像">
+            <strong>奶蛙大討伐（巨型 Boss 戰）</strong>
+          </div>
+          <span class="mode-pill" style="background:rgba(46,148,74,.34);border-color:#9ef288;color:#e6ffd8">三階段 · 計入成就</span>
+        </div>
+        <p class="fun-brief">四武者任選迎戰三階段 Boss，打滿破防條創造高傷窗口，擊敗即解鎖下一難度。</p>
+        <div class="fun-cfg-row">
+          <div class="seg" role="group" aria-label="討伐武者" style="flex-wrap:wrap">
+            <span class="seg-lbl">武者</span>
+            <button type="button" data-naiwa-char="0" aria-pressed="true">阿焰</button>
+            <button type="button" data-naiwa-char="1" aria-pressed="false">小嵐</button>
+            <button type="button" data-naiwa-char="2" aria-pressed="false">鐵山</button>
+            <button type="button" data-naiwa-char="3" aria-pressed="false">墨影</button>
+          </div>
+          <div class="seg" role="group" aria-label="討伐難度" style="flex-wrap:wrap">
+            <span class="seg-lbl">難度</span>
+            <button type="button" data-naiwa-diff="0" aria-pressed="true">普通 820HP</button>
+            <button type="button" data-naiwa-diff="1" aria-pressed="false">狂熱 1120HP 🔒</button>
+            <button type="button" data-naiwa-diff="2" aria-pressed="false">地獄 1480HP 🔒</button>
+          </div>
+          <div class="seg" role="group" aria-label="討伐場景" style="flex-wrap:wrap">
+            <span class="seg-lbl">場景</span>
+            <button type="button" data-fun-stage="0" aria-pressed="true">道場</button>
+            <button type="button" data-fun-stage="1" aria-pressed="false">竹林</button>
+            <button type="button" data-fun-stage="2" aria-pressed="false">楓橋</button>
+            <button type="button" data-fun-stage="3" aria-pressed="false">天守</button>
+            <button type="button" data-fun-stage="-1" aria-pressed="false">隨機</button>
+          </div>
+        </div>
+        <details class="fun-details" open>
+          <summary><span>階段規則重點（點擊收合／展開）</span><span>▾</span></summary>
+          <div class="fun-details-body">
+            <ul class="fun-ul">
+              <li><b>破防窗口</b>：連段、必殺與彈反（L）可疊破防條；滿值倒地 3.5 秒，受擊 <b>×1.45 傷</b>。</li>
+              <li><b>P1（100%～65%）</b>：嘲笑波會造成 3 秒緩速；拋射奶蛋可擊碎或彈反打回。</li>
+              <li><b>P2（65%～30%）</b>：打飛小兵可補 <b>+15 MP</b>；Boss 吸氣吞噬時貼身過肩摔（U）可直接打斷破防。</li>
+              <li><b>P3（30% 以下）</b>：綠眼雷射須全程防完不可提早鬆手；巨型奶屎命中會暈眩 1.25 秒，可防禦、跳閃或彈反。</li>
+              <li><b>復活與無傷</b>：普通／狂熱各有 1 次復活，地獄 0 復活；全程未遭實命中與破防即達成無傷。</li>
+            </ul>
+          </div>
+        </details>
+        <button type="button" class="btn-wood cta" id="btn-start-naiwa-boss" style="min-height:42px;font-size:15.5px;letter-spacing:.12em;background:linear-gradient(180deg,#d9a528,#8c5910);border-color:#fff2a8">迎戰「巨型奶蛙」</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Major Feature / Rule Update Notification Bell Modal (#notice-modal, v11.5.78) ===== -->
+<div class="modal" id="notice-modal" aria-label="重要更新通知">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🔔 重要更新通知</h3>
+      <p>僅彙整新增模式、機制與規則變動（點擊任一條目展開說明）</p>
+    </div>
+    <div class="modal-scroll" id="nt-scroll">
+      <div class="nt-list" id="nt-list"></div>
+    </div>
+    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+      <button type="button" class="btn-wood" id="btn-nt-close">關閉</button>
     </div>
   </div>
 </div>
@@ -5592,7 +5636,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v11.5.76 · 收錄 v1.0 ～ v11.5.76 共 76 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v11.5.78 · 收錄 v1.0 ～ v11.5.78 共 78 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -5661,7 +5705,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="modal-scroll" id="sup-scroll">
       <div class="sup-dest-bar">
         <span>直傳信箱：<b>eeyyeeyy0925@gmail.com</b></span>
-        <span style="font-size:10.5px;opacity:.85" id="sup-ver-tag">v11.5.76</span>
+        <span style="font-size:10.5px;opacity:.85" id="sup-ver-tag">v11.5.78</span>
       </div>
       <form id="sup-form" class="sup-form" autocomplete="off">
         <div class="sup-field">
@@ -5749,7 +5793,8 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v11.5.76';
+const GAME_VERSION = 'v11.5.78';
+const NOTICE_SEEN_KEY = 'lantern-fighters-seen-notice-v1';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const WELCOME_SEEN_KEY = 'lantern-fighters-welcome-v1';
 const CLOUD_OWNER_KEY = 'lantern-fighters-cloud-owner';
@@ -5761,7 +5806,71 @@ const ADMIN_EMAIL = 'eeyyeeyy0925@gmail.com';
 const ADMIN_SHORT_ID = '725411';
 const SUPPORT_EMAIL = 'eeyyeeyy0925@gmail.com';
 let _fsHintShownThisSession = false;
+const MAJOR_UPDATES = [
+  {
+    id: 'upd-chat-mention-guest-v11578',
+    ver: 'v11.5.78',
+    title: '聊天室新增 @提及通知、訪客可瀏覽排行與聊天室、單機與娛樂模式全面全螢幕化',
+    details: [
+      '全服聊天室支援 @名號 或 @6碼ID 提及玩家，輸入 @ 自動跳出候選名單，被提及者即時跳通知。',
+      '訪客現可直接瀏覽「全服戰績／速通排行榜」與「全服聊天室」內容（無法登榜或發言，登入後即解鎖）。',
+      '單機模式選擇與娛樂遊廊改為全螢幕捲軸分頁，並大幅最佳化頁面切換與動畫流暢度。'
+    ]
+  },
+  {
+    id: 'upd-lantern-domain-v11170',
+    ver: 'v11.1.70',
+    title: '新增娛樂模式《燈籠結界》— 三燈輪亮搶點戰',
+    details: [
+      '左、中、右三盞燈每 10 秒輪流亮起，站進亮燈區域即累計秒數。',
+      '率先累積 50 秒或 99 秒結束時秒數較高者獲勝。',
+      '血條歸零不致死，會觸發強烈破體彈飛將對手轟出搶點區。'
+    ]
+  },
+  {
+    id: 'upd-naiwa-boss-v10160',
+    ver: 'v10.1.60',
+    title: '新增娛樂模式《奶蛙大討伐》— 三階段巨型 Boss 戰',
+    details: [
+      '可任選四武者挑戰三階段巨型奶蛙，循序解鎖普通／狂熱／地獄三難度。',
+      '透過連段與精準彈反打滿破防條，可讓 Boss 倒地喘氣 3.5 秒並承受 ×1.45 傷害。',
+      '附帶 4 大專屬討伐成就與全服速通排行榜。'
+    ]
+  },
+  {
+    id: 'upd-fireball-duel-v930',
+    ver: 'v9.30',
+    title: '新增娛樂模式《炎龍對波》— 一擊必殺火球對決',
+    details: [
+      '僅限炎龍（O）、防禦（L）與過肩摔（U），中波即一擊分勝負。',
+      '彈藥上限 2 發自動補充、3 格脆盾不自動回復，15 秒後兩側火牆縮圈。',
+      '精準彈反可反彈加速波並回盾回彈；蹲＋O 可施放巨炎龍吞噬平波。'
+    ]
+  }
+];
+
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v11.5.78',
+    title: '單機／娛樂全螢幕化、效能與轉場流暢度大優化、聊天室 @提及／低調登入小字／小皇冠／兩次刪訊確認、重大更新通知鈴鐺與訪客唯讀瀏覽',
+    items: [
+      { tag: 'new', text: '「單機對戰選擇」與「娛樂模式遊廊」正式重構為全螢幕捲軸頁面（移除彈窗框與 ✕ 叉叉，右上角統一提供返回鍵與上下自由滑動），全面改回經典和風捲軸開合過場。' },
+      { tag: 'opt', text: '全方位最佳化系統效能與動畫流暢度：移除壓在動態畫布上的高耗能 backdrop-filter 全螢幕模糊、轉場閉簾時暫停背景畫布重繪並以雙影格同步後 GPU 滑開、移除主選單重繪陰影動畫，並節流非主頁背景更新。' },
+      { tag: 'new', text: '全服聊天室全面升級：新增「@名號 / @ID」提及候選與即時彈窗通知、一般未讀訊息於右側「社群」拉柄顯示紅點、一般登入改為不佔空間的橫向白色小字（僅新人註冊發大公告）、管理員改為名前小皇冠「👑」，且管理員刪留言加入兩次點擊確認防誤刪。' },
+      { tag: 'new', text: '主畫面新增「🔔 更新通知」小鈴鐺：僅在有新增模式、新機制或規則更動等重大更新時亮紅點；點擊打開即自動標記已讀，並以極簡一句話呈現，點開條目才展開規則詳解。' },
+      { tag: 'opt', text: '精簡所有娛樂模式與玩法說明，專注於核心規則、操作與勝負條件，刪減冗長的場景與視覺敘述。' },
+      { tag: 'new', text: '開放訪客唯讀瀏覽「全服戰績／速通排行榜」與「全服聊天室」（訪客無法登榜或發言，點擊登入即可參與），並修正社群關閉 ✕ 與右上角退出全螢幕 ✕ 重疊的問題。' }
+    ]
+  },
+  {
+    ver: 'v11.5.77',
+    title: '緊急根治全模式無法移動／攻擊與暫停選單不彈出的重大啟動例外，並為客服收件匣補齊 RTDB 雙通道備援',
+    items: [
+      { tag: 'fix', text: '根治造成所有對戰模式（一般單機／雙人／連線／演武場／炎龍對波／奶蛙大討伐／燈籠結界）皆無法移動、無法攻擊、按暫停後畫面凍結卻彈不出暫停選單的重大 Bug：修正 syncAllOptionUi() 誤呼叫未定義函式 isFullscreenActive()（正確為 isFullscreen()），導致啟動時 bindUI() 中途拋錯跳過所有觸控搖桿、動作鍵與鍵盤事件綁定！' },
+      { tag: 'fix', text: '強化暫停選單（openPause）、捲軸過場（runScrollTransition）與開機錯誤保護機制，確保任何選項同步異常絕不阻擋暫停視窗顯示或掩蓋啟動例外。' },
+      { tag: 'fix', text: '為「客服問題回報」與「👑 管理員控制台 → 客服收件匣」實裝 Firebase RTDB／Firestore 雙通道備援（寫入、讀取、切換狀態與刪除皆自動支援），解決 Firestore 規則未開放 supportTickets 時出現權限不足（PERMISSION_DENIED）的問題。' }
+    ]
+  },
   {
     ver: 'v11.5.76',
     title: '全成就系統全面體檢與 9 項漏判根治（含舊紀錄自動補發）、選角畫面半透明上下滑動提示',
@@ -10426,16 +10535,38 @@ function syncHomeAvatarUi() {
   if ($('home-admin-btn')) $('home-admin-btn').classList.toggle('is-admin-on', _isAdm);
   if ($('set-admin-shortcut')) $('set-admin-shortcut').style.display = _isAdm ? 'flex' : 'none';
 
-  // Unread incoming friend request badge + online friends count
+  // Unread badges: Friend requests & @mentions show numeric badge; general unread chat shows a clean red dot!
   const reqCnt = socialInRequests.length;
+  const mentionCnt = globalChatMentionUnread || 0;
   const chatBadge = $('sd-chat-badge');
   if (chatBadge) {
-    chatBadge.textContent = globalChatUnread > 99 ? '99+' : String(globalChatUnread);
-    chatBadge.classList.toggle('hidden', globalChatUnread <= 0);
+    if (mentionCnt > 0) {
+      chatBadge.textContent = mentionCnt > 99 ? '99+' : String(mentionCnt);
+      chatBadge.classList.remove('hidden', 'is-red-dot');
+    } else if (globalChatUnread > 0) {
+      chatBadge.textContent = '';
+      chatBadge.classList.remove('hidden');
+      chatBadge.classList.add('is-red-dot');
+    } else {
+      chatBadge.classList.add('hidden');
+      chatBadge.classList.remove('is-red-dot');
+    }
   }
-  const totalHandleDot = reqCnt + globalChatUnread;
+  const urgentCnt = reqCnt + mentionCnt;
   const sdDot = $('sd-handle-dot');
-  if (sdDot) { sdDot.textContent = totalHandleDot > 99 ? '99+' : String(totalHandleDot); sdDot.classList.toggle('hidden', totalHandleDot <= 0); }
+  if (sdDot) {
+    if (urgentCnt > 0) {
+      sdDot.textContent = urgentCnt > 99 ? '99+' : String(urgentCnt);
+      sdDot.classList.remove('hidden', 'is-red-dot');
+    } else if (globalChatUnread > 0) {
+      sdDot.textContent = '';
+      sdDot.classList.remove('hidden');
+      sdDot.classList.add('is-red-dot');
+    } else {
+      sdDot.classList.add('hidden');
+      sdDot.classList.remove('is-red-dot');
+    }
+  }
   const rb = $('fr-req-cnt');
   if (rb) { rb.textContent = String(reqCnt); rb.classList.toggle('hidden', reqCnt <= 0); }
   let onCnt = 0;
@@ -11631,6 +11762,127 @@ function stopGlobalChatListener() {
   globalChatBackend = 'none';
 }
 
+let globalChatMentionUnread = 0;
+const GC_LAST_READ_TS_KEY = 'lantern-fighters-gc-read-ts';
+let _gcDelArmedId = '';
+let _gcDelArmTimer = null;
+
+function getMyChatDisplayName() {
+  return sanitizePlayerName(playerName || (cloudUser && cloudUser.displayName) || '') || '';
+}
+
+function getKnownMentionDirectory() {
+  const map = new Map();
+  const add = (uid, name, shortId) => {
+    const nm = String(name || '').trim();
+    const sid = String(shortId || '').replace(/\D/g, '').slice(0, 6);
+    if (!nm && !sid) return;
+    const key = uid || sid || nm.toLowerCase();
+    if (cloudUser && uid && uid === cloudUser.uid) return;
+    const prev = map.get(key) || {};
+    map.set(key, {
+      uid: uid || prev.uid || '',
+      name: nm || prev.name || '武者',
+      shortId: sid || prev.shortId || ''
+    });
+  };
+  socialProfilesCache.forEach((p, uid) => add(uid, p && p.name, p && p.shortId));
+  globalLbProfiles.forEach(p => add(p && p.uid, p && p.name, p && p.shortId));
+  globalChatMsgs.forEach(m => { if (m && !m.isSys) add(m.uid, m.name, m.shortId); });
+  return Array.from(map.values());
+}
+
+function extractChatMentions(text) {
+  const raw = String(text || '');
+  const tokens = [];
+  const re = /@([^\s@，。！？、,.;:()（）[\]【】]{1,20})/g;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    if (m[1]) tokens.push(m[1]);
+  }
+  if (!tokens.length) return [];
+  const dir = getKnownMentionDirectory();
+  const out = [];
+  const seen = new Set();
+  tokens.forEach(tok => {
+    const low = tok.toLowerCase();
+    const numOnly = tok.replace(/^ID/i, '');
+    const hit = dir.find(p =>
+      (p.shortId && (p.shortId === tok || p.shortId === numOnly)) ||
+      (p.name && p.name.toLowerCase() === low)
+    );
+    const key = hit ? (hit.uid || hit.shortId || hit.name) : ('raw:' + low);
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(hit
+      ? { uid: hit.uid || '', shortId: hit.shortId || '', name: hit.name || tok, token: tok }
+      : { uid: '', shortId: /^\d{6}$/.test(numOnly) ? numOnly : '', name: tok, token: tok }
+    );
+  });
+  return out.slice(0, 6);
+}
+
+function isMessageMentioningMe(m) {
+  if (!m || m.isSys || !cloudUser) return false;
+  if (m.uid && m.uid === cloudUser.uid) return false;
+  const myUid = cloudUser.uid || '';
+  const mySid = String(socialProfile.shortId || '').trim();
+  const myName = getMyChatDisplayName().trim().toLowerCase();
+  if (Array.isArray(m.mentions)) {
+    for (const mt of m.mentions) {
+      if (!mt) continue;
+      if (mt.uid && myUid && mt.uid === myUid) return true;
+      if (mt.shortId && mySid && String(mt.shortId) === mySid) return true;
+      if (mt.name && myName && String(mt.name).trim().toLowerCase() === myName) return true;
+    }
+  }
+  const txt = String(m.text || '');
+  if (!txt.includes('@')) return false;
+  const re = /@([^\s@，。！？、,.;:()（）[\]【】]{1,20})/g;
+  let match;
+  while ((match = re.exec(txt)) !== null) {
+    const tok = String(match[1] || '').trim();
+    const low = tok.toLowerCase();
+    const numOnly = tok.replace(/^ID/i, '');
+    if (mySid && (tok === mySid || numOnly === mySid)) return true;
+    if (myName && low === myName) return true;
+  }
+  return false;
+}
+
+function formatChatTextWithMentions(rawText) {
+  const txt = String(rawText || '');
+  const mySid = String(socialProfile.shortId || '').trim();
+  const myName = getMyChatDisplayName().trim().toLowerCase();
+  const re = /@([^\s@，。！？、,.;:()（）[\]【】]{1,20})/g;
+  let out = '';
+  let lastIdx = 0;
+  let match;
+  while ((match = re.exec(txt)) !== null) {
+    if (match.index > lastIdx) out += escHtml(txt.slice(lastIdx, match.index));
+    const tok = match[1];
+    const numOnly = tok.replace(/^ID/i, '');
+    const isMe = !!cloudUser && (
+      (mySid && (tok === mySid || numOnly === mySid)) ||
+      (myName && tok.toLowerCase() === myName)
+    );
+    out += `<span class="gc-mention${isMe ? ' is-me' : ''}">@${escHtml(tok)}</span>`;
+    lastIdx = match.index + match[0].length;
+  }
+  if (lastIdx < txt.length) out += escHtml(txt.slice(lastIdx));
+  return out;
+}
+
+function markGlobalChatRead() {
+  globalChatUnread = 0;
+  globalChatMentionUnread = 0;
+  try {
+    const lastTs = globalChatMsgs.length ? (Number(globalChatMsgs[globalChatMsgs.length - 1].ts) || Date.now()) : Date.now();
+    localStorage.setItem(GC_LAST_READ_TS_KEY, String(lastTs));
+  } catch (e) {}
+  syncHomeAvatarUi();
+}
+
 function applyGlobalChatSnapshot(rawList) {
   const sorted = rawList
     .filter(m => m && typeof m.text === 'string' && m.text.trim() && (Number(m.chatEpoch) || 1) >= GLOBAL_CHAT_EPOCH)
@@ -11646,22 +11898,55 @@ function applyGlobalChatSnapshot(rawList) {
   if (!_gcInitLoaded) {
     _gcInitLoaded = true;
     _gcLastSeenId = newLast ? newLast.id : '';
+    if (!viewingChat && visible.length) {
+      let lastReadTs = 0;
+      try { lastReadTs = Number(localStorage.getItem(GC_LAST_READ_TS_KEY) || 0); } catch (e) {}
+      if (lastReadTs > 0) {
+        let unreadInit = 0;
+        let mentionInit = 0;
+        for (let i = visible.length - 1; i >= 0; i--) {
+          const item = visible[i];
+          if ((Number(item.ts) || 0) <= lastReadTs) break;
+          if (item.isSys && item.sysKind === 'login') continue;
+          if (cloudUser && item.uid === cloudUser.uid) continue;
+          unreadInit += 1;
+          if (isMessageMentioningMe(item)) mentionInit += 1;
+        }
+        if (unreadInit > 0) globalChatUnread = Math.min(99, unreadInit);
+        if (mentionInit > 0) globalChatMentionUnread = Math.min(99, mentionInit);
+      }
+    }
   } else if (newLast && newLast.id !== prevLastId) {
     hasNewMsg = true;
-    if (!viewingChat) {
-      let added = 0;
-      for (let i = visible.length - 1; i >= 0; i--) {
-        if (visible[i].id === prevLastId) break;
-        if (!(cloudUser && visible[i].uid === cloudUser.uid)) added += 1;
+    let added = 0;
+    let latestMention = null;
+    for (let i = visible.length - 1; i >= 0; i--) {
+      const item = visible[i];
+      if (item.id === prevLastId) break;
+      if (item.isSys && item.sysKind === 'login') continue;
+      if (cloudUser && item.uid === cloudUser.uid) continue;
+      added += 1;
+      if (isMessageMentioningMe(item)) {
+        if (!latestMention) latestMention = item;
+        if (!viewingChat) globalChatMentionUnread = Math.min(99, globalChatMentionUnread + 1);
       }
-      if (added > 0) globalChatUnread = Math.min(99, globalChatUnread + added);
+    }
+    if (!viewingChat && added > 0) globalChatUnread = Math.min(99, globalChatUnread + added);
+    if (latestMention) {
+      playSfx('ui');
+      const snippet = String(latestMention.text || '').slice(0, 34);
+      showToast(`🔔 ${latestMention.name || '武者'} 在聊天室提及了你：「${snippet}」`, 4200);
     }
     _gcLastSeenId = newLast.id;
   }
 
   globalChatMsgs = sorted;
-  syncHomeAvatarUi();
-  if (viewingChat) renderGlobalChatMessages(false, hasNewMsg);
+  if (viewingChat) {
+    markGlobalChatRead();
+    renderGlobalChatMessages(false, hasNewMsg);
+  } else {
+    syncHomeAvatarUi();
+  }
 }
 
 function startGlobalChatFirestoreFallback() {
@@ -11684,7 +11969,7 @@ function startGlobalChatFirestoreFallback() {
       applyGlobalChatSnapshot(list);
     }, err => {
       const reason = describeFirebaseErr(err);
-      globalChatStatus = cloudUser ? `讀取受阻：${reason}` : '請先登入 Google 帳號';
+      globalChatStatus = cloudUser ? `讀取受阻：${reason}` : `訪客唯讀連線受阻：${reason}`;
       if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
     });
     _gcUnsub = unsub;
@@ -11997,6 +12282,7 @@ async function sendGlobalChatMessage(rawText, roomCode = '') {
       equippedFrame: me.equippedFrame || 'default',
       favChar: clamp((me.stats && me.stats.favChar) || 0, 0, 3),
       text: txt || `房號 ${cleanRoom} 已開，歡迎來戰。`,
+      mentions: extractChatMentions(txt),
       roomCode: cleanRoom,
       ts: now
     };
@@ -12203,9 +12489,15 @@ async function submitSupportReport() {
   let mailNeedActivate = false;
 
   try {
-    if (!fbDb && hasFirebaseCfg() && isAuthHostedProto()) await ensureFirebaseReady();
+    if (!fbDb && !fbRtdb && hasFirebaseCfg() && isAuthHostedProto()) await ensureFirebaseReady();
     if (fbDb) {
-      await withTimeout(fbDb.collection('supportTickets').add(ticketPayload), 4500, 'TIMEOUT');
+      try {
+        await withTimeout(fbDb.collection('supportTickets').add(ticketPayload), 4500, 'TIMEOUT');
+        fsOk = true;
+      } catch (eFs) {}
+    }
+    if (!fsOk && fbRtdb) {
+      await withTimeout(fbRtdb.ref('supportTickets').push(ticketPayload), 4500, 'TIMEOUT');
       fsOk = true;
     }
   } catch (e) {}
@@ -12294,25 +12586,43 @@ let adminTicketsErr = '';
 let _admClearArmedAt = 0;
 
 async function fetchAdminSupportTickets(renderAfter = true) {
-  if (!isCurrentUserAdmin() || !fbDb) return;
+  if (!isCurrentUserAdmin() || (!fbDb && !fbRtdb)) return;
   adminTicketsLoading = true;
   adminTicketsErr = '';
   if (renderAfter && $('admin-modal') && $('admin-modal').classList.contains('active') && activeAdminTab === 'tickets') renderAdminModal();
   try {
-    const snap = await withTimeout(fbDb.collection('supportTickets').orderBy('createdAt', 'desc').limit(50).get(), 5000, 'TIMEOUT');
-    const list = [];
-    snap.forEach(doc => list.push({ id: doc.id, ...(doc.data() || {}) }));
-    adminTicketsCache = list;
-  } catch (e) {
-    try {
-      const snap2 = await withTimeout(fbDb.collection('supportTickets').limit(50).get(), 5000, 'TIMEOUT');
-      const list2 = [];
-      snap2.forEach(doc => list2.push({ id: doc.id, ...(doc.data() || {}) }));
-      list2.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-      adminTicketsCache = list2;
-    } catch (e2) {
-      adminTicketsErr = describeFirebaseErr(e2);
+    let loaded = false;
+    let lastErr = null;
+    if (fbDb) {
+      try {
+        const snap = await withTimeout(fbDb.collection('supportTickets').orderBy('createdAt', 'desc').limit(50).get(), 4500, 'TIMEOUT');
+        const list = [];
+        snap.forEach(doc => list.push({ id: doc.id, _src: 'fs', ...(doc.data() || {}) }));
+        adminTicketsCache = list;
+        loaded = true;
+      } catch (e) {
+        lastErr = e;
+        try {
+          const snap2 = await withTimeout(fbDb.collection('supportTickets').limit(50).get(), 4500, 'TIMEOUT');
+          const list2 = [];
+          snap2.forEach(doc => list2.push({ id: doc.id, _src: 'fs', ...(doc.data() || {}) }));
+          list2.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+          adminTicketsCache = list2;
+          loaded = true;
+        } catch (e2) { lastErr = e2; }
+      }
     }
+    if (!loaded && fbRtdb) {
+      try {
+        const rSnap = await withTimeout(fbRtdb.ref('supportTickets').limitToLast(50).once('value'), 4500, 'TIMEOUT');
+        const val = (rSnap && rSnap.val()) || {};
+        const rList = Object.keys(val).map(k => ({ id: k, _src: 'rtdb', ...(val[k] || {}) }));
+        rList.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+        adminTicketsCache = rList;
+        loaded = true;
+      } catch (e3) { lastErr = e3; }
+    }
+    if (!loaded && lastErr) adminTicketsErr = describeFirebaseErr(lastErr);
   } finally {
     adminTicketsLoading = false;
     const openCnt = adminTicketsCache.filter(t => t.status !== 'done').length;
@@ -12442,11 +12752,12 @@ function renderAdminModal() {
     body.querySelectorAll('[data-tk-tog]').forEach(btn => btn.addEventListener('click', async () => {
       const id = btn.dataset.tkTog;
       const tk = adminTicketsCache.find(x => x.id === id);
-      if (!tk || !fbDb) return;
+      if (!tk || (!fbDb && !fbRtdb)) return;
       playSfx('ui');
       const nextSt = tk.status === 'done' ? 'open' : 'done';
       try {
-        await fbDb.collection('supportTickets').doc(id).set({ status: nextSt }, { merge: true });
+        if (tk._src === 'rtdb' && fbRtdb) await fbRtdb.ref('supportTickets/' + id + '/status').set(nextSt);
+        else if (fbDb) await fbDb.collection('supportTickets').doc(id).set({ status: nextSt }, { merge: true });
         tk.status = nextSt;
         const oc = adminTicketsCache.filter(t => t.status !== 'done').length;
         if ($('admin-ticket-dot')) { $('admin-ticket-dot').textContent = String(oc); $('admin-ticket-dot').classList.toggle('hidden', oc <= 0); }
@@ -12462,10 +12773,12 @@ function renderAdminModal() {
     }));
     body.querySelectorAll('[data-tk-del]').forEach(btn => btn.addEventListener('click', async () => {
       const id = btn.dataset.tkDel;
-      if (!fbDb) return;
+      const tk = adminTicketsCache.find(x => x.id === id);
+      if (!fbDb && !fbRtdb) return;
       playSfx('ui');
       try {
-        await fbDb.collection('supportTickets').doc(id).delete();
+        if (tk && tk._src === 'rtdb' && fbRtdb) await fbRtdb.ref('supportTickets/' + id).remove();
+        else if (fbDb) await fbDb.collection('supportTickets').doc(id).delete();
         adminTicketsCache = adminTicketsCache.filter(x => x.id !== id);
         renderAdminModal();
         showToast('已刪除該筆客服工單。', 1800);
@@ -12565,20 +12878,31 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
         const isLoginSys = m.sysKind === 'login';
         const isAdminSys = m.sysKind === 'admin';
         const isTargetAdm = !!(m.isAdmin || String(tId) === ADMIN_SHORT_ID);
-        const sysTag = isAdminSys ? '👑 公告' : isLoginSys ? '登入' : '系統';
-        const nameEl = `<span class="gc-sys-name"${tUid ? ` data-gc-uid="${escHtml(tUid)}" title="點擊查看名片或加好友"` : ''}>${escHtml(tName)}</span>`;
+        const isDelArmed = _gcDelArmedId === m.id;
+        const delSysBtn = isCurrentUserAdmin()
+          ? `<button type="button" class="gc-del-btn${isDelArmed ? ' is-armed' : ''}" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則訊息（需點兩次確認）">${isDelArmed ? '確認刪除?' : '✕'}</button>`
+          : '';
+        if (isLoginSys && tName) {
+          const crown = isTargetAdm ? '<span class="gc-adm-crown" title="管理員">👑</span>' : '';
+          const nEl = `<span class="gc-login-name"${tUid ? ` data-gc-uid="${escHtml(tUid)}" title="點擊查看名片"` : ''}>${crown}${escHtml(tName)}</span>`;
+          const iEl = tId ? `<span class="gc-login-id">(ID ${escHtml(tId)})</span>` : '';
+          chunks.push(`
+            <div class="gc-login-line">
+              ${nEl}${iEl}<span>於</span><span class="gc-login-time">${formatGlobalChatClock(ts)}</span><span>登入遊戲</span>${delSysBtn}
+            </div>`);
+          continue;
+        }
+        const sysTag = isAdminSys ? '👑 公告' : '新人報到';
+        const crown = isTargetAdm ? '<span class="gc-adm-crown" title="管理員">👑</span>' : '';
+        const nameEl = `<span class="gc-sys-name"${tUid ? ` data-gc-uid="${escHtml(tUid)}" title="點擊查看名片或加好友"` : ''}>${crown}${escHtml(tName)}</span>`;
         const idEl = tId ? `<span class="gc-sys-id">ID ${escHtml(tId)}</span>` : '';
-        const admChip = isTargetAdm ? '<span class="admin-badge sm">👑 管理員</span>' : '';
         const sysBody = isAdminSys
           ? `<span>${escHtml(m.text || '')}</span>`
           : (m.sysKind === 'welcome' && tName)
-          ? `<span>🏮 歡迎新武者</span>${admChip}${nameEl}${idEl}<span>初入燈籠擂台！</span>`
-          : (isLoginSys && tName)
-          ? `<span>🏮 ${isTargetAdm ? '管理員' : '武者'}</span>${admChip}${nameEl}${idEl}<span>踏入燈籠擂台！</span>`
+          ? `<span>🏮 歡迎新武者</span>${nameEl}${idEl}<span>初入燈籠擂台！</span>`
           : `<span>${escHtml(m.text || '')}</span>`;
-        const delSysBtn = isCurrentUserAdmin() ? `<button type="button" class="gc-del-btn" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則系統訊息">✕</button>` : '';
         chunks.push(`
-          <div class="gc-sys-card${isAdminSys ? ' is-admin' : isLoginSys ? ' is-login' : ''}">
+          <div class="gc-sys-card${isAdminSys ? ' is-admin' : ''}">
             <span class="gc-sys-tag">${sysTag}</span>
             ${sysBody}
             <span class="gc-sys-time">${formatGlobalChatClock(ts)}</span>
@@ -12617,17 +12941,21 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
         ? '<div class="gc-av-spacer" aria-hidden="true"></div>'
         : `<div class="gc-av"${uidAttr} title="查看武者名片">${renderAvatarHtml(avProf, 'md')}</div>`;
       const msgIsAdm = isProfileAdmin(m);
-      const admTag = msgIsAdm ? '<span class="admin-badge sm">👑 管理員</span>' : '';
-      const delMsgBtn = isCurrentUserAdmin() ? `<button type="button" class="gc-del-btn" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則訊息">✕</button>` : '';
+      const admCrown = msgIsAdm ? '<span class="gc-adm-crown" title="管理員">👑</span>' : '';
+      const isDelArmed = _gcDelArmedId === m.id;
+      const delMsgBtn = isCurrentUserAdmin()
+        ? `<button type="button" class="gc-del-btn${isDelArmed ? ' is-armed' : ''}" data-gc-del="${escHtml(m.id)}" title="管理員刪除此則訊息（需點兩次確認）">${isDelArmed ? '確認刪除?' : '✕'}</button>`
+        : '';
+      const isMentionedMe = isMessageMentioningMe(m);
       const metaHtml = isCont
         ? (delMsgBtn ? `<div class="gc-meta">${delMsgBtn}</div>` : '')
-        : `<div class="gc-meta">${admTag}<span class="gc-name${msgIsAdm ? ' is-admin-name' : ''}"${uidAttr}>${escHtml(m.name || '武者')}</span><span class="gc-time">${formatGlobalChatClock(ts)}</span>${delMsgBtn}</div>`;
+        : `<div class="gc-meta"><span class="gc-name${msgIsAdm ? ' is-admin-name' : ''}"${uidAttr}>${admCrown}${escHtml(m.name || '武者')}</span><span class="gc-time">${formatGlobalChatClock(ts)}</span>${delMsgBtn}</div>`;
       chunks.push(`
-        <div class="gc-msg${isMine ? ' is-mine' : ''}${isCont ? ' is-cont' : ''}">
+        <div class="gc-msg${isMine ? ' is-mine' : ''}${isCont ? ' is-cont' : ''}${isMentionedMe ? ' is-mentioned' : ''}">
           ${avCell}
           <div class="gc-col">
             ${metaHtml}
-            <div class="gc-bubble">${escHtml(m.text)}${roomHtml}</div>
+            <div class="gc-bubble">${formatChatTextWithMentions(m.text)}${roomHtml}</div>
           </div>
         </div>`);
     }
@@ -12662,9 +12990,26 @@ function renderGlobalChatMessages(forceScrollBottom = false, hasNewMsg = false) 
     });
   });
   body.querySelectorAll('[data-gc-del]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const mid = btn.dataset.gcDel;
+      if (!mid) return;
       playSfx('ui');
-      adminDeleteGlobalChatMessage(btn.dataset.gcDel);
+      if (_gcDelArmedId === mid) {
+        _gcDelArmedId = '';
+        if (_gcDelArmTimer) { clearTimeout(_gcDelArmTimer); _gcDelArmTimer = null; }
+        adminDeleteGlobalChatMessage(mid);
+      } else {
+        _gcDelArmedId = mid;
+        if (_gcDelArmTimer) clearTimeout(_gcDelArmTimer);
+        _gcDelArmTimer = setTimeout(() => {
+          _gcDelArmedId = '';
+          _gcDelArmTimer = null;
+          if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
+        }, 3500);
+        renderGlobalChatMessages(false);
+        showToast('請再點一次「確認刪除?」以永久刪除此則留言（3.5 秒後自動取消）', 2200);
+      }
     });
   });
   if (wasNearBottom) {
@@ -12865,10 +13210,7 @@ function renderFriendsModal() {
 
   // ===== Main Tab 2: Global Server-Wide Chat Room (全服聊天室 · 保留最新 100 則) =====
   if (activeDrawerTab === 'chat') {
-    if (globalChatUnread > 0) {
-      globalChatUnread = 0;
-      syncHomeAvatarUi();
-    }
+    markGlobalChatRead();
     if (!_gcUnsub && hasFirebaseCfg() && isAuthHostedProto()) {
       Promise.resolve(ensureFirebaseReady()).then(() => startGlobalChatListener()).catch(() => {});
     }
@@ -12967,13 +13309,14 @@ function renderFriendsModal() {
 
   // ===== Main Tab 2: Friends / Global + Speedrun Leaderboard (好友／全服・戰績＆速通排行榜) =====
   if (activeDrawerTab === 'leaderboard') {
+    if (!cloudUser && activeLbScope === 'friends') activeLbScope = 'global';
     if (activeLbScope === 'global' && !globalLbLoading && (!globalLbAttemptAt || Date.now() - globalLbAttemptAt >= 30000)) {
       fetchGlobalLeaderboard(false);
     }
 
     const myProf = buildMyPublicProfileObj();
     const byUid = new Map();
-    byUid.set(myProf.uid, myProf);
+    if (cloudUser) byUid.set(myProf.uid, myProf);
     if (activeLbScope === 'friends') {
       socialFriends.forEach((_, fid) => {
         if (socialBlocks.has(fid)) return;
@@ -13072,10 +13415,10 @@ function renderFriendsModal() {
         `}
       </div>
       <div class="lb-my-strip">
-        <span>你的排名：<b>${myRankIdx >= 0 ? `第 ${myRankIdx + 1} 名` : '尚未上榜'}</b> <small style="opacity:.78">／ 共 ${entries.length} 位</small></span>
-        <b>${myDisp}</b>
+        ${cloudUser
+          ? `<span>你的排名：<b>${myRankIdx >= 0 ? `第 ${myRankIdx + 1} 名` : '尚未上榜'}</b> <small style="opacity:.78">／ 共 ${entries.length} 位</small></span><b>${myDisp}</b>`
+          : `<span>訪客僅供瀏覽排行（共 ${entries.length} 位）</span><b>登入即可登榜</b>`}
       </div>
-      ${!cloudUser ? '<div class="acc-status-note">登入 Google 帳號後即可將你的戰績與速通紀錄同步登上全服／好友榜！</div>' : ''}
       ${activeLbScope === 'global' && globalLbLoading && shownEntries.length <= 1 ? '<div class="fr-empty">正在讀取全服高手名單…</div>' : ''}
       ${activeLbScope === 'global' && globalLbErr ? `<div class="acc-status-note">全服榜讀取異常（${escHtml(globalLbErr)}），請按右上角 🔄 重試。</div>` : ''}
       ${shownEntries.length === 0 ? `<div class="fr-empty">目前還沒有「<b>${speedTitleMap[activeLbMetric] || '此項目'}</b>」的通關紀錄，<br>快成為第一位登榜的武者吧！</div>` : `
@@ -13100,7 +13443,13 @@ function renderFriendsModal() {
         }).join('')}
       </div>`}`;
     body.querySelectorAll('[data-lb-scope]').forEach(b => b.addEventListener('click', () => {
-      playSfx('ui'); activeLbScope = b.dataset.lbScope; renderFriendsModal();
+      playSfx('ui');
+      if (!cloudUser && b.dataset.lbScope === 'friends') {
+        showToast('訪客可瀏覽全服排行；登入 Google 帳號後即可檢視好友榜並登榜！', 2600);
+        return;
+      }
+      activeLbScope = b.dataset.lbScope;
+      renderFriendsModal();
     }));
     body.querySelectorAll('[data-lb-cat]').forEach(b => b.addEventListener('click', () => {
       playSfx('ui');
@@ -31862,11 +32211,13 @@ function getViewportSize() {
   return [Math.max(1, vw), Math.max(1, vh)];
 }
 function fitBgCanvas() {
-  const dpr = isEco() ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
+  const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  const dpr = isEco() ? 1 : Math.min(isCoarse ? 1.25 : 1.5, window.devicePixelRatio || 1);
   const [vw, vh] = getViewportSize();
   let tw = Math.max(1, Math.round(vw * dpr));
   let th = Math.max(1, Math.round(vh * dpr));
-  if (tw > 1440) { th = Math.max(1, Math.round(th * (1440 / tw))); tw = 1440; }
+  const maxW = isCoarse ? 1280 : 1440;
+  if (tw > maxW) { th = Math.max(1, Math.round(th * (maxW / tw))); tw = maxW; }
   if (bgCanvas.width !== tw || bgCanvas.height !== th) {
     bgCanvas.width = tw;
     bgCanvas.height = th;
@@ -32183,10 +32534,12 @@ function computeHomeDanceState(f, tSec) {
 
 let _bgLastBackdropMs = 0;
 function renderHomeBg(tSec) {
-  if (currentScreen !== 'home' && currentScreen !== 'lobby' && currentScreen !== 'help' && currentScreen !== 'records' && currentScreen !== 'net-room') return;
-  if (currentScreen !== 'home') {
+  if (scrollTransBusy) return;
+  if (currentScreen !== 'home' && currentScreen !== 'solo-mode' && currentScreen !== 'fun-hub' && currentScreen !== 'lobby' && currentScreen !== 'help' && currentScreen !== 'records' && currentScreen !== 'net-room') return;
+  const lowPrio = currentScreen !== 'home' || (typeof isSocialDrawerOpen === 'function' && isSocialDrawerOpen());
+  if (lowPrio) {
     const nowMs = tSec * 1000;
-    if (nowMs - _bgLastBackdropMs < 33) return;
+    if (nowMs - _bgLastBackdropMs < 66) return;
     _bgLastBackdropMs = nowMs;
   }
   const cw = bgCanvas.width, ch = bgCanvas.height;
@@ -34870,7 +35223,7 @@ function goTo(screenId) {
   if (typeof updateRealtimePresence === 'function') updateRealtimePresence(false);
   if (typeof syncSocialDrawerVisibility === 'function') syncSocialDrawerVisibility();
   if (screenId !== 'play') {
-    if (screenId === 'home' || screenId === 'pick' || screenId === 'lobby' || screenId === 'net-room') {
+    if (screenId === 'home' || screenId === 'solo-mode' || screenId === 'pick' || screenId === 'lobby' || screenId === 'net-room') {
       if (savedNormalPick) {
         pickIdx = savedNormalPick.pickIdx;
         p2PickIdx = savedNormalPick.p2PickIdx;
@@ -34891,6 +35244,7 @@ function goTo(screenId) {
     Promise.resolve(initNetDiscovery(false)).catch(() => {});
   }
   if (screenId === 'help' && window.__showHelpMenu) window.__showHelpMenu();
+  if (screenId === 'fun-hub' && window.__syncFunHubOnEnter) window.__syncFunHubOnEnter();
   if (screenId === 'records') {
     _resetCareerArm = false;
     career = hydrateAllScopeBackfill(career);
@@ -35131,17 +35485,21 @@ function runScrollTransition(meta, onSwitch) {
   void el.offsetWidth; // force clean CSS transition start
   el.classList.add('closed');
 
-  const holdMs = isEco() ? 240 : 340;
-  const openMs = isEco() ? 230 : 310;
+  const holdMs = isEco() ? 230 : 280;
+  const openMs = isEco() ? 220 : 290;
   setTimeout(() => {
-    try { onSwitch(); } catch (e) {}
-    el.classList.remove('closed');
-    el.classList.add('opening');
-    setTimeout(() => {
-      el.classList.remove('active', 'opening');
-      syncScreenTransTransform(false);
-      scrollTransBusy = false;
-    }, openMs);
+    try { onSwitch(); } catch (e) { console.error(e); }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.remove('closed');
+        el.classList.add('opening');
+        setTimeout(() => {
+          el.classList.remove('active', 'opening');
+          syncScreenTransTransform(false);
+          scrollTransBusy = false;
+        }, openMs);
+      });
+    });
   }, holdMs);
 }
 function startResumeCountdown() {
@@ -35258,15 +35616,6 @@ function bindUI() {
     }, 185);
     _modalCloseTimers.set(el, tid);
   };
-  const openSoloModeModal = (dir = '', silent = false) => {
-    const fEl = $('fun-hub-modal');
-    if (fEl && fEl.classList.contains('active')) _animModalClose(fEl, dir === 'back' ? 'back' : '', silent);
-    _animModalOpen($('solo-mode-modal'), dir);
-    if (!silent) playSfx('scroll', W / 2);
-  };
-  const closeSoloModeModal = (immediate = false, dir = '') => {
-    _animModalClose($('solo-mode-modal'), dir, immediate);
-  };
   let activeFunHubView = 'menu'; // 'menu' | 'fireball' | 'naiwa' | 'domain'
   const setFunHubView = (view = 'menu', animDir = '') => {
     const prevView = activeFunHubView;
@@ -35289,10 +35638,12 @@ function bindUI() {
       void targetEl.offsetWidth;
       targetEl.classList.add(effDir === 'back' ? 'tr-back' : 'tr-fwd');
     }
-    if ($('fun-hub-kicker')) $('fun-hub-kicker').textContent = isMenu ? 'ARCADE PARTY · 娛樂遊廊' : view === 'naiwa' ? 'GIANT BOSS RAID · 奶蛙大討伐' : view === 'domain' ? 'LANTERN DOMAIN · 燈籠結界' : 'FIREBALL DUEL · 炎龍對波';
+    if ($('fun-hub-kicker')) $('fun-hub-kicker').textContent = isMenu ? 'ARCADE PARTY' : view === 'naiwa' ? 'BOSS RAID' : view === 'domain' ? 'LANTERN DOMAIN' : 'FIREBALL DUEL';
     if ($('fun-hub-title')) $('fun-hub-title').textContent = isMenu ? '娛樂模式' : view === 'naiwa' ? '奶蛙大討伐' : view === 'domain' ? '燈籠結界' : '炎龍對波';
-    if ($('fun-hub-sub')) $('fun-hub-sub').textContent = isMenu ? '請先選擇一款娛樂玩法，點入後查看規則與開戰設定' : view === 'naiwa' ? '3D 巨型迷因奶蛙三階段討伐戰 · 選擇武者與難度開戰' : view === 'domain' ? '三盞神燈每 10 秒輪亮 · 搶佔離子光域累積 50 秒即制霸！' : '一擊必殺火球對決 · 調整設定後即可開戰';
+    if ($('fun-hub-pill')) $('fun-hub-pill').textContent = isMenu ? '娛樂遊廊' : view === 'naiwa' ? 'Boss 討伐' : view === 'domain' ? '三點搶點' : '一擊必殺';
+    if ($('fun-hub-sub')) $('fun-hub-sub').textContent = isMenu ? '選擇一款娛樂玩法，進入後可調整設定並查看規則' : view === 'naiwa' ? '三階段 Boss 戰 · 選擇武者與難度開戰' : view === 'domain' ? '三點每 10 秒輪亮 · 先滿 50 秒或 99 秒最高者勝' : '火球一擊必殺 · 調整設定後開戰';
     if ($('btn-fun-hub-back')) $('btn-fun-hub-back').textContent = isMenu ? '← 返回單機選單' : '← 返回遊戲選單';
+    if ($('fun-screen-body')) $('fun-screen-body').scrollTop = 0;
     if (!isMenu) syncFunHubUi();
   };
   const syncFunNaiwaAvatars = () => {
@@ -35318,21 +35669,19 @@ function bindUI() {
       }
     }
   };
-  const openFunHubModal = (initialView = 'menu', dir = '', silent = false) => {
-    const sEl = $('solo-mode-modal');
-    if (sEl && sEl.classList.contains('active')) _animModalClose(sEl, dir === 'fwd' ? 'fwd' : '', silent);
+  window.__syncFunHubOnEnter = () => { syncFunNaiwaAvatars(); syncFunHubUi(); };
+  const openSoloModeModal = () => { goTo('solo-mode'); };
+  const closeSoloModeModal = () => {};
+  const openFunHubModal = (initialView = 'menu') => {
     syncFunNaiwaAvatars();
     setFunHubView(initialView, '');
-    _animModalOpen($('fun-hub-modal'), dir);
-    if (!silent) playSfx('scroll', W / 2);
+    goTo('fun-hub');
   };
-  const closeFunHubModal = (immediate = false, dir = '') => {
-    _animModalClose($('fun-hub-modal'), dir, immediate);
-  };
+  const closeFunHubModal = () => {};
 
   // Home 2-Click Armed Selection + Scroll Curtain Entry!
   const HOME_ITEMS = [
-    { id:'btn-solo',   seal:'戰', title:'單機對戰', sub:'SOLO DUEL',     direct:true, enter:() => { playSfx('ui'); openSoloModeModal(); } },
+    { id:'btn-solo',   seal:'戰', title:'單機對戰', sub:'SOLO DUEL',     enter:() => { funMode = null; goTo('solo-mode'); } },
     { id:'btn-versus', seal:'雙', title:'單機雙人', sub:'LOCAL VERSUS',  enter:() => { funMode = null; mode = 'versus'; goTo('pick'); } },
     { id:'btn-online', seal:'連', title:'連線對戰', sub:'ONLINE MATCH',  enter:() => { funMode = null; mode = 'net'; goTo('lobby'); } },
     { id:'btn-train',  seal:'演', title:'演武場',   sub:'DOJO TRAINING', enter:() => { funMode = null; mode = 'train'; goTo('pick'); } },
@@ -35371,18 +35720,18 @@ function bindUI() {
   if ($('btn-solo-normal')) $('btn-solo-normal').addEventListener('click', () => {
     if (scrollTransBusy) return;
     funMode = null;
-    runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { closeSoloModeModal(true); mode = 'solo'; goTo('pick'); });
+    runScrollTransition({ seal:'武', title:'選擇武者', sub:'CHARACTER SELECT' }, () => { mode = 'solo'; goTo('pick'); });
   });
   if ($('btn-solo-fun')) $('btn-solo-fun').addEventListener('click', () => {
     if (scrollTransBusy) return;
     runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => {
-      closeSoloModeModal(true);
-      openFunHubModal('menu', '', true);
+      openFunHubModal('menu');
     });
   });
-  if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
-  if ($('btn-solo-modal-x')) $('btn-solo-modal-x').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
-  if ($('solo-mode-modal')) $('solo-mode-modal').addEventListener('click', e => { if (e.target === $('solo-mode-modal')) { playSfx('ui'); closeSoloModeModal(); } });
+  if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => {
+    if (scrollTransBusy) return;
+    goHomeWithScroll();
+  });
   if ($('btn-fun-pick-fireball')) $('btn-fun-pick-fireball').addEventListener('click', () => { playSfx('ui'); setFunHubView('fireball'); });
   if ($('btn-fun-pick-naiwa')) $('btn-fun-pick-naiwa').addEventListener('click', () => { playSfx('ui'); setFunHubView('naiwa'); });
   if ($('btn-fun-pick-domain')) $('btn-fun-pick-domain').addEventListener('click', () => { playSfx('ui'); setFunHubView('domain'); });
@@ -35455,12 +35804,9 @@ function bindUI() {
     if (scrollTransBusy) return;
     if (activeFunHubView !== 'menu') { playSfx('ui'); setFunHubView('menu', 'back'); return; }
     runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => {
-      closeFunHubModal(true);
-      openSoloModeModal('', true);
+      goTo('solo-mode');
     });
   });
-  if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
-  if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
   document.querySelectorAll('[data-fun-vs]').forEach(b => {
     b.addEventListener('click', () => {
       playSfx('ui'); funDuelVersus = Number(b.dataset.funVs) === 1; syncFunHubUi();
@@ -35613,11 +35959,50 @@ function bindUI() {
       renderFriendsModal();
     });
   });
+  const closeMentionPop = () => {
+    const pop = $('gc-mention-pop');
+    if (pop) { pop.classList.remove('open'); pop.innerHTML = ''; }
+  };
+  const updateMentionPop = () => {
+    const inp = $('gc-inp'), pop = $('gc-mention-pop');
+    if (!inp || !pop || !cloudUser) { closeMentionPop(); return; }
+    const val = inp.value || '';
+    const pos = typeof inp.selectionStart === 'number' ? inp.selectionStart : val.length;
+    const head = val.slice(0, pos);
+    const m = head.match(/(?:^|\s)@([^\s@]{0,16})$/);
+    if (!m) { closeMentionPop(); return; }
+    const q = m[1].toLowerCase();
+    const list = getKnownMentionDirectory().filter(p =>
+      !q || p.name.toLowerCase().includes(q) || (p.shortId && p.shortId.includes(q))
+    ).slice(0, 6);
+    if (!list.length) { closeMentionPop(); return; }
+    pop.innerHTML = list.map(p => `
+      <button type="button" class="gc-mention-opt" data-mt-name="${escHtml(p.name)}" data-mt-id="${escHtml(p.shortId)}">
+        <strong>@${escHtml(p.name)}</strong>
+        <small>${p.shortId ? 'ID ' + escHtml(p.shortId) : ''}</small>
+      </button>`).join('');
+    pop.classList.add('open');
+    pop.querySelectorAll('.gc-mention-opt').forEach(opt => {
+      opt.addEventListener('pointerdown', e => e.preventDefault());
+      opt.addEventListener('click', () => {
+        playSfx('ui');
+        const pickName = opt.dataset.mtName || opt.dataset.mtId || '';
+        const before = head.replace(/@[^\s@]{0,16}$/, '@' + pickName + ' ');
+        const after = val.slice(pos);
+        inp.value = before + after;
+        try { inp.setSelectionRange(before.length, before.length); } catch (er) {}
+        closeMentionPop();
+        inp.focus();
+      });
+    });
+  };
+  if ($('gc-inp')) $('gc-inp').addEventListener('input', updateMentionPop);
   const submitGlobalChat = async () => {
     const inp = $('gc-inp');
     if (!inp) return;
     const txt = inp.value.trim();
     if (!txt) return;
+    closeMentionPop();
     const ok = await sendGlobalChatMessage(txt);
     if (ok) inp.value = '';
   };
@@ -35720,9 +36105,46 @@ function bindUI() {
 
   syncChangelogDot();
 
+  // ===== Major Feature / Rule Update Notification Bell (v11.5.78) =====
+  const syncNoticeBellDot = () => {
+    const dot = $('notice-red-dot');
+    if (!dot || !MAJOR_UPDATES.length) return;
+    let seenId = '';
+    try { seenId = localStorage.getItem(NOTICE_SEEN_KEY) || ''; } catch (e) {}
+    dot.classList.toggle('hidden', seenId === MAJOR_UPDATES[0].id);
+  };
+  const openNoticeModal = () => {
+    if (MAJOR_UPDATES.length) {
+      try { localStorage.setItem(NOTICE_SEEN_KEY, MAJOR_UPDATES[0].id); } catch (e) {}
+    }
+    syncNoticeBellDot();
+    const listEl = $('nt-list');
+    if (listEl) {
+      listEl.innerHTML = MAJOR_UPDATES.map((it, idx) => `
+        <details class="nt-item${idx === 0 ? ' is-latest' : ''}">
+          <summary>
+            <span class="nt-ver">${escHtml(it.ver)}</span>
+            <span class="nt-t">${escHtml(it.title)}</span>
+            <span class="nt-chev">▾</span>
+          </summary>
+          <div class="nt-body">
+            <ul>${(it.details || []).map(d => `<li>${escHtml(d)}</li>`).join('')}</ul>
+          </div>
+        </details>`).join('');
+    }
+    if ($('notice-modal')) $('notice-modal').classList.add('active');
+  };
+  const closeNoticeModal = () => {
+    if ($('notice-modal')) $('notice-modal').classList.remove('active');
+  };
+  if ($('home-notice-btn')) $('home-notice-btn').addEventListener('click', () => { playSfx('ui'); openNoticeModal(); });
+  if ($('btn-nt-close')) $('btn-nt-close').addEventListener('click', () => { playSfx('ui'); closeNoticeModal(); });
+  if ($('notice-modal')) $('notice-modal').addEventListener('click', e => { if (e.target === $('notice-modal')) { playSfx('ui'); closeNoticeModal(); } });
+  syncNoticeBellDot();
+
   // ===== Home Settings Modal, Support Ticket Modal & Admin Console Bindings (v11.4.74) =====
   const openSettingsModal = () => {
-    if (window.__syncAllOptionUi) window.__syncAllOptionUi();
+    try { if (window.__syncAllOptionUi) window.__syncAllOptionUi(); } catch (err) { console.error(err); }
     if ($('set-admin-shortcut')) $('set-admin-shortcut').style.display = isCurrentUserAdmin() ? 'flex' : 'none';
     if ($('settings-modal')) $('settings-modal').classList.add('active');
   };
@@ -36254,6 +36676,8 @@ function bindUI() {
     if (scrollTransBusy) return;
     if (mode === 'net') {
       runScrollTransition(RETURN_LOBBY_META, () => { leaveNet(); goTo('lobby'); });
+    } else if (mode === 'solo') {
+      runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { goTo('solo-mode'); });
     } else {
       goHomeWithScroll();
     }
@@ -36421,7 +36845,7 @@ function bindUI() {
     setToggleBtn('btn-set-dmg', showDamageNumbers, '開', '關');
     setToggleBtn('btn-set-replay', koReplayOn, '開', '關');
     setToggleBtn('btn-set-dtap', doubleTapDash, '開', '關');
-    setToggleBtn('btn-set-fs', isFullscreenActive(), '開', '關');
+    setToggleBtn('btn-set-fs', isFullscreen(), '退出', '開啟');
     syncFullscreenUi();
     setToggleBtn('btn-train-heal', trainAutoHeal, '開', '關');
     setToggleBtn('btn-train-mp', trainAutoMp, '開', '關');
@@ -36456,7 +36880,7 @@ function bindUI() {
     if (mode === 'net' && netOnline) sendNetMsg(packLocalState());
     runScrollTransition({ seal:'止', title:'對戰暫停', sub:'BATTLE PAUSED', rotMatch:true }, () => {
       if (!paused || currentScreen !== 'play') return;
-      syncAllOptionUi();
+      try { syncAllOptionUi(); } catch (err) { console.error(err); }
       $('pause-modal').classList.add('active');
       if ($('pause-scroll')) $('pause-scroll').scrollTop = 0;
       $('pause-sub').textContent = mode === 'train' ? '演武場暫停中，可隨時調整設定或離開。' : '對戰設定調整（解除後倒數 3 秒續戰）';
@@ -36485,7 +36909,7 @@ function bindUI() {
     resetRound(false, false);
   });
   $('btn-exit-train').addEventListener('click', () => { playSfx('ui'); paused = false; resumeCdMs = 0; goTo('pick'); });
-  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) { paused = false; resumeCdMs = 0; enterNetRoom(); } else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { paused = false; resumeCdMs = 0; goTo('home'); openFunHubModal(v); }); } else { paused = false; resumeCdMs = 0; goTo('pick'); } });
+  $('btn-pause-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) { paused = false; resumeCdMs = 0; enterNetRoom(); } else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { paused = false; resumeCdMs = 0; openFunHubModal(v); }); } else { paused = false; resumeCdMs = 0; goTo('pick'); } });
   $('btn-pause-home').addEventListener('click', () => { goHomeWithScroll(() => { paused = false; resumeCdMs = 0; }); });
   $('train-ai-mode').addEventListener('change', e => { trainAiMode = e.target.value; if (trainAiMode === 'cpu' || trainAiMode === 'ghost') { p1.hp = p1.maxHp; p1.hpTrail = p1.maxHp; p2.hp = p2.maxHp; p2.hpTrail = p2.maxHp; } });
   $('train-opp-char').addEventListener('change', e => { p2PickIdx = Number(e.target.value); playSfx('ui'); resetRound(false, false); });
@@ -36578,7 +37002,7 @@ function bindUI() {
     }
     resetRound(false);
   });
-  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { goTo('home'); openFunHubModal(v); }); } else goTo('pick'); });
+  $('btn-over-pick').addEventListener('click', () => { playSfx('ui'); const wasFun = funMode; if (mode === 'net' && netOnline) enterNetRoom(); else if (wasFun) { const v = wasFun === 'naiwaBoss' ? 'naiwa' : wasFun === 'lanternDomain' ? 'domain' : 'fireball'; runScrollTransition({ seal:'遊', title:'娛樂模式', sub:'ARCADE PARTY' }, () => { openFunHubModal(v); }); } else goTo('pick'); });
   $('btn-over-home').addEventListener('click', () => { goHomeWithScroll(); });
   if ($('btn-rc-retry')) $('btn-rc-retry').addEventListener('click', () => {
     playSfx('ui');
@@ -37021,20 +37445,25 @@ function bindUI() {
       }
       return;
     }
-    if ($('fun-hub-modal') && $('fun-hub-modal').classList.contains('active') && !$('fun-hub-modal').classList.contains('is-closing')) {
+    if ($('notice-modal') && $('notice-modal').classList.contains('active')) {
+      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); $('notice-modal').classList.remove('active'); }
+      return;
+    }
+    if (currentScreen === 'fun-hub') {
       if (e.code === 'Escape') {
         e.preventDefault();
         if (scrollTransBusy) return;
         if (activeFunHubView !== 'menu') { playSfx('ui'); setFunHubView('menu', 'back'); return; }
-        runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => {
-          closeFunHubModal(true);
-          openSoloModeModal('', true);
-        });
+        runScrollTransition({ seal:'戰', title:'單機對戰', sub:'SOLO DUEL' }, () => { goTo('solo-mode'); });
       }
       return;
     }
-    if ($('solo-mode-modal') && $('solo-mode-modal').classList.contains('active') && !$('solo-mode-modal').classList.contains('is-closing')) {
-      if (e.code === 'Escape') { e.preventDefault(); playSfx('ui'); closeSoloModeModal(); }
+    if (currentScreen === 'solo-mode') {
+      if (e.code === 'Escape') {
+        e.preventDefault();
+        if (scrollTransBusy) return;
+        goHomeWithScroll();
+      }
       return;
     }
     if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (currentScreen !== 'play' || (!lookupP1Dir(e.code) && !lookupP1Act(e.code)))) {
@@ -37273,14 +37702,16 @@ let lastWall = performance.now(), acc = 0;
 const STEP = 1000 / 60;
 
 let bootDismissed = false;
+let bootHasError = false;
 function dismissBootGuard() {
   window.__lfBooted = true;
-  if (bootDismissed) return;
+  if (bootDismissed || bootHasError) return;
   bootDismissed = true;
   const bg = $('boot-guard');
   if (bg) bg.remove();
 }
 function showBootError(msg) {
+  bootHasError = true;
   let bg = $('boot-guard');
   if (!bg) {
     bg = document.createElement('div');

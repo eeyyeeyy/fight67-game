@@ -554,42 +554,183 @@ body.perf-eco .slat.armed,body.perf-eco .slat.armed::before,body.perf-eco .slat.
   box-shadow:0 4px 0 #4a0a06,0 0 24px rgba(255,212,92,.98);
 }
 
-/* Solo Mode Choice Modal & Entertainment Hub Modal (v9.30) */
-#solo-mode-modal,#fun-hub-modal{position:fixed;inset:0;z-index:262}
-#solo-mode-modal .modal-card{max-width:min(520px,94vw)}
-#fun-hub-modal .modal-card{max-width:min(620px,95vw);max-height:90dvh}
-.solo-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0}
+/* Beautified Moonlit Lacquer Solo Mode Choice & Entertainment Hub Modals (v9.31) */
+#solo-mode-modal,#fun-hub-modal{
+  position:fixed;inset:0;z-index:262;
+  background:radial-gradient(ellipse at 50% 45%,rgba(28,12,18,.68),rgba(6,3,10,.86));
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+#solo-mode-modal .modal-card{
+  position:relative;max-width:min(620px,94vw);width:100%;padding:0;gap:0;
+  border:1.5px solid rgba(242,210,136,.78);border-radius:11px;
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(242,182,82,.20) 0%,rgba(24,13,20,0) 62%),
+    repeating-linear-gradient(90deg,rgba(242,210,136,.024) 0 1px,transparent 1px 42px),
+    linear-gradient(180deg,rgba(29,17,24,.985) 0%,rgba(13,8,15,.995) 100%);
+  box-shadow:0 22px 58px rgba(0,0,0,.92),0 0 38px rgba(207,163,86,.18),inset 0 1px 0 rgba(255,244,205,.26);
+}
+#solo-mode-modal .modal-card::before,#solo-mode-modal .modal-card::after{
+  content:"";position:absolute;left:18px;right:18px;height:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(242,210,136,.65),transparent);
+}
+#solo-mode-modal .modal-card::before{top:6px}
+#solo-mode-modal .modal-card::after{bottom:6px}
+#fun-hub-modal .modal-card{
+  position:relative;max-width:min(650px,95vw);max-height:90dvh;padding:0;gap:0;
+  border:1.5px solid rgba(255,178,92,.78);border-radius:11px;
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(255,118,46,.22) 0%,rgba(24,13,20,0) 60%),
+    linear-gradient(180deg,rgba(31,17,24,.985) 0%,rgba(13,8,15,.995) 100%);
+  box-shadow:0 22px 58px rgba(0,0,0,.92),0 0 38px rgba(255,120,52,.20),inset 0 1px 0 rgba(255,244,205,.24);
+}
+.sm-head{
+  position:relative;padding:15px 44px 11px;text-align:center;flex:none;
+  border-bottom:1px solid rgba(242,210,136,.24);
+  background:linear-gradient(180deg,rgba(136,28,24,.28),rgba(20,11,18,0));
+}
+.sm-kicker{
+  display:block;font-family:var(--font-en);font-size:10.5px;font-weight:700;
+  letter-spacing:.30em;color:var(--gold-hi);opacity:.82;text-transform:uppercase;margin-bottom:2px;
+}
+.sm-title-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.sm-title-row i{
+  display:block;width:44px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(242,210,136,.82));
+}
+.sm-title-row i.r{background:linear-gradient(90deg,rgba(242,210,136,.82),transparent)}
+.sm-head h3{
+  margin:0;font-family:var(--font-serif);font-size:clamp(20px,3.6vh,26px);font-weight:800;
+  letter-spacing:.22em;padding-left:.22em;
+  background:linear-gradient(180deg,#fff9ea 0%,#f4d284 68%,#c98c2e 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.9));
+}
+.sm-head p{margin:3px 0 0;font-size:11.5px;color:#d6c6ab;letter-spacing:.06em}
+.sm-close-x{
+  position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:6px;
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--gold-hi);
+  background:rgba(36,20,27,.86);border:1px solid rgba(216,168,74,.48);
+  transition:background .14s ease,border-color .14s ease,color .14s ease;
+}
+.sm-close-x:hover{background:var(--vermilion);border-color:#ffe49c;color:#fff}
+.sm-body{padding:14px 16px 12px;flex:1 1 auto;min-height:0;overflow-y:auto}
+
+.solo-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .solo-pick-card{
-  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
-  padding:14px 14px 13px;border-radius:7px;text-align:left;
-  background:linear-gradient(170deg,rgba(44,22,28,.95),rgba(17,10,16,.97));
-  border:1.5px solid rgba(216,168,74,.52);
-  box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,196,.16);
-  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:stretch;gap:9px;
+  padding:15px 15px 12px;border-radius:9px;text-align:left;
+  background:
+    radial-gradient(ellipse at 14% 0%,rgba(120,192,235,.16) 0%,rgba(22,20,30,0) 60%),
+    linear-gradient(168deg,rgba(31,26,38,.96) 0%,rgba(15,12,21,.98) 100%);
+  border:1.5px solid rgba(216,184,116,.52);
+  box-shadow:0 10px 26px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,246,216,.20);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s ease,box-shadow .16s ease;
+}
+.solo-pick-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2.5px;
+  background:linear-gradient(90deg,transparent,rgba(242,210,136,.92),rgba(130,224,230,.65),transparent);
 }
 .solo-pick-card:hover{
-  transform:translateY(-3px);border-color:var(--gold-hi);
-  box-shadow:0 12px 26px rgba(0,0,0,.70),0 0 20px rgba(242,210,136,.24);
+  transform:translateY(-4px);border-color:#ffe8a4;
+  box-shadow:0 16px 32px rgba(0,0,0,.78),0 0 26px rgba(242,210,136,.28),inset 0 1px 0 rgba(255,250,224,.36);
 }
 .solo-pick-card.is-fun{
-  background:linear-gradient(170deg,rgba(78,26,24,.95),rgba(22,10,18,.98));
-  border-color:rgba(255,156,78,.68);
+  background:
+    radial-gradient(ellipse at 86% 0%,rgba(255,112,38,.28) 0%,rgba(36,15,20,0) 62%),
+    linear-gradient(168deg,rgba(62,21,24,.96) 0%,rgba(20,10,16,.99) 100%);
+  border-color:rgba(255,158,76,.72);
 }
-.solo-pick-card.is-fun:hover{border-color:#ffe494;box-shadow:0 12px 26px rgba(0,0,0,.72),0 0 24px rgba(255,120,52,.34)}
-.sp-icon{
-  width:38px;height:38px;border-radius:6px;display:grid;place-items:center;
-  font-family:var(--font-serif);font-size:20px;font-weight:900;
-  background:linear-gradient(145deg,#d93024,#7c140e);color:#fff6e2;
-  border:1.5px solid #ffe49c;
+.solo-pick-card.is-fun::before{
+  background:linear-gradient(90deg,transparent,#ff6e36,#ffe698,#ff6e36,transparent);
 }
-.solo-pick-card.is-fun .sp-icon{background:linear-gradient(145deg,#ff8c32,#b82218)}
-.solo-pick-card strong{font-family:var(--font-serif);font-size:18px;color:#fff7e2;letter-spacing:.12em}
-.solo-pick-card p{margin:0;font-size:12px;line-height:1.55;color:#dfd0b4;text-align:left}
-.sp-badge{
-  margin-top:auto;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;
-  background:rgba(207,163,86,.18);border:1px solid rgba(242,210,136,.48);color:var(--gold-hi);
+.solo-pick-card.is-fun:hover{
+  border-color:#ffe8a4;
+  box-shadow:0 16px 32px rgba(0,0,0,.80),0 0 30px rgba(255,112,42,.38),inset 0 1px 0 rgba(255,244,205,.36);
 }
-.solo-pick-card.is-fun .sp-badge{background:rgba(255,120,52,.22);border-color:#ffbe6b;color:#ffe69b}
+.sp-wm{
+  position:absolute;right:-6px;bottom:14px;pointer-events:none;z-index:0;
+  font-family:var(--font-serif);font-size:94px;font-weight:900;line-height:1;
+  color:rgba(242,210,136,.06);transform:rotate(-8deg);
+  transition:transform .22s ease,color .22s ease;
+}
+.solo-pick-card.is-fun .sp-wm{color:rgba(255,140,62,.09)}
+.solo-pick-card:hover .sp-wm{transform:rotate(-4deg) scale(1.06);color:rgba(242,210,136,.11)}
+.solo-pick-card.is-fun:hover .sp-wm{color:rgba(255,154,72,.15)}
+
+.sp-card-top{position:relative;z-index:1;display:flex;align-items:center;gap:11px}
+.sp-crest{
+  position:relative;width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:20px;font-weight:900;color:#fff8e4;
+  background:radial-gradient(circle at 34% 30%,#4e6282,#1e2738 72%,#0e121c);
+  border:2px solid var(--gold-hi);
+  box-shadow:0 4px 14px rgba(0,0,0,.72),0 0 14px rgba(242,210,136,.28),inset 0 1px 2px rgba(255,248,220,.45);
+}
+.sp-crest::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;
+  border:1px solid rgba(255,232,168,.38);pointer-events:none;
+}
+.solo-pick-card.is-fun .sp-crest{
+  background:radial-gradient(circle at 34% 30%,#ff983c,#b52016 70%,#480908);
+  border-color:#ffe89c;
+  box-shadow:0 4px 14px rgba(0,0,0,.72),0 0 18px rgba(255,112,42,.52),inset 0 1px 2px rgba(255,248,220,.50);
+}
+.sp-head-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.sp-head-txt strong{font-family:var(--font-serif);font-size:19px;font-weight:800;color:#fff8e8;letter-spacing:.14em;line-height:1.15}
+.sp-head-txt small{font-family:var(--font-en);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--gold-hi);opacity:.80;text-transform:uppercase}
+.sp-pill{
+  position:relative;z-index:1;align-self:flex-start;flex:none;
+  padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.04em;
+  background:rgba(207,163,86,.18);border:1px solid rgba(242,210,136,.52);color:#ffeab0;
+}
+.solo-pick-card.is-fun .sp-pill{
+  background:linear-gradient(180deg,rgba(232,68,42,.88),rgba(148,24,18,.92));
+  border-color:#ffe598;color:#fff8e0;box-shadow:0 0 10px rgba(255,104,48,.48);
+}
+.solo-pick-card p{
+  position:relative;z-index:1;margin:0;font-size:12px;line-height:1.58;color:#e4d6bc;text-align:left;
+}
+.sp-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px}
+.sp-chips span{
+  padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:700;
+  background:rgba(0,0,0,.34);border:1px solid rgba(216,168,74,.28);color:#eadbc0;
+}
+.solo-pick-card.is-fun .sp-chips span{border-color:rgba(255,172,92,.36);color:#ffe2b5}
+.sp-enter-bar{
+  position:relative;z-index:1;margin-top:auto;padding-top:9px;
+  border-top:1px solid rgba(242,210,136,.20);
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-serif);font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--gold-hi);
+}
+.solo-pick-card.is-fun .sp-enter-bar{color:#ffcf78;border-top-color:rgba(255,156,78,.28)}
+.sp-enter-bar em{font-style:normal;transition:transform .16s ease}
+.solo-pick-card:hover .sp-enter-bar em{transform:translateX(4px)}
+
+.solo-modal-foot{
+  flex:none;display:flex;align-items:center;justify-content:center;
+  padding:9px 16px 12px;border-top:1px solid rgba(216,168,74,.20);
+  background:rgba(8,5,11,.46);
+}
+.solo-modal-foot .btn-wood{width:auto;min-width:168px;min-height:34px;padding:5px 20px;font-size:13px}
+
+@media (max-height:540px){
+  #solo-mode-modal .modal-card{max-width:min(640px,92vw)}
+  .sm-head{padding:8px 40px 7px}
+  .sm-kicker{display:none}
+  .sm-head h3{font-size:19px}
+  .sm-head p{font-size:10.5px;margin-top:1px}
+  .sm-close-x{top:7px;right:9px;width:26px;height:26px;font-size:12px}
+  .sm-body{padding:8px 12px}
+  .solo-pick-grid{gap:9px}
+  .solo-pick-card{padding:10px 12px 9px;gap:6px}
+  .sp-crest{width:34px;height:34px;font-size:16px}
+  .sp-head-txt strong{font-size:16px}
+  .solo-pick-card p{font-size:11px;line-height:1.42}
+  .sp-chips span{font-size:9.5px;padding:1px 6px}
+  .sp-enter-bar{padding-top:6px;font-size:12px}
+  .solo-modal-foot{padding:6px 12px 8px}
+  .solo-modal-foot .btn-wood{min-height:30px;font-size:12px;padding:3px 16px}
+}
 
 .fun-card{
   display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:7px;text-align:left;
@@ -2763,14 +2904,73 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 .sd-close-btn:hover{background:var(--vermilion);color:#fff;border-color:#ffe494}
 
 .sd-main-tabs{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 6px;flex:none;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:8px 0 6px;flex:none;
   padding:3px;border-radius:5px;background:rgba(12,7,14,.86);border:1px solid rgba(216,168,74,.38);
 }
 .sd-main-tabs button{
-  padding:6px 4px;min-height:33px;border-radius:4px;
-  font-size:12px;font-weight:800;color:var(--paper-dim);
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:.04em;
+  padding:6px 2px;min-height:33px;border-radius:4px;
+  font-size:11.5px;font-weight:800;color:var(--paper-dim);
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;letter-spacing:.02em;white-space:nowrap;
 }
+
+/* Global Server-Wide Chat Room inside Social Drawer (v9.31 — 100-Msg Rolling Window) */
+.gc-top-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 8px;border-radius:5px;flex:none;
+  background:rgba(12,7,14,.62);border:1px solid rgba(216,168,74,.24);
+  font-size:10.5px;color:var(--paper-dim);
+}
+.gc-top-strip b{color:var(--gold-hi)}
+.gc-list{display:flex;flex-direction:column;gap:8px;padding:2px 0 4px}
+.gc-msg{display:flex;align-items:flex-start;gap:8px;text-align:left}
+.gc-msg.is-mine{flex-direction:row-reverse;text-align:right}
+.gc-av{flex:none;cursor:pointer;transition:transform .12s ease}
+.gc-av:hover{transform:scale(1.06)}
+.gc-col{display:flex;flex-direction:column;gap:3px;max-width:78%;min-width:0}
+.gc-msg.is-mine .gc-col{align-items:flex-end}
+.gc-meta{
+  display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  font-size:10.5px;line-height:1.15;
+}
+.gc-msg.is-mine .gc-meta{justify-content:flex-end}
+.gc-name{
+  font-family:var(--font-serif);font-size:12px;font-weight:800;color:#ffe6a6;
+  cursor:pointer;
+}
+.gc-name:hover{text-decoration:underline}
+.gc-msg.is-mine .gc-name{color:#8bf6e8}
+.gc-time{font-size:9.5px;color:rgba(197,179,150,.72);font-variant-numeric:tabular-nums}
+.gc-bubble{
+  padding:6px 10px;border-radius:2px 10px 10px 10px;
+  font-size:12.5px;line-height:1.45;color:#f7edd9;word-break:break-word;
+  background:linear-gradient(180deg,rgba(42,27,36,.92),rgba(24,15,22,.96));
+  border:1px solid rgba(216,168,74,.34);
+  box-shadow:0 3px 10px rgba(0,0,0,.38);
+}
+.gc-msg.is-mine .gc-bubble{
+  border-radius:10px 2px 10px 10px;text-align:left;
+  background:linear-gradient(180deg,rgba(30,96,92,.82),rgba(18,52,56,.92));
+  border-color:rgba(90,217,202,.52);color:#ecfffd;
+}
+.sd-chat-dock{
+  display:none;flex:none;flex-direction:column;gap:5px;
+  padding-top:7px;margin-top:6px;border-top:1px solid rgba(216,168,74,.32);
+}
+.sd-chat-dock.active{display:flex}
+.sd-chat-bar{display:flex;align-items:center;gap:6px}
+.sd-chat-inp{
+  flex:1;min-width:0;min-height:34px;padding:5px 10px;border-radius:5px;
+  background:#110a10;border:1px solid rgba(216,168,74,.52);color:#fff6e2;font-size:12.5px;outline:none;
+}
+.sd-chat-inp:focus{border-color:var(--gold-hi)}
+.sd-chat-send{width:auto!important;min-height:34px!important;padding:4px 12px!important;font-size:12.5px!important;flex:none}
+.sd-chat-login-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 9px;border-radius:5px;
+  background:rgba(28,36,52,.78);border:1px solid rgba(138,196,255,.45);
+  font-size:11.5px;color:#e6f2ff;
+}
+.sd-chat-login-bar .btn-wood{width:auto;min-height:28px;padding:3px 10px;font-size:11.5px}
 .sd-main-tabs button.active{
   background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a100c;
 }
@@ -3012,7 +3212,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
     <div class="brand-row">
       <div class="title-mark" aria-hidden="true"></div>
       <div class="brand-text">
-        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.30</span>
+        <span class="kicker" id="home-ver-kicker" role="button" tabindex="0" title="點擊查看更新日誌">LANTERN ARENA · 水墨格鬥 v9.31</span>
         <div class="title-wrap">
           <h1>燈籠擂台</h1>
           <span class="hanko" aria-hidden="true">武</span>
@@ -3797,7 +3997,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         <button type="button" class="act-btn is-dash" id="btn-dash" data-act="dash">衝刺<small id="lbl-dash">I</small><span class="cd-mask" id="dash-cd"></span></button>
         <button type="button" class="act-btn is-skill" id="btn-skill" data-act="skill">技能<small id="lbl-skill">K</small><span class="cd-mask" id="skill-cd"></span></button>
         <button type="button" class="act-btn is-normal" id="btn-normal" data-act="normal">普攻<small id="lbl-normal">J</small></button>
-        <button type="button" class="act-btn is-super" id="btn-super" data-act="super"><span id="txt-super">必殺</span><small id="lbl-super">O</small></button>
+        <button type="button" class="act-btn is-super" id="btn-super" data-act="super"><span id="txt-super">必殺</span><small id="lbl-super">O</small><span class="cd-mask" id="super-cd"></span></button>
       </div>
     </div>
   </div>
@@ -4036,6 +4236,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
 
   <div class="sd-main-tabs" role="tablist" aria-label="社群分頁">
     <button type="button" class="active" data-sd-tab="friends">好友<i class="badge-dot hidden" id="fr-online-cnt">0</i></button>
+    <button type="button" data-sd-tab="chat">聊天室<i class="badge-dot hidden" id="sd-chat-badge">0</i></button>
     <button type="button" data-sd-tab="leaderboard">排行榜</button>
     <button type="button" data-sd-tab="ghost">影子分身</button>
   </div>
@@ -4048,6 +4249,16 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 
   <div class="sd-scroll" id="fr-body"></div>
+  <div class="sd-chat-dock" id="sd-chat-dock" aria-label="全服聊天輸入列">
+    <div class="sd-chat-bar" id="sd-chat-bar">
+      <input type="text" id="gc-inp" class="sd-chat-inp" maxlength="120" enterkeyhint="send" placeholder="輸入全服聊天訊息（最多 120 字）…" autocomplete="off" aria-label="全服聊天訊息">
+      <button type="button" class="btn-wood jade sd-chat-send" id="btn-gc-send">送出</button>
+    </div>
+    <div class="sd-chat-login-bar" id="sd-chat-login-bar" style="display:none">
+      <span>💬 登入 Google 即可在全服聊天室發言</span>
+      <button type="button" class="btn-wood jade" id="btn-gc-login">登入</button>
+    </div>
+  </div>
 </aside>
 
 <!-- ===== Ghost Clone Detailed DNA & Share Code Modal (點進去查看影子分身詳細數值) ===== -->
@@ -4064,41 +4275,68 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   </div>
 </div>
 
-<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v9.30) ===== -->
+<!-- ===== Solo Mode Choice Modal (一般對戰 vs 娛樂模式, v9.31 Beautified) ===== -->
 <div class="modal" id="solo-mode-modal" aria-label="單機模式選擇">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3>單機對戰</h3>
-      <p>選擇正統武者對決，或進入創意規則的娛樂模式</p>
+    <div class="sm-head">
+      <button type="button" class="sm-close-x" id="btn-solo-modal-x" aria-label="關閉">✕</button>
+      <span class="sm-kicker">SOLO ARENA · 單機模式</span>
+      <div class="sm-title-row"><i aria-hidden="true"></i><h3>單機對戰</h3><i class="r" aria-hidden="true"></i></div>
+      <p>擇一道場入口：正統武道三戰兩勝，或趣味規則創意對決</p>
     </div>
-    <div class="solo-pick-grid">
-      <button type="button" class="solo-pick-card" id="btn-solo-normal">
-        <span class="sp-icon" aria-hidden="true">武</span>
-        <strong>一般對戰</strong>
-        <p>三戰兩勝正統格鬥，自選四位武者、五段電腦難度或影子分身與四大場景。</p>
-        <span class="sp-badge">⚔ 完整招式 · 計入成就</span>
-      </button>
-      <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
-        <span class="sp-icon" aria-hidden="true">炎</span>
-        <strong>娛樂模式</strong>
-        <p>特殊規則創意對決！首發開放阿焰專屬《炎龍對波》，一擊必殺、彈反加速反彈波與業火縮圈。</p>
-        <span class="sp-badge">🔥 首發：炎龍對波</span>
-      </button>
+    <div class="sm-body">
+      <div class="solo-pick-grid">
+        <button type="button" class="solo-pick-card" id="btn-solo-normal">
+          <span class="sp-wm" aria-hidden="true">武</span>
+          <div class="sp-card-top">
+            <span class="sp-crest" aria-hidden="true">武</span>
+            <div class="sp-head-txt">
+              <strong>一般對戰</strong>
+              <small>ORTHODOX DUEL</small>
+            </div>
+            <span class="sp-pill">計入成就</span>
+          </div>
+          <p>正統三戰兩勝水墨格鬥，完整連段、技能與奧義攻防，自由搭配難度與場景。</p>
+          <div class="sp-chips">
+            <span>⚔ 四武者自選</span><span>🤖 五段AI／分身</span><span>🏯 四大場景</span>
+          </div>
+          <div class="sp-enter-bar"><span>選擇武者出陣</span><em>▸</em></div>
+        </button>
+
+        <button type="button" class="solo-pick-card is-fun" id="btn-solo-fun">
+          <span class="sp-wm" aria-hidden="true">炎</span>
+          <div class="sp-card-top">
+            <span class="sp-crest" aria-hidden="true">炎</span>
+            <div class="sp-head-txt">
+              <strong>娛樂模式</strong>
+              <small>ARCADE PARTY</small>
+            </div>
+            <span class="sp-pill">🔥 首發</span>
+          </div>
+          <p>打破常規的趣味對決！首發阿焰專屬《炎龍對波》，一擊必殺、彈反加速與業火縮圈。</p>
+          <div class="sp-chips">
+            <span>🔥 炎龍對波</span><span>⚡ 一擊必殺</span><span>🛡 防龜縮圈</span>
+          </div>
+          <div class="sp-enter-bar"><span>進入娛樂遊廊</span><em>▸</em></div>
+        </button>
+      </div>
     </div>
-    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
-      <button type="button" class="btn-wood" id="btn-solo-modal-close">返回主選單</button>
+    <div class="solo-modal-foot">
+      <button type="button" class="btn-wood" id="btn-solo-modal-close">← 返回主選單</button>
     </div>
   </div>
 </div>
 
-<!-- ===== Entertainment Mode Hub Modal (娛樂遊廊, v9.30) ===== -->
+<!-- ===== Entertainment Mode Hub Modal (娛樂遊廊, v9.31) ===== -->
 <div class="modal" id="fun-hub-modal" aria-label="娛樂模式選擇">
   <div class="modal-card">
-    <div class="modal-head">
-      <h3>🎪 娛樂模式</h3>
+    <div class="sm-head">
+      <button type="button" class="sm-close-x" id="btn-fun-hub-x" aria-label="關閉">✕</button>
+      <span class="sm-kicker">ARCADE PARTY · 娛樂遊廊</span>
+      <div class="sm-title-row"><i aria-hidden="true"></i><h3>娛樂模式</h3><i class="r" aria-hidden="true"></i></div>
       <p>趣味特殊規則競技場 · 之後將持續擴充更多玩法</p>
     </div>
-    <div class="modal-scroll">
+    <div class="modal-scroll sm-body" style="display:flex;flex-direction:column;gap:9px">
       <div class="fun-card">
         <div class="fun-card-head">
           <strong>🔥 炎龍對波（阿焰專屬）</strong>
@@ -4106,7 +4344,8 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         </div>
         <div class="fun-tag-row">
           <span class="fun-tag">僅用 炎龍 O / 防禦 L / 投擲 U</span>
-          <span class="fun-tag">2 發自動補彈</span>
+          <span class="fun-tag">2 發補彈 (1.35s)</span>
+          <span class="fun-tag">單發冷卻 1s</span>
           <span class="fun-tag">3 格脆盾不回盾</span>
           <span class="fun-tag">彈反加速反彈波</span>
           <span class="fun-tag">S+O 慢速巨波</span>
@@ -4114,7 +4353,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         </div>
         <div class="fun-rules">
           <div><b>被炎龍直擊</b>：立即一擊必殺（1 Hit KO）</div>
-          <div><b>精準彈反 L</b>：金紅加速反彈波＋回 1 盾 1 彈</div>
+          <div><b>精準彈反 L</b>：金紅加速反彈波＋重置冷卻並回 1 盾 1 彈</div>
           <div><b>過肩摔 U</b>：不致死，震碎敵 2 盾＋自回 1 盾</div>
           <div><b>下蹲＋O</b>：慢速巨炎龍，可吞噬一般平波</div>
         </div>
@@ -4145,7 +4384,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
         <div class="fun-soon-item"><b>🌪️ 狂亂擂台</b>每 8 秒全場隨機天災（後續更新）</div>
       </div>
     </div>
-    <div class="over-actions" style="padding-top:4px;border-top:1px solid rgba(216,168,74,.22)">
+    <div class="solo-modal-foot">
       <button type="button" class="btn-wood" id="btn-fun-hub-back">← 返回單機選單</button>
     </div>
   </div>
@@ -4156,7 +4395,7 @@ body.perf-eco .av-ring.fr-prism,body.perf-eco .av-ring.fr-god{animation:none}
   <div class="modal-card">
     <div class="modal-head">
       <h3>更新日誌</h3>
-      <p id="cl-sub">目前版本 v9.30 · 收錄 v1.0 ～ v9.30 共 54 個歷代版本紀錄</p>
+      <p id="cl-sub">目前版本 v9.31 · 收錄 v1.0 ～ v9.31 共 55 個歷代版本紀錄</p>
     </div>
     <div class="modal-scroll" id="cl-scroll">
       <div class="cl-list" id="cl-list"></div>
@@ -4198,9 +4437,18 @@ const FIREBASE_CONFIG = {
   measurementId: "G-ZLBP7NRP2Y"
 };
 const FIREBASE_SDK_VER = '10.13.2';
-const GAME_VERSION = 'v9.30';
+const GAME_VERSION = 'v9.31';
 const CHANGELOG_SEEN_KEY = 'lantern-fighters-seen-ver';
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v9.31',
+    title: '單機模式選擇介面漆金和風大美化、炎龍對波節奏冷卻微調與右側社群「全服聊天室」登場',
+    items: [
+      { tag: 'opt', text: '全面重製「單機對戰（一般對戰 ／ 娛樂模式）」與「娛樂遊廊」彈窗視覺：加入和風漆金角框、雙色冷暖聚光（墨藍月金 vs 炙焰朱紅）、浮雕書法水印、雙環印章徽記與底部引導條，並修正手機橫屏底部按鈕偏左裁切排版。' },
+      { tag: 'opt', text: '微調娛樂模式《🔥 炎龍對波》施放節奏：單發自動補彈由 0.85 秒略微拉長至 1.35 秒，並新增 1.0 秒單發微冷卻（含必殺鍵即時冷卻遮罩），精準彈反成功時立即重置冷卻並補 1 盾 1 彈，攻防博弈更扎實！' },
+      { tag: 'new', text: '右側社群拉頁新增「💬 全服聊天室」分頁（即時同步、自動僅保留最新 100 則並清除更早訊息）：每則訊息完整標註發訊者頭像（含限定光環框）、武者名號與時間戳記，點擊頭像／名號即可展開對方的武者名片！' }
+    ]
+  },
   {
     ver: 'v9.30',
     title: '單機娛樂模式《炎龍對波》、演武連段試煉解鎖異色獎勵、四聖制霸成就與連段介面零遮擋重製',
@@ -6858,6 +7106,7 @@ function ensureFirebaseReady() {
       fbAuth.getRedirectResult().catch(err => {
         if (err && err.message) { cloudLastErr = err.message; syncAccountUi(); }
       });
+      if (typeof startGlobalChatListener === 'function') startGlobalChatListener();
       return true;
     })
     .catch(err => {
@@ -7703,8 +7952,14 @@ function syncHomeAvatarUi() {
 
   // Unread incoming friend request badge + online friends count
   const reqCnt = socialInRequests.length;
+  const chatBadge = $('sd-chat-badge');
+  if (chatBadge) {
+    chatBadge.textContent = globalChatUnread > 99 ? '99+' : String(globalChatUnread);
+    chatBadge.classList.toggle('hidden', globalChatUnread <= 0);
+  }
+  const totalHandleDot = reqCnt + globalChatUnread;
   const sdDot = $('sd-handle-dot');
-  if (sdDot) { sdDot.textContent = String(reqCnt); sdDot.classList.toggle('hidden', reqCnt <= 0); }
+  if (sdDot) { sdDot.textContent = totalHandleDot > 99 ? '99+' : String(totalHandleDot); sdDot.classList.toggle('hidden', totalHandleDot <= 0); }
   const rb = $('fr-req-cnt');
   if (rb) { rb.textContent = String(reqCnt); rb.classList.toggle('hidden', reqCnt <= 0); }
   let onCnt = 0;
@@ -7870,6 +8125,8 @@ async function startSocialRuntime() {
     if (cloudUser && !rtdbConnected) updateRealtimePresence(false);
   }, 55000);
   updateRealtimePresence(false);
+  stopGlobalChatListener();
+  startGlobalChatListener();
 
   // 2) Friends List real-time listener
   try {
@@ -8590,6 +8847,263 @@ function renderProfileModal() {
   }
 }
 
+
+// ---- Global Server-Wide Chat Room (v9.31: Real-time RTDB + Firestore Fallback, Auto-Prunes to 100 Msgs!) ----
+const GLOBAL_CHAT_MAX = 100;
+let globalChatMsgs = []; // [{ id, uid, name, avatarType, photoURL, titleTier, equippedFrame, favChar, text, ts }]
+let globalChatBackend = 'none'; // 'rtdb' | 'firestore' | 'none'
+let globalChatStatus = '尚未連線全服聊天室';
+let globalChatUnread = 0;
+let _gcUnsub = null;
+let _gcInitLoaded = false;
+let _gcLastSeenId = '';
+let _gcLastSendAt = 0;
+
+function formatGlobalChatTime(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '剛剛';
+  const d = new Date(n);
+  const now = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  if (sameDay) return `${hh}:${mm}`;
+  const mo = String(d.getMonth() + 1).padStart(2, '0');
+  const dy = String(d.getDate()).padStart(2, '0');
+  return `${mo}/${dy} ${hh}:${mm}`;
+}
+
+function stopGlobalChatListener() {
+  if (_gcUnsub) { try { _gcUnsub(); } catch (e) {} _gcUnsub = null; }
+  globalChatBackend = 'none';
+}
+
+function applyGlobalChatSnapshot(rawList) {
+  const sorted = rawList
+    .filter(m => m && typeof m.text === 'string' && m.text.trim())
+    .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id).localeCompare(String(b.id)))
+    .slice(-GLOBAL_CHAT_MAX);
+
+  const prevLastId = _gcLastSeenId;
+  const newLast = sorted.length ? sorted[sorted.length - 1] : null;
+  const viewingChat = isSocialDrawerOpen() && activeDrawerTab === 'chat';
+
+  if (!_gcInitLoaded) {
+    _gcInitLoaded = true;
+    _gcLastSeenId = newLast ? newLast.id : '';
+  } else if (newLast && newLast.id !== prevLastId) {
+    if (!viewingChat) {
+      let added = 0;
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        if (sorted[i].id === prevLastId) break;
+        if (!(cloudUser && sorted[i].uid === cloudUser.uid)) added += 1;
+      }
+      if (added > 0) globalChatUnread = Math.min(99, globalChatUnread + added);
+    }
+    _gcLastSeenId = newLast.id;
+  }
+
+  globalChatMsgs = sorted;
+  syncHomeAvatarUi();
+  if (viewingChat) renderGlobalChatMessages(false);
+}
+
+function startGlobalChatFirestoreFallback() {
+  stopGlobalChatListener();
+  if (!fbDb) {
+    globalChatStatus = isAuthHostedProto() ? '雲端聊天初始化中…' : '需以 HTTPS 網址開啟才可連線全服聊天室';
+    return;
+  }
+  try {
+    globalChatBackend = 'firestore';
+    globalChatStatus = '☁ 全服雲端同步（保留最新 100 則）';
+    const q = fbDb.collection('globalChat').orderBy('ts', 'desc').limit(GLOBAL_CHAT_MAX);
+    const unsub = q.onSnapshot(snap => {
+      const list = [];
+      snap.forEach(doc => {
+        const d = doc.data() || {};
+        list.push({ id: doc.id, ...d });
+      });
+      applyGlobalChatSnapshot(list);
+    }, err => {
+      globalChatStatus = cloudUser ? '⚠ 聊天室讀取受限（請確認 Firebase 安全規則）' : '🔒 請先登入 Google 帳號以連線全服聊天室';
+      if (isSocialDrawerOpen() && activeDrawerTab === 'chat') renderGlobalChatMessages(false);
+    });
+    _gcUnsub = unsub;
+  } catch (e) {
+    globalChatBackend = 'none';
+    globalChatStatus = '聊天室連線失敗';
+  }
+}
+
+function startGlobalChatListener() {
+  if (_gcUnsub) return;
+  if (!isAuthHostedProto() || !hasFirebaseCfg()) {
+    globalChatStatus = '需以 HTTPS 網址開啟才可連線全服聊天室';
+    return;
+  }
+  if (fbRtdb) {
+    try {
+      globalChatBackend = 'rtdb';
+      globalChatStatus = '⚡ 全服即時連線（保留最新 100 則）';
+      const ref = fbRtdb.ref('globalChat/messages').orderByKey().limitToLast(GLOBAL_CHAT_MAX);
+      const cb = snap => {
+        const val = snap.val();
+        const list = [];
+        if (val && typeof val === 'object') {
+          Object.keys(val).forEach(k => {
+            const d = val[k];
+            if (d && typeof d === 'object') list.push({ id: k, ...d });
+          });
+        }
+        applyGlobalChatSnapshot(list);
+      };
+      const errCb = () => {
+        // If RTDB rule blocks globalChat, seamlessly fall back to Firestore globalChat!
+        startGlobalChatFirestoreFallback();
+      };
+      ref.on('value', cb, errCb);
+      _gcUnsub = () => { try { ref.off('value', cb); } catch (e) {} };
+      return;
+    } catch (e) {}
+  }
+  startGlobalChatFirestoreFallback();
+}
+
+async function pruneGlobalChatOldMessages() {
+  try {
+    if (globalChatBackend === 'rtdb' && fbRtdb) {
+      const snap = await fbRtdb.ref('globalChat/messages').orderByKey().once('value');
+      const val = snap.val();
+      if (!val || typeof val !== 'object') return;
+      const keys = Object.keys(val).sort();
+      if (keys.length > GLOBAL_CHAT_MAX) {
+        const excess = keys.slice(0, keys.length - GLOBAL_CHAT_MAX);
+        const updates = {};
+        excess.forEach(k => { updates[k] = null; });
+        await fbRtdb.ref('globalChat/messages').update(updates);
+      }
+    } else if (globalChatBackend === 'firestore' && fbDb) {
+      const snap = await fbDb.collection('globalChat').orderBy('ts', 'desc').get();
+      if (snap.size > GLOBAL_CHAT_MAX) {
+        const docs = snap.docs.slice(GLOBAL_CHAT_MAX);
+        await Promise.all(docs.map(d => d.ref.delete().catch(() => {})));
+      }
+    }
+  } catch (e) {}
+}
+
+async function sendGlobalChatMessage(rawText) {
+  const txt = String(rawText || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120);
+  if (!txt) return false;
+  if (!cloudUser) {
+    showToast('請先登入 Google 帳號才能在全服聊天室發言！', 2600);
+    openAccountModal();
+    return false;
+  }
+  const now = Date.now();
+  if (now - _gcLastSendAt < 1500) {
+    showToast('發言間隔稍快，請稍候 1 秒再送出！', 1600);
+    return false;
+  }
+  _gcLastSendAt = now;
+
+  if (!_gcUnsub) startGlobalChatListener();
+  const me = buildMyPublicProfileObj();
+  const payload = {
+    uid: cloudUser.uid,
+    name: me.name || '無名浪人',
+    avatarType: me.avatarType || 'auto',
+    photoURL: me.photoURL || '',
+    titleTier: clamp(me.titleTier || 0, 0, 4),
+    equippedFrame: me.equippedFrame || 'default',
+    favChar: clamp((me.stats && me.stats.favChar) || 0, 0, 3),
+    text: txt,
+    ts: now
+  };
+
+  try {
+    if (globalChatBackend === 'rtdb' && fbRtdb) {
+      const svTs = (window.firebase && window.firebase.database && window.firebase.database.ServerValue)
+        ? window.firebase.database.ServerValue.TIMESTAMP : now;
+      await fbRtdb.ref('globalChat/messages').push({ ...payload, ts: svTs });
+      pruneGlobalChatOldMessages();
+    } else if (fbDb) {
+      await fbDb.collection('globalChat').add(payload);
+      pruneGlobalChatOldMessages();
+    } else {
+      showToast('目前無法連線至雲端聊天伺服器。', 2400);
+      return false;
+    }
+    playSfx('ui');
+    renderGlobalChatMessages(true);
+    return true;
+  } catch (err) {
+    if (globalChatBackend === 'rtdb' && fbDb) {
+      try {
+        startGlobalChatFirestoreFallback();
+        await fbDb.collection('globalChat').add(payload);
+        pruneGlobalChatOldMessages();
+        playSfx('ui');
+        renderGlobalChatMessages(true);
+        return true;
+      } catch (e2) {}
+    }
+    showToast('送出失敗：請確認網路連線或 Firebase 資料庫安全規則。', 2800);
+    return false;
+  }
+}
+
+function renderGlobalChatMessages(forceScrollBottom = false) {
+  const body = $('fr-body');
+  if (!body || activeDrawerTab !== 'chat') return;
+  const nearBottom = forceScrollBottom || (body.scrollHeight - body.scrollTop - body.clientHeight < 90);
+  const myUid = cloudUser ? cloudUser.uid : '';
+
+  const listHtml = globalChatMsgs.length
+    ? globalChatMsgs.map(m => {
+        const isMine = !!(myUid && m.uid === myUid);
+        const avProf = {
+          name: m.name || '武者',
+          avatarType: m.avatarType || 'auto',
+          photoURL: m.photoURL || '',
+          titleTier: clamp(m.titleTier || 0, 0, 4),
+          equippedFrame: m.equippedFrame || 'default',
+          stats: { favChar: clamp(m.favChar || 0, 0, 3) }
+        };
+        const uidAttr = m.uid ? ` data-gc-uid="${escHtml(m.uid)}"` : '';
+        return `
+          <div class="gc-msg${isMine ? ' is-mine' : ''}">
+            <div class="gc-av"${uidAttr} title="點擊查看武者名片">${renderAvatarHtml(avProf, 'md')}</div>
+            <div class="gc-col">
+              <div class="gc-meta">
+                <span class="gc-name"${uidAttr}>${escHtml(m.name || '武者')}</span>
+                <span class="gc-time">${formatGlobalChatTime(m.ts)}</span>
+              </div>
+              <div class="gc-bubble">${escHtml(m.text)}</div>
+            </div>
+          </div>`;
+      }).join('')
+    : `<div class="fr-empty">🏮 全服聊天室目前尚無訊息<br>${cloudUser ? '成為第一位在燈籠擂台留言的武者吧！' : '登入 Google 帳號即可與全服武者即時聊天！'}</div>`;
+
+  body.innerHTML = `
+    <div class="gc-top-strip">
+      <span>${escHtml(globalChatStatus)}</span>
+      <b>${globalChatMsgs.length} / ${GLOBAL_CHAT_MAX} 則</b>
+    </div>
+    <div class="gc-list">${listHtml}</div>
+  `;
+  body.querySelectorAll('[data-gc-uid]').forEach(el => {
+    el.addEventListener('click', () => {
+      const uid = el.dataset.gcUid;
+      if (!uid) return;
+      playSfx('ui');
+      openProfileModal(cloudUser && uid === cloudUser.uid ? 'self' : uid);
+    });
+  });
+  if (nearBottom) body.scrollTop = body.scrollHeight;
+}
+
 // ---- Right-Side Pull-Out Social Drawer (好友 / 排行榜 / 影子分身) + Ghost Detail Modal (v9.16) ----
 let activeDrawerTab = 'friends'; // 'friends' | 'leaderboard' | 'ghost'
 let activeGhostDetailTarget = null; // 'self' | 'imported' | friendUid
@@ -8759,10 +9273,30 @@ function renderFriendsModal() {
   document.querySelectorAll('[data-sd-tab]').forEach(b => b.classList.toggle('active', b.dataset.sdTab === activeDrawerTab));
   document.querySelectorAll('[data-fr-tab]').forEach(b => b.classList.toggle('active', b.dataset.frTab === activeFriendsTab));
   if ($('sd-fr-subtabs')) $('sd-fr-subtabs').style.display = activeDrawerTab === 'friends' ? 'grid' : 'none';
+  const chatDock = $('sd-chat-dock');
+  if (chatDock) {
+    const isChat = activeDrawerTab === 'chat';
+    chatDock.classList.toggle('active', isChat);
+    if ($('sd-chat-bar')) $('sd-chat-bar').style.display = (isChat && !!cloudUser) ? 'flex' : 'none';
+    if ($('sd-chat-login-bar')) $('sd-chat-login-bar').style.display = (isChat && !cloudUser) ? 'flex' : 'none';
+  }
 
   if ($('fr-modal-sub')) {
     const rtTxt = rtdbConnected ? '⚡ 即時連線' : (cloudUser ? '☁ 雲端同步' : '訪客模式');
     $('fr-modal-sub').textContent = `${rtTxt} · ID ${socialProfile.shortId || '未登入'} · 好友 ${socialFriends.size}/50`;
+  }
+
+  // ===== Main Tab 2: Global Server-Wide Chat Room (全服聊天室 · 保留最新 100 則) =====
+  if (activeDrawerTab === 'chat') {
+    if (globalChatUnread > 0) {
+      globalChatUnread = 0;
+      syncHomeAvatarUi();
+    }
+    if (!_gcUnsub && hasFirebaseCfg() && isAuthHostedProto()) {
+      Promise.resolve(ensureFirebaseReady()).then(() => startGlobalChatListener()).catch(() => {});
+    }
+    renderGlobalChatMessages(true);
+    return;
   }
 
   // ===== Main Tab 3: Shadow Clone Quick Challenge Roster (影子分身：先挑對象，詳細數值再點進去！) =====
@@ -9084,7 +9618,7 @@ function makeFighter(slot, charIdx, x, facing) {
     mp: 35,
     guard: 100, guardBroken: 0, guardHits: 0, guardHitTimer: 0, guardRegenDelay: 0, guardCancelCd: 0, dizzyFrames: 0,
     state: 'idle', // idle, walk, crouch, jump, dash, block, attack, hit, knocked, wakeup, ko
-    moveId: 0, moveFrame: 0, moveSeq: 0, airSuper: false, giantFire: false, wallSingeCd: 0, throwLanded: false, thrownTimer: 0, thrownDur: 12, thrownBy: null, thrownDmg: 0, thrownMeta: null, hitConnected: false, hitPhase: -1, lastHzX: 0, lastHzSeq: 0, lastHzKind: 'pillar', shadowClone: null,
+    moveId: 0, moveFrame: 0, moveSeq: 0, airSuper: false, giantFire: false, duelShotCd: 0, wallSingeCd: 0, throwLanded: false, thrownTimer: 0, thrownDur: 12, thrownBy: null, thrownDmg: 0, thrownMeta: null, hitConnected: false, hitPhase: -1, lastHzX: 0, lastHzSeq: 0, lastHzKind: 'pillar', shadowClone: null,
     comboStep: 0, comboWindow: 0,
     skillCd: 0, dashCd: 0, dashFrames: 0, dashVx: 0, dashVy: 0, dashAtkWindow: 0,
     ukemiFrames: 0, ukemiDir: 0, tauntFrames: 0,
@@ -19180,6 +19714,7 @@ function startMove(f, mId) {
     else if (mId === 54) { f.vy = Math.min(f.vy, -1.0); f.vx *= 0.25; }
   }
   if (m.cost) f.mp = Math.max(0, f.mp - m.cost);
+  if (isFireballDuel() && mId === 51) f.duelShotCd = 60;
   if (m.skill) f.skillCd = CHARS[f.charIdx].skillCd;
   if (m.selfVy) { f.vy = m.selfVy; if (f.y >= FLOOR) f.y = FLOOR - 2; }
   if (m.lunge) f.x = clamp(f.x + f.facing * m.lunge * 0.55, LEFT_W, RIGHT_W);
@@ -19298,6 +19833,7 @@ function stepFighter(f, opp, inp, canAct) {
   }
   f.hpTrail = lerp(f.hpTrail, f.hp, 0.08);
   if (f.wallSingeCd > 0) f.wallSingeCd -= 1;
+  if (f.duelShotCd > 0) f.duelShotCd -= 1;
   if (f.guardBroken > 0) {
     f.guardBroken -= 1;
     if (f.guardBroken === 0) { f.guard = isFireballDuel() ? 68 : 100; f.guardHits = 0; f.guardHitTimer = 0; }
@@ -19305,7 +19841,8 @@ function stepFighter(f, opp, inp, canAct) {
     f.guard = Math.min(100, f.guard + 0.15);
   }
   if (isFireballDuel()) {
-    f.mp = Math.min(100, f.mp + (50 / 51));
+    // 2-Ammo clip: 50 MP = 1 shot, refills 1 shot every 1.35s (81f) up to 2 shots!
+    f.mp = Math.min(100, f.mp + (50 / 81));
   } else {
     gainMp(f, 0.055);
   }
@@ -19903,7 +20440,7 @@ function stepFighter(f, opp, inp, canAct) {
   if (inp.act && turnOnWalk && atkDir !== 0 && (inp.act === 'super' || inp.act === 'skill' || inp.act === 'throw' || inp.act === 'normal')) {
     f.facing = atkDir > 0 ? 1 : -1;
   }
-  if (inp.act === 'super' && f.mp >= 50) {
+  if (inp.act === 'super' && f.mp >= 50 && (!_inDuel || (f.duelShotCd || 0) <= 0)) {
     if (_inDuel) f.crouchFlag = !!(grounded && inp.down);
     startMove(f, ch.superId); return;
   }
@@ -20049,6 +20586,7 @@ function applyHit(att, def, m, mId, fromProj = false, hitX = (att.x + def.x) / 2
       if (isFireballDuel() && fromProj && mId === 51) {
         def.guard = Math.min(100, def.guard + 34);
         def.mp = Math.min(100, def.mp + 50);
+        def.duelShotCd = 0;
         def.hitFlash = 6; def.hitFlashCol = 'rgba(255,238,148,0.95)';
         addSparks(hx, hy, 14, '#fff1a8', 11.5, 0.08, 4.2);
         addInkSplatter(hx, hy, def.facing, '#ffe678', 10, 10.5);
@@ -21777,7 +22315,7 @@ function getFireballDuelAiInput() {
         p2.aiHzAct = 'jump';
       } else if (r < parryProb + reactProb * 0.78 && p2.guard >= 34 && p2.guardBroken <= 0) {
         p2.aiHzAct = 'block';
-      } else if (p2.mp >= 50 && !dangerProj.reflected) {
+      } else if (p2.mp >= 50 && (p2.duelShotCd || 0) <= 0 && !dangerProj.reflected) {
         p2.aiHzAct = 'clash';
       } else {
         p2.aiHzAct = 'none';
@@ -21788,29 +22326,30 @@ function getFireballDuelAiInput() {
       return { left:false, right:false, jump:false, down:false, block:true, act:null };
     }
     if (p2.aiHzAct === 'jump' && closeNow && p2.y >= FLOOR) {
-      return { left:towardLeft, right:towardRight, jump:true, down:false, block:false, act: p2.mp >= 50 && Math.random() < 0.45 ? 'super' : null };
+      return { left:towardLeft, right:towardRight, jump:true, down:false, block:false, act: (p2.mp >= 50 && (p2.duelShotCd || 0) <= 0 && Math.random() < 0.45) ? 'super' : null };
     }
     if (p2.aiHzAct === 'block' && closeNow) {
       p2.aiAllowParry = false;
       return { left:false, right:false, jump:false, down:false, block:true, act:null };
     }
-    if (p2.aiHzAct === 'clash' && minD < 260 && p2.mp >= 50) {
+    if (p2.aiHzAct === 'clash' && minD < 260 && p2.mp >= 50 && (p2.duelShotCd || 0) <= 0) {
       return { left:false, right:false, jump:false, down:!!dangerProj.isGiant, block:false, act:'super' };
     }
   } else {
     p2.aiDuelProjRef = null;
   }
 
+  const aiCanShoot = p2.mp >= 50 && (p2.duelShotCd || 0) <= 0;
   if (dist < 102 && p2.y >= FLOOR && p1.y >= FLOOR - 18) {
     if (p1.state === 'block' && Math.random() < reactProb * 0.22) {
       return { left:false, right:false, jump:false, down:false, block:false, act:'throw' };
     }
     if (Math.random() < shootProb * 0.8) {
-      return { left:false, right:false, jump:false, down:false, block:false, act: Math.random() < 0.55 ? 'throw' : 'super' };
+      return { left:false, right:false, jump:false, down:false, block:false, act: (!aiCanShoot || Math.random() < 0.55) ? 'throw' : 'super' };
     }
   }
 
-  if (p2.mp >= 50 && Math.random() < shootProb) {
+  if (aiCanShoot && Math.random() < shootProb) {
     const r = Math.random();
     if (r < 0.28 && p2.y >= FLOOR && dist > 200) {
       return { left:false, right:false, jump:false, down:true, block:false, act:'super' };
@@ -21819,7 +22358,7 @@ function getFireballDuelAiInput() {
     }
     return { left:false, right:false, jump:false, down:false, block:false, act:'super' };
   }
-  if (p2.y < FLOOR - 42 && p2.mp >= 50 && Math.random() < 0.22) {
+  if (p2.y < FLOOR - 42 && aiCanShoot && Math.random() < 0.22) {
     return { left:false, right:false, jump:false, down:false, block:false, act:'super' };
   }
 
@@ -23765,7 +24304,19 @@ function renderArena(tickFx) {
     if ($('txt-throw')) $('txt-throw').textContent = inDuel ? '奪盾摔' : '投';
     if ($('txt-super')) $('txt-super').textContent = inDuel ? '炎龍' : '必殺';
   }
-  const spReady = p1.mp >= 50;
+  const spCdVal = inDuel ? Math.max(0, p1.duelShotCd || 0) : 0;
+  const spCdPct = spCdVal > 0 ? Math.round(clamp(spCdVal / 60 * 100, 0, 100)) : 0;
+  const spCdTxt = spCdVal > 0 ? (spCdVal / 60).toFixed(1) : '';
+  if (_hudDom.spCdPct !== spCdPct || _hudDom.spCdTxt !== spCdTxt) {
+    _hudDom.spCdPct = spCdPct; _hudDom.spCdTxt = spCdTxt;
+    const spCdEl = $('super-cd');
+    if (spCdEl) {
+      spCdEl.style.height = spCdPct + '%';
+      spCdEl.textContent = spCdTxt;
+      spCdEl.classList.toggle('on', spCdPct > 0);
+    }
+  }
+  const spReady = p1.mp >= 50 && spCdVal <= 0;
   const spAir = spReady && p1.y < FLOOR - 8;
   const spGiant = inDuel && spReady && !spAir && (held.down || gpHeld[0].down);
   const kSup = shortKeyLabel(p1Keys.super);
@@ -23800,7 +24351,7 @@ function renderArena(tickFx) {
     $('lbl-skill').textContent = skLbl;
   }
 }
-const _hudDom = { pipKey:-1, sPct:-1, sTxt:'', dPct:-1, ukemi:false, dLbl:'', taunt:false, inDuel:false, spReady:false, spAir:false, spGiant:false, spLbl:'', dashWin:false, nLbl:'', skMode:-1, skLbl:'' };
+const _hudDom = { pipKey:-1, sPct:-1, sTxt:'', dPct:-1, ukemi:false, dLbl:'', taunt:false, inDuel:false, spCdPct:-1, spCdTxt:'', spReady:false, spAir:false, spGiant:false, spLbl:'', dashWin:false, nLbl:'', skMode:-1, skLbl:'' };
 
 /* ===== 16. Live Home Backdrop & Alive Character Select Preview ===== */
 const bgCanvas = $('bg-canvas');
@@ -27110,8 +27661,10 @@ function bindUI() {
     openFunHubModal();
   });
   if ($('btn-solo-modal-close')) $('btn-solo-modal-close').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
+  if ($('btn-solo-modal-x')) $('btn-solo-modal-x').addEventListener('click', () => { playSfx('ui'); closeSoloModeModal(); });
   if ($('solo-mode-modal')) $('solo-mode-modal').addEventListener('click', e => { if (e.target === $('solo-mode-modal')) { playSfx('ui'); closeSoloModeModal(); } });
   if ($('btn-fun-hub-back')) $('btn-fun-hub-back').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); openSoloModeModal(); });
+  if ($('btn-fun-hub-x')) $('btn-fun-hub-x').addEventListener('click', () => { playSfx('ui'); closeFunHubModal(); });
   if ($('fun-hub-modal')) $('fun-hub-modal').addEventListener('click', e => { if (e.target === $('fun-hub-modal')) { playSfx('ui'); closeFunHubModal(); } });
   document.querySelectorAll('[data-fun-ai]').forEach(b => {
     b.addEventListener('click', () => {
@@ -27259,6 +27812,23 @@ function bindUI() {
       renderFriendsModal();
     });
   });
+  const submitGlobalChat = async () => {
+    const inp = $('gc-inp');
+    if (!inp) return;
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const ok = await sendGlobalChatMessage(txt);
+    if (ok) inp.value = '';
+  };
+  if ($('btn-gc-send')) $('btn-gc-send').addEventListener('click', () => { submitGlobalChat(); });
+  if ($('gc-inp')) $('gc-inp').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13) && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      submitGlobalChat();
+      if (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) e.target.blur();
+    }
+  });
+  if ($('btn-gc-login')) $('btn-gc-login').addEventListener('click', () => { playSfx('ui'); openAccountModal(); });
   if ($('btn-inv-accept')) $('btn-inv-accept').addEventListener('click', () => { playSfx('ui'); acceptBattleInvite(); });
   if ($('btn-inv-decline')) $('btn-inv-decline').addEventListener('click', () => { playSfx('ui'); dismissBattleInvite(true); });
 
